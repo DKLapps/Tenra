@@ -806,7 +806,7 @@
 			repositoryURL = "https://github.com/dkicekeeper/DesignKit";
 			requirement = {
 				kind = exactVersion;
-				version = 8.22.0;
+				version = 8.22.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
