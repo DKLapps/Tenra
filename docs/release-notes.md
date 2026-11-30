@@ -3,7 +3,7 @@
 1.9 is in the store since 2026-11-25 (build 93; its notes:
 [archive/release-notes-1.9.md](archive/release-notes-1.9.md)). **The next version is 1.10**, out
 early in December with the app's own usage counting (the founder's decision of 2026-11-25,
-[plan-sales.md](plan-sales.md) §7). **Build 95** (TestFlight run of 2026-11-30 from main
+[plan-sales.md](plan-sales.md) §7). **Build 95** (in TestFlight since 2026-11-30, from main
 `c90b95e`, DesignKit 8.22.3) replaces build 94 (2026-11-26, main `b766387d`, DesignKit 8.19.0),
 which lacked «депозит» in ru and uk, the app's own support address and DesignKit 8.20-8.22; Ten's
 server with `/v1/events` is deployed since 2026-11-26. Sent around 05.12 on the founder's word,
@@ -265,8 +265,8 @@ On build 95: build 94 lacks «депозит», the app's support address and De
 
 ## Submission checklist
 
-1. **CI green**, then a TestFlight build of 1.10. Build 94 (26.11) is superseded; build 95 from
-   main `c90b95e` started 2026-11-30.
+1. ~~**CI green**, then a TestFlight build of 1.10.~~ Done 2026-11-30: build 95 from main
+   `c90b95e`, VALID and in internal testing (build 94 of 26.11 is superseded).
 2. **The phone checks above**, on build 95.
 3. **What's New** above (written 2026-11-30), then `prepare-version --version 1.10 --build 95`.
 4. **App Privacy** in App Store Connect (the founder, only the web form): Usage Data › Product
