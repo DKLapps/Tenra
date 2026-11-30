@@ -4,7 +4,7 @@
 
 > Status 2026-11-25: approved by the founder with its spec, [plan-sales.md](plan-sales.md) §4.
 > Tasks 1-5 done and in main 2026-11-26; the server with `/v1/events` deployed the same day, 1.10
-> in TestFlight as build 94. Left: the first `app-stats` run a week after 1.10's release (Task 5). Moves to `archive/plans/` once 1.10 ships; the rules
+> in TestFlight as build 94, replaced by build 95 on 2026-11-30. Left: the first `app-stats` run a week after 1.10's release (Task 5). Moves to `archive/plans/` once 1.10 ships; the rules
 > settle in `domains/analytics.md` (Task 5).
 
 **Goal:** Tenra counts how far new people get and whether they come back, anonymously and
