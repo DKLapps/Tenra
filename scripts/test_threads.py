@@ -4,6 +4,7 @@
 import importlib.util
 import json
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("threads", Path(__file__).resolve().with_name("threads.py"))
@@ -102,6 +103,20 @@ class OneADayTests(unittest.TestCase):
     def test_a_reply_today_does_not_count(self):
         posted = {"r-1": {"at": "2026-12-01T10:00:00+00:00"}}
         self.assertFalse(threads.posted_today([post("a")], posted, "2026-12-01"))
+
+
+class PostHoursTests(unittest.TestCase):
+    def test_day_and_evening_in_almaty(self):
+        almaty = threads.ALMATY
+        self.assertTrue(threads.in_post_hours(datetime(2026, 11, 30, 10, 0, tzinfo=almaty)))
+        self.assertTrue(threads.in_post_hours(datetime(2026, 11, 30, 21, 59, tzinfo=almaty)))
+
+    def test_night_in_almaty(self):
+        almaty = threads.ALMATY
+        self.assertFalse(threads.in_post_hours(datetime(2026, 11, 30, 22, 0, tzinfo=almaty)))
+        self.assertFalse(threads.in_post_hours(datetime(2026, 11, 30, 3, 30, tzinfo=almaty)))
+        # 21:48 UTC, when GitHub ran the 13:17 UTC schedule, is 02:48 in Almaty.
+        self.assertFalse(threads.in_post_hours(datetime(2026, 11, 29, 21, 48, tzinfo=timezone.utc)))
 
 
 class ProblemTests(unittest.TestCase):

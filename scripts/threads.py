@@ -11,7 +11,9 @@
 
 Everything is written in Tenra's voice (docs/threads.md) and published only once the founder
 approved it (`"approved": true`). `post-next` publishes the first approved post that is not in
-social/threads-posted.json and whose `notBefore` date (Almaty) has come: one post a day.
+social/threads-posted.json and whose `notBefore` date (Almaty) has come: one post a day, between
+10:00 and 22:00 in Almaty (POST_HOURS; the scheduled runs reach GitHub hours late, a run outside
+those hours leaves the post to the next one).
 `replies` publishes the approved answers to other people's questions (`replyToId`, the Threads id
 of the post answered), at most REPLIES_PER_RUN a run: a question is answered within the day. Both
 record what went out in social/threads-posted.json; the workflow commits that file.
@@ -47,6 +49,7 @@ VIDEO_DIR = "docs/public/media/threads/"
 VIDEO_MAX_BYTES = 20 * 1024 * 1024
 REPLIES_PER_RUN = 3     # Meta treats a burst of replies with links as spam
 ALMATY = timezone(timedelta(hours=5))
+POST_HOURS = (10, 22)   # Almaty: a post at night gets no first likes, and Threads buries it
 EMOJI = range(0x1F300, 0x1FAFF + 1)
 
 
@@ -163,6 +166,11 @@ def posted_today(posts: list[dict], posted: dict, today: str) -> bool:
     return False
 
 
+def in_post_hours(now: datetime) -> bool:
+    """`now` falls within POST_HOURS in Almaty."""
+    return POST_HOURS[0] <= now.astimezone(ALMATY).hour < POST_HOURS[1]
+
+
 def next_post(posts: list[dict], posted: dict, today: str) -> dict | None:
     """The first approved post, in the file's order, not published yet and due by `today`."""
     for post in posts:
@@ -236,9 +244,14 @@ def post_next(dry_run: bool) -> None:
     if found:
         sys.exit("social/threads.json:\n  " + "\n  ".join(found))
     posted = load_posted()
-    today = datetime.now(ALMATY).date().isoformat()
+    now = datetime.now(ALMATY)
+    today = now.date().isoformat()
     if posted_today(posts, posted, today):
         print("A post already went out today: the next one waits for tomorrow.")
+        return
+    if not in_post_hours(now):
+        print(f"It is {now:%H:%M} in Almaty: posts go out between {POST_HOURS[0]}:00 and "
+              f"{POST_HOURS[1]}:00, the next run in those hours posts it.")
         return
     post = next_post(posts, posted, today)
     if not post:
@@ -353,7 +366,7 @@ def stats(days: int) -> None:
         except ThreadsError as error:
             values["error"] = str(error)
         rows.append((item.get("timestamp", "")[:10], (item.get("text") or "")[:40].replace("\n", " "), values))
-    print(f"### Ten on Threads, last {days} days\n")
+    print(f"### Tenra on Threads, last {days} days\n")
     print("| Day | Post | Views | Likes | Replies | Reposts | Quotes | Shares |\n|---|---|---|---|---|---|---|---|")
     for day, text, v in rows:
         print(f"| {day} | {text} | " + " | ".join(str(v.get(k, "-")) for k in

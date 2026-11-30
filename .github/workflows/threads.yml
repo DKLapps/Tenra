@@ -2,7 +2,7 @@ name: Threads
 
 # The Tenra account on Threads (docs/threads.md): scripts/threads.py publishes the approved replies
 # of social/threads.json as soon as their approval reaches main (push), and once a day, in the
-# evening in Almaty at a slightly different time each day, the next approved post and any reply
+# daytime in Almaty (10:00-22:00) at a different time each day, the next approved post and any reply
 # still waiting; it commits social/threads-posted.json. Once a week it refreshes the 60-day token
 # and writes it back to the THREADS_ACCESS_TOKEN secret (GH_SECRETS_TOKEN, a fine-grained token
 # with this repository's Secrets: read and write). Run by hand: check, me, post-next, replies
@@ -14,8 +14,13 @@ on:
     branches: [main]
     paths: [social/threads.json]
   schedule:
-    - cron: "17 13 * * *"   # every day, 18:17 Almaty, then up to 50 minutes later
-    - cron: "47 14 * * *"   # the backup: GitHub sometimes skips a scheduled run; one post a day
+    # Three tries a day, 10:17, 13:47 and 16:17 Almaty. GitHub starts this repository's scheduled
+    # runs up to eight hours late (the 18:17 run used to post at 02:00-03:30 Almaty), so the first
+    # run that lands between 10:00 and 22:00 Almaty posts (POST_HOURS) and the others find the
+    # day's post out.
+    - cron: "17 5 * * *"
+    - cron: "47 8 * * *"
+    - cron: "17 11 * * *"
     - cron: "41 3 * * 1"    # Mondays: refresh the token
   workflow_dispatch:
     inputs:
