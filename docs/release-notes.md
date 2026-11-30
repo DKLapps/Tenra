@@ -6,8 +6,9 @@ early in December with the app's own usage counting (the founder's decision of 2
 [plan-sales.md](plan-sales.md) §7). **Build 95** (in TestFlight since 2026-11-30, from main
 `c90b95e`, DesignKit 8.22.3) replaces build 94 (2026-11-26, main `b766387d`, DesignKit 8.19.0),
 which lacked «депозит» in ru and uk, the app's own support address and DesignKit 8.20-8.22; Ten's
-server with `/v1/events` is deployed since 2026-11-26. Sent around 05.12 on the founder's word,
-released on approval; it must be in the store before 15.12, when the in-app event links to
+server with `/v1/events` is deployed since 2026-11-26. **Submitted for review 2026-11-30 06:34
+UTC** on the founder's word (`prepare-review --build 95 --submit`, `dd19979a`: the version with
+build 95 and the retention message `trial-reminder`), released on approval; it must be in the store before 15.12, when the in-app event links to
 `tenra://year-review`. The update the featuring nomination promises for the last week of
 December is **1.11** (build 15.12, sent by 19.12, manual release on 26.12). What's New written
 2026-11-30.
@@ -267,13 +268,15 @@ On build 95: build 94 lacks «депозит», the app's support address and De
 
 1. ~~**CI green**, then a TestFlight build of 1.10.~~ Done 2026-11-30: build 95 from main
    `c90b95e`, VALID and in internal testing (build 94 of 26.11 is superseded).
-2. **The phone checks above**, on build 95.
-3. **What's New** above (written 2026-11-30), then `prepare-version --version 1.10 --build 95`.
+2. **The phone checks above**, on build 95. Not done before sending: the founder sent 1.10 on
+   2026-11-30 without them; they stay to do on build 95 or the version from the store.
+3. ~~**What's New** above, then `prepare-version --version 1.10 --build 95`.~~ Done 2026-11-30:
+   version 1.10 created (released after approval), all 14 storefronts updated, build 95 selected.
 4. **App Privacy** in App Store Connect (the founder, only the web form): Usage Data › Product
    Interaction, Analytics, not linked, not tracking ([plan-usage-events.md](plan-usage-events.md)
-   Task 5 step 4; no change expected).
+   Task 5 step 4; no change expected). Not confirmed before sending.
 5. **App Review notes**, in English, set from this block by
-   `asc.py review-notes --version 1.10 --apply`:
+   `asc.py review-notes --version 1.10 --apply` (set 2026-11-30):
 
 ```
 New in 1.10, Ten's moments: when a savings goal is reached (Finances > Goals: add a goal, then a contribution that reaches its target; goals are free), a personal debt is settled, a loan's last payment is made, an asset is sold above its price, a month ends inside every budget, or the first payment records itself through the Shortcuts automation, Ten (the assistant's character) appears over the app with confetti and one line; "Great" or a tap outside closes it. Settings > Assistant > "Ten's moments" turns them off.
@@ -293,7 +296,9 @@ Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings
 
 6. **One submission**: `asc.py prepare-review --version 1.10` (it adds the retention message
    `trial-reminder`'s new version with «депозиты»); the founder sends it, or `--submit` on the
-   founder's word. Released on approval (the 26.12 update is 1.11).
+   founder's word. Released on approval (the 26.12 update is 1.11). Sent 2026-11-30 06:34 UTC with
+   `--submit` on the founder's word: 2 of 2 items (the version with build 95 and `trial-reminder`),
+   submission `dd19979a`.
 7. **Ten's guide** (`server/assistant/src/prompt.ts`) once 1.10 is in the store: the plan button
    in the year review, the message of 1-5 January, "Не то".
 8. **A week after release**: the first `app-stats` run ([plan-usage-events.md](plan-usage-events.md)
