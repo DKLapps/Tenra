@@ -18,7 +18,8 @@ those hours leaves the post to the next one).
 REPLIES_PER_RUN a run: a question is answered within the day. Only comments under Tenra's own posts
 have an id the API takes (`comments` prints it); the id search gives for other people's posts is
 refused ("not a valid threads_media ID"), so such a reply is `"byHand": true`: the founder posts it
-from the app, and the workflow leaves it alone. Both
+from the app, and the workflow leaves it alone; once he has, it goes into threads-posted.json with
+`"media": "by hand"`. Both
 record what went out in social/threads-posted.json; the workflow commits that file.
 
 The token is THREADS_ACCESS_TOKEN (a long-lived Threads user token: 60 days, refreshed while it is
@@ -190,7 +191,7 @@ def check() -> None:
     for kind, items in (("posts", posts), ("replies", replies)):
         out = [i for i in items if i["id"] in posted]
         waiting = [i for i in items if i.get("approved") and not i.get("byHand") and i["id"] not in posted]
-        by_hand = [i for i in items if i.get("approved") and i.get("byHand")]
+        by_hand = [i for i in items if i.get("approved") and i.get("byHand") and i["id"] not in posted]
         drafts = [i for i in items if not i.get("approved")]
         print(f"{len(items)} {kind}: {len(out)} published, {len(waiting)} approved and waiting, "
               + (f"{len(by_hand)} for the founder to post by hand, " if by_hand else "")

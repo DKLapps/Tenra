@@ -28,7 +28,8 @@
   reply_to_id is not a valid threads_media ID», проверено 03.12), а свой поиск Meta по словам
   требует проверки приложения. Поэтому ответ на чужой пост пишется с `"byHand": true` и
   `replyTo` (ссылка на пост), без `replyToId`: после «да» основатель вставляет текст в
-  приложении, workflow такие ответы не трогает.
+  приложении, workflow такие ответы не трогает; вставленный записывается в
+  `threads-posted.json` с `"media": "by hand"`.
 - **Картинка** (`image`): Threads скачивает её сам по публичной ссылке
   `raw.githubusercontent.com/.../main/<путь>`, поэтому файл должен быть в `main` до публикации.
 - **Видео** (`video`): `.mp4` в `docs/public/media/threads/`, до 20 МБ; Threads скачивает его с сайта
