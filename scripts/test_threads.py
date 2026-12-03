@@ -53,6 +53,13 @@ class ReplyTests(unittest.TestCase):
     def test_needs_the_post_it_answers(self):
         self.assertTrue(threads.problems([], [reply("a", to="")]))
 
+    def test_by_hand_is_left_to_the_founder(self):
+        by_hand = {"id": "b", "replyTo": "https://www.threads.com/@x/post/1", "text": "Ответ.",
+                   "approved": True, "byHand": True}
+        self.assertEqual([r["id"] for r in threads.waiting_replies([by_hand, reply("c")], {})], ["c"])
+        self.assertEqual(threads.problems([], [by_hand]), [])
+        self.assertTrue(threads.problems([], [{**by_hand, "replyTo": ""}]))
+
     def test_ids_unique_across_posts_and_replies(self):
         self.assertTrue(threads.problems([post("a")], [reply("a")]))
 

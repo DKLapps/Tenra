@@ -14,8 +14,11 @@ approved it (`"approved": true`). `post-next` publishes the first approved post 
 social/threads-posted.json and whose `notBefore` date (Almaty) has come: one post a day, between
 10:00 and 22:00 in Almaty (POST_HOURS; the scheduled runs reach GitHub hours late, a run outside
 those hours leaves the post to the next one).
-`replies` publishes the approved answers to other people's questions (`replyToId`, the Threads id
-of the post answered), at most REPLIES_PER_RUN a run: a question is answered within the day. Both
+`replies` publishes the approved answers (`replyToId`, the Threads id of the post answered), at most
+REPLIES_PER_RUN a run: a question is answered within the day. Only comments under Tenra's own posts
+have an id the API takes (`comments` prints it); the id search gives for other people's posts is
+refused ("not a valid threads_media ID"), so such a reply is `"byHand": true`: the founder posts it
+from the app, and the workflow leaves it alone. Both
 record what went out in social/threads-posted.json; the workflow commits that file.
 
 The token is THREADS_ACCESS_TOKEN (a long-lived Threads user token: 60 days, refreshed while it is
@@ -100,7 +103,10 @@ def problems(posts: list[dict], replies: list[dict] | None = None) -> list[str]:
     unique across posts and replies (both are recorded in one file); a reply names its post."""
     found, seen = [], set()
     for reply in replies or []:
-        if not str(reply.get("replyToId", "")).strip():
+        if reply.get("byHand"):
+            if not str(reply.get("replyTo", "")).strip():
+                found.append(f"{reply.get('id', '?')}: a reply by hand without replyTo (the post's URL)")
+        elif not str(reply.get("replyToId", "")).strip():
             found.append(f"{reply.get('id', '?')}: a reply without replyToId (the post it answers)")
     for post in [*posts, *(replies or [])]:
         pid = post.get("id", "?")
@@ -183,9 +189,12 @@ def check() -> None:
     posts, replies, posted = load_posts(), load_replies(), load_posted()
     for kind, items in (("posts", posts), ("replies", replies)):
         out = [i for i in items if i["id"] in posted]
-        waiting = [i for i in items if i.get("approved") and i["id"] not in posted]
+        waiting = [i for i in items if i.get("approved") and not i.get("byHand") and i["id"] not in posted]
+        by_hand = [i for i in items if i.get("approved") and i.get("byHand")]
         drafts = [i for i in items if not i.get("approved")]
-        print(f"{len(items)} {kind}: {len(out)} published, {len(waiting)} approved and waiting, {len(drafts)} drafts.")
+        print(f"{len(items)} {kind}: {len(out)} published, {len(waiting)} approved and waiting, "
+              + (f"{len(by_hand)} for the founder to post by hand, " if by_hand else "")
+              + f"{len(drafts)} drafts.")
     found = problems(posts, replies)
     if found:
         sys.exit("social/threads.json:\n  " + "\n  ".join(found))
@@ -268,8 +277,10 @@ def post_next(dry_run: bool) -> None:
 
 
 def waiting_replies(replies: list[dict], posted: dict) -> list[dict]:
-    """The approved replies not published yet, in the file's order, REPLIES_PER_RUN at most."""
-    return [r for r in replies if r.get("approved") and r["id"] not in posted][:REPLIES_PER_RUN]
+    """The approved replies not published yet, in the file's order, REPLIES_PER_RUN at most; a reply
+    `byHand` is the founder's to post from the app."""
+    return [r for r in replies if r.get("approved") and not r.get("byHand")
+            and r["id"] not in posted][:REPLIES_PER_RUN]
 
 
 def publish_replies(dry_run: bool) -> None:
