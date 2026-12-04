@@ -57,6 +57,13 @@
       "text": "Five people paying every month is a business, not a hobby. We are a week away from our first renewals, so that number looks very real from here.",
       "approved": true,
       "byHand": true
+    },
+    {
+      "id": "r-20261204-1",
+      "replyTo": "https://www.threads.com/@rgenzon/post/DggsD5ECkxQ",
+      "byHand": true,
+      "text": "Our ugly side right now: every trial that has ended so far ended without a payment, so Tenra still has zero paying users. The next renewal is due Monday, and we check that dashboard more often than we open our own app.",
+      "approved": false
     }
   ]
 }
