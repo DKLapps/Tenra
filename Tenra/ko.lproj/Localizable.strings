@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "정보";
+"settings.rateApp" = "Tenra 평가하기";
 "settings.privacyPolicy" = "개인정보 처리방침";
 "settings.termsOfUse" = "이용약관";
 "settings.version" = "버전";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "수입이 지출보다 %.1f%% 많아요. 건강한 흑자 흐름이에요.";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Tenra가 마음에 드세요?";
-"rating.survey.message" = "여러분의 의견이 Tenra를 모두에게 더 좋은 앱으로 만들어요.";
-"rating.survey.love" = "네, 정말 좋아요!";
-"rating.survey.notReally" = "별로예요";
 
 // MARK: - Premium
 "premium.unlock" = "Pro 잠금 해제";

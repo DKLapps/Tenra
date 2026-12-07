@@ -2,9 +2,8 @@
 //  SupportContact.swift
 //  Tenra
 //
-//  The support inbox and the `mailto:` link the app opens to reach it (the rating survey's
-//  "not really" path, the database error screen). Keep the address in sync with the
-//  support page's contact e-mail.
+//  The support inbox and the `mailto:` link the app opens to reach it (the database error
+//  screen). Keep the address in sync with the support page's contact e-mail.
 //
 
 import Foundation

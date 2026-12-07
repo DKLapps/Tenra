@@ -351,14 +351,11 @@ and its thanks. Ten's lines are gender-neutral in every language (no "glad", no 
 Words typed instead of a chip are the answer (no mood). A failed send keeps the question
 open and Ten says so. Once sent, Ten thanks, the Home message is marked read, and "I like it" asks
 Apple for the rating prompt two seconds after the thanks
-(`RatingPromptService.requestNativeReview`). The rating survey never comes up over the talk:
-opening the talk counts as this version's survey (`markPromptedThisVersion`), and the survey is
-not eligible while the feedback message waits unread on Home (`RatingPromptService.isEligible`); what is typed next is an
-ordinary message. The rating survey's "not really" opens the same talk with the first question
-skipped (source `survey`, `AssistantNotices.feedbackAfterSurvey`) where it used to open an
-e-mail; the e-mail stays as the fallback without a server or App Attest
-(`AppCoordinator.feedbackTransport` is nil, and Ten does not ask either). Pinned by
-`FeedbackAskTests` and `AssistantFeedbackChatTests`.
+(`RatingPromptService.requestNativeReview`). Opening the talk counts as this version's rating ask
+(`markPromptedThisVersion`), so Apple's window never comes up over it; what is typed next is an
+ordinary message. Without a server or App Attest (`AppCoordinator.feedbackTransport` is nil) Ten
+does not ask, and the e-mail is the way to write. Pinned by `FeedbackAskTests` and
+`AssistantFeedbackChatTests`.
 
 **Why a trial was not kept** (`AssistantNotices.trialRenewalOff`, source `trial`; all five trials
 of November were turned off, four on the second day, [promotion-plan.md](../promotion-plan.md)
@@ -561,7 +558,7 @@ The app runs the agent loop, because the tools run on the phone: one server call
 
 What a person wrote to Ten about the app (`src/feedback.ts`, the app's `AgentFeedbackTransport`).
 The one place where the server keeps words, because they are written to be read. Body:
-`{"protocol": 1, "text", "mood"?: "good"|"bad", "source"?: "notice"|"survey"|"settings"|"chat"|"trial"|"reply",
+`{"protocol": 1, "text", "mood"?: "good"|"bad", "source"?: "notice"|"settings"|"chat"|"trial"|"reply" (the server still takes "survey" from builds before 1.11),
 "resolved"?: bool (a follow-up after Ten's help: the same text, and whether it helped; Telegram
 shows "Ten helped" or "Ten did not help"), "reason"?: "wrong"|"misunderstood"|"not_done"|"other"
 and "exchange"?: {"question", "answer", "cards"} ("Не то" under an answer, §7: up to 2 000 and

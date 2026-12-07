@@ -2,38 +2,45 @@
 //  RatingPromptServiceTests.swift
 //  TenraTests
 //
-//  Pins the rating-survey eligibility rule (v2, 2026-09): enough tracked
-//  transactions AND a returning user (a second session OR a couple of days).
-//  v1 required sessions AND days AND transactions, which a small user base
-//  practically never satisfied.
+//  Pins the rating ask's eligibility rule (2026-12-07): at least three entries, and a later
+//  calendar day than the install's. Before it asked after five entries and a second session or
+//  two days, behind a survey of its own, and three weeks of installs brought no new rating.
 //
 
+import Foundation
 import Testing
 @testable import Tenra
 
 struct RatingPromptServiceTests {
 
-    private func eligible(sessions: Int, tx: Int, days: Double) -> Bool {
-        RatingPromptService.meetsThresholds(sessions: sessions, transactions: tx, daysSinceInstall: days)
+    private let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Almaty")!
+        return calendar
+    }()
+
+    private func at(_ day: Int, _ hour: Int) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
     }
 
-    @Test func tooFewTransactionsNeverEligible() {
-        #expect(!eligible(sessions: 10, tx: 4, days: 30))
+    private func eligible(tx: Int, installed: Date?, now: Date) -> Bool {
+        RatingPromptService.meetsThresholds(transactions: tx, installed: installed, now: now, calendar: calendar)
     }
 
-    @Test func firstSessionSameDayNotEligible() {
-        #expect(!eligible(sessions: 1, tx: 20, days: 0.5))
+    @Test func tooFewEntriesNeverEligible() {
+        #expect(!eligible(tx: 2, installed: at(1, 12), now: at(20, 12)))
     }
 
-    @Test func secondSessionIsEnough() {
-        #expect(eligible(sessions: 2, tx: 5, days: 0))
+    @Test func theInstallDayIsNeverEnough() {
+        #expect(!eligible(tx: 30, installed: at(1, 0), now: at(1, 23)))
     }
 
-    @Test func twoDaysSinceInstallIsEnough() {
-        #expect(eligible(sessions: 1, tx: 5, days: 2))
+    @Test func threeEntriesOnALaterDayAreEnough() {
+        #expect(eligible(tx: 3, installed: at(1, 23), now: at(2, 0)))
+        #expect(eligible(tx: 3, installed: at(1, 12), now: at(9, 12)))
     }
 
-    @Test func justUnderDayThresholdNeedsSecondSession() {
-        #expect(!eligible(sessions: 1, tx: 5, days: 1.99))
+    @Test func noInstallDateIsNotEligible() {
+        #expect(!eligible(tx: 10, installed: nil, now: at(9, 12)))
     }
 }

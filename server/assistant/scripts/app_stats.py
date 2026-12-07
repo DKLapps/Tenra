@@ -5,7 +5,8 @@ Reads the Workers Analytics Engine dataset `tenra_app_events` through Cloudflare
 prints Markdown tables: the funnel by install week, where people are lost on their first day,
 who comes back on days 1, 2, 3, 7, 14 and 30 (and in the second week) by how far they got on
 day 0, by the evening reminder and auto-capture, how soon the first entry comes, the paywall by
-step, gate and plan, trials, features and opens. The app sends milestones once per install and
+step, gate and plan, trials, features, opens, the rating, and the installs active more than once
+in each calendar week. The app sends milestones once per install and
 no identifier, so each milestone's count in a week is the number of installs that reached it.
 Every value is a label from a fixed list, so the output may go to a public log.
 
@@ -15,6 +16,7 @@ The token needs Account Analytics: Read.
 """
 
 import argparse
+import datetime
 import os
 import sys
 
@@ -163,6 +165,26 @@ def retention(returned: list[dict], day0: list[dict]) -> list[dict]:
     return out
 
 
+def _iso_week(day: str) -> str:
+    """`2026-W50` for a day `2026-12-07...` (the SQL API's start of the day)."""
+    date = datetime.date.fromisoformat(str(day)[:10])
+    year, week, _ = date.isocalendar()
+    return f"{year}-W{week:02d}"
+
+
+def weekly_active(rows: list[dict]) -> list[dict]:
+    """Installs active more than once in a calendar week (the app's `active_week`, sent at the
+    week's second open), by ISO week: in all, and split into installs younger than a week (new)
+    and older ones (kept)."""
+    weeks: dict = {}
+    for row in rows:
+        week = weeks.setdefault(_iso_week(row["day"]), {"week": _iso_week(row["day"]), "active_2plus": 0, "new": 0, "kept": 0})
+        count = _int(row["count"])
+        week["active_2plus"] += count
+        week["kept" if _int(row["since"]) >= 7 else "new"] += count
+    return [weeks[key] for key in sorted(weeks)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=28)
@@ -219,10 +241,18 @@ def main() -> None:
         ["feature", "plan", "days"],
     )
     table(
-        "Opens, entries, Ten and moments",
+        "Active more than once a week (the week's second open; new = installed less than 7 days before)",
+        weekly_active(query(
+            f"SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, double2 AS since, {count} AS count {counters} "
+            "AND blob2 = 'active_week' GROUP BY day, since"
+        )),
+        ["week", "active_2plus", "new", "kept"],
+    )
+    table(
+        "Opens, entries, Ten, moments and the rating",
         query(
             f"SELECT blob2 AS counter, blob3 AS value, {count} AS times {counters} "
-            "AND blob2 IN ('open', 'entry', 'ten', 'moment') GROUP BY counter, value ORDER BY counter, times DESC"
+            "AND blob2 IN ('open', 'entry', 'ten', 'moment', 'rating') GROUP BY counter, value ORDER BY counter, times DESC"
         ),
         ["counter", "value", "times"],
     )

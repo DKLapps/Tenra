@@ -46,9 +46,6 @@ struct MainTabView: View {
 
     @Environment(AppCoordinator.self) private var coordinator
 
-    /// Rating-prompt coordinator (singleton). Observed so `shouldShowSurvey` drives the sheet.
-    @State private var ratingPrompt = RatingPromptService.shared
-
     @State private var selectedTab: AppTab = .home
     @State private var tabBarMode: TabBarMode = .normal
     /// Remembers which "real" tab was active before expanding,
@@ -225,18 +222,8 @@ struct MainTabView: View {
             }
             selectedTab = .analytics
             previousTab = .analytics
-            // Opening an insight / weekly digest is a positive moment for the survey.
-            ratingPrompt.recordSuccessMoment()
-        }
-        // Rating pre-prompt survey. Fired by RatingPromptService at a success moment.
-        .sheet(isPresented: $ratingPrompt.shouldShowSurvey) {
-            RatingSurveyView(onWriteFeedback: coordinator.feedbackTransport == nil ? nil : {
-                // Once the survey's sheet is gone, Ten's chat opens and asks what went wrong.
-                Task {
-                    try? await Task.sleep(for: .milliseconds(500))
-                    coordinator.goThrough(AssistantNotices.feedbackAfterSurvey(now: Date()))
-                }
-            })
+            // Opening an insight / weekly digest is a positive moment to ask for a rating.
+            RatingPromptService.shared.recordSuccessMoment()
         }
         // An App Intent that could not resolve a draft headlessly hands the
         // parsed operation over here. Deliberately NOT Pro-gated: logging a

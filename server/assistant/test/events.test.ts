@@ -89,6 +89,9 @@ describe("events batch", () => {
       ["c", "feature", "statement"],
       ["c", "ten", "notice_hidden"],
       ["c", "moment", "budget"],
+      ["c", "rating", "asked"],
+      ["c", "rating", "settings"],
+      ["c", "active_week", ""],
     ];
     for (const [kind, name, value] of valid) expect(code({ events: [event({ kind, name, value })] }), `${name}:${value}`).toBe("ok");
   });

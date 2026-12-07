@@ -538,12 +538,10 @@ struct AssistantView: View {
     /// rating by Apple's prompt.
     private func startFeedback(_ notice: AssistantNotice) {
         guard let transport = coordinator.feedbackTransport else { return }
-        let source: AgentFeedbackMessage.Source = notice.id == FeedbackAsk.surveyNoticeID
-            ? .survey
-            : FeedbackAsk.isTrialNotice(notice.id) ? .trial : .notice
+        let source: AgentFeedbackMessage.Source = FeedbackAsk.isTrialNotice(notice.id) ? .trial : .notice
         let started = model.startFeedback(source: source, transport: transport) { mood in
             AssistantInbox.shared.markRead(notice.id)
-            if mood == .good, source != .survey {
+            if mood == .good {
                 // Once Ten's thanks have been read, not over them.
                 Task {
                     try? await Task.sleep(for: .seconds(2))
@@ -554,8 +552,8 @@ struct AssistantView: View {
         if started {
             topicQuestions = []
             draft = ""
-            // The talk asks what the rating survey asks: the survey's sheet must not come up
-            // over it while the person is typing, nor again on this version.
+            // The talk ends in Apple's rating prompt for someone who likes Tenra: the rating ask
+            // must not come up over it while the person is typing, nor again on this version.
             RatingPromptService.shared.markPromptedThisVersion()
         }
         showChat()

@@ -147,7 +147,12 @@ private struct PaywallSheetContent: View {
                 // The paywall promises a reminder two days before a trial ends: ask for banners
                 // now, while the promise is fresh.
                 let status = premium.proStatus
-                Task { await TrialReminder.afterPurchase(status) }
+                Task {
+                    await TrialReminder.afterPurchase(status)
+                    // After the notification question, not over it: a purchase is a good moment
+                    // to ask for a rating (only someone with entries on a later day is asked).
+                    RatingPromptService.shared.recordSuccessMoment(after: .seconds(5))
+                }
                 // Rarest, highest-emotion success moment in the app — acknowledge the
                 // unlock with a success haptic (ordinary tx saves already fire one)
                 // before dismissing.

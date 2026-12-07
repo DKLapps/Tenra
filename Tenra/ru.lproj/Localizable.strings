@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "О приложении";
+"settings.rateApp" = "Оценить Tenra";
 "settings.privacyPolicy" = "Политика конфиденциальности";
 "settings.termsOfUse" = "Условия использования";
 "settings.version" = "Версия";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "Доход превышает расходы на %.1f%%. Это здоровый положительный поток.";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Нравится Tenra?";
-"rating.survey.message" = "Ваш отзыв помогает нам делать Tenra лучше для всех.";
-"rating.survey.love" = "Да, нравится!";
-"rating.survey.notReally" = "Не очень";
 
 // MARK: - Premium
 "premium.unlock" = "Разблокировать Pro";

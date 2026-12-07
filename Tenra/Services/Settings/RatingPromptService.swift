@@ -2,31 +2,24 @@
 //  RatingPromptService.swift
 //  Tenra
 //
-//  Decides WHEN to ask the user for an App Store rating.
+//  Decides WHEN to ask for an App Store rating, and asks: Apple's own prompt, no survey of ours
+//  before it (the founder's decision of 2026-12-07, docs/backlog/2026-12-07-more-ratings.md).
 //
-//  Strategy (see ASO rating-prompt-strategy):
-//  • Only prompt users who have experienced value — never on cold open or after an error.
-//  • Eligible = the user has actively tracked finances (>= `txThreshold` transactions
-//    added through ANY path: manual form, voice, receipt scan, statement/CSV import,
-//    Siri) AND is a returning user (>= `sessionThreshold` sessions OR >= `daysThreshold`
-//    days since install). v1 required all three and only checked on manual adds, which
-//    for a small user base meant the survey practically never fired.
-//  • Eligibility is re-checked at three moments: a transaction save, a returning
-//    session (delayed, never on cold open), and a success moment (e.g. the user opens
-//    an insight / weekly digest notification).
-//  • A neutral pre-prompt survey ("Are you enjoying Tenra?") filters out unhappy users
-//    BEFORE the native StoreKit prompt, so only satisfied users reach the rating UI.
-//  • The native prompt itself goes through Apple's official `AppStore.requestReview(in:)`,
-//    which Apple throttles to at most 3×/365 days regardless of how often we call it.
-//  • The survey stays away while Ten's "How do you like Tenra?" waits on Home, and for the
-//    version in which the person opened Ten's feedback talk (docs/domains/assistant.md §6): the
-//    talk asks the same question and ends in the native prompt for someone who likes Tenra.
-//  • The survey is presented only when no other sheet is on screen (most saves happen
-//    inside a modal) and at most once per version — shown counts as asked, even if the
-//    user swipes it away.
-//
-//  iOS resets ratings per version, so `lastPromptedVersion` is keyed on the marketing
-//  version — a fresh version can prompt an engaged user again.
+//  • Only people who have used Tenra: `txThreshold` entries added through any path (form, voice,
+//    receipt, statement or CSV import, Siri) and a later calendar day than the install's. Never on
+//    a cold open or after an error.
+//  • Checked at three kinds of moments: a save, a returning session (20 s in, never on open) and
+//    a success moment (an insight or weekly digest opened, the year in review closed, Ten's
+//    moment closed, a purchase on the paywall).
+//  • The prompt is Apple's `AppStore.requestReview(in:)`, which Apple itself shows at most three
+//    times in 365 days, whatever the app asks. We ask at most once per marketing version: iOS
+//    lets a new version ask again, and an ask Apple chose not to show still counts.
+//  • Asked only when nothing is presented over the app (most saves happen in a sheet, and the
+//    prompt over a sheet would be lost), polling for a clear screen for up to two minutes.
+//  • Ten's "How do you like Tenra?" no longer holds it back: someone who answers there that
+//    they like Tenra gets Apple's prompt at the end of the talk (AssistantView), which uses up
+//    this version's ask.
+//  • Every ask is counted (`UsageCounter.rating(.asked)`), the Settings row's taps too.
 //
 
 import StoreKit
@@ -34,39 +27,33 @@ import UIKit
 import os
 
 @MainActor
-@Observable
 final class RatingPromptService {
 
     static let shared = RatingPromptService()
 
+    /// Tenra's "Write a Review" page in the App Store: Settings' "Rate Tenra" and Ten's reply
+    /// to praise open it.
+    nonisolated static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6761530361?action=write-review")!
+
     // MARK: Thresholds (tunable)
 
-    nonisolated static let sessionThreshold = 2
-    nonisolated static let txThreshold = 5
-    nonisolated static let daysThreshold = 2
+    nonisolated static let txThreshold = 3
 
-    /// Pure eligibility rule, pinned by `RatingPromptServiceTests`.
-    nonisolated static func meetsThresholds(sessions: Int, transactions: Int, daysSinceInstall: Double) -> Bool {
-        guard transactions >= txThreshold else { return false }
-        return sessions >= sessionThreshold || daysSinceInstall >= Double(daysThreshold)
+    /// Pure eligibility rule, pinned by `RatingPromptServiceTests`: enough entries, and today is
+    /// a later calendar day than the install's (the person came back).
+    nonisolated static func meetsThresholds(transactions: Int, installed: Date?, now: Date, calendar: Calendar = .current) -> Bool {
+        guard transactions >= txThreshold, let installed else { return false }
+        return calendar.startOfDay(for: now) > calendar.startOfDay(for: installed)
     }
-
-    // MARK: Observable trigger
-
-    /// Set true when an eligible user reaches a prompt moment and nothing else is on
-    /// screen. MainTabView observes this and presents the pre-prompt survey sheet.
-    /// Reset to false when the sheet closes.
-    var shouldShowSurvey = false
 
     // MARK: Storage
 
-    @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let log = Logger(subsystem: "Tenra", category: "RatingPrompt")
-    @ObservationIgnored private var presentationTask: Task<Void, Never>?
+    private let defaults: UserDefaults
+    private let log = Logger(subsystem: "Tenra", category: "RatingPrompt")
+    private var presentationTask: Task<Void, Never>?
 
     private enum Key {
         static let installDate = "rating.installDate"
-        static let sessionCount = "rating.sessionCount"
         static let txCount = "rating.txCount"
         static let lastPromptedVersion = "rating.lastPromptedVersion"
     }
@@ -87,13 +74,12 @@ final class RatingPromptService {
     // MARK: Signals
 
     /// Call once when the app becomes active (cold launch or foreground). A returning
-    /// user who is already eligible gets the survey after they've settled in, not on open.
+    /// user who is already eligible is asked after they've settled in, not on open.
     func recordSession() {
         if defaults.object(forKey: Key.installDate) == nil {
             defaults.set(Date(), forKey: Key.installDate)
         }
-        defaults.set(defaults.integer(forKey: Key.sessionCount) + 1, forKey: Key.sessionCount)
-        scheduleSurveyIfEligible(after: .seconds(20))
+        scheduleIfEligible(after: .seconds(20))
     }
 
     /// Call after transactions are successfully saved by the user (form, voice, receipt,
@@ -104,53 +90,46 @@ final class RatingPromptService {
         guard count > 0 else { return }
         defaults.set(defaults.integer(forKey: Key.txCount) + count, forKey: Key.txCount)
         if promptNow {
-            scheduleSurveyIfEligible(after: .seconds(1))
+            scheduleIfEligible(after: .seconds(1))
         }
     }
 
-    /// Call at a positive moment that is not a save, e.g. the user opened an insight
-    /// or weekly-digest notification.
-    func recordSuccessMoment() {
-        scheduleSurveyIfEligible(after: .seconds(3))
+    /// Call at a positive moment that is not a save: an insight or weekly digest opened, the
+    /// year in review closed, Ten's moment closed, a purchase on the paywall. `delay` lets
+    /// whatever closes settle first.
+    func recordSuccessMoment(after delay: Duration = .seconds(3)) {
+        scheduleIfEligible(after: delay)
     }
 
     // MARK: Eligibility
 
     var isEligible: Bool {
         guard OnboardingState.isCompleted else { return false }
-        // Already prompted on this version — don't ask again.
+        // Already asked on this version: don't ask again.
         guard defaults.string(forKey: Key.lastPromptedVersion) != appVersion else { return false }
-        // Ten is already asking the same on Home (FeedbackAsk): one question, not two. Its talk
-        // leads someone who likes Tenra to Apple's prompt.
-        guard !AssistantInbox.shared.unread.contains(where: { $0.kind == .feedback }) else { return false }
-        let days = (defaults.object(forKey: Key.installDate) as? Date)
-            .map { Date().timeIntervalSince($0) / 86_400 } ?? 0
         return Self.meetsThresholds(
-            sessions: defaults.integer(forKey: Key.sessionCount),
             transactions: defaults.integer(forKey: Key.txCount),
-            daysSinceInstall: days
+            installed: defaults.object(forKey: Key.installDate) as? Date,
+            now: Date()
         )
     }
 
     // MARK: Presentation
 
-    /// Waits `delay`, then presents the survey once no other modal is on screen. Most
-    /// saves happen inside a sheet (add form, import, voice), and SwiftUI silently drops
-    /// a second sheet while one is presented — so poll for a clear screen (bounded).
-    private func scheduleSurveyIfEligible(after delay: Duration) {
-        guard presentationTask == nil, !shouldShowSurvey, isEligible else { return }
+    /// Waits `delay`, then asks for the rating once nothing is presented over the app. Most
+    /// saves happen inside a sheet (add form, import, voice), and Apple's prompt over one would
+    /// be lost, so poll for a clear screen (bounded).
+    private func scheduleIfEligible(after delay: Duration) {
+        guard presentationTask == nil, isEligible else { return }
         presentationTask = Task { [weak self] in
             try? await Task.sleep(for: delay)
             for _ in 0..<60 {
                 guard let self, !Task.isCancelled else { return }
                 guard self.isEligible else { self.presentationTask = nil; return }
                 if Self.isScreenClear {
-                    self.log.debug("Rating prompt eligible — presenting survey")
-                    // Shown counts as asked: a swipe-dismissed survey must not return on
-                    // every later save of the same version.
-                    self.markPromptedThisVersion()
-                    self.shouldShowSurvey = true
+                    self.log.debug("Rating prompt eligible: asking Apple")
                     self.presentationTask = nil
+                    self.requestNativeReview()
                     return
                 }
                 try? await Task.sleep(for: .seconds(2))
@@ -169,10 +148,11 @@ final class RatingPromptService {
 
     // MARK: Native prompt
 
-    /// Call ONLY after the user answers "Yes" in the pre-prompt survey. Routes through
-    /// Apple's official API and records the version so we don't re-prompt on it.
+    /// Asks Apple for its rating prompt and records the version so we don't ask again on it.
+    /// Apple decides whether the prompt actually shows.
     func requestNativeReview() {
         markPromptedThisVersion()
+        UsageEvents.shared.count(.rating(.asked))
         guard let scene = UIApplication.shared.connectedScenes
             .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else {
             log.error("No active scene for review request")

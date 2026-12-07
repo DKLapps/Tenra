@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "情報";
+"settings.rateApp" = "Tenraを評価";
 "settings.privacyPolicy" = "プライバシーポリシー";
 "settings.termsOfUse" = "利用規約";
 "settings.version" = "バージョン";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "収入が支出を%.1f%%上回っています。健全なプラスの収支です。";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Tenraはいかがですか？";
-"rating.survey.message" = "皆さまのご意見が、Tenraをより良くする力になります。";
-"rating.survey.love" = "気に入っています！";
-"rating.survey.notReally" = "いまひとつ";
 
 // MARK: - Premium
 "premium.unlock" = "Proにアップグレード";

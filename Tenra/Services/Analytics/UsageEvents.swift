@@ -49,6 +49,14 @@ enum UsageTenAction: String, Sendable {
     case noticeHidden = "notice_hidden"
 }
 
+/// The App Store rating: Apple's prompt asked for, or the Settings row tapped.
+enum UsageRatingAction: String, Sendable {
+    /// Apple's prompt was asked for (RatingPromptService); Apple decides whether it shows.
+    case asked
+    /// "Rate Tenra" in Settings › About, which opens the App Store's review page.
+    case settings
+}
+
 enum UsagePaywallStep: String, Sendable {
     case shown, closed
     case purchaseStarted = "purchase_started"
@@ -138,10 +146,16 @@ enum UsageCounter: Equatable, Sendable {
     case feature(UsageFeature)
     case ten(UsageTenAction)
     case moment(TenMomentEvent)
+    case rating(UsageRatingAction)
+    /// The second open in an ISO week: this install was active that week more than once. Sent
+    /// once per install and week (`UsageEvents.noteOpen`).
+    case activeWeek
 
     var wire: (name: String, value: String) {
         switch self {
         case .open(let cold): ("open", cold ? "cold" : "warm")
+        case .rating(let action): ("rating", action.rawValue)
+        case .activeWeek: ("active_week", "")
         case .entry: ("entry", "")
         case .paywall(let step, let source, let plan):
             ("paywall", "\(step.rawValue):\(source.rawValue):\(Self.planName(plan))")
@@ -238,6 +252,8 @@ final class UsageEvents {
         static let buffer = "usage.buffer"
         static let ownEntries = "usage.ownEntries"
         static let proPhase = "usage.proPhase"
+        /// `yyyy-Www|opens`: the opens of the current ISO week.
+        static let weekOpens = "usage.weekOpens"
     }
 
     /// The highest day since install the server takes: older installs say 400.
@@ -310,7 +326,8 @@ final class UsageEvents {
         append(kind: "c", wire: counter.wire, day: dayIndex(now), now: now)
     }
 
-    /// The app came to the front: the first time is the install; later, the return days.
+    /// The app came to the front: the first time is the install; later, the return days, and
+    /// the week's second open (`active_week`).
     func noteOpen(cold: Bool, now: Date = .now) {
         guard isActive else { return }
         ensureInstalled(now)
@@ -318,6 +335,17 @@ final class UsageEvents {
         if UsageMilestone.returnDays.contains(day) { reach(.returned(day: day), now: now) }
         if (7...13).contains(day) { reach(.returnedWeek2, now: now) }
         count(.open(cold: cold), now: now)
+        noteWeekOpen(now: now)
+    }
+
+    /// Counts the opens of the current ISO week (Monday to Sunday, the phone's time zone); the
+    /// second one counts this install as active more than once that week.
+    private func noteWeekOpen(now: Date) {
+        let week = Self.cohort(installedAt: now)
+        let stored = defaults.string(forKey: Key.weekOpens)?.split(separator: "|").map(String.init) ?? []
+        let opens = (stored.count == 2 && stored[0] == week ? Int(stored[1]) ?? 0 : 0) + 1
+        defaults.set("\(week)|\(opens)", forKey: Key.weekOpens)
+        if opens == 2 { count(.activeWeek, now: now) }
     }
 
     /// Records were added without an import (TransactionStore.onOwnRecords): the person's own

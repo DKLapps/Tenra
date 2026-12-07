@@ -43,10 +43,6 @@ nonisolated enum FeedbackAsk {
     /// The key of a round's message in Ten's inbox.
     static func noticeID(round: Int) -> String { "feedback:\(round)" }
 
-    /// The key of the message that opens the talk after the rating survey's "not really". It is
-    /// never in the inbox: it only carries the talk to Ten's chat.
-    static let surveyNoticeID = "feedback:survey"
-
     /// The key of Ten's question after Tenra Pro's renewal was turned off in a trial: one per
     /// trial (its end), so it asks once, answered or hidden.
     static func trialNoticeID(trialEnds: Date) -> String {
@@ -88,21 +84,6 @@ extension AssistantNotices {
             kind: .feedback,
             title: String(localized: "feedback.trial.notice.title"),
             body: String(localized: "feedback.trial.notice.body"),
-            mood: .concerned,
-            question: "",
-            insightId: nil,
-            createdAt: now
-        )
-    }
-
-    /// What the rating survey's "not really" hands to Ten's chat: the same talk, with the first
-    /// question already answered.
-    static func feedbackAfterSurvey(now: Date) -> AssistantNotice {
-        AssistantNotice(
-            id: FeedbackAsk.surveyNoticeID,
-            kind: .feedback,
-            title: String(localized: "feedback.notice.title"),
-            body: String(localized: "feedback.notice.body"),
             mood: .concerned,
             question: "",
             insightId: nil,

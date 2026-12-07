@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "Қолданба туралы";
+"settings.rateApp" = "Tenra-ны бағалау";
 "settings.privacyPolicy" = "Құпиялық саясаты";
 "settings.termsOfUse" = "Пайдалану шарттары";
 "settings.version" = "Нұсқа";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "Кірісіңіз шығыстан %.1f%% асады, бұл қалыпты оң ағын.";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Tenra ұнай ма?";
-"rating.survey.message" = "Пікіріңіз Tenra-ны барлығы үшін жақсартуға көмектеседі.";
-"rating.survey.love" = "Иә, ұнайды!";
-"rating.survey.notReally" = "Онша емес";
 
 // MARK: - Premium
 "premium.unlock" = "Pro-ны ашу";
