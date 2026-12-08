@@ -27,8 +27,9 @@ Done when:
   `app-stats`;
 - shipped in 1.11 and the ratings count is in `docs/promotion-plan.md` §6 two weeks later.
 
-Status 2026-12-08: the code, counters and docs go to `main` with PR 173 (the founder's "да"); the
-1.11 release and the count two weeks after it remain.
+Status 2026-12-08: the code, counters and docs are in `main` (PR 173, the founder's "да"), and
+Ten's server takes the new counters (deployed 08.12); the 1.11 release and the count two weeks
+after it remain.
 
 Notes:
 - Why so few now: `RatingPromptService` asks only after 5 own entries and a return, which 16% of
