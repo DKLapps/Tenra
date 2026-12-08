@@ -23,8 +23,15 @@ identifier and no third-party analytics (the founder's decisions of 2026-11-25,
   `SpendingReminderPlan.isUserRecord`: no statement's rows, no series payments), kept in
   `usage.ownEntries`.
 - **Counters**: opens (cold or warm), own records, the paywall's steps by gate and plan, Ten's
-  questions and notices, Ten's moments, and features used (once a day each: budget, goal, debt,
-  loan, deposit, asset, CSV export, year review, voice, statement).
+  questions and notices, Ten's moments, features used (once a day each: budget, goal, debt,
+  loan, deposit, asset, CSV export, year review, voice, statement), and the rating ask
+  (`rating`: `asked` when Apple's window is requested, `settings` when «Оценить Tenra» is
+  tapped; since 1.11).
+- **`active_week`** (since 1.11): sent on the second open of an ISO week, so once a week per
+  install that opens the app at least twice that week (`usage.weekOpens` keeps the week and its
+  opens). Its count for a week is the number of such installs among those on 1.11 or later with
+  the switch on; its day since install tells new installs (under 7 days) from kept ones. It
+  carries no country: the split by country comes from RevenueCat's active customers.
 
 Every event also carries the install week (`2026-W49`, ISO, from `usage.installedAt`), the day
 since install, the plan (free, trial, pro, founder), a range of the record count, whether the
@@ -74,7 +81,8 @@ the address (never stored), one Analytics Engine point per event in `tenra_app_e
 **Actions → Assistant server → `app-stats`** (`scripts/app_stats.py`, 28 days by default): the
 funnel by install week, where people are lost on their first day (biggest loss first), who comes
 back on each return day by the furthest step of day 0 and by the reminder and auto-capture, the
-day of the first entry, the paywall by step, gate and plan, trials, features and opens. The
+day of the first entry, the paywall by step, gate and plan, trials, features and opens, the rating
+ask, and the installs that open the app twice or more each ISO week (new and kept). The
 Saturday session reads it into the founder's dashboard "Tenra с запуска" and promotion-plan §6.
 Its arithmetic is tested by `scripts/test_app_stats.py` in the server's test job.
 

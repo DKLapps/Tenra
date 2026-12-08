@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from app_stats import drop_off, funnel, retention  # noqa: E402
+from app_stats import drop_off, funnel, retention, weekly_active  # noqa: E402
 
 
 def m(cohort, name, value, count):
@@ -96,6 +96,23 @@ class RetentionTests(unittest.TestCase):
         )
         rows = [row for row in retention([], day0) if row["furthest0"] != "all"]
         self.assertEqual(sum(row["installs"] for row in rows), 100)
+
+
+class WeeklyActiveTests(unittest.TestCase):
+    def test_days_add_up_to_iso_weeks_split_by_install_age(self):
+        rows = [
+            {"day": "2026-11-30 00:00:00", "since": 0, "count": 3},
+            {"day": "2026-12-06 00:00:00", "since": 12, "count": 2},
+            {"day": "2026-12-07 00:00:00", "since": 6, "count": 1},
+            {"day": "2026-12-08 00:00:00", "since": 30, "count": "4"},
+        ]
+        self.assertEqual(weekly_active(rows), [
+            {"week": "2026-W49", "active_2plus": 5, "new": 3, "kept": 2},
+            {"week": "2026-W50", "active_2plus": 5, "new": 1, "kept": 4},
+        ])
+
+    def test_nothing_counted_is_no_week(self):
+        self.assertEqual(weekly_active([]), [])
 
 
 if __name__ == "__main__":

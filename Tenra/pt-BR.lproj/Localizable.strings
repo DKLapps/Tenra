@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "Sobre";
+"settings.rateApp" = "Avaliar o Tenra";
 "settings.privacyPolicy" = "Política de privacidade";
 "settings.termsOfUse" = "Termos de uso";
 "settings.version" = "Versão";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "Sua renda supera as despesas em %.1f%%: um fluxo positivo saudável.";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Curtindo o Tenra?";
-"rating.survey.message" = "Sua opinião nos ajuda a tornar o Tenra melhor para todos.";
-"rating.survey.love" = "Sim, adoro!";
-"rating.survey.notReally" = "Nem tanto";
 
 // MARK: - Premium
 "premium.unlock" = "Desbloquear o Pro";

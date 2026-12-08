@@ -44,8 +44,6 @@ nonisolated struct AgentFeedbackMessage: Sendable, Equatable {
     enum Source: String, Sendable {
         /// Ten's message on Home.
         case notice
-        /// The "not really" answer of the rating survey.
-        case survey
         case settings
         /// Asked in Ten's chat ("tell the developer…"), sent from its card (`draft_feedback`).
         case chat

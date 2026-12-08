@@ -1042,7 +1042,7 @@ private struct AssistantReviewLink: View {
     let url: URL
     let systemImage: String
 
-    static let url = URL(string: "https://apps.apple.com/app/id6761530361?action=write-review")!
+    static let url = RatingPromptService.writeReviewURL
     static let subscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
 
     var body: some View {

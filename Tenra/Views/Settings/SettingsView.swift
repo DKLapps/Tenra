@@ -19,6 +19,7 @@ struct SettingsView: View {
     @Environment(PremiumManager.self) private var premium
     /// Settings › Formats: the sections that write a date or a number rebuild on its version.
     @Environment(FormatSettings.self) private var formats
+    @Environment(\.openURL) private var openURL
 
     let settingsViewModel: SettingsViewModel
 
@@ -281,6 +282,27 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         FormSection(header: String(localized: "settings.about")) {
+            // The App Store's review page, for anyone who wants to rate Tenra without waiting
+            // for Apple's prompt (docs/backlog/2026-12-07-more-ratings.md).
+            Button {
+                UsageEvents.shared.count(.rating(.settings))
+                openURL(RatingPromptService.writeReviewURL)
+            } label: {
+                UniversalRow(
+                    leadingIcon: .sfSymbol("star", color: AppColors.accent, size: AppIconSize.lg)
+                ) {
+                    Text(String(localized: "settings.rateApp"))
+                        .font(AppTypography.body)
+                        .foregroundStyle(AppColors.Text.primary)
+                } trailing: {
+                    Icon("arrow.up.right", size: AppIconSize.sm)
+                        .foregroundStyle(AppColors.Text.secondary)
+                }
+                // The whole row opens the page, not only its text.
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .rowDividerInset(AppIconSize.lg + AppSpacing.md)
             if let url = URL(string: "https://dkicekeeper.github.io/Tenra/privacy-policy.html") {
                 Link(destination: url) {
                     UniversalRow(

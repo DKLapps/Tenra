@@ -534,8 +534,8 @@ final class AssistantViewModel {
     /// A pause before Ten's next line, as someone typing an answer.
     static var feedbackPause: Duration = .milliseconds(700)
 
-    /// Starts the feedback talk in a new chat (the open one stays kept). After the rating
-    /// survey's "not really" Ten skips the first question: the person has just answered it.
+    /// Starts the feedback talk in a new chat (the open one stays kept). After Tenra Pro's
+    /// renewal was turned off in a trial Ten asks why instead of how Tenra is.
     /// False while a reply is still coming: its chat cannot be left.
     @discardableResult
     func startFeedback(
@@ -547,10 +547,7 @@ final class AssistantViewModel {
         feedbackTransport = transport
         feedbackSource = source
         feedbackSent = onSent
-        if source == .survey {
-            feedbackStep = .details(.bad)
-            say(String(localized: "feedback.chat.askBad"), mood: .sad)
-        } else if source == .trial {
+        if source == .trial {
             feedbackStep = .reason
             say(String(localized: "feedback.chat.askTrial"), mood: .concerned)
         } else {

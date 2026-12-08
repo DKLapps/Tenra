@@ -70,7 +70,7 @@ this file is the full index.
 | File | Purpose |
 |------|---------|
 | [promotion-plan.md](promotion-plan.md) | The product, Tenra Pro and the growth plan: facts, releases, decisions, channels, weekly metrics. Living doc |
-| [release-notes.md](release-notes.md) | The next version in preparation: its What's New, what `main` already carries for it, the phone checks carried over from 1.8.3, the submission checklist |
+| [release-notes.md](release-notes.md) | The next version in preparation (1.11): what `main` already carries for it, its What's New once written, the phone checks, the submission checklist |
 | [asc.md](asc.md) | App Store Connect, TestFlight and Apple Ads from a cloud session (`appstore/asc.py`, `appstore/ads.py`, workflows) |
 | [threads.md](threads.md) | The Tenra account on Threads: replies to people asking for an expense tracker and a few posts, from `social/threads.json`, published by Actions after the founder's yes (`scripts/threads.py`, `threads.yml`), Tenra's voice, where to reply and where not, the one-time setup, the token, how to measure |
 | [project.md](project.md) | The project's passport: what Tenra is, its stage, its links |

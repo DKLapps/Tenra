@@ -70,7 +70,6 @@ struct FeedbackAskTests {
         #expect(notice.id == FeedbackAsk.trialNoticeID(trialEnds: Self.day(20)))
         #expect(FeedbackAsk.isTrialNotice(notice.id))
         #expect(!FeedbackAsk.isTrialNotice(FeedbackAsk.noticeID(round: 1)))
-        #expect(!FeedbackAsk.isTrialNotice(FeedbackAsk.surveyNoticeID))
 
         #expect(AssistantNotices.trialRenewalOff(nil, now: now) == nil)
         #expect(AssistantNotices.trialRenewalOff(Self.status(willRenew: true), now: now) == nil)

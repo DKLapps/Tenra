@@ -65,6 +65,10 @@ const COUNTERS: Record<string, readonly string[]> = {
   feature: ["budget", "goal", "debt", "loan", "deposit", "asset", "csv_export", "year_review", "voice", "statement"],
   ten: ["asked", "notice_opened", "notice_hidden"],
   moment: ["goal", "debt", "loan", "asset", "budget", "capture"],
+  /** Apple's rating prompt asked for, or "Rate Tenra" in Settings tapped. */
+  rating: ["asked", "settings"],
+  /** The second open of an ISO week, once per install and week: active more than once. */
+  active_week: [""],
 };
 
 /** Every name with its values, for the app's tests and the docs. */

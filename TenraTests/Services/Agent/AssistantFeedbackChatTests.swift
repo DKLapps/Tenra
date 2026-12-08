@@ -113,18 +113,6 @@ struct AssistantFeedbackChatTests {
         #expect(model.feedbackStep == nil)
     }
 
-    @Test func afterTheSurveyTenSkipsTheFirstQuestion() async {
-        let outbox = Outbox()
-        let model = makeModel()
-        model.startFeedback(source: .survey, transport: outbox)
-        #expect(model.feedbackStep == .details(.bad))
-        #expect(lastLine(model) == String(localized: "feedback.chat.askBad"))
-        #expect(model.suggestions.isEmpty)
-
-        await model.send("It lost my categories")
-        #expect(outbox.sent == [AgentFeedbackMessage(text: "It lost my categories", mood: .bad, source: .survey)])
-    }
-
     @Test func aFailedSendKeepsTheQuestionOpen() async {
         let outbox = Outbox()
         outbox.failing = true

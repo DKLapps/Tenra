@@ -270,7 +270,10 @@ final class TenMoments {
             isWaiting = false
             guard let moment = queue.first else { return }
             let shownNow = present(moment) { [weak self] in
-                self?.showNext(after: TenMomentRules.pause)
+                guard let self else { return }
+                // A celebrated moment is a good one to ask for a rating, once the last is closed.
+                if self.queue.isEmpty { RatingPromptService.shared.recordSuccessMoment() }
+                self.showNext(after: TenMomentRules.pause)
             }
             if shownNow {
                 tries = 0

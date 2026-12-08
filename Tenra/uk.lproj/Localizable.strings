@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "Про застосунок";
+"settings.rateApp" = "Оцінити Tenra";
 "settings.privacyPolicy" = "Політика конфіденційності";
 "settings.termsOfUse" = "Умови використання";
 "settings.version" = "Версія";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "Ваш дохід перевищує витрати на %.1f%%, і це здоровий позитивний потік.";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Подобається Tenra?";
-"rating.survey.message" = "Ваш відгук допомагає нам робити Tenra кращою для всіх.";
-"rating.survey.love" = "Так, дуже!";
-"rating.survey.notReally" = "Не дуже";
 
 // MARK: - Premium
 "premium.unlock" = "Відкрити Pro";

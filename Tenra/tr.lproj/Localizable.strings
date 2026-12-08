@@ -1036,6 +1036,7 @@
 
 // MARK: - Settings (About)
 "settings.about" = "Hakkında";
+"settings.rateApp" = "Tenra'yı değerlendir";
 "settings.privacyPolicy" = "Gizlilik politikası";
 "settings.termsOfUse" = "Kullanım koşulları";
 "settings.version" = "Sürüm";
@@ -1423,10 +1424,6 @@
 "insights.health.rec.cashFlow.positive" = "Gelirin giderlerini %%%.1f kadar aşıyor, sağlıklı bir pozitif akış.";
 
 // MARK: - Rating Prompt
-"rating.survey.title" = "Tenra'yı beğeniyor musun?";
-"rating.survey.message" = "Geri bildirimin Tenra'yı herkes için daha iyi yapmamıza yardımcı olur.";
-"rating.survey.love" = "Evet, bayıldım!";
-"rating.survey.notReally" = "Pek değil";
 
 // MARK: - Premium
 "premium.unlock" = "Pro'nun Kilidini Aç";

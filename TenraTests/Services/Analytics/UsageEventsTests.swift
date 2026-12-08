@@ -91,6 +91,28 @@ struct UsageEventsTests {
         #expect(Set(usage.pending.map(\.cohort)) == ["2026-W49"])
     }
 
+    @Test("The second open of an ISO week counts the week once; a new week starts over")
+    func theSecondOpenOfAWeekCountsIt() {
+        let usage = make(defaults())
+        // 1-2 December 2026 are in 2026-W49; 7 December starts 2026-W50.
+        usage.noteOpen(cold: true, now: at(1))
+        #expect(usage.pending.filter { $0.name == "active_week" }.isEmpty)
+        usage.noteOpen(cold: false, now: at(1, 18))
+        usage.noteOpen(cold: true, now: at(2))
+        usage.noteOpen(cold: true, now: at(7))
+        #expect(usage.pending.filter { $0.name == "active_week" }.map(\.day) == [0])
+        usage.noteOpen(cold: true, now: at(8))
+        #expect(usage.pending.filter { $0.name == "active_week" }.map(\.day) == [0, 7])
+        #expect(usage.pending.allSatisfy { $0.name != "active_week" || ($0.kind == "c" && $0.value.isEmpty) })
+    }
+
+    @Test("Rating asks and the Settings row are counters")
+    func ratingCounters() {
+        #expect(UsageCounter.rating(.asked).wire == ("rating", "asked"))
+        #expect(UsageCounter.rating(.settings).wire == ("rating", "settings"))
+        #expect(UsageCounter.activeWeek.wire == ("active_week", ""))
+    }
+
     @Test("furthest0 follows the first day only")
     func furthest0FollowsDayZeroOnly() {
         let usage = make(defaults())

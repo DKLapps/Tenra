@@ -198,6 +198,8 @@ struct YearReviewView: View {
             )
         }
         .usageFeature(.yearReview)
+        // Having looked back at the year is a good moment to ask for a rating, once it is closed.
+        .onDisappear { RatingPromptService.shared.recordSuccessMoment() }
     }
 
     /// The plan's button for a screen that has the coordinator: Ten's chat with the plan's
