@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "Tutar, kategori ya da açıklamaya göre ara";
 "search.recent" = "Son aramalar";
+"section.collapsed" = "Daraltıldı";
+"section.expanded" = "Genişletildi";
 "search.recent.clear" = "Temizle";
 "search.recent.remove" = "Kaldır";
 "search.suggestions" = "Öneriler";

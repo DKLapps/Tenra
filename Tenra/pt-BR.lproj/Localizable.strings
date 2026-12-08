@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "Buscar por valor, categoria ou descrição";
 "search.recent" = "Recentes";
+"section.collapsed" = "Recolhido";
+"section.expanded" = "Expandido";
 "search.recent.clear" = "Limpar";
 "search.recent.remove" = "Remover";
 "search.suggestions" = "Sugestões";

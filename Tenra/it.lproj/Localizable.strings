@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "Cerca per importo, categoria o descrizione";
 "search.recent" = "Recenti";
+"section.collapsed" = "Compresso";
+"section.expanded" = "Espanso";
 "search.recent.clear" = "Cancella";
 "search.recent.remove" = "Rimuovi";
 "search.suggestions" = "Suggerimenti";

@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "金額・カテゴリ・説明で検索";
 "search.recent" = "最近の検索";
+"section.collapsed" = "折りたたみ";
+"section.expanded" = "展開";
 "search.recent.clear" = "消去";
 "search.recent.remove" = "削除";
 "search.suggestions" = "候補";

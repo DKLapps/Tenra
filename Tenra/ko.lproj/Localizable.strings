@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "금액, 카테고리, 설명으로 검색";
 "search.recent" = "최근 검색";
+"section.collapsed" = "접힘";
+"section.expanded" = "펼쳐짐";
 "search.recent.clear" = "지우기";
 "search.recent.remove" = "제거";
 "search.suggestions" = "추천";
