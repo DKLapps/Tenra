@@ -4,8 +4,9 @@ type: growth
 priority: 1
 size: m
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 branch: claude/wizardly-bardeen-bri3lu
+pr: 173
 ---
 # More App Store ratings
 
@@ -26,8 +27,8 @@ Done when:
   `app-stats`;
 - shipped in 1.11 and the ratings count is in `docs/promotion-plan.md` §6 two weeks later.
 
-Status 2026-12-07: the code, counters and docs are on the branch; the 1.11 release and the count
-two weeks after it remain.
+Status 2026-12-08: the code, counters and docs go to `main` with PR 173 (the founder's "да"); the
+1.11 release and the count two weeks after it remain.
 
 Notes:
 - Why so few now: `RatingPromptService` asks only after 5 own entries and a return, which 16% of
