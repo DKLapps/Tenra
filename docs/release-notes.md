@@ -61,7 +61,8 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
 ## Submission checklist
 
 1. **Ten's server is deployed** (Actions → Assistant server → `deploy`) with the `rating` and
-   `active_week` counters, before the 1.11 build reaches TestFlight users.
+   `active_week` counters, before the 1.11 build reaches TestFlight users. Done on 2026-12-08
+   from `main` after PR 173 (Worker version 2523a8d2).
 2. **CI is green**, then a TestFlight build of 1.11 on 15.12.
 3. **The phone checks above**, on that build.
 4. **What's New** in the 14 blocks, then `prepare-version --version 1.11 --build <n>`.
