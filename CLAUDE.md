@@ -513,7 +513,7 @@ rewrites what it can and leaves `TODO(DesignKit X.0)` where `docs/migration-X.0.
 <!-- designkit:agents:end -->
 
 <!-- warehouse:standard:start -->
-<!-- Стандарт Warehouse, версия 1. Не править здесь: блок переписывает workflow standard.yml из standard/agents.md репозитория Warehouse, который собирается из standard/guides/. -->
+<!-- Стандарт Warehouse, версия 2. Не править здесь: блок переписывает workflow standard.yml из standard/agents.md репозитория Warehouse, который собирается из standard/guides/. -->
 
 ## Стандарт ведения проекта
 
@@ -597,7 +597,9 @@ dropped), `kind` (design | plan), `created`, `updated`, `approved` (дата о�
 
 **Паспорт** `docs/project.md`: `name`, `stage` (idea | development | beta | live | maintenance),
 `kind` (ios-app | web | library | service), `platforms: [ios]`, `standard: 1`, `links:` с
-вложенными `store`, `site`, `testflight`; ниже — что это, для кого и чем проект занят сейчас.
+вложенными `store`, `site`, `testflight`, и, когда у проекта есть ближайшая веха, `next:` с
+вложенными `title` и `date` (ГГГГ-ММ-ДД, если срок есть); ниже — что это, для кого и чем проект
+занят сейчас.
 
 Закрытое живёт только в архиве: задача `done` или `dropped` — в `docs/archive/backlog/`, план
 `done` или `dropped` — в `docs/archive/plans/`, решение `superseded` — в
@@ -668,8 +670,9 @@ dropped), `kind` (design | plan), `created`, `updated`, `approved` (дата о�
 ### Выпуск приложений
 
 **Выпуск** (приложения). Версия поднята (REL-2). Заметки к выпуску на всех языках проекта
-(REL-3). Сборка в TestFlight из зелёного `main` (REL-1). Шаги владельца перечислены в строке
-состояния (REL-4). Подробности проекта — в его `docs/release.md`.
+(REL-3). Сборка в TestFlight из зелёного `main` (REL-1), Xcode 27 и новее: iOS 27 SDK (REL-7).
+Шаги владельца перечислены в строке состояния (REL-4). Подробности проекта — в его
+`docs/release.md`.
 
 ### Дизайн-системы
 
