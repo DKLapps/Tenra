@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "Сома, санат немесе сипаттама бойынша іздеу";
 "search.recent" = "Соңғылар";
+"section.collapsed" = "Жиылған";
+"section.expanded" = "Ашылған";
 "search.recent.clear" = "Тазалау";
 "search.recent.remove" = "Жою";
 "search.suggestions" = "Ұсыныстар";

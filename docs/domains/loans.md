@@ -45,7 +45,7 @@ Convenience accessors on `Account`: `isPaidOffLoan`, `isActiveLoan` (both `false
 
 ⚠️ **Every loan aggregate must read `LoansViewModel.activeLoans`, not `loans`.** A closed loan contributes 0 debt but keeps a non-zero `monthlyPayment` forever — summing `loans` inflates "Monthly" and the active count. Current call sites: `LoansListView.loansSummary`, `LoansListView.currentMonthStatuses`, `LoansListView.activeLoans` (Pay All), `LoansCardView`. `LoansCardView` deliberately keys its empty state on `loans.isEmpty` (any loans at all) so a user whose loans are all paid off still sees the card.
 
-Closed loans surface in `LoansListView` under a collapsed "Closed" `DisclosureGroup`, below the active cards and outside the type filter's card list (`filteredClosedLoans` applies the same type filter separately).
+Closed loans surface in `LoansListView` under a collapsed "Closed" section (DesignKit's `ExpandableSection`, 8.25.0: its title in h4 with the count, opening without clipping the cards' glass, which the system `DisclosureGroup` did), below the active cards and outside the type filter's card list (`filteredClosedLoans` applies the same type filter separately).
 
 `LoanDetailView` when closed: `primaryAction`/`secondaryAction` are `nil` (paying a zero balance would drive `remainingPrincipal` negative and silently reopen the loan), "Change Rate" is hidden, the hero subtitle becomes "Closed <date>" (from `lastPaymentDate`), and a one-shot success banner fires on the `false → true` edge of `isPaidOffLoan`. The amortization schedule and payment history stay fully readable.
 

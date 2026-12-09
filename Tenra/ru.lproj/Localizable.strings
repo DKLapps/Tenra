@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "Поиск по сумме, категории или описанию";
 "search.recent" = "Недавние";
+"section.collapsed" = "Свёрнуто";
+"section.expanded" = "Развёрнуто";
 "search.recent.clear" = "Очистить";
 "search.recent.remove" = "Удалить";
 "search.suggestions" = "Подсказки";

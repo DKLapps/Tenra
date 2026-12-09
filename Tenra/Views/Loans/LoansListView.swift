@@ -322,47 +322,29 @@ struct LoansListView: View {
     /// Погашенные кредиты держим отдельно и свёрнутыми: они не требуют действий, но
     /// историю платежей и график по ним пользователь должен уметь открыть.
     ///
-    /// Заголовок + `if`, а НЕ `DisclosureGroup`: тот клипает своё содержимое (так он
-    /// анимирует раскрытие), а `cardStyle()` на iOS 26 это `.glassEffect`, свечение
-    /// которого выходит за границы фигуры, и клип его срезает. По той же причине
-    /// `screenPadding()` висит на каждой карточке отдельно, как у активных кредитов,
-    /// а не на контейнере секции.
+    /// DesignKit's `ExpandableSection` (8.25.0): it opens without clipping, so the glass cards
+    /// keep their glow (the system `DisclosureGroup` clipped it). The title keeps this screen's
+    /// h4 with the count after it.
     private var closedLoansSection: some View {
-        VStack(spacing: AppSpacing.md) {
-            Button {
-                HapticManager.light()
-                withAnimation(AppAnimation.contentSpring) {
-                    isClosedSectionExpanded.toggle()
-                }
-            } label: {
-                HStack(spacing: AppSpacing.md) {
-                    Text(String(localized: "loan.closedSection", defaultValue: "Closed"))
-                        .font(AppTypography.h4)
-                        .foregroundStyle(AppColors.Text.primary)
-                    Text("\(filteredClosedLoans.count)")
-                        .font(AppTypography.h4)
-                        .foregroundStyle(AppColors.Text.secondary)
-                    Spacer()
-                    Icon("chevron.right", size: AppIconSize.sm)
-                        .foregroundStyle(AppColors.Text.secondary)
-                        .rotationEffect(.degrees(isClosedSectionExpanded ? 90 : 0))
-                }
-                .contentShape(Rectangle())
+        ExpandableSection(isExpanded: $isClosedSectionExpanded) {
+            HStack(spacing: AppSpacing.md) {
+                Text(String(localized: "loan.closedSection", defaultValue: "Closed"))
+                    .font(AppTypography.h4)
+                    .foregroundStyle(AppColors.Text.primary)
+                Text("\(filteredClosedLoans.count)")
+                    .font(AppTypography.h4)
+                    .foregroundStyle(AppColors.Text.secondary)
             }
-            .buttonStyle(.plain)
-            .screenPadding()
-
-            if isClosedSectionExpanded {
-                ForEach(filteredClosedLoans) { loan in
-                    NavigationLink(value: FinancesDestination.loanDetail(loan.id)) {
-                        LoanCard(loan: loan)
-                    }
-                    .buttonStyle(.plain)
-                    .contextMenu { loanMenu(loan) }
-                    .screenPadding()
+        } content: {
+            ForEach(filteredClosedLoans) { loan in
+                NavigationLink(value: FinancesDestination.loanDetail(loan.id)) {
+                    LoanCard(loan: loan)
                 }
+                .buttonStyle(.plain)
+                .contextMenu { loanMenu(loan) }
             }
         }
+        .screenPadding()
         .padding(.top, AppSpacing.md)
     }
 

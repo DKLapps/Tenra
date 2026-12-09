@@ -167,6 +167,8 @@
 // MARK: - Search
 "search.placeholder" = "Пошук за сумою, категорією чи описом";
 "search.recent" = "Нещодавні";
+"section.collapsed" = "Згорнуто";
+"section.expanded" = "Розгорнуто";
 "search.recent.clear" = "Очистити";
 "search.recent.remove" = "Прибрати";
 "search.suggestions" = "Підказки";
