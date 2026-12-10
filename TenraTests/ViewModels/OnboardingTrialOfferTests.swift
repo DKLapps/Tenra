@@ -30,7 +30,7 @@ struct OnboardingTrialOfferTests {
     }
 
     private func model(_ coordinator: AppCoordinator, offers: Bool) -> OnboardingViewModel {
-        let vm = OnboardingViewModel(coordinator: coordinator, offersTrial: { offers })
+        let vm = OnboardingViewModel(coordinator: coordinator, offersTrial: { offers }, turnOnReminder: {})
         vm.draftAccount.name = "Card"
         return vm
     }

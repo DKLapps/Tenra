@@ -20,7 +20,8 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   **`path:<step>`**: when the first day goes further (`furthest0`), every step passed on the way
   is a milestone, skipped ones included (✕ in onboarding passes the rest of its steps), so these
   counts only fall along the path and the report's drop-off and retention bases add up to the
-  installs. Own entries count the person's own records only (`TransactionStore.onOwnRecords` and
+  installs. The onboarding step `capture` is the last step, whatever it shows: the first expense
+  and the evening reminder since 1.11 (`OnboardingFirstEntryStep`), auto-capture before. Own entries count the person's own records only (`TransactionStore.onOwnRecords` and
   `SpendingReminderPlan.isUserRecord`: no statement's rows, no series payments), kept in
   `usage.ownEntries`.
 - **Counters**: opens (cold or warm), own records, the paywall's steps by gate and plan, Ten's

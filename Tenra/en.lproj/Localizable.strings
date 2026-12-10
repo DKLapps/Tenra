@@ -1673,16 +1673,13 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Salary";
 "onboarding.preset.otherIncome" = "Other income";
-"onboarding.autoCapture.title" = "Let Tenra log it for you";
-"onboarding.autoCapture.subtitle" = "No bank login. Each takes a couple of minutes, now or later.";
-"onboarding.autoCapture.applePay.title" = "Apple Pay payments";
-"onboarding.autoCapture.applePay.hint" = "Every tap of your iPhone or Watch at a terminal is recorded";
-"onboarding.autoCapture.notifications.title" = "Bank notifications";
-"onboarding.autoCapture.notifications.hint" = "Transfers, QR and online payments from any bank’s notifications";
-"onboarding.autoCapture.statement.title" = "A bank statement";
-"onboarding.autoCapture.statement.hint" = "Load last month’s PDF, and Ten sorts it into entries";
 "onboarding.restore" = "Restore from a backup";
 "onboarding.cta.nextWithCount" = "Next • %d selected";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "Log your first expense";
+"onboarding.firstEntry.subtitle" = "What did you buy today? One entry, and Ten starts showing where the money goes.";
+"onboarding.firstEntry.save" = "Log it";
 "onboarding.restore.hint" = "Tap a backup to bring your data back to this iPhone.";
 "transactionForm.addIncomeCategory" = "Add income category";
 

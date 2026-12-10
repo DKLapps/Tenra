@@ -1673,16 +1673,13 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Жалақы";
 "onboarding.preset.otherIncome" = "Басқа кірістер";
-"onboarding.autoCapture.title" = "Tenra өзі жазып отырсын";
-"onboarding.autoCapture.subtitle" = "Банкке кірусіз. Әрқайсысы бірнеше минут алады, қазір немесе кейін.";
-"onboarding.autoCapture.applePay.title" = "Apple Pay төлемдері";
-"onboarding.autoCapture.applePay.hint" = "Терминалда iPhone немесе Watch арқылы жасалған әр төлем жазылады";
-"onboarding.autoCapture.notifications.title" = "Банк хабарландырулары";
-"onboarding.autoCapture.notifications.hint" = "Кез келген банк хабарландыруларынан аударымдар, QR және онлайн төлемдер";
-"onboarding.autoCapture.statement.title" = "Банк үзінді көшірмесі";
-"onboarding.autoCapture.statement.hint" = "Өткен айдың PDF файлын жүктеңіз, Тэн оны операцияларға бөледі";
 "onboarding.restore" = "Сақтық көшірмеден қалпына келтіру";
 "onboarding.cta.nextWithCount" = "Келесі • %d таңдалды";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "Алғашқы шығынды жазыңыз";
+"onboarding.firstEntry.subtitle" = "Бүгін не сатып алдыңыз? Бір жазба, және Тэн ақшаның қайда кететінін көрсете бастайды.";
+"onboarding.firstEntry.save" = "Жазу";
 "onboarding.restore.hint" = "Деректеріңізді осы iPhone-ға қайтару үшін сақтық көшірмені басыңыз.";
 "transactionForm.addIncomeCategory" = "Кіріс санатын қосу";
 

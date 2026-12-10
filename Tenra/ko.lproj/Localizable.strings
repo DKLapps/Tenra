@@ -1673,16 +1673,13 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "급여";
 "onboarding.preset.otherIncome" = "기타 수입";
-"onboarding.autoCapture.title" = "기록은 Tenra에게 맡기세요";
-"onboarding.autoCapture.subtitle" = "은행 로그인은 필요 없습니다. 각각 몇 분이면 되고, 지금이나 나중에 할 수 있습니다.";
-"onboarding.autoCapture.applePay.title" = "Apple Pay 결제";
-"onboarding.autoCapture.applePay.hint" = "단말기에서 iPhone이나 Watch로 결제할 때마다 기록됩니다";
-"onboarding.autoCapture.notifications.title" = "은행 알림";
-"onboarding.autoCapture.notifications.hint" = "모든 은행 알림에서 이체, QR 결제, 온라인 결제를 기록합니다";
-"onboarding.autoCapture.statement.title" = "은행 명세서";
-"onboarding.autoCapture.statement.hint" = "지난달 PDF를 불러오면 텐이 거래로 정리합니다";
 "onboarding.restore" = "백업에서 복원";
 "onboarding.cta.nextWithCount" = "다음 • %d개 선택됨";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "첫 지출을 기록하세요";
+"onboarding.firstEntry.subtitle" = "오늘 무엇을 샀나요? 한 번만 기록하면 텐이 돈이 어디로 가는지 보여 주기 시작해요.";
+"onboarding.firstEntry.save" = "기록하기";
 "onboarding.restore.hint" = "백업을 탭하면 이 iPhone으로 데이터를 되돌릴 수 있습니다.";
 "transactionForm.addIncomeCategory" = "수입 카테고리 추가";
 

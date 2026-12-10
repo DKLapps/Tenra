@@ -1673,16 +1673,13 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Salario";
 "onboarding.preset.otherIncome" = "Otros ingresos";
-"onboarding.autoCapture.title" = "Deja que Tenra lo registre";
-"onboarding.autoCapture.subtitle" = "Sin iniciar sesión en el banco. Cada uno lleva un par de minutos, ahora o después.";
-"onboarding.autoCapture.applePay.title" = "Pagos con Apple Pay";
-"onboarding.autoCapture.applePay.hint" = "Cada pago con el iPhone o el Watch en un terminal se registra";
-"onboarding.autoCapture.notifications.title" = "Notificaciones del banco";
-"onboarding.autoCapture.notifications.hint" = "Transferencias, pagos QR y en línea desde las notificaciones de cualquier banco";
-"onboarding.autoCapture.statement.title" = "Un extracto bancario";
-"onboarding.autoCapture.statement.hint" = "Carga el PDF del mes pasado y Ten lo ordena en movimientos";
 "onboarding.restore" = "Restaurar una copia";
 "onboarding.cta.nextWithCount" = "Siguiente • %d seleccionadas";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "Registra tu primer gasto";
+"onboarding.firstEntry.subtitle" = "¿Qué compraste hoy? Un registro y Ten empieza a mostrar adónde va el dinero.";
+"onboarding.firstEntry.save" = "Registrar";
 "onboarding.restore.hint" = "Toca una copia para recuperar tus datos en este iPhone.";
 "transactionForm.addIncomeCategory" = "Añadir categoría de ingresos";
 

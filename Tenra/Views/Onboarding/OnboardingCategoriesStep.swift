@@ -4,7 +4,7 @@
 //
 //  Step 3: pick which preset expense categories to seed. Uses the shared
 //  CategoryChip-based grid so visuals match the production category screen. "Next" goes to
-//  the auto-capture step, which saves everything (OnboardingViewModel.finish).
+//  the first expense, which saves everything (OnboardingViewModel.finish).
 //
 
 import SwiftUI
@@ -25,7 +25,7 @@ struct OnboardingCategoriesStep: View {
             primaryButtonTitle: nextTitle,
             primaryButtonEnabled: vm.canFinish,
             onPrimaryTap: {
-                vm.advanceToAutoCaptureStep()
+                vm.advanceToFirstEntryStep()
             },
             onSkip: {
                 Task { await vm.skip() }

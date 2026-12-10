@@ -47,6 +47,16 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
   - `app-stats` shows them. The server takes them from the deploy before 1.11 (it refuses a batch
     with an unknown counter).
 
+- **The first expense in onboarding** ([plan-sales.md](plan-sales.md) §5 A1 and A2, the
+  founder's choice of 2026-12-10):
+  - The last onboarding step is the first expense: an amount, one of the first six picked
+    categories, and «Напоминать вечером», on by default. The button reads «Записать» with an
+    amount and a category, «Начать» without; it saves the account, the categories and the
+    expense, turns the reminder on (the notification permission question comes here, before
+    the paywall), then the trial offer. The ✕ saves the rest and keeps the reminder's choice.
+  - The auto-capture step is gone from onboarding: its setup stays on Home's card.
+  - The account step opens with «Карта» typed in, so «Далее» works at once.
+
 ## Phone checks
 
 - **Rating ask**:
@@ -60,6 +70,14 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
      count.
 - **«Оценить Tenra»**: Settings › About, the first row. It opens the App Store on Tenra's review
   page. Check VoiceOver, and light and dark mode.
+- **Onboarding** (Settings › Diagnostics › reset onboarding, or a fresh install):
+  1. The account step shows «Карта», «Далее» is on. Type another name: it is kept.
+  2. The last step: six categories, three a row; tap one, type an amount: the button reads
+     «Записать». Tap it: the notification question, then the paywall (or Home). On Home the
+     expense is today's, in that category, on «Карта».
+  3. Again with no amount: the button reads «Начать», no expense on Home.
+  4. Again with the reminder off and the ✕: no notification question; Settings › Reminder is off.
+  5. Home shows the auto-capture card. VoiceOver on the categories, light and dark mode.
 - **Icons**: tabs, toolbars, menus, rows, the category grid and an entity's hero show Phosphor
   icons. The category picker (a new category) lists only Phosphor icons; an old category with
   an icon outside the set still shows Apple's. The "For today" widget (Home Screen and Lock

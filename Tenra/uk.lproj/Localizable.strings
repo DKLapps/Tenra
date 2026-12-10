@@ -1673,16 +1673,13 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Зарплата";
 "onboarding.preset.otherIncome" = "Інші доходи";
-"onboarding.autoCapture.title" = "Нехай Tenra записує сама";
-"onboarding.autoCapture.subtitle" = "Без входу в банк. Кожне займе кілька хвилин, зараз або пізніше.";
-"onboarding.autoCapture.applePay.title" = "Оплати Apple Pay";
-"onboarding.autoCapture.applePay.hint" = "Кожна оплата телефоном або годинником запишеться сама";
-"onboarding.autoCapture.notifications.title" = "Сповіщення банку";
-"onboarding.autoCapture.notifications.hint" = "Перекази, оплати за QR та онлайн зі сповіщень будь-якого банку";
-"onboarding.autoCapture.statement.title" = "Виписка з банку";
-"onboarding.autoCapture.statement.hint" = "Завантажте PDF за минулий місяць, і Тен рознесе операції";
 "onboarding.restore" = "Відновити з копії";
 "onboarding.cta.nextWithCount" = "Далі • обрано %d";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "Запишіть першу витрату";
+"onboarding.firstEntry.subtitle" = "Що купили сьогодні? Один запис, і Тен почне показувати, куди йдуть гроші.";
+"onboarding.firstEntry.save" = "Записати";
 "onboarding.restore.hint" = "Торкніться копії, щоб повернути дані на цей iPhone.";
 "transactionForm.addIncomeCategory" = "Додати категорію доходу";
 

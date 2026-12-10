@@ -266,8 +266,7 @@ Code is nested: reachable only through a Set Variable step), Merchant, Card or P
 merchant category. It is known to time out, to send an empty merchant with amount 0, and to fire
 for declined payments. The plan it was built from (in 1.7): [archive/plans/plan-auto-capture.md](../archive/plans/plan-auto-capture.md).
 
-Where the setup is offered: onboarding's last step (`OnboardingAutoCaptureStep`, the Wallet
-guide and on iOS 27 the bank notification guide in sheets), Home's card under the history
+Where the setup is offered: Home's card under the history
 (`AutoCaptureSetupCard`, until `WalletCaptureStore.hasEverCaptured` or its ✕, key
 `home.autoCaptureCard.hidden`), and once Ten's message after the first entries for someone who
 hid the card ([assistant.md](assistant.md) §6). Settings → Siri & Shortcuts keeps the guides.
@@ -542,7 +541,7 @@ that cannot be deleted rolls the transfer back. Pinned by `OwnTransferPairingTes
 
 ### 7.4 Setup guide and "Check a notification"
 
-`BankNotificationGuideView` (Settings → Siri & Shortcuts and the onboarding's auto-capture step,
+`BankNotificationGuideView` (Settings → Siri & Shortcuts and Home's auto-capture card,
 iOS 27 only: `BankNotificationGuideView.isAvailable`): the intro, the trigger (the bank apps, no
 filters), Tenra's action and its five fields from the **Notification** variable, running without a
 question, and a last page where a pasted notification shows what the parser finds (type, amount,
