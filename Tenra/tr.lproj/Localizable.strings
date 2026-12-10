@@ -1683,6 +1683,11 @@
 "onboarding.autoCapture.statement.hint" = "Geçen ayın PDF’ini yükleyin, Ten işlemlere ayırsın";
 "onboarding.restore" = "Yedekten geri yükle";
 "onboarding.cta.nextWithCount" = "İleri • %d seçildi";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "İlk harcamanı kaydet";
+"onboarding.firstEntry.subtitle" = "Bugün ne aldın? Tek bir kayıt yeter, Ten paranın nereye gittiğini göstermeye başlar.";
+"onboarding.firstEntry.save" = "Kaydet";
 "onboarding.restore.hint" = "Verilerinizi bu iPhone’a geri getirmek için bir yedeğe dokunun.";
 "transactionForm.addIncomeCategory" = "Gelir kategorisi ekle";
 

@@ -1683,6 +1683,11 @@
 "onboarding.autoCapture.statement.hint" = "Завантажте PDF за минулий місяць, і Тен рознесе операції";
 "onboarding.restore" = "Відновити з копії";
 "onboarding.cta.nextWithCount" = "Далі • обрано %d";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "Запишіть першу витрату";
+"onboarding.firstEntry.subtitle" = "Що купили сьогодні? Один запис, і Тен почне показувати, куди йдуть гроші.";
+"onboarding.firstEntry.save" = "Записати";
 "onboarding.restore.hint" = "Торкніться копії, щоб повернути дані на цей iPhone.";
 "transactionForm.addIncomeCategory" = "Додати категорію доходу";
 

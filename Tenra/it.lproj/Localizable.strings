@@ -1683,6 +1683,11 @@
 "onboarding.autoCapture.statement.hint" = "Carica il PDF del mese scorso e Ten lo divide in operazioni";
 "onboarding.restore" = "Ripristina da un backup";
 "onboarding.cta.nextWithCount" = "Avanti • %d selezionate";
+
+/* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
+"onboarding.firstEntry.title" = "Registra la tua prima spesa";
+"onboarding.firstEntry.subtitle" = "Cosa hai comprato oggi? Una voce, e Ten inizia a mostrarti dove vanno i soldi.";
+"onboarding.firstEntry.save" = "Registra";
 "onboarding.restore.hint" = "Tocca un backup per riportare i tuoi dati su questo iPhone.";
 "transactionForm.addIncomeCategory" = "Aggiungi categoria di entrata";
 

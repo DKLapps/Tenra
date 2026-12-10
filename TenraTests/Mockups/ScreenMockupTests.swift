@@ -478,6 +478,26 @@ struct ScreenMockupTests {
         }
     }
 
+    // MARK: - The first expense in onboarding (docs/plan-sales.md §5 A1 and A2, 1.11)
+
+    /// As it opens: no amount, no category, the evening reminder on.
+    @Test func onboardingFirstEntry() async throws {
+        let vm = OnboardingViewModel.makeForTesting()
+        try await render("onboarding-first-entry") {
+            NavigationStack { OnboardingFirstEntryStep(vm: vm) }
+        }
+    }
+
+    /// Filled: an amount typed and a category tapped, "Log it" enabled.
+    @Test func onboardingFirstEntryFilled() async throws {
+        let vm = OnboardingViewModel.makeForTesting()
+        vm.draftFirstEntryAmount = "4500"
+        vm.draftFirstEntryCategoryId = vm.firstEntryCategories.first?.id
+        try await render("onboarding-first-entry-filled") {
+            NavigationStack { OnboardingFirstEntryStep(vm: vm) }
+        }
+    }
+
     // MARK: - Rendering
 
     /// Draws `content` in an iPhone-sized window, in the light and the dark theme, into

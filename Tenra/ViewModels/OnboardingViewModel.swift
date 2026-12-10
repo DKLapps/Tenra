@@ -82,6 +82,29 @@ final class OnboardingViewModel {
     /// promotion-plan §2, 2026-11-06). Onboarding ends once it closes (`trialOfferClosed`).
     var showingTrialOffer = false
 
+    /// The first expense (OnboardingFirstEntryStep, in review): its amount as typed.
+    var draftFirstEntryAmount: String = ""
+
+    /// The first expense's category: a preset picked on the categories step.
+    var draftFirstEntryCategoryId: String?
+
+    /// The evening reminder, offered to everyone on the first-expense step: on by default.
+    var remindInEvening = true
+
+    /// The categories the first expense offers: the first six picked a step earlier.
+    var firstEntryCategories: [SelectablePreset] {
+        Array(draftCategories.lazy.filter(\.isSelected).prefix(6))
+    }
+
+    /// "Log it" needs an amount above zero and a category.
+    var canSaveFirstEntry: Bool {
+        let amount = Double(draftFirstEntryAmount.replacingOccurrences(of: ",", with: ".")) ?? 0
+        return amount > 0 && draftFirstEntryCategoryId != nil && !isFinishing
+    }
+
+    /// The step indicator with the first expense in place of auto-capture (in review).
+    static let firstEntryStepSymbols = OnboardingStepIndicator.tenraSymbols + ["plus.circle.fill"]
+
     /// The step indicator's symbols: Tenra's three data steps and the auto-capture step.
     static let stepSymbols = OnboardingStepIndicator.tenraSymbols + ["wave.3.right"]
 
