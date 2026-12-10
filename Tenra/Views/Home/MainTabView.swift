@@ -105,7 +105,7 @@ struct MainTabView: View {
 
                 Tab(
                     String(localized: "tab.home"),
-                    systemImage: "house",
+                    symbol: "house",
                     value: AppTab.home
                 ) {
                     HomeTab()
@@ -114,7 +114,7 @@ struct MainTabView: View {
 
                 Tab(
                     String(localized: "tab.analytics"),
-                    systemImage: "chart.bar",
+                    symbol: "chart.bar",
                     value: AppTab.analytics
                 ) {
                     AnalyticsTab()
@@ -122,7 +122,7 @@ struct MainTabView: View {
 
                 Tab(
                     String(localized: "tab.finances"),
-                    systemImage: "wallet.bifold",
+                    symbol: "wallet.bifold",
                     value: AppTab.finances
                 ) {
                     FinancesTab()
@@ -132,7 +132,7 @@ struct MainTabView: View {
 
                 Tab(
                     String(localized: "tab.voice"),
-                    systemImage: "waveform",
+                    symbol: "waveform",
                     value: AppTab.voice
                 ) {
                     VoiceTab()
@@ -140,7 +140,7 @@ struct MainTabView: View {
 
                 Tab(
                     String(localized: "tab.ocr"),
-                    systemImage: "doc.viewfinder",
+                    symbol: "doc.viewfinder",
                     value: AppTab.ocr
                 ) {
                     OCRTab()
@@ -259,7 +259,7 @@ struct MainTabView: View {
                 )
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "button.close"), systemImage: "xmark") {
+                        Button(String(localized: "button.close"), symbol: "xmark") {
                             WalletCaptureStore.shared.isReviewRequested = false
                         }
                     }

@@ -75,6 +75,10 @@ enum DesignKitBridge {
         // Inter comes from DesignKit's bundle (Tenra's own copy and UIAppFonts were removed).
         // The accent stays DesignKit's default, system indigo (= Tenra's AccentColor).
         DesignKitFonts.registerIfNeeded()
+        // Every symbol DesignKit draws by name is Phosphor's pair for it (the owner's decision of
+        // 2026-12-09); names stay Apple's in code and data. Needs the DesignKitPhosphor product,
+        // linked in this target and in TenraWidgets, which sets the same in its entry point.
+        DesignKitTheme.symbols = .phosphor
         // Amounts in the reader's own number format (the owner's decision of 2026-11-05):
         // DesignKit's default is a fixed "." and " " for every language.
         apply(FormatSettings.snapshot)

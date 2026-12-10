@@ -41,7 +41,7 @@ struct PremiumLockedView: View {
                 HapticManager.light()
                 showPaywall = true
             } label: {
-                Label(String(localized: "premium.unlock"), systemImage: "crown.fill")
+                Label(String(localized: "premium.unlock"), symbol: "crown.fill")
             }
             .dsButton()
             .padding(.horizontal, AppSpacing.xxxl)

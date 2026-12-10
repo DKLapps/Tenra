@@ -88,7 +88,7 @@ struct MerchantCategoriesView: View {
                 HapticManager.warning()
                 memory.forget(merchantId: merchant.id)
             } label: {
-                Label(String(localized: "settings.merchants.forget"), systemImage: "trash")
+                Label(String(localized: "settings.merchants.forget"), symbol: "trash")
             }
         }
     }

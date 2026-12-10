@@ -244,13 +244,13 @@ struct LinkPaymentsView: View {
                         isSelected: amountMode != options.defaultAmountMode,
                         showChevron: true
                     ) {
-                        Image(systemName: amountModeIcon)
+                        Image(symbol: amountModeIcon)
                     } menuContent: {
                         ForEach(AmountMatchMode.allCases, id: \.self) { mode in
                             Button {
                                 amountMode = mode
                             } label: {
-                                Label(title(for: mode), systemImage: amountMode == mode ? "checkmark" : "")
+                                Label(title(for: mode), symbol: amountMode == mode ? "checkmark" : "")
                             }
                         }
                     }
@@ -700,7 +700,7 @@ struct TransactionSubcategoryFilterSheet: View {
                         HapticManager.light()
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                 }
             }

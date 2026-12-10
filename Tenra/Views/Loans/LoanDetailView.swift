@@ -836,7 +836,7 @@ struct LoanDetailView: View {
             } label: {
                 Label(
                     String(localized: "loan.markUnpaid", defaultValue: "Отметить неоплаченным"),
-                    systemImage: "circle"
+                    symbol: "circle"
                 )
             }
         } else {
@@ -846,7 +846,7 @@ struct LoanDetailView: View {
             } label: {
                 Label(
                     String(localized: "loan.markPaid", defaultValue: "Отметить оплаченным"),
-                    systemImage: "checkmark.circle.fill"
+                    symbol: "checkmark.circle.fill"
                 )
             }
         }
@@ -864,7 +864,7 @@ struct LoanDetailView: View {
             HapticManager.selection()
             showingEditView = true
         } label: {
-            Label(String(localized: "button.edit"), systemImage: "pencil")
+            Label(String(localized: "button.edit"), symbol: "pencil")
         }
 
         // Rate changes don't apply to installments (always 0% by definition), and are
@@ -874,7 +874,7 @@ struct LoanDetailView: View {
                 HapticManager.selection()
                 showingRateChange = true
             } label: {
-                Label(String(localized: "loan.changeRate"), systemImage: "chart.line.uptrend.xyaxis")
+                Label(String(localized: "loan.changeRate"), symbol: "chart.line.uptrend.xyaxis")
             }
         }
 
@@ -885,7 +885,7 @@ struct LoanDetailView: View {
             HapticManager.selection()
             showingLinkPayments = true
         } label: {
-            Label(String(localized: "loan.linkPayments"), systemImage: "link.badge.plus")
+            Label(String(localized: "loan.linkPayments"), symbol: "link.badge.plus")
         }
 
         Divider()
@@ -894,7 +894,7 @@ struct LoanDetailView: View {
             HapticManager.warning()
             showingDeleteConfirmation = true
         } label: {
-            Label(String(localized: "button.delete"), systemImage: "trash")
+            Label(String(localized: "button.delete"), symbol: "trash")
         }
     }
 

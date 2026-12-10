@@ -173,7 +173,7 @@ struct CSVColumnMappingView: View {
                 Button {
                     onCancel()
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(symbol: "xmark")
                 }
             }
 
@@ -183,7 +183,7 @@ struct CSVColumnMappingView: View {
                         onComplete(mapping)
                     }
                 } label: {
-                    Image(systemName: "arrow.right")
+                    Image(symbol: "arrow.right")
                 }
                 .dsButton()
                 .disabled(!canProceed)

@@ -7,11 +7,19 @@
 //  (WidgetData); the CoreData store stays the app's (docs/domains/intents.md §8).
 //
 
+import DesignTokens
 import SwiftUI
 import WidgetKit
 
 @main
 struct TenraWidgetsBundle: WidgetBundle {
+    init() {
+        // The icons the app draws (DesignKitBridge.configure): Phosphor, from the
+        // DesignKitPhosphor product this extension links. The Control Center control keeps
+        // Apple's symbol (QuickAddControl).
+        DesignKitTheme.symbols = .phosphor
+    }
+
     var body: some Widget {
         TodayWidget()
         QuickAddControl()

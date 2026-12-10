@@ -100,19 +100,19 @@ struct DebtDetailView: View {
                     HapticManager.selection()
                     showingEdit = true
                 } label: {
-                    Label(String(localized: "button.edit"), systemImage: "pencil")
+                    Label(String(localized: "button.edit"), symbol: "pencil")
                 }
                 if debt.isSettled {
                     Button {
                         Task { await debtStore.reopen(id: debt.id) }
                     } label: {
-                        Label(String(localized: "debt.reopen"), systemImage: "arrow.uturn.backward")
+                        Label(String(localized: "debt.reopen"), symbol: "arrow.uturn.backward")
                     }
                 } else {
                     Button {
                         Task { await debtStore.settle(id: debt.id) }
                     } label: {
-                        Label(String(localized: "debt.settle"), systemImage: "checkmark")
+                        Label(String(localized: "debt.settle"), symbol: "checkmark")
                     }
                 }
                 Divider()
@@ -120,7 +120,7 @@ struct DebtDetailView: View {
                     HapticManager.warning()
                     showingDelete = true
                 } label: {
-                    Label(String(localized: "button.delete"), systemImage: "trash")
+                    Label(String(localized: "button.delete"), symbol: "trash")
                 }
             }
         )
@@ -240,7 +240,7 @@ struct DebtDetailView: View {
                                 HapticManager.warning()
                                 Task { await debtStore.deleteRepayment(id: repayment.id, from: debt.id) }
                             } label: {
-                                Label(String(localized: "button.delete"), systemImage: "trash")
+                                Label(String(localized: "button.delete"), symbol: "trash")
                             }
                         }
                         if repayment.id != repayments.last?.id {

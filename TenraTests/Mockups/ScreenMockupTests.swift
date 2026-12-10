@@ -478,6 +478,94 @@ struct ScreenMockupTests {
         }
     }
 
+    // MARK: - Ten as a full agent (docs/plans/2026-12-10-ten-full-agent.md §3)
+
+    /// Ten at work: the question, the steps coming in, little Ten where the answer will be.
+    @Test func tenAgentWorking() async throws {
+        try await render("ten-agent-working") {
+            TenAgentChatMockup(navigation: .avatar, mood: .searching) {
+                MessageBubble("Наведи порядок в категориях, сделай удобнее")
+                ActionLog([
+                    .init(id: "audit", "Посмотрел категории за год", detail: "23 категории, 2 140 записей", systemImage: "square.grid.2x2"),
+                    .init(id: "merchants", "Сравнил продавцов по категориям", detail: "Кафе и Рестораны: одни и те же места", systemImage: "storefront"),
+                    .init(id: "plan", "Собираю новый порядок", systemImage: "wand.and.stars", status: .running),
+                ])
+                TenAgentPendingRow(title: "Собираю новый порядок", mood: .writing)
+            }
+        }
+    }
+
+    /// The reply: the steps folded, the text without a bubble, the change set with checkboxes.
+    @Test func tenAgentProposal() async throws {
+        try await render("ten-agent-proposal", height: 1300) {
+            TenAgentChatMockup(navigation: .avatar, mood: .happy) {
+                MessageBubble("Наведи порядок в категориях, сделай удобнее")
+                ActionLog(TenAgentMockData.doneSteps)
+                ArticleBody([
+                    .paragraph("Из 23 категорий расходов живут 14. Предлагаю **4 изменения**: категорий станет 18, а похожие траты окажутся рядом."),
+                ])
+                TenAgentChangeSetCard(applied: false)
+                ArticleBody([
+                    .paragraph("Снимите галочку с того, что оставить как есть. Всё применится одной кнопкой и так же отменится."),
+                ])
+            }
+        }
+    }
+
+    /// After "Apply": one line with Undo, the conversation goes on.
+    @Test func tenAgentApplied() async throws {
+        try await render("ten-agent-applied", height: 1000) {
+            TenAgentChatMockup(navigation: .avatar, mood: .proud) {
+                MessageBubble("Наведи порядок в категориях, сделай удобнее")
+                ActionLog(TenAgentMockData.doneSteps)
+                TenAgentChangeSetCard(applied: true)
+                ArticleBody([
+                    .paragraph("Готово. Теперь у вас 18 категорий расходов."),
+                    .paragraph("Хотите, поставлю бюджеты на новые категории по тратам последних трёх месяцев?"),
+                ])
+            }
+        }
+    }
+
+    /// "Find every MAGNUM and attach them to Magnum": the first three and how many more.
+    @Test func tenAgentMerchant() async throws {
+        try await render("ten-agent-merchant", height: 1100) {
+            TenAgentChatMockup(navigation: .avatar, mood: .happy) {
+                MessageBubble("Найди все операции MAGNUM и привяжи их к Magnum")
+                ActionLog([
+                    .init(id: "search", "Нашёл операции", detail: "14 записей с MAGNUM в названии", systemImage: "magnifyingglass"),
+                    .init(id: "brand", "Проверил продавца Magnum", detail: "3 точки, 112 записей", systemImage: "storefront"),
+                ])
+                ArticleBody([
+                    .paragraph("Нашёл **14 операций**, которые ещё не привязаны к Magnum. Привяжу их, и они попадут в его историю и сумму."),
+                ])
+                FormSection(header: "Привязать к Magnum · 14") {
+                    UniversalRow("MAGNUM CASH&CARRY", icon: "cart", hint: "8 декабря · Kaspi Gold", accessory: .amount(8_450, currency: "KZT", prefix: "−"))
+                    UniversalRow("MAGNUM SUPER 24", icon: "cart", hint: "5 декабря · Kaspi Gold", accessory: .amount(3_120, currency: "KZT", prefix: "−"))
+                    UniversalRow("MAGNUM CASH&CARRY", icon: "cart", hint: "1 декабря · Halyk", accessory: .amount(12_900, currency: "KZT", prefix: "−"))
+                    UniversalRow("Ещё 11", icon: "ellipsis", accessory: .navigation { EmptyView() })
+                }
+                HStack(spacing: AppSpacing.sm) {
+                    DSButton("Привязать 14", systemImage: "link", size: .medium) {}
+                    DSButton("Изменить", appearance: .secondary, size: .medium) {}
+                }
+            }
+        }
+    }
+
+    /// Variant B of the bar: Ten with its name and what it is doing.
+    @Test func tenAgentNavName() async throws {
+        try await render("ten-agent-nav-name") {
+            TenAgentChatMockup(navigation: .avatarAndName(status: "ищет операции"), mood: .searching) {
+                MessageBubble("Найди все операции MAGNUM и привяжи их к Magnum")
+                ActionLog([
+                    .init(id: "search", "Ищу операции", systemImage: "magnifyingglass", status: .running),
+                ])
+                TenAgentPendingRow(title: "Ищу операции", mood: .searching)
+            }
+        }
+    }
+
     // MARK: - Rendering
 
     /// Draws `content` in an iPhone-sized window, in the light and the dark theme, into
@@ -507,4 +595,142 @@ struct ScreenMockupTests {
             window.rootViewController = nil
         }
     }
+}
+
+// MARK: - Mock views for Ten as a full agent (in review; not app code)
+
+/// How the navigation bar shows Ten: variant A, Ten alone; variant B, Ten with its name and step.
+private enum TenAgentNavigation {
+    case avatar
+    case avatarAndName(status: String)
+}
+
+/// A chat pushed onto a stack (so the bar has its real back button): Ten in the middle of the
+/// bar, the thread, the field at the bottom.
+private struct TenAgentChatMockup<Thread: View>: View {
+    let navigation: TenAgentNavigation
+    let mood: ParticleCreature.Mood
+    @ViewBuilder let thread: Thread
+    @State private var draft = ""
+
+    var body: some View {
+        NavigationStack(path: .constant([1])) {
+            Color.clear
+                .navigationDestination(for: Int.self) { _ in chat }
+        }
+    }
+
+    private var chat: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: AppSpacing.lg) {
+                thread
+            }
+            .screenPadding()
+            .padding(.vertical, AppSpacing.lg)
+        }
+        .background(AppColors.Background.page)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) { title }
+            ToolbarItem(placement: .topBarTrailing) {
+                Image(systemName: "square.and.pencil")
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            MessageComposer(text: $draft, placeholder: "Спросить Тэна", onVoice: {}, onSend: {})
+                .screenPadding()
+                .padding(.bottom, AppSpacing.sm)
+        }
+    }
+
+    @ViewBuilder
+    private var title: some View {
+        switch navigation {
+        case .avatar:
+            ParticleCreature(mood: mood, style: .compact)
+                .frame(width: TenAgentMockMetrics.navAvatar, height: TenAgentMockMetrics.navAvatar)
+        case .avatarAndName(let status):
+            HStack(spacing: AppSpacing.sm) {
+                ParticleCreature(mood: mood, style: .compact)
+                    .frame(width: TenAgentMockMetrics.navAvatarSmall, height: TenAgentMockMetrics.navAvatarSmall)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Тэн")
+                        .font(AppTypography.bodyEmphasis)
+                        .foregroundStyle(AppColors.Text.primary)
+                    Text(status)
+                        .font(AppTypography.caption2)
+                        .foregroundStyle(AppColors.Text.secondary)
+                }
+            }
+        }
+    }
+}
+
+/// Where the answer will be: little Ten (the ChatGPT dot's place) and the step it is on.
+private struct TenAgentPendingRow: View {
+    let title: String
+    let mood: ParticleCreature.Mood
+
+    var body: some View {
+        HStack(spacing: AppSpacing.sm) {
+            ParticleCreature(mood: mood, style: .compact)
+                .frame(width: TenAgentMockMetrics.pending, height: TenAgentMockMetrics.pending)
+            Text(title)
+                .font(AppTypography.bodySmall)
+                .foregroundStyle(AppColors.Text.secondary)
+                .thinkingShimmer(isActive: true)
+        }
+    }
+}
+
+/// The change set of the category audit v2: each change with its reason and a checkbox, then
+/// "Apply 4" and "Change"; once applied, one line with Undo.
+private struct TenAgentChangeSetCard: View {
+    let applied: Bool
+
+    var body: some View {
+        if applied {
+            StatusBanner("Применено 4 изменения в категориях", status: .positive, systemImage: "checkmark.circle.fill")
+            DSButton("Отменить", systemImage: "arrow.uturn.backward", appearance: .flat, role: .neutral, size: .small) {}
+        } else {
+            VStack(alignment: .leading, spacing: AppSpacing.md) {
+                FormSection(header: "Новый порядок категорий · 4") {
+                    UniversalRow("Кафе + Рестораны → Еда вне дома", icon: "fork.knife",
+                                 hint: "Одни и те же места: 92% записей у общих продавцов",
+                                 accessory: .checkmark(isSelected: true) {})
+                    UniversalRow("Такси → подкатегория в «Транспорт»", icon: "car",
+                                 hint: "Один продавец, 38 записей",
+                                 accessory: .checkmark(isSelected: true) {})
+                    UniversalRow("Glovo и Wolt → новая подкатегория «Доставка»", icon: "bag",
+                                 hint: "46 записей сейчас лежат в «Продуктах» и «Другом»",
+                                 accessory: .checkmark(isSelected: true) {})
+                    UniversalRow("Удалить пустую «Хобби 2»", icon: "trash",
+                                 hint: "Ни одной записи за год",
+                                 accessory: .checkmark(isSelected: false) {})
+                }
+                HStack(spacing: AppSpacing.sm) {
+                    DSButton("Применить 3", systemImage: "checkmark", size: .medium) {}
+                    DSButton("Изменить", appearance: .secondary, size: .medium) {}
+                }
+            }
+        }
+    }
+}
+
+private enum TenAgentMockData {
+    static let doneSteps: [ActionLog.Step] = [
+        .init(id: "audit", "Посмотрел категории за год", detail: "23 категории, 2 140 записей", systemImage: "square.grid.2x2"),
+        .init(id: "merchants", "Сравнил продавцов по категориям", detail: "Кафе и Рестораны: одни и те же места", systemImage: "storefront"),
+        .init(id: "idle", "Нашёл пустые и редкие", detail: "1 пустая, 4 реже раза в месяц", systemImage: "tray"),
+        .init(id: "plan", "Собрал новый порядок", detail: "4 изменения", systemImage: "wand.and.stars"),
+    ]
+}
+
+private enum TenAgentMockMetrics {
+    /// Ten in the middle of the bar, variant A.
+    static let navAvatar: CGFloat = 36
+    /// Ten beside its name, variant B.
+    static let navAvatarSmall: CGFloat = 28
+    /// Little Ten where the answer will be (DesignKit: the compact style reads from 24 pt).
+    static let pending: CGFloat = 24
 }

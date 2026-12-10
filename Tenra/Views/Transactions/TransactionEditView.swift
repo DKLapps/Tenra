@@ -281,7 +281,7 @@ struct TransactionEditView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "xmark")
+                    Image(symbol: "xmark")
                 }
                 .accessibilityLabel(String(localized: "button.close"))
             }
@@ -304,7 +304,7 @@ struct TransactionEditView: View {
                             accountsViewModel: coordinator.accountsViewModel
                         )
                     } label: {
-                        Image(systemName: "storefront")
+                        Image(symbol: "storefront")
                     }
                     .accessibilityLabel(String(localized: "merchant.detail.open"))
                 }
@@ -313,7 +313,7 @@ struct TransactionEditView: View {
                 Button {
                     coordinator.save { dismiss() }
                 } label: {
-                    Image(systemName: "checkmark")
+                    Image(symbol: "checkmark")
                 }
                 .dsButton()
                 .disabled(!coordinator.canSave)
@@ -335,7 +335,7 @@ struct TransactionEditView: View {
                 coordinator.formData.recurring = .never
             } label: {
                 if coordinator.formData.recurring == .never {
-                    Label(String(localized: "recurring.never"), systemImage: "checkmark")
+                    Label(String(localized: "recurring.never"), symbol: "checkmark")
                 } else {
                     Text(String(localized: "recurring.never"))
                 }
@@ -345,7 +345,7 @@ struct TransactionEditView: View {
                     coordinator.formData.recurring = .frequency(freq)
                 } label: {
                     if coordinator.formData.recurring == .frequency(freq) {
-                        Label(freq.displayName, systemImage: "checkmark")
+                        Label(freq.displayName, symbol: "checkmark")
                     } else {
                         Text(freq.displayName)
                     }
@@ -360,11 +360,11 @@ struct TransactionEditView: View {
                 Button {
                     showingSubscriptionPicker = true
                 } label: {
-                    Label(String(localized: "transaction.linkSubscription"), systemImage: "link")
+                    Label(String(localized: "transaction.linkSubscription"), symbol: "link")
                 }
             }
         } label: {
-            Image(systemName: "repeat")
+            Image(symbol: "repeat")
                 .foregroundStyle(isActive ? Color.accentColor : Color.primary)
         }
     }

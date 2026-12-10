@@ -1,22 +1,13 @@
 {
-  "originHash" : "6e9c7ecf68240a64c78dd9e2a39f0f9d7851ef9966df2feed0a5ecccb4c1b2dc",
+  "originHash" : "9fbe33e2deed13bc80933bef3882ed9d811e45461d2d8800c4cf7988b6b45c81",
   "pins" : [
     {
       "identity" : "designkit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/dkicekeeper/DesignKit",
       "state" : {
-        "revision" : "8bcb5e1f80e59b14abba22d9bf1c3a8472b5a204",
-        "version" : "8.25.0"
-      }
-    },
-    {
-      "identity" : "ohhttpstubs",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/AliSoftware/OHHTTPStubs.git",
-      "state" : {
-        "revision" : "12f19662426d0434d6c330c6974d53e2eb10ecd9",
-        "version" : "9.1.0"
+        "revision" : "ff92c4080f12bc8e4fa580e48c973c6d574e9d65",
+        "version" : "8.32.0"
       }
     },
     {

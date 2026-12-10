@@ -65,7 +65,7 @@ struct VoiceInputView: View {
                                 voiceService.stopRecording()
                                 dismiss()
                             } label: {
-                                Image(systemName: "xmark")
+                                Image(symbol: "xmark")
                             }
                             .accessibilityLabel(String(localized: "button.close"))
                         }
@@ -232,7 +232,7 @@ struct VoiceInputView: View {
                                         livePreviews.remove(at: index)
                                     }
                                 } label: {
-                                    Label(String(localized: "button.delete"), systemImage: "trash")
+                                    Label(String(localized: "button.delete"), symbol: "trash")
                                 }
                             }
                         }
@@ -387,7 +387,7 @@ struct VoiceInputView: View {
                 HapticManager.light()
                 quickSaveAll(livePreviews)
             } label: {
-                Label(confirmButtonLabel(count: livePreviews.count), systemImage: "checkmark")
+                Label(confirmButtonLabel(count: livePreviews.count), symbol: "checkmark")
                     .frame(maxWidth: .infinity)
             }
             .dsButton()

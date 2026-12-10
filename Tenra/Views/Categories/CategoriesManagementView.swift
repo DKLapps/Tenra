@@ -130,7 +130,7 @@ struct CategoriesManagementView: View {
             Button {
                 editingCategory = category
             } label: {
-                Label(String(localized: "button.edit"), systemImage: "pencil")
+                Label(String(localized: "button.edit"), symbol: "pencil")
             }
 
             Button(role: .destructive) {
@@ -138,7 +138,7 @@ struct CategoriesManagementView: View {
                 categoryToDelete = category
                 showingDeleteDialog = true
             } label: {
-                Label(String(localized: "button.delete"), systemImage: "trash")
+                Label(String(localized: "button.delete"), symbol: "trash")
             }
         }
     }

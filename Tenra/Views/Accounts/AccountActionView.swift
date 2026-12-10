@@ -251,7 +251,7 @@ struct AccountActionView: View {
             Button(action: {
                 showingAccountHistory = true
             }) {
-                Image(systemName: "clock.arrow.circlepath")
+                Image(symbol: "clock.arrow.circlepath")
             }
         }
     }

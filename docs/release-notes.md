@@ -34,6 +34,11 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
     - Ten's "good" answer in the feedback talk.
   - Apple decides whether the window shows, and shows it at most 3 times a year.
   - Unhappy people still have Ten's feedback talk.
+- **New icons** (the owner's decision of 2026-12-09, DesignKit 8.32.0): every icon in the app
+  and the "For today" widget is from the Phosphor set (`DesignKitTheme.symbols = .phosphor`,
+  [design-system.md](design-system.md) §2). The category icon picker offers only icons with a
+  Phosphor pair; a category icon picked earlier without one keeps Apple's. Siri, App Shortcuts
+  and the Control Center control keep Apple's symbols. What's New gets a line on it.
 - **«Оценить Tenra» in Settings › About**: the row opens the App Store's review page
   (`action=write-review`). It works at any time, outside Apple's limit.
 - **Counters** ([domains/analytics.md](domains/analytics.md)):
@@ -73,6 +78,11 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
   3. Again with no amount: the button reads «Начать», no expense on Home.
   4. Again with the reminder off and the ✕: no notification question; Settings › Reminder is off.
   5. Home shows the auto-capture card. VoiceOver on the categories, light and dark mode.
+- **Icons**: tabs, toolbars, menus, rows, the category grid and an entity's hero show Phosphor
+  icons. The category picker (a new category) lists only Phosphor icons; an old category with
+  an icon outside the set still shows Apple's. The "For today" widget (Home Screen and Lock
+  Screen) shows Phosphor's sun and category icons; the Control Center control keeps Apple's
+  plus. Light and dark mode.
 - **1.10's phone checks** are still open: they were not done before 1.10 was sent
   ([archive/release-notes-1.10.md](archive/release-notes-1.10.md) §Phone checks).
 
