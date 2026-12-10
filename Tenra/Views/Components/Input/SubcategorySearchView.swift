@@ -57,13 +57,13 @@ struct SubcategorySearchView: View {
                             Button {
                                 dismiss()
                             } label: {
-                                Image(systemName: "xmark")
+                                Image(symbol: "xmark")
                             }
                         } else {
                             Button {
                                 dismiss()
                             } label: {
-                                Image(systemName: "checkmark")
+                                Image(symbol: "checkmark")
                             }
                             .dsButton()
                         }

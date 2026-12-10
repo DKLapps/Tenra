@@ -104,14 +104,14 @@ struct GoalDetailView: View {
                     HapticManager.selection()
                     showingEdit = true
                 } label: {
-                    Label(String(localized: "button.edit"), systemImage: "pencil")
+                    Label(String(localized: "button.edit"), symbol: "pencil")
                 }
                 Divider()
                 Button(role: .destructive) {
                     HapticManager.warning()
                     showingDelete = true
                 } label: {
-                    Label(String(localized: "button.delete"), systemImage: "trash")
+                    Label(String(localized: "button.delete"), symbol: "trash")
                 }
             }
         )
@@ -224,7 +224,7 @@ struct GoalDetailView: View {
                                     await checkReached()
                                 }
                             } label: {
-                                Label(String(localized: "button.delete"), systemImage: "trash")
+                                Label(String(localized: "button.delete"), symbol: "trash")
                             }
                         }
                         if contribution.id != contributions.last?.id {

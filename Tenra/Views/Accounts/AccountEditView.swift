@@ -87,7 +87,7 @@ struct AccountEditView: View {
                 if let onConvertToDeposit, account != nil {
                     ToolbarItem(placement: .primaryAction) {
                         Button(action: onConvertToDeposit) {
-                            Image(systemName: "lock.square.stack.fill")
+                            Image(symbol: "lock.square.stack.fill")
                         }
                         .accessibilityLabel(String(localized: "account.convertToDeposit", defaultValue: "Convert to Deposit"))
                     }

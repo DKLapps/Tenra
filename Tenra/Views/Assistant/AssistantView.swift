@@ -132,7 +132,7 @@ struct AssistantView: View {
                 if !chats.isEmpty {
                     ToolbarItem(placement: .topBarTrailing) {
                         NavigationLink(value: AssistantPage.chats) {
-                            Label(String(localized: "assistant.recent"), systemImage: "bubble.left.and.text.bubble.right")
+                            Label(String(localized: "assistant.recent"), symbol: "bubble.left.and.text.bubble.right")
                                 .labelStyle(.iconOnly)
                         }
                     }
@@ -141,7 +141,7 @@ struct AssistantView: View {
                 // something opened that the wardrobe has not shown yet.
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink(value: AssistantPage.wardrobe) {
-                        Image(systemName: "hanger")
+                        Image(symbol: "hanger")
                             .overlay(alignment: .topTrailing) {
                                 if coordinator.tenWardrobe.hasUnseen {
                                     Circle()
@@ -515,7 +515,7 @@ struct AssistantView: View {
                     Button(role: .destructive) {
                         Task { await model.deleteThread(thread.id) }
                     } label: {
-                        Label(String(localized: "assistant.recent.delete"), systemImage: "trash")
+                        Label(String(localized: "assistant.recent.delete"), symbol: "trash")
                     }
                 }
             }

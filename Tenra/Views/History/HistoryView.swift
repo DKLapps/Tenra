@@ -209,7 +209,7 @@ struct HistoryView: View {
                 Button {
                     showingTimeFilter = true
                 } label: {
-                    Image(systemName: isTimeFilterActive ? "calendar.badge.clock" : "calendar")
+                    Image(symbol: isTimeFilterActive ? "calendar.badge.clock" : "calendar")
                         .font(AppTypography.h4)
                 }
                 .tint(isTimeFilterActive ? AppColors.accent : nil)
@@ -218,7 +218,7 @@ struct HistoryView: View {
                 Button {
                     filterCoordinator.showingAccountFilter = true
                 } label: {
-                    Image(systemName: filterCoordinator.selectedAccountFilter != nil
+                    Image(symbol: filterCoordinator.selectedAccountFilter != nil
                           ? "wallet.bifold.fill" : "wallet.bifold")
                         .font(AppTypography.h4)
                 }
@@ -228,7 +228,7 @@ struct HistoryView: View {
                 Button {
                     filterCoordinator.showingCategoryFilter = true
                 } label: {
-                    Image(systemName: transactionsViewModel.selectedCategories?.isEmpty == false
+                    Image(symbol: transactionsViewModel.selectedCategories?.isEmpty == false
                           ? "tag.fill" : "tag")
                         .font(AppTypography.h4)
                 }

@@ -193,7 +193,7 @@ private struct PaywallSheetContent: View {
             Button {
                 isPresented = false
             } label: {
-                Image(systemName: "xmark")
+                Image(symbol: "xmark")
             }
             .accessibilityLabel(String(localized: "button.close"))
         }

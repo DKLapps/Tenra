@@ -242,7 +242,7 @@ struct ImportTransactionPreviewView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                 }
             }
@@ -355,13 +355,13 @@ struct ImportTransactionPreviewView: View {
                                     fontSize: AppTypography.bodySmall, color: AppColors.Text.secondary)
             }
             if abs(difference) < 0.5 {
-                Label(String(localized: "transactionPreview.reconcile.match"), systemImage: "checkmark.circle.fill")
+                Label(String(localized: "transactionPreview.reconcile.match"), symbol: "checkmark.circle.fill")
                     .foregroundStyle(AppColors.Status.positive)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 HStack {
                     Label(String(localized: difference < 0 ? "transactionPreview.reconcile.less" : "transactionPreview.reconcile.more"),
-                          systemImage: "exclamationmark.triangle.fill")
+                          symbol: "exclamationmark.triangle.fill")
                         .foregroundStyle(AppColors.Status.warning)
                     Spacer()
                     FormattedAmountText(amount: abs(difference), currency: check.currency,
@@ -1036,7 +1036,7 @@ struct ImportTransactionPreviewRow: View {
             }
 
             if isIntelligenceSuggestion && transferAccount == nil && !category.isEmpty {
-                Label(String(localized: "transactionPreview.intelligence.suggested"), systemImage: "sparkles")
+                Label(String(localized: "transactionPreview.intelligence.suggested"), symbol: "sparkles")
                     .font(AppTypography.caption)
                     .foregroundStyle(AppColors.Text.secondary)
                     .padding(.leading, AppSpacing.xl)

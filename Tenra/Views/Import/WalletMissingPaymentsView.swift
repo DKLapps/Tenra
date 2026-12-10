@@ -63,7 +63,7 @@ struct WalletMissingPaymentsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(String(localized: "button.close"), systemImage: "xmark") {
+                Button(String(localized: "button.close"), symbol: "xmark") {
                     dismiss()
                 }
             }

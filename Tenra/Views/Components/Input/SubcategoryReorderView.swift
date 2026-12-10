@@ -50,7 +50,7 @@ struct SubcategoryReorderView: View {
             .toolbar {
                 if mode == .browsing {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button(String(localized: "button.close"), systemImage: "xmark") {
+                        Button(String(localized: "button.close"), symbol: "xmark") {
                             dismiss()
                         }
                     }
@@ -117,7 +117,7 @@ struct SubcategoryReorderView: View {
             Button(role: .destructive) {
                 unlink([subcategory.id])
             } label: {
-                Label(String(localized: "subcategorySearch.unlink"), systemImage: "link.slash")
+                Label(String(localized: "subcategorySearch.unlink"), symbol: "link.slash")
             }
         }
     }

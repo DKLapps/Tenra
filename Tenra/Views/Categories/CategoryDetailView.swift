@@ -439,7 +439,7 @@ struct CategoryDetailView: View {
         Button {
             showingEdit = true
         } label: {
-            Label(String(localized: "button.edit"), systemImage: "pencil")
+            Label(String(localized: "button.edit"), symbol: "pencil")
         }
 
         Divider()
@@ -447,7 +447,7 @@ struct CategoryDetailView: View {
         Button(role: .destructive) {
             showingDeleteConfirm = true
         } label: {
-            Label(String(localized: "button.delete"), systemImage: "trash")
+            Label(String(localized: "button.delete"), symbol: "trash")
         }
     }
 }

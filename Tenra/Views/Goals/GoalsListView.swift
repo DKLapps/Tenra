@@ -157,13 +157,13 @@ struct GoalsListView: View {
             Button {
                 editingGoal = goal
             } label: {
-                Label(String(localized: "button.edit"), systemImage: "pencil")
+                Label(String(localized: "button.edit"), symbol: "pencil")
             }
             Button(role: .destructive) {
                 HapticManager.warning()
                 goalsToDelete = [goal.id]
             } label: {
-                Label(String(localized: "button.delete"), systemImage: "trash")
+                Label(String(localized: "button.delete"), symbol: "trash")
             }
         }
     }

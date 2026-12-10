@@ -10,6 +10,7 @@
 //  and after a load; the timeline redraws after midnight, when "spent today" starts at zero.
 //
 
+import DesignSupport
 import SwiftUI
 import WidgetKit
 
@@ -87,7 +88,7 @@ struct TodayWidgetView: View {
                 ZStack {
                     AccessoryWidgetBackground()
                     VStack(spacing: 0) {
-                        Image(systemName: "sun.max.fill")
+                        Image(symbol: "sun.max.fill")
                             .font(.caption)
                             .widgetAccentable()
                         Text(allowance(data))
@@ -104,7 +105,7 @@ struct TodayWidgetView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: "sun.max.fill")
+                Image(symbol: "sun.max.fill")
                     .foregroundStyle(Color.accentColor)
                 Text(String(localized: "widget.today.empty"))
                     .font(.caption)
@@ -121,7 +122,7 @@ struct TodayWidgetView: View {
 
     private func summary(_ data: WidgetData) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label(String(localized: "widget.today.title"), systemImage: "sun.max.fill")
+            Label(String(localized: "widget.today.title"), symbol: "sun.max.fill")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.accentColor)
             Spacer(minLength: 0)
@@ -166,7 +167,7 @@ struct TodayWidgetView: View {
     private func categoryButton(_ category: WidgetData.Category) -> some View {
         Link(destination: Self.addURL(category: category.name)) {
             VStack(spacing: 4) {
-                Image(systemName: category.symbol)
+                Image(symbol: category.symbol)
                     .font(.body)
                     .foregroundStyle(Color(widgetHex: category.colorHex))
                     .frame(width: 36, height: 36)

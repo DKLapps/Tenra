@@ -100,7 +100,7 @@ struct CategoryFilterView: View {
                         HapticManager.light()
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -109,7 +109,7 @@ struct CategoryFilterView: View {
                         applyFilter()
                         dismiss()
                     } label: {
-                        Image(systemName: "checkmark")
+                        Image(symbol: "checkmark")
                     }
                     .dsButton()
                 }

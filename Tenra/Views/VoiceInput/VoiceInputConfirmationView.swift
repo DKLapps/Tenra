@@ -209,7 +209,7 @@ struct VoiceInputConfirmationView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -220,7 +220,7 @@ struct VoiceInputConfirmationView: View {
                             saveTransaction()
                         }
                     } label: {
-                        Image(systemName: "checkmark")
+                        Image(symbol: "checkmark")
                     }
                     .disabled(!canSave)
                 }

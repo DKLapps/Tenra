@@ -156,7 +156,7 @@ struct EntityDetailScaffold<Hero: View, CustomSections: View, MenuContent: View,
                 Menu {
                     toolbarMenu
                 } label: {
-                    Image(systemName: "ellipsis")
+                    Image(symbol: "ellipsis")
                 }
             }
         }

@@ -75,7 +75,7 @@ struct SubscriptionChargePickerView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                     .accessibilityLabel(String(localized: "button.close"))
                 }

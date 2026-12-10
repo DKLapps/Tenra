@@ -291,7 +291,7 @@ struct AssetDetailView: View {
                     HapticManager.selection()
                     showingEdit = true
                 } label: {
-                    Label(String(localized: "button.edit"), systemImage: "pencil")
+                    Label(String(localized: "button.edit"), symbol: "pencil")
                 }
                 if canEstimate(asset) {
                     Button {
@@ -302,7 +302,7 @@ struct AssetDetailView: View {
                             showingEstimatePaywall = true
                         }
                     } label: {
-                        Label(String(localized: "asset.estimate.action"), systemImage: "magnifyingglass")
+                        Label(String(localized: "asset.estimate.action"), symbol: "magnifyingglass")
                     }
                 }
                 // Payments by hand: any expense or income linked to it, the ones its category
@@ -311,14 +311,14 @@ struct AssetDetailView: View {
                     HapticManager.selection()
                     paymentsScreen = .link
                 } label: {
-                    Label(String(localized: "asset.payments.link"), systemImage: "link.badge.plus")
+                    Label(String(localized: "asset.payments.link"), symbol: "link.badge.plus")
                 }
                 if !linkedTransactions.isEmpty {
                     Button {
                         HapticManager.selection()
                         paymentsScreen = .remove
                     } label: {
-                        Label(String(localized: "asset.payments.remove"), systemImage: "minus.circle")
+                        Label(String(localized: "asset.payments.remove"), symbol: "minus.circle")
                     }
                 }
                 if !asset.excludedTransactionIds.isEmpty {
@@ -326,7 +326,7 @@ struct AssetDetailView: View {
                         HapticManager.selection()
                         paymentsScreen = .removed
                     } label: {
-                        Label(String(localized: "asset.payments.removed"), systemImage: "arrow.uturn.backward.circle")
+                        Label(String(localized: "asset.payments.removed"), symbol: "arrow.uturn.backward.circle")
                     }
                 }
                 Divider()
@@ -334,7 +334,7 @@ struct AssetDetailView: View {
                     HapticManager.warning()
                     showingDelete = true
                 } label: {
-                    Label(String(localized: "button.delete"), systemImage: "trash")
+                    Label(String(localized: "button.delete"), symbol: "trash")
                 }
             }
         )
@@ -800,13 +800,13 @@ struct AssetDetailView: View {
                                     HapticManager.selection()
                                     editingValuation = entry
                                 } label: {
-                                    Label(String(localized: "button.edit"), systemImage: "pencil")
+                                    Label(String(localized: "button.edit"), symbol: "pencil")
                                 }
                                 Button(role: .destructive) {
                                     HapticManager.warning()
                                     Task { await assetStore.deleteValuation(id: entry.id, from: asset.id) }
                                 } label: {
-                                    Label(String(localized: "button.delete"), systemImage: "trash")
+                                    Label(String(localized: "button.delete"), symbol: "trash")
                                 }
                             }
                         }

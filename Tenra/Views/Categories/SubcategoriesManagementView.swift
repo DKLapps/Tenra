@@ -88,13 +88,13 @@ struct SubcategoriesManagementView: View {
             Button {
                 editingSubcategory = subcategory
             } label: {
-                Label(String(localized: "button.edit"), systemImage: "pencil")
+                Label(String(localized: "button.edit"), symbol: "pencil")
             }
             Button(role: .destructive) {
                 HapticManager.warning()
                 subcategoriesToDelete = [subcategory.id]
             } label: {
-                Label(String(localized: "button.delete"), systemImage: "trash")
+                Label(String(localized: "button.delete"), symbol: "trash")
             }
         }
     }
@@ -131,13 +131,13 @@ struct SubcategoriesManagementView: View {
                     Menu {
                         Picker("", selection: $sortOrder) {
                             ForEach(SubcategorySortOrder.allCases) { order in
-                                Label(order.label, systemImage: order.icon)
+                                Label(order.label, symbol: order.icon)
                                     .tag(order)
                             }
                         }
                         .pickerStyle(.inline)
                     } label: {
-                        Image(systemName: "arrow.up.arrow.down")
+                        Image(symbol: "arrow.up.arrow.down")
                     }
                     .accessibilityLabel(String(localized: "subcategory.sort.title"))
                 }
