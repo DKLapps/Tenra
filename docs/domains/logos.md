@@ -33,20 +33,20 @@ would be kept on disk as its logo.
 
 ## JsDelivrLogoProvider (Primary)
 
-Auto-indexes the [dkicekeeper/tenra-assets](https://github.com/dkicekeeper/tenra-assets) GitHub repo via the jsDelivr packages API:
+Auto-indexes the [DKLapps/tenra-assets](https://github.com/DKLapps/tenra-assets) GitHub repo via the jsDelivr packages API:
 
 ```
-https://data.jsdelivr.com/v1/packages/gh/dkicekeeper/tenra-assets@main?structure=flat
+https://data.jsdelivr.com/v1/packages/gh/DKLapps/tenra-assets@main?structure=flat
 ```
 
 - Fuzzy-matches normalized filenames (strips spaces/underscores/hyphens/dots + common affixes like "bank")
 - Index cached to disk (`jsdelivr_logo_index.json`), refreshed daily
 - Empty index retries every 60s
-- Files served from `https://cdn.jsdelivr.net/gh/dkicekeeper/tenra-assets@main/logos/<file>`
+- Files served from `https://cdn.jsdelivr.net/gh/DKLapps/tenra-assets@main/logos/<file>`
 
 ### Repo requirements
 
-- `dkicekeeper/tenra-assets` must stay **public** (jsDelivr serves only public GH repos)
+- `DKLapps/tenra-assets` must stay **public** (jsDelivr serves only public GH repos)
 - To force-refresh after edits: use jsDelivr purge API
 - For full version pinning: swap `@main` for a tag (`@v1`) in `JsDelivrLogoProvider.packageAPI` + `cdnBase`
 - **No auth/keys required**: public CDN

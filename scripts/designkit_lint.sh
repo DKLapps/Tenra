@@ -13,7 +13,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION=$(grep -A3 'repositoryURL = "https://github.com/dkicekeeper/DesignKit' Tenra.xcodeproj/project.pbxproj \
+VERSION=$(grep -A3 'repositoryURL = "https://github.com/DKLapps/DesignKit' Tenra.xcodeproj/project.pbxproj \
   | sed -nE 's/.*version = "?([0-9]+\.[0-9]+\.[0-9]+)"?;.*/\1/p' | head -1)
 if [ -z "$VERSION" ]; then
   echo "No exact DesignKit version in Tenra.xcodeproj/project.pbxproj" >&2
@@ -21,7 +21,7 @@ if [ -z "$VERSION" ]; then
 fi
 SCRIPT="${TMPDIR:-/tmp}/designkit_lint-$VERSION.py"
 if [ ! -s "$SCRIPT" ]; then
-  curl -fsSL "https://raw.githubusercontent.com/dkicekeeper/DesignKit/$VERSION/scripts/designkit_lint.py" -o "$SCRIPT"
+  curl -fsSL "https://raw.githubusercontent.com/DKLapps/DesignKit/$VERSION/scripts/designkit_lint.py" -o "$SCRIPT"
 fi
 
 CHECK="${1:-all}"

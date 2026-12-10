@@ -303,7 +303,7 @@ struct SettingsView: View {
             }
             .buttonStyle(.plain)
             .rowDividerInset(AppIconSize.lg + AppSpacing.md)
-            if let url = URL(string: "https://dkicekeeper.github.io/Tenra/privacy-policy.html") {
+            if let url = URL(string: "https://dklapps.github.io/Tenra/privacy-policy.html") {
                 Link(destination: url) {
                     UniversalRow(
                         leadingIcon: .sfSymbol("hand.raised", color: AppColors.accent, size: AppIconSize.lg)
@@ -319,7 +319,7 @@ struct SettingsView: View {
                 // A link's label keeps the row's divider inset to itself: its icon and space.
                 .rowDividerInset(AppIconSize.lg + AppSpacing.md)
             }
-            if let url = URL(string: "https://dkicekeeper.github.io/Tenra/terms-of-use.html") {
+            if let url = URL(string: "https://dklapps.github.io/Tenra/terms-of-use.html") {
                 Link(destination: url) {
                     UniversalRow(
                         leadingIcon: .sfSymbol("doc.text", color: AppColors.accent, size: AppIconSize.lg)

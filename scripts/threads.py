@@ -43,12 +43,12 @@ POSTS = ROOT / "social" / "threads.json"
 POSTED = ROOT / "social" / "threads-posted.json"
 API = "https://graph.threads.net/v1.0"
 REFRESH = "https://graph.threads.net/refresh_access_token"
-REPO = "dkicekeeper/Tenra"
+REPO = "DKLapps/Tenra"
 SECRET = "THREADS_ACCESS_TOKEN"
 TEXT_MAX = 500
 # A post's video lives in the public site (GitHub Pages serves it as video/mp4; raw.githubusercontent
 # does not): docs/public/media/threads/<id>.mp4 at SITE/media/threads/<id>.mp4, deployed on push.
-SITE = "https://dkicekeeper.github.io/Tenra"
+SITE = "https://dklapps.github.io/Tenra"
 VIDEO_DIR = "docs/public/media/threads/"
 VIDEO_MAX_BYTES = 20 * 1024 * 1024
 REPLIES_PER_RUN = 3     # Meta treats a burst of replies with links as spam

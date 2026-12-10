@@ -4,7 +4,7 @@ Known traps, performance hot-paths, and surprising behaviors. Domain-specific go
 
 ## SwiftUI Layout
 
-General SwiftUI, Liquid Glass, `Menu`, animation and code-hygiene traps live in DesignKit's [docs/gotchas.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/gotchas.md); their precedents (the carousel item transition, `SnapCardPicker`'s first scroll alignment, `EditSheetContainer`, `MenuPickerRow`) are DesignKit components. Tenra-specific items:
+General SwiftUI, Liquid Glass, `Menu`, animation and code-hygiene traps live in DesignKit's [docs/gotchas.md](https://github.com/DKLapps/DesignKit/blob/main/docs/gotchas.md); their precedents (the carousel item transition, `SnapCardPicker`'s first scroll alignment, `EditSheetContainer`, `MenuPickerRow`) are DesignKit components. Tenra-specific items:
 
 - ⚠️ **Never attach `.sheet` / `.alert` / `.paywallSheet` (any presentation) to a `Section`, a `Group` with several children, or a custom view whose body is several `List` rows.** Such a modifier is copied onto every row, so one binding gets several presenters: the sheet opens and is dropped at once. Attach it to one row, or to the `List`/screen root. A `Group { if … else … }` with one view per branch is fine.
 - **iOS 26 TabView lazy-renders non-active tab content**: `AnalyticsTab.body` doesn't run on launch while `.home` is selected, so non-active tab init is not on the launch critical path.

@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "public"
-BASE = "https://dkicekeeper.github.io/Tenra/"
+BASE = "https://dklapps.github.io/Tenra/"
 APP_ID = "6761530361"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
 # The "Deposits and loans" custom product page (docs/promotion-plan.md §7).

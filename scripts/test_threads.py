@@ -84,7 +84,7 @@ class MediaTests(unittest.TestCase):
         p = dict(post("v"), video="docs/public/media/threads/deposit.mp4")
         self.assertEqual(threads.media_problems(p, self.root), [])
         self.assertEqual(threads.media_url(p),
-                         ("VIDEO", "https://dkicekeeper.github.io/Tenra/media/threads/deposit.mp4"))
+                         ("VIDEO", "https://dklapps.github.io/Tenra/media/threads/deposit.mp4"))
 
     def test_video_outside_the_site_or_missing(self):
         self.assertTrue(threads.media_problems(dict(post("v"), video="social/card.png"), self.root))
