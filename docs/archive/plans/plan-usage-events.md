@@ -2,7 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-> Status 2026-11-25: approved by the founder with its spec, [plan-sales.md](plan-sales.md) §4.
+> **Done 2026-12-10:** 1.10 in the store since 2026-12-03; the first `app-stats` run (Task 5, Step 5)
+> on 2026-12-10, its reading in [plan-sales.md](../../plan-sales.md) §2. The rules live in
+> [domains/analytics.md](../../domains/analytics.md).
+>
+> Status 2026-11-25: approved by the founder with its spec, [plan-sales.md](../../plan-sales.md) §4.
 > Tasks 1-5 done and in main 2026-11-26; the server with `/v1/events` deployed the same day, 1.10
 > in TestFlight as build 94, replaced by build 95 on 2026-11-30. Left: the first `app-stats` run a week after 1.10's release (Task 5). Moves to `archive/plans/` once 1.10 ships; the rules
 > settle in `domains/analytics.md` (Task 5).
@@ -21,7 +25,7 @@ off the app's events and the labels of Ten's turns.
 TypeScript Worker (vitest, Workers Analytics Engine, the Rate Limiting binding), Python 3 report
 script.
 
-**Spec:** [plan-sales.md](plan-sales.md) §4 (and §8, the founder's decisions).
+**Spec:** [plan-sales.md](../../plan-sales.md) §4 (and §8, the founder's decisions).
 
 ## Global Constraints
 

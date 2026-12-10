@@ -173,7 +173,7 @@ Tenra의 새로운 기능:
 
 ## In this version (in `main`)
 
-- **The plan for January** ([plan-release-1.9.md](plan-release-1.9.md) §4): Ten's message on Home
+- **The plan for January** ([plan-release-1.9.md](plans/plan-release-1.9.md) §4): Ten's message on Home
   on 1-5 January and "Plan for January" on the year review's last page open Ten's chat; Ten
   drafts January's budgets from what is really spent, a rainy-day goal for the year when there is
   none, and the evening reminder when it is off. The rule is on the server since 2026-11-25, so a
@@ -273,7 +273,7 @@ On build 95: build 94 lacks «депозит», the app's support address and De
 3. ~~**What's New** above, then `prepare-version --version 1.10 --build 95`.~~ Done 2026-11-30:
    version 1.10 created (released after approval), all 14 storefronts updated, build 95 selected.
 4. **App Privacy** in App Store Connect (the founder, only the web form): Usage Data › Product
-   Interaction, Analytics, not linked, not tracking ([plan-usage-events.md](plan-usage-events.md)
+   Interaction, Analytics, not linked, not tracking ([plan-usage-events.md](plans/plan-usage-events.md)
    Task 5 step 4; no change expected). Not confirmed before sending.
 5. **App Review notes**, in English, set from this block by
    `asc.py review-notes --version 1.10 --apply` (set 2026-11-30):
@@ -301,5 +301,5 @@ Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings
    submission `dd19979a`.
 7. **Ten's guide** (`server/assistant/src/prompt.ts`) once 1.10 is in the store: the plan button
    in the year review, the message of 1-5 January, "Не то".
-8. **A week after release**: the first `app-stats` run ([plan-usage-events.md](plan-usage-events.md)
+8. **A week after release**: the first `app-stats` run ([plan-usage-events.md](plans/plan-usage-events.md)
    Task 5 step 5).

@@ -2,7 +2,7 @@
 //  YearReviewTests.swift
 //  TenraTests
 //
-//  Pins the year in review (YearReviewBuilder, docs/plan-release-1.9.md §3): realized rows of
+//  Pins the year in review (YearReviewBuilder, docs/archive/plans/plan-release-1.9.md §3): realized rows of
 //  the year only, income and expenses by the shared money rule, months, top categories and
 //  merchants, subscriptions, the habit (records, days, the longest run), the biggest one-off
 //  expense, the thresholds and their light check for Ten's message, the pages left out, the

@@ -2,7 +2,7 @@
 //  YearReviewLink.swift
 //  Tenra
 //
-//  The year in review's card at the top of Analytics (docs/plan-release-1.9.md §3): from
+//  The year in review's card at the top of Analytics (docs/archive/plans/plan-release-1.9.md §3): from
 //  15 December to 31 January (YearReviewWindow), for someone the year has enough to review.
 //  DesignKit's NoticeCard with Ten, as his message on Home; its button opens the review on the
 //  whole screen. Self-contained: reads the coordinator and asks YearReviewLoader again whenever

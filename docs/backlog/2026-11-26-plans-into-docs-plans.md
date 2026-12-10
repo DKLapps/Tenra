@@ -4,7 +4,7 @@ type: chore
 priority: 3
 size: m
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 # Move the plans in flight into docs/plans/ with their headers
 
@@ -20,5 +20,6 @@ Done when:
   `docs/plans/` with a header, and every citation of its old path is updated in the same commit;
 - `plan-growth.md` and `plan-sales.md` stay flat: they are standing documents without an end.
 
-Notes: do it one plan at a time, when a session works on that plan anyway; a rename that touches
+Notes: `plan-release-1.9` and `plan-usage-events` went to `docs/archive/plans/` on 2026-12-10.
+Do it one plan at a time, when a session works on that plan anyway; a rename that touches
 Swift comments starts a macOS build.

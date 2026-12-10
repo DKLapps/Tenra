@@ -2,7 +2,7 @@
 //  YearReview.swift
 //  Tenra
 //
-//  The year in review (docs/plan-release-1.9.md §3): what a calendar year looked like in Tenra,
+//  The year in review (docs/archive/plans/plan-release-1.9.md §3): what a calendar year looked like in Tenra,
 //  page by page. Built off the main actor from plain values, by the same money rules as
 //  Analytics: only realized rows, in the base currency through a pinned `RateSnapshot`
 //  (a cross-currency row without a rate is skipped and flagged, never blended), income and
@@ -356,7 +356,7 @@ nonisolated enum YearReviewBuilder {
     }
 }
 
-/// The pages of the review, in order (docs/plan-release-1.9.md §3). A page with nothing to show
+/// The pages of the review, in order (docs/archive/plans/plan-release-1.9.md §3). A page with nothing to show
 /// is left out: no income or expenses, a single month, no categories, under three merchants,
 /// no subscription charged, no one-off expense.
 nonisolated enum YearReviewPage: String, CaseIterable, Identifiable, Sendable {

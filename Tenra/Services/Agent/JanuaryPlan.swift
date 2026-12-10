@@ -2,7 +2,7 @@
 //  JanuaryPlan.swift
 //  Tenra
 //
-//  The plan for January (docs/plan-release-1.9.md §4): Ten's message on Home in the first days of
+//  The plan for January (docs/archive/plans/plan-release-1.9.md §4): Ten's message on Home in the first days of
 //  January (AssistantNotices.januaryPlan) and the year review's last button open a chat where Ten
 //  drafts January's budgets from what is really spent, a goal for the year and the evening
 //  spending reminder. The phone only decides when to offer it; the plan is the model's (its rule

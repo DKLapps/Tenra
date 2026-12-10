@@ -2,7 +2,7 @@
 //  YearReviewView.swift
 //  Tenra
 //
-//  The year in review (docs/plan-release-1.9.md §3): a calendar year in Tenra, page by page, on
+//  The year in review (docs/archive/plans/plan-release-1.9.md §3): a calendar year in Tenra, page by page, on
 //  the whole screen, like stories. Swiped or moved on with Next; a page with nothing to show is
 //  left out (YearReviewPage). Each page has its own aurora (YearReviewPalette), and the colours
 //  flow from one page into the next as the finger moves (YearReviewAurora reads the paging
@@ -13,7 +13,7 @@
 //  YearReviewScreen loads the review for a year and shows it: what Analytics' card and Ten's
 //  message open. The last page shares a picture of the year (YearReviewShareCard), without
 //  amounts unless the person turns them on, and, where Ten is, opens the plan for January in
-//  Ten's chat (JanuaryPlan, docs/plan-release-1.9.md §4).
+//  Ten's chat (JanuaryPlan, docs/archive/plans/plan-release-1.9.md §4).
 //
 
 import SwiftUI

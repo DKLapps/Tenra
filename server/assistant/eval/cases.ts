@@ -1019,7 +1019,7 @@ export const CASES: EvalCase[] = [
     ],
   },
   {
-    // The plan for January (docs/plan-release-1.9.md §4). The fixture has goals and the evening
+    // The plan for January (docs/archive/plans/plan-release-1.9.md §4). The fixture has goals and the evening
     // reminder off: budgets and the reminder are drafted, no new goal, no amounts in the text.
     id: "ru-january-plan",
     locale: "ru",

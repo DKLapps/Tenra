@@ -4,7 +4,7 @@ How far people get in the app and whether they come back, counted two ways: by T
 server, with no identifier (the founder's decisions of 2026-11-25,
 [plan-sales.md](../plan-sales.md) §3-4), and by PostHog, by person under a random install id
 (the founder's decision of 2026-12-10, [§PostHog](#posthog)). The plan that built it:
-[plan-usage-events.md](../plan-usage-events.md).
+[plan-usage-events.md](../archive/plans/plan-usage-events.md).
 
 ## What is counted
 
