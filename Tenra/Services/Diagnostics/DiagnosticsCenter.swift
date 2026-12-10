@@ -86,11 +86,20 @@ final class DiagnosticsCenter {
         for result in report.results {
             if result.status == .failed {
                 logger.error("Launch check: \(result.logDescription, privacy: .public)")
+                ProductAnalytics.shared.error(Self.errorArea(result.item), reason: result.logDescription)
             } else {
                 logger.info("Launch check: \(result.logDescription, privacy: .public)")
             }
         }
         lastReport = report
+    }
+
+    private static func errorArea(_ item: LaunchHealthCheck.Item) -> AppErrorArea {
+        switch item {
+        case .database: .launchDatabase
+        case .settings: .launchSettings
+        case .purchases: .launchPurchases
+        }
     }
 
     /// The store opened (or why not), and a COUNT on a background context reads.

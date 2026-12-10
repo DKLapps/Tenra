@@ -333,6 +333,7 @@ class CSVImportCoordinator: CSVImportCoordinatorProtocol {
                 // Imported data is in-memory but may not have been written to CoreData.
                 stats.persistenceError = error.localizedDescription
                 transactionsPersisted = false
+                ProductAnalytics.shared.error(.csvImport, error)
             }
         }
 

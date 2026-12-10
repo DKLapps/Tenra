@@ -254,9 +254,18 @@ final class PremiumManager {
         // needs no ATT prompt and is not tracking under Apple's rules.
         Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
         isConfigured = true
+        // RevenueCat's subscription events (trial, renewal, cancellation, expiration) reach
+        // PostHog on the same person as the app's events: churn and conversion by person.
+        linkAnalyticsId(ProductAnalytics.shared.distinctId)
 
         observeCustomerInfo()
         log.info("RevenueCat configured. isFounder=\(self.isFounder, privacy: .public)")
+    }
+
+    /// PostHog's install id as RevenueCat's `$posthogUserId`; nil (statistics off) clears it.
+    func linkAnalyticsId(_ id: String?) {
+        guard isConfigured else { return }
+        Purchases.shared.attribution.setPostHogUserID(id)
     }
 
     #if DEBUG

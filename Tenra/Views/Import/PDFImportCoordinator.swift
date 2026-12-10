@@ -274,6 +274,7 @@ struct PDFImportCoordinator: View {
                 showingTransactionPreview = true
             }
         } catch {
+            ProductAnalytics.shared.error(.statementImport, error)
             importError = error.localizedDescription
         }
 
@@ -296,6 +297,7 @@ struct PDFImportCoordinator: View {
             if let draft {
                 receiptDraft = draft
             } else {
+                ProductAnalytics.shared.error(.receiptScan, reason: "not_recognized")
                 importError = String(localized: "import.error.receiptNotRecognized")
             }
         } catch is CancellationError {
@@ -303,6 +305,7 @@ struct PDFImportCoordinator: View {
             // ReceiptInterpreter's contract this must stop silently, not
             // surface as an error the user never asked to see.
         } catch {
+            ProductAnalytics.shared.error(.receiptScan, error)
             importError = error.localizedDescription
         }
 

@@ -40,6 +40,7 @@ struct SettingsPrivacySection: View {
         }
         .onChange(of: usageOn) { _, on in
             UsageEvents.shared.isEnabled = on
+            ProductAnalytics.shared.setEnabled(on)
         }
         .task {
             biometry = lock.authenticator.biometry()

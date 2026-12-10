@@ -138,8 +138,9 @@ private struct PaywallSheetContent: View {
             .onPurchaseCancelled {
                 UsageEvents.shared.count(.paywall(.cancelled, source: source, plan: nil))
             }
-            .onPurchaseFailure { _ in
+            .onPurchaseFailure { error in
                 UsageEvents.shared.count(.paywall(.failed, source: source, plan: nil))
+                ProductAnalytics.shared.error(.purchase, error, reason: source.rawValue)
             }
             .onPurchaseCompleted { customerInfo in
                 premium.applyPaywallResult(customerInfo)
@@ -202,6 +203,20 @@ private struct PaywallSheetContent: View {
         let availability = await premium.checkOfferings()
         if availability.canSell { offer = premium.paywallOffer(for: source) }
         phase = availability.canSell ? .ready : .unavailable(availability)
+        if !availability.canSell {
+            ProductAnalytics.shared.error(.purchase, reason: Self.unavailableReason(availability))
+        }
+    }
+
+    /// Why nothing could be sold, as `app_error`'s reason: the case and RevenueCat's code.
+    private static func unavailableReason(_ availability: OfferingsAvailability) -> String {
+        switch availability {
+        case .available: "available"
+        case .notConfigured: "unavailable:not_configured"
+        case .nothingToSell(let code): "unavailable:nothing_to_sell:\(code ?? 0)"
+        case .offline: "unavailable:offline"
+        case .failed(let code): "unavailable:failed:\(code ?? 0)"
+        }
     }
 }
 

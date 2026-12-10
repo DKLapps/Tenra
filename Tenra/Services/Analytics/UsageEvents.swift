@@ -546,6 +546,8 @@ final class UsageEvents {
         )
         buffer.append(Queued(id: nextID, event: event))
         nextID += 1
+        // PostHog sees the same events, by person (ProductAnalytics; off without its key).
+        if self === Self.shared { ProductAnalytics.shared.mirror(event) }
         if buffer.count > Self.bufferLimit { buffer.removeFirst(buffer.count - Self.bufferLimit) }
         saveBuffer()
     }
