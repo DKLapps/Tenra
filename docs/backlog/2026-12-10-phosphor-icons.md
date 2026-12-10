@@ -6,6 +6,7 @@ size: m
 created: 2026-12-10
 updated: 2026-12-10
 branch: claude/phosphor-icons
+pr: 183
 ---
 # Иконки Phosphor в Tenra
 

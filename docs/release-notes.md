@@ -34,7 +34,7 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
     - Ten's "good" answer in the feedback talk.
   - Apple decides whether the window shows, and shows it at most 3 times a year.
   - Unhappy people still have Ten's feedback talk.
-- **New icons** (the owner's decision of 2026-12-09, DesignKit 8.32.0): every icon in the app
+- **New icons** (the owner's decision of 2026-12-09, DesignKit 8.32.0, PR 183): every icon in the app
   and the "For today" widget is from the Phosphor set (`DesignKitTheme.symbols = .phosphor`,
   [design-system.md](design-system.md) §2). The category icon picker offers only icons with a
   Phosphor pair; a category icon picked earlier without one keeps Apple's. Siri, App Shortcuts
