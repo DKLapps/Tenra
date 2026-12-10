@@ -2456,7 +2456,7 @@
 "feedback.chat.trialAskFreeEnough" = "Merci, le développeur l’a reçu. Qu’est-ce qui rendrait Pro utile pour vous ?";
 "feedback.chat.trialAskNoSubscription" = "Merci, le développeur l’a reçu. Au fait, Pro s’achète aussi à vie, en un seul paiement, sans abonnement : c’est dans le même écran d’achat. Qu’est-ce qui aiderait encore ?";
 
-/* The year in review (docs/plan-release-1.9.md §3) */
+/* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Pas encore assez pour un bilan";
 "yearReview.empty.text" = "Le bilan se forme dès que l'année compte au moins 30 entrées.";
 "yearReview.share" = "Partager";

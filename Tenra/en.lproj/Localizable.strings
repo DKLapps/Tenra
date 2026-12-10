@@ -2456,7 +2456,7 @@
 "feedback.chat.trialAskFreeEnough" = "Thank you, the developer has it. What would make Pro worth it for you?";
 "feedback.chat.trialAskNoSubscription" = "Thank you, the developer has it. By the way, Pro can also be bought once and kept forever, with no subscription: it is on the same purchase screen. What else would help?";
 
-/* The year in review (docs/plan-release-1.9.md §3) */
+/* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Not enough for a review yet";
 "yearReview.empty.text" = "A review comes together once the year has at least 30 records.";
 "yearReview.share" = "Share";

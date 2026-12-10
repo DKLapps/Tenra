@@ -78,7 +78,7 @@ words go on screen: [design-system.md](design-system.md) §4 Actions.
   deposit is "депозит" in ru and uk (not "вклад"), "Sparkonto" in de, "compte épargne" in fr; a
   loan is "crédit" in fr. ja writes サブスク, ko writes a personal debt as 기록.
 - **DesignKit's keys**: DesignKit ships no strings; its components read keys from Tenra's tables
-  ([localization-keys.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/localization-keys.md)).
+  ([localization-keys.md](https://github.com/DKLapps/DesignKit/blob/main/docs/localization-keys.md)).
   Every key a component on a Tenra screen reads is in all 12 locales (`bulk.add`, `bulk.reorder`,
   `bulk.moveUp`, `bulk.moveDown` for every list's toolbar and VoiceOver, `typing.indicator` for
   Ten's chat), else VoiceOver speaks the English default. A key with no use in Tenra's code may

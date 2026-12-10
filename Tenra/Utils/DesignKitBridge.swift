@@ -2,7 +2,7 @@
 //  DesignKitBridge.swift
 //  Tenra
 //
-//  Tenra's design system lives in the DesignKit package (github.com/dkicekeeper/DesignKit),
+//  Tenra's design system lives in the DesignKit package (github.com/DKLapps/DesignKit),
 //  shared with Dalada. This file is the seam between the two:
 //
 //  - Re-exports DesignKit's modules, so every Tenra file (and TenraTests via

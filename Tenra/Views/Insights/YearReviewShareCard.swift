@@ -2,7 +2,7 @@
 //  YearReviewShareCard.swift
 //  Tenra
 //
-//  The year in review as a picture to share (docs/plan-release-1.9.md §3): DesignKit's
+//  The year in review as a picture to share (docs/archive/plans/plan-release-1.9.md §3): DesignKit's
 //  ShareCardFrame in the Stories format, rendered by its ShareCardSheet. Ten, "My 2026 in
 //  Tenra", the habit's counters and the top categories by their shares; at the foot the app's
 //  icon (LaunchIcon) and "Tenra" in Inter. Without amounts by

@@ -449,7 +449,7 @@ extension AssistantNotices {
     /// Entries before the setup message.
     static let setupAfterEntries = 5
 
-    /// The year in review is ready (docs/plan-release-1.9.md §3): once a year, in its window, for
+    /// The year in review is ready (docs/archive/plans/plan-release-1.9.md §3): once a year, in its window, for
     /// someone it has enough to review. `subjectId` is the year.
     static func yearReview(year: Int, now: Date) -> AssistantNotice {
         let yearText = String(year)
@@ -495,7 +495,7 @@ extension AssistantNotices {
         )
     }
 
-    /// The plan for January (docs/plan-release-1.9.md §4): once a year, in its first days
+    /// The plan for January (docs/archive/plans/plan-release-1.9.md §4): once a year, in its first days
     /// (JanuaryPlan.postingYear), for someone with enough expenses to plan from; the year
     /// review's button uses the same message to start the chat. `subjectId` is the year.
     static func januaryPlan(year: Int, now: Date) -> AssistantNotice {

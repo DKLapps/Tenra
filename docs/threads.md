@@ -33,7 +33,7 @@
 - **Картинка** (`image`): Threads скачивает её сам по публичной ссылке
   `raw.githubusercontent.com/.../main/<путь>`, поэтому файл должен быть в `main` до публикации.
 - **Видео** (`video`): `.mp4` в `docs/public/media/threads/`, до 20 МБ; Threads скачивает его с сайта
-  (`https://dkicekeeper.github.io/Tenra/media/threads/<файл>`, GitHub Pages отдаёт `video/mp4`),
+  (`https://dklapps.github.io/Tenra/media/threads/<файл>`, GitHub Pages отдаёт `video/mp4`),
   поэтому файл должен быть в `main` и выложен на сайт до публикации. Скрипт ждёт, пока Meta
   обработает видео (до 6 минут), и только потом публикует. У поста либо картинка, либо видео.
   Что и как снимаем: [plan-threads-videos.md](plan-threads-videos.md).

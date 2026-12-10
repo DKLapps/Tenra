@@ -6,7 +6,7 @@ platforms: [ios]
 standard: 1
 links:
   store: https://apps.apple.com/app/id6761530361
-  site: https://dkicekeeper.github.io/Tenra/
+  site: https://dklapps.github.io/Tenra/
   testflight: true
 ---
 # Tenra

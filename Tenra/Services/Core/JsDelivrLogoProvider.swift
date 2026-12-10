@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  Fetches logos from jsDelivr CDN backed by the public GitHub repo
-//  `dkicekeeper/tenra-assets` (logos/<filename>.png).
+//  `DKLapps/tenra-assets` (logos/<filename>.png).
 //
 //  On first request, indexes the repo via the jsDelivr packages API.
 //  Builds a normalized lookup: strips spaces/underscores/hyphens, lowercases.
@@ -22,10 +22,10 @@ nonisolated final class JsDelivrLogoProvider: LogoProvider {
     // MARK: - Endpoints
 
     /// jsDelivr packages API — returns flat file list for the repo at given ref.
-    private static let packageAPI = "https://data.jsdelivr.com/v1/packages/gh/dkicekeeper/tenra-assets@main?structure=flat"
+    private static let packageAPI = "https://data.jsdelivr.com/v1/packages/gh/DKLapps/tenra-assets@main?structure=flat"
 
     /// CDN base URL for actual logo downloads.
-    private static let cdnBase = "https://cdn.jsdelivr.net/gh/dkicekeeper/tenra-assets@main/logos"
+    private static let cdnBase = "https://cdn.jsdelivr.net/gh/DKLapps/tenra-assets@main/logos"
 
     /// Path prefix in the API response that flags entries as logos.
     private static let logosPrefix = "/logos/"
