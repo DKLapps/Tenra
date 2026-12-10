@@ -4,7 +4,7 @@ How Tenra feeds its data into DesignKit's charts. The charts themselves (`LineCh
 `ChartSwitcher`, `HeroSparkline`, `Sparkline`, `ChartSelectionBanner`, `ChartZoomControls`,
 `OrbChart` / `DonutSlice`, `MiniDonut`, the `Mini*` / `Hero*` visuals, `ProgressRing`,
 `LinearProgressBar`) and the Swift Charts rules behind them live in DesignKit:
-[docs/charts.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/charts.md). A change to how a chart
+[docs/charts.md](https://github.com/DKLapps/DesignKit/blob/main/docs/charts.md). A change to how a chart
 draws is a DesignKit PR.
 
 ## `PeriodChartAdapters.swift`

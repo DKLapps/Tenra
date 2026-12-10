@@ -1,7 +1,7 @@
 name: DesignKit update
 
 # Keeps the design system current. Once a day (and on demand) it looks up the latest DesignKit
-# release (tag X.Y.Z in github.com/dkicekeeper/DesignKit). When it is newer than the version
+# release (tag X.Y.Z in github.com/DKLapps/DesignKit). When it is newer than the version
 # pinned in Tenra.xcodeproj, it bumps the pin, re-resolves Package.resolved, builds the app and
 # runs TenraTests (same as CI), and if everything is green commits the bump to main.
 #
@@ -43,7 +43,7 @@ jobs:
           # The `version = X.Y.Z;` line inside the DesignKit package reference block.
           CURRENT=$(awk '/XCRemoteSwiftPackageReference "DesignKit" \*\/ = \{/,/^\t\t\};/' "$PBXPROJ" \
             | sed -nE 's/.*[^A-Za-z]version = "?([0-9]+\.[0-9]+\.[0-9]+)"?;.*/\1/p')
-          LATEST=$(git ls-remote --tags --refs https://github.com/dkicekeeper/DesignKit \
+          LATEST=$(git ls-remote --tags --refs https://github.com/DKLapps/DesignKit \
             | sed -E 's#.*refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
@@ -136,7 +136,7 @@ jobs:
       # the new version (DesignKit's scripts/sync_agents_block.py, since 8.9.0), so it never lags.
       - name: Update the DesignKit block in CLAUDE.md
         run: |
-          git clone --depth 1 --branch "$LATEST" https://github.com/dkicekeeper/DesignKit "$RUNNER_TEMP/designkit"
+          git clone --depth 1 --branch "$LATEST" https://github.com/DKLapps/DesignKit "$RUNNER_TEMP/designkit"
           python3 "$RUNNER_TEMP/designkit/scripts/sync_agents_block.py" CLAUDE.md
 
       - name: Design lint with the new DesignKit
@@ -148,7 +148,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$PBXPROJ" "$RESOLVED" CLAUDE.md
           git commit -m "chore(deps): update DesignKit to $LATEST" \
-            -m "Automatic update (workflow DesignKit update): Tenra builds and TenraTests pass with DesignKit $LATEST. Release notes: https://github.com/dkicekeeper/DesignKit/releases/tag/$LATEST"
+            -m "Automatic update (workflow DesignKit update): Tenra builds and TenraTests pass with DesignKit $LATEST. Release notes: https://github.com/DKLapps/DesignKit/releases/tag/$LATEST"
           # main may have moved during the build; replay on top, a conflict stops here.
           for attempt in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

@@ -1,7 +1,7 @@
 # Design system: Tenra on DesignKit
 
 Tokens and shared components live in the **DesignKit** package
-([github.com/dkicekeeper/DesignKit](https://github.com/dkicekeeper/DesignKit)), shared with Dalada.
+([github.com/DKLapps/DesignKit](https://github.com/DKLapps/DesignKit)), shared with Dalada.
 This file covers what is Tenra's own: how the app wires DesignKit, which views stay in Tenra and
 why, how its screens are built, and its rules for amounts, dates, categories and motion. For a
 token, a modifier or a component, read DesignKit's docs (§1).
@@ -25,12 +25,12 @@ token, a modifier or a component, read DesignKit's docs (§1).
 
 | Looking for | Read in DesignKit |
 |---|---|
-| Tokens (`AppColors`, `AppSpacing`, `AppRadius`, `AppIconSize`, `AppTypography`, `AppAnimation`), modifiers (`cardStyle`, `screenPadding`, `filterChipStyle`, …), every component with its skeleton, the decision trees, the `cardStyle` padding contract, haptics, formatting internals | [design-system.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/design-system.md) (§0 is the inventory, §0.1 the host hooks) |
-| Springs, transitions, effects, Reduce Motion, `AmbientMotionGate` | [motion.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/motion.md) |
-| Charts, gauges, progress | [charts.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/charts.md) |
-| Package and SwiftUI layout traps | [gotchas.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/gotchas.md) (Tenra's own: [gotchas.md](gotchas.md)) |
-| Names that changed in 2.0 and were removed in 3.0 | [migration-2.0.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/migration-2.0.md), [migration-3.0.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/migration-3.0.md) |
-| Localization keys the components read from Tenra's strings | [localization-keys.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/localization-keys.md) |
+| Tokens (`AppColors`, `AppSpacing`, `AppRadius`, `AppIconSize`, `AppTypography`, `AppAnimation`), modifiers (`cardStyle`, `screenPadding`, `filterChipStyle`, …), every component with its skeleton, the decision trees, the `cardStyle` padding contract, haptics, formatting internals | [design-system.md](https://github.com/DKLapps/DesignKit/blob/main/docs/design-system.md) (§0 is the inventory, §0.1 the host hooks) |
+| Springs, transitions, effects, Reduce Motion, `AmbientMotionGate` | [motion.md](https://github.com/DKLapps/DesignKit/blob/main/docs/motion.md) |
+| Charts, gauges, progress | [charts.md](https://github.com/DKLapps/DesignKit/blob/main/docs/charts.md) |
+| Package and SwiftUI layout traps | [gotchas.md](https://github.com/DKLapps/DesignKit/blob/main/docs/gotchas.md) (Tenra's own: [gotchas.md](gotchas.md)) |
+| Names that changed in 2.0 and were removed in 3.0 | [migration-2.0.md](https://github.com/DKLapps/DesignKit/blob/main/docs/migration-2.0.md), [migration-3.0.md](https://github.com/DKLapps/DesignKit/blob/main/docs/migration-3.0.md) |
+| Localization keys the components read from Tenra's strings | [localization-keys.md](https://github.com/DKLapps/DesignKit/blob/main/docs/localization-keys.md) |
 
 **What a component looks like:** the **DesignKit Gallery** app in TestFlight. Every public
 component has a page with its styles, its states (the "Loading" state is its skeleton) and
@@ -40,7 +40,7 @@ controls for its parameters, in light and dark.
 The **DesignKit update** workflow (`.github/workflows/designkit.yml`) checks for a new release
 daily, builds, runs TenraTests and commits the bump to `main`. What each version added and
 changed, and how to move to it, is DesignKit's
-[CHANGELOG.md](https://github.com/dkicekeeper/DesignKit/blob/main/CHANGELOG.md) (the same text
+[CHANGELOG.md](https://github.com/DKLapps/DesignKit/blob/main/CHANGELOG.md) (the same text
 is its release notes and the Gallery's Updates screen). A visual change is listed under
 **Changed**, and the changed snapshot PNGs in its PR show exactly what changed: check it on
 device.
@@ -680,7 +680,7 @@ let styleData = CategoryStyleHelper.cached(
 
 ## 7. Motion and effects
 
-The rules are DesignKit's ([motion.md](https://github.com/dkicekeeper/DesignKit/blob/main/docs/motion.md)):
+The rules are DesignKit's ([motion.md](https://github.com/DKLapps/DesignKit/blob/main/docs/motion.md)):
 
 - Animations come from `AppAnimation`: `.snappy` answers a touch, `.smooth` is content that
   changes. No bare `withAnimation {}`, `.easeInOut(duration:)` or inline `.spring(…)`.

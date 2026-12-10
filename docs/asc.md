@@ -61,7 +61,7 @@ App Store Connect → **Users and Access** → **Integrations** → **App Store 
 
 ### 2. Секреты в GitHub (для сборок и workflow «App Store Connect»)
 
-github.com/dkicekeeper/Tenra → **Settings** → **Secrets and variables** → **Actions** →
+github.com/DKLapps/Tenra → **Settings** → **Secrets and variables** → **Actions** →
 **New repository secret**, три штуки:
 
 | Имя | Значение |
@@ -408,7 +408,7 @@ Vendor number для отчётов о продажах — 94171379 (`ASC_VENDO
 3. **Публичный ключ в Apple Ads.** Войти API-пользователем → **Account Settings** → **API** →
    вставить весь текст `public-key.pem` (со строками BEGIN и END) в поле **Public Key** → **Save**.
    Над полем появятся `clientId`, `teamId` и `keyId`. Поменять ключ потом: там же, **Edit**.
-4. **Секреты в GitHub:** github.com/dkicekeeper/Tenra → **Settings** → **Secrets and variables** →
+4. **Секреты в GitHub:** github.com/DKLapps/Tenra → **Settings** → **Secrets and variables** →
    **Actions** → **New repository secret**:
 
    | Имя | Значение |
