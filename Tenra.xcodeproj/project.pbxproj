@@ -810,7 +810,7 @@
 			repositoryURL = "https://github.com/dkicekeeper/DesignKit";
 			requirement = {
 				kind = exactVersion;
-				version = 8.25.0;
+				version = 8.32.0;
 			};
 		};
 		E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
