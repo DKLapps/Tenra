@@ -2451,7 +2451,7 @@
 "feedback.chat.trialAskFreeEnough" = "Спасибо, это уже у разработчика. Что сделало бы Pro нужным для вас?";
 "feedback.chat.trialAskNoSubscription" = "Спасибо, это уже у разработчика. Кстати, Pro можно купить и навсегда, одним платежом, без подписки: он в том же окне оформления. Что ещё могло бы помочь?";
 
-/* The year in review (docs/plan-release-1.9.md §3) */
+/* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Пока мало для итогов";
 "yearReview.empty.text" = "Итоги собираются, когда за год набирается хотя бы 30 записей.";
 "yearReview.share" = "Поделиться";

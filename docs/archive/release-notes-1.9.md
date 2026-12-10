@@ -8,7 +8,7 @@
 (the founder's call 2026-11-24: 1.8.4 is not released on its own; 1.9 goes out now with all that
 is ready, what 1.8.4 was to bring and the year in review; the January plan and Ten's moments go
 to an update in the last week of December, which the featuring nomination promises,
-[plan-release-1.9.md](plan-release-1.9.md)). **Build 93** (TestFlight 2026-11-24, from
+[plan-release-1.9.md](plans/plan-release-1.9.md)). **Build 93** (TestFlight 2026-11-24, from
 `f1cb53ca`, DesignKit 8.16.0) replaces build 91 (1.8.4). In App Store Connect on 2026-11-24:
 version 1.9 created with What's New in all 14 storefronts and build 93 (`prepare-version`), the
 App Review notes below set (`review-notes --apply`), and a draft review submission holds the
@@ -208,7 +208,7 @@ founder on 2026-11-25 on build 93: all fine.
 
 ## In this version
 
-- **The year in review** ([plan-release-1.9.md](plan-release-1.9.md) §3,
+- **The year in review** ([plan-release-1.9.md](plans/plan-release-1.9.md) §3,
   [domains/insights.md](domains/insights.md) §Year in review): from 15 December to 31 January, for
   someone with 30 records in the year and 30 days of history, Ten's message on Home ("Итоги 2026
   года готовы", "Смотреть итоги") and a card at the top of Analytics open the year page by page:

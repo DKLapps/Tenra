@@ -380,7 +380,7 @@ on the whole screen (`YearReviewScreen`), no model and no action spent. It leave
 (`Subjects.reviewYear`). Pinned by `YearReviewTests`.
 
 **The plan for January** (`Kind.januaryPlan`, `AssistantNotices.januaryPlan`, `JanuaryPlan`,
-[plan-release-1.9.md](../plan-release-1.9.md) §4): once a year (key `januaryPlan:<year>`), posted
+[plan-release-1.9.md](../archive/plans/plan-release-1.9.md) §4): once a year (key `januaryPlan:<year>`), posted
 on 1 to 5 January (`JanuaryPlan.postingYear`) for someone with 30 expenses or more in October to
 December (`JanuaryPlan.isEligible`, one light pass, skipped once the key is posted), kept through
 January (`Subjects.planYear`). Mood `happy`; its button is "Make a plan" and goes through it like

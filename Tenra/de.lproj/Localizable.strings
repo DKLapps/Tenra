@@ -2451,7 +2451,7 @@
 "feedback.chat.trialAskFreeEnough" = "Danke, der Entwickler hat es. Was würde Pro für Sie lohnend machen?";
 "feedback.chat.trialAskNoSubscription" = "Danke, der Entwickler hat es. Übrigens gibt es Pro auch dauerhaft, mit einer einmaligen Zahlung, ohne Abo: im selben Kauffenster. Was würde sonst helfen?";
 
-/* The year in review (docs/plan-release-1.9.md §3) */
+/* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Noch zu wenig für einen Rückblick";
 "yearReview.empty.text" = "Ein Rückblick entsteht, sobald das Jahr mindestens 30 Einträge hat.";
 "yearReview.share" = "Teilen";

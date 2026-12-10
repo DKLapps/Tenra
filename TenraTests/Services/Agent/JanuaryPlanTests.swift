@@ -2,7 +2,7 @@
 //  JanuaryPlanTests.swift
 //  TenraTests
 //
-//  Pins the plan for January (JanuaryPlan, docs/plan-release-1.9.md §4): the year a plan is for,
+//  Pins the plan for January (JanuaryPlan, docs/archive/plans/plan-release-1.9.md §4): the year a plan is for,
 //  the days Ten's message posts and stays, the expenses it needs, the message's block for the
 //  model, and the year review's button counting as the message. All data invented.
 //

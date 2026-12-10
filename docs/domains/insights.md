@@ -172,7 +172,7 @@ All return lightweight value-type structs (`InMemoryMonthlyTotal`, `InMemoryCate
 
 ## Year in review
 
-A calendar year in Tenra, page by page on the whole screen ([plan-release-1.9.md](../plan-release-1.9.md)
+A calendar year in Tenra, page by page on the whole screen ([plan-release-1.9.md](../archive/plans/plan-release-1.9.md)
 §3). Shown from 15 December (the year that is ending) to 31 January (the one just ended),
 `YearReviewWindow`; nothing for someone with fewer than 30 records in the year or 30 days of
 history. Free, like Analytics (owner's decision, 2026-11-24: never behind the paywall).

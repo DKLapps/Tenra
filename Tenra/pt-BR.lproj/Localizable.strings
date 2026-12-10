@@ -2451,7 +2451,7 @@
 "feedback.chat.trialAskFreeEnough" = "Agradeço, já está com o desenvolvedor. O que faria o Pro valer a pena para você?";
 "feedback.chat.trialAskNoSubscription" = "Agradeço, já está com o desenvolvedor. Aliás, o Pro também pode ser comprado para sempre, com um único pagamento, sem assinatura: está na mesma tela de compra. O que mais ajudaria?";
 
-/* The year in review (docs/plan-release-1.9.md §3) */
+/* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Ainda não há o suficiente para uma retrospectiva";
 "yearReview.empty.text" = "A retrospectiva se forma quando o ano tem pelo menos 30 registros.";
 "yearReview.share" = "Compartilhar";

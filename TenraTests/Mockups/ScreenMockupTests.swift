@@ -28,7 +28,7 @@ struct ScreenMockupTests {
     // garage whose valuation is out of date; a merchant merged from two points of a brand, with a
     // payment linked by hand, and the sheet that combines points (docs/plan-charts-by-day.md,
     // after the device check); the year in review's pages, Ten's message about it and its
-    // picture to share (docs/plan-release-1.9.md §3). A new screen in review gets a `@Test` here
+    // picture to share (docs/archive/plans/plan-release-1.9.md §3). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
     // MARK: - Assets
@@ -364,7 +364,7 @@ struct ScreenMockupTests {
         try await renderChat("feedback-chat-3-sent", model)
     }
 
-    // MARK: - Year in review (docs/plan-release-1.9.md §3)
+    // MARK: - Year in review (docs/archive/plans/plan-release-1.9.md §3)
 
     /// An invented year: income, twelve months with the busiest in July, five categories, three
     /// merchants, subscriptions, a habit and a holiday as the biggest one-off expense.
