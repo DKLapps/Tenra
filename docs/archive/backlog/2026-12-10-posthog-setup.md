@@ -1,15 +1,14 @@
 ---
-status: blocked
+status: done
 type: growth
 priority: 2
 size: s
 created: 2026-12-10
 updated: 2026-12-10
-needs-owner: "create the insights in PostHog, or give a PostHog personal API key so a session can"
 ---
 # PostHog insights
 
-Зачем: события уже идут в PostHog ([domains/analytics.md](../domains/analytics.md) §PostHog),
+Зачем: события уже идут в PostHog ([domains/analytics.md](../../domains/analytics.md) §PostHog),
 но без инсайтов воронок, retention и churn не видно.
 
 Готово, когда:
@@ -18,4 +17,6 @@ needs-owner: "create the insights in PostHog, or give a PostHog personal API key
 
 Заметки: сделано 10.12: ключ проекта и регион US в `Tenra/Info.plist`, интеграция RevenueCat →
 PostHog (имена по умолчанию, выручка после комиссии и налогов), «Discard client IP data» в
-PostHog, App Privacy в App Store Connect обновлён и опубликован.
+PostHog, App Privacy в App Store Connect обновлён и опубликован. Инсайты и дашборд
+«Tenra: воронки и удержание» созданы 10.12 через коннектор PostHog:
+https://us.posthog.com/project/806327/dashboard/2485789
