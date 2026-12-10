@@ -5,6 +5,7 @@ priority: 2
 size: s
 created: 2026-12-10
 updated: 2026-12-10
+pr: 180
 ---
 # PostHog insights
 
