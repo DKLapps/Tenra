@@ -9,6 +9,12 @@ name: RevenueCat
 # id changes when the app is deleted and installed again, and a grant stays with the old one.
 # The id never appears in the log: the repository is public, and the assistant server takes
 # it as the caller's identity. The server caches a customer's tier for 10 minutes.
+#
+# metrics: Tenra's charts (new trials and customers, subscriptions, MRR, revenue, conversion,
+# churn) through API v2 with appstore/rc_metrics.py and the REVENUECAT_METRICS_KEY secret (a v2
+# secret key, Charts & Metrics read only). Revenue is money and the log is public, so metrics runs
+# only sealed: a Claude session passes its public key in seal_to (appstore/seal.py keygen) and
+# opens the sealed report from the log (docs/asc.md, «Зашифрованный запуск»).
 
 on:
   workflow_dispatch:
@@ -16,14 +22,23 @@ on:
       action:
         description: "What to do"
         type: choice
-        options: [grant, revoke, status]
+        options: [grant, revoke, status, metrics]
         default: grant
       app_user_id:
-        description: "RevenueCat app user id ($RCAnonymousID:…)"
-        required: true
+        description: "RevenueCat app user id ($RCAnonymousID:…); grant, revoke, status"
+        required: false
+        default: ""
       days:
         description: "grant: for how many days (3650 = ten years)"
         default: "3650"
+      args:
+        description: "metrics: e.g. --days 14 --resolution week --segment country"
+        required: false
+        default: "--days 14"
+      seal_to:
+        description: "metrics: public key from appstore/seal.py keygen (required, the report is sealed to it)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -33,7 +48,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        if: inputs.action == 'metrics'
+
+      - name: Charts and metrics (sealed)
+        if: inputs.action == 'metrics'
+        env:
+          REVENUECAT_METRICS_KEY: ${{ secrets.REVENUECAT_METRICS_KEY }}
+          ARGS: ${{ inputs.args }}
+          SEAL_TO: ${{ inputs.seal_to }}
+        run: |
+          set -uo pipefail
+          [ -n "$SEAL_TO" ] || { echo "::error::metrics shows revenue: pass seal_to (appstore/seal.py keygen)"; exit 1; }
+          [ -n "$REVENUECAT_METRICS_KEY" ] || { echo "::error::Add the REVENUECAT_METRICS_KEY secret: a RevenueCat v2 secret key, Charts & Metrics read only (docs/asc.md)"; exit 1; }
+          python3 -m venv "$RUNNER_TEMP/sealenv"
+          "$RUNNER_TEMP/sealenv/bin/pip" install --quiet cryptography
+          read -ra extra <<< "$ARGS"
+          out="$RUNNER_TEMP/report.txt"
+          status=0
+          env -u GITHUB_ACTIONS -u GITHUB_STEP_SUMMARY python3 -I appstore/rc_metrics.py "${extra[@]}" > "$out" 2>&1 || status=$?
+          "$RUNNER_TEMP/sealenv/bin/python" -I appstore/seal.py seal --to "$SEAL_TO" < "$out"
+          rm -f "$out"
+          echo "rc_metrics.py exit status: $status; the report is sealed above (appstore/seal.py open)." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
       - name: Call RevenueCat
+        if: inputs.action != 'metrics'
         env:
           RC_KEY: ${{ secrets.REVENUECAT_SECRET_KEY }}
         run: |
