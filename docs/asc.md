@@ -12,7 +12,7 @@
 | Создать версию в App Store, вставить What's New из `docs/release-notes.md` (заметки версии, которая готовится) во все локали, выбрать сборку после обработки (на ревью не отправляет) | GitHub Actions, `.github/workflows/asc.yml` | Actions → App Store Connect → `prepare-version`, поля `version` и `build`; или Claude через GitHub API |
 | Специальные страницы продукта и тест страницы (скриншоты, промо-текст, ключевые слова) из `appstore/product-pages.json` | GitHub Actions, `.github/workflows/asc.yml` | `push-custom-pages`, `push-experiment` (поле `args`: `--submit`, `--start`) |
 | Выдать или забрать Tenra Pro (`pro`) одному покупателю, посмотреть, что о нём знает RevenueCat | GitHub Actions, `.github/workflows/revenuecat.yml`, секрет `REVENUECAT_SECRET_KEY` | Actions → RevenueCat: `grant` / `revoke` / `status`, `app_user_id`, `days`; id в логе скрыт |
-| Пробные, подписки, MRR, выручка из графиков RevenueCat (для §6 [promotion-plan.md](promotion-plan.md)) | локальная сессия Claude Code с плагином RevenueCat (MCP), проект `proj3c40e272`; из облака: окружение «Tenra» (с 10.11.2026), в нём ключ API v2 для `mcp.revenuecat.ai` подставляет прокси, вызовы JSON-RPC через `curl` (`initialize`, взять заголовок `Mcp-Session-Id`, дальше `tools/call`; пейволлы: `get-paywall`, `render-paywall-screenshot`, `edit-paywall-ai`, `publish-paywall`). В окружении Default ключа нет | Claude вызывает `get-chart-data` сам; установки берутся из ASC, New Customers и Active Users до 23.10 раздуты прогонами симулятора в CI |
+| Пробные, подписки, MRR, выручка из графиков RevenueCat (для §6 [promotion-plan.md](promotion-plan.md)) | из любой облачной сессии: `.github/workflows/revenuecat.yml`, действие `metrics` с полем `seal_to` (зашифрованный запуск, ниже), `appstore/rc_metrics.py`, секрет `REVENUECAT_METRICS_KEY` (секретный ключ API v2 только на чтение Charts & Metrics; создаёт основатель: RevenueCat → проект → API keys → New secret key, V2, Charts & Metrics: Read only, остальное No access). `args`: `--days 14`, `--resolution week`, `--charts trials_new,mrr`, `--segment country`. Иначе: локальная сессия Claude Code с плагином RevenueCat (MCP), проект `proj3c40e272`; из облака: окружение «Tenra» (с 10.11.2026), в нём ключ API v2 для `mcp.revenuecat.ai` подставляет прокси, вызовы JSON-RPC через `curl` (`initialize`, взять заголовок `Mcp-Session-Id`, дальше `tools/call`; пейволлы: `get-paywall`, `render-paywall-screenshot`, `edit-paywall-ai`, `publish-paywall`). В окружении Default ключа нет | Claude вызывает `get-chart-data` сам; установки берутся из ASC, New Customers и Active Users до 23.10 раздуты прогонами симулятора в CI |
 | Исходные скриншоты стора на симуляторе без Mac | GitHub Actions, `.github/workflows/screenshots.yml` (macOS) | Actions → Screenshots: языки, `frames` = `all`, `cpp`, `ten`, `autocapture` или `home`; `art` рисует Тэна для шапки |
 | Продажи и выручка по дням | облачная сессия Claude: `asc.yml` с командой `sales` и полем `seal_to` (зашифрованный запуск, ниже) или `appstore/asc.py`, если ключ есть в переменных окружения | Claude запускает сам |
 | Apple Ads: кампании и группы, отчёт по ним, поисковые запросы, ключи, минус-слова; добавить минус-слова и ключи | GitHub Actions, `.github/workflows/ads.yml` (`appstore/ads.py`); с деньгами: тот же workflow с полем `seal_to` (зашифрованный запуск, ниже) | Actions → Apple Ads (выбрать команду); пишет только с `--apply` в `args`. Ждёт API-пользователя и секретов ([Apple Ads API](#apple-ads-api)) |
@@ -23,7 +23,7 @@
 
 ### Зашифрованный запуск (`seal_to`)
 
-`ads.yml` и `asc.yml` принимают поле `seal_to`: открытый ключ сессии. С ним скрипт работает как вне
+`ads.yml`, `asc.yml` и `revenuecat.yml` (`metrics`) принимают поле `seal_to`: открытый ключ сессии. С ним скрипт работает как вне
 Actions (деньги, продажи и ключевые слова видны), весь его вывод уходит в файл, а в лог
 попадают только строки `SEALED n/N …`: файл, зашифрованный этим ключом (AES-256-GCM, ключ AES
 запечатан RSA-OAEP, RSA от 3072 бит; `appstore/seal.py`, тесты `python3 -I appstore/test_seal.py`).
@@ -32,6 +32,7 @@ Actions (деньги, продажи и ключевые слова видны)
 ```bash
 python3 -I appstore/seal.py keygen --out <черновики>/sealkey   # печатает открытый ключ для seal_to
 # run_workflow ads.yml: command report, days 28, seal_to <ключ>; asc.yml: command sales, args --days 40, seal_to <ключ>
+# revenuecat.yml: action metrics, args --days 14, seal_to <ключ>
 # лог задания (get_job_logs, return_content) сохранить в файл, затем:
 python3 -I appstore/seal.py open --key <черновики>/sealkey/seal-key.pem < job.log
 ```
