@@ -74,7 +74,7 @@ struct AssistantVoiceSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(String(localized: "button.close"), systemImage: "xmark") {
+                    Button(String(localized: "button.close"), symbol: "xmark") {
                         voiceService.stopRecording()
                         dismiss()
                     }

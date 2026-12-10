@@ -283,7 +283,7 @@ struct AccountDetailView: View {
         Button {
             showingEdit = true
         } label: {
-            Label(String(localized: "button.edit"), systemImage: "pencil")
+            Label(String(localized: "button.edit"), symbol: "pencil")
         }
 
         if !liveAccount.isDeposit && !liveAccount.isLoan {
@@ -297,7 +297,7 @@ struct AccountDetailView: View {
             } label: {
                 Label(
                     String(localized: "account.convertToDeposit", defaultValue: "Convert to Deposit"),
-                    systemImage: "lock.square.stack.fill"
+                    symbol: "lock.square.stack.fill"
                 )
             }
         }
@@ -307,7 +307,7 @@ struct AccountDetailView: View {
         Button(role: .destructive) {
             showingDeleteConfirm = true
         } label: {
-            Label(String(localized: "button.delete"), systemImage: "trash")
+            Label(String(localized: "button.delete"), symbol: "trash")
         }
     }
 }

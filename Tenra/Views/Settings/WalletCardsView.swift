@@ -60,7 +60,7 @@ struct WalletCardsView: View {
                 HapticManager.warning()
                 memory.forget(card: card.displayName)
             } label: {
-                Label(String(localized: "settings.merchants.forget"), systemImage: "trash")
+                Label(String(localized: "settings.merchants.forget"), symbol: "trash")
             }
         }
     }

@@ -55,7 +55,7 @@ struct YearReviewScreen: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(String(localized: "button.close"), systemImage: "xmark") { dismiss() }
+                            Button(String(localized: "button.close"), symbol: "xmark") { dismiss() }
                         }
                     }
                 }
@@ -174,7 +174,7 @@ struct YearReviewView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "button.close"), systemImage: "xmark") { dismiss() }
+                    Button(String(localized: "button.close"), symbol: "xmark") { dismiss() }
                 }
             }
         }

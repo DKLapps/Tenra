@@ -32,9 +32,9 @@ struct AssistantAttachmentMenu: View {
 
     var body: some View {
         Menu {
-            Button(String(localized: "assistant.attach.scan"), systemImage: "doc.viewfinder") { onPick(.scanner) }
-            Button(String(localized: "assistant.attach.photo"), systemImage: "photo") { onPick(.photos) }
-            Button(String(localized: "assistant.attach.file"), systemImage: "doc.text") { onPick(.file) }
+            Button(String(localized: "assistant.attach.scan"), symbol: "doc.viewfinder") { onPick(.scanner) }
+            Button(String(localized: "assistant.attach.photo"), symbol: "photo") { onPick(.photos) }
+            Button(String(localized: "assistant.attach.file"), symbol: "doc.text") { onPick(.file) }
         } label: {
             MessageComposerAccessory(systemImage: "paperclip")
         }

@@ -39,7 +39,7 @@ enum AssistantDaydreams {
         spendingRising: Bool,
         debtDueDates: [Date],
         now: Date,
-        exists: (String) -> Bool = { UIImage(systemName: $0) != nil }
+        exists: (String) -> Bool = { UIImage.symbol($0) != nil }
     ) -> [String] {
         var symbols: [String] = []
         func add(_ symbol: String, fallback: String) {

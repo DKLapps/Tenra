@@ -503,7 +503,7 @@ struct ContentView: View {
             let newValue = viewModel.appSettings.hidesAmounts
             Task { await coordinator.settingsViewModel.updateHidesAmounts(newValue) }
         } label: {
-            Image(systemName: hidden ? "eye.slash" : "eye")
+            Image(symbol: hidden ? "eye.slash" : "eye")
                 .foregroundStyle(.primary)
                 .contentTransition(.symbolEffect(.replace))
         }
@@ -517,7 +517,7 @@ struct ContentView: View {
             HapticManager.light()
             navigationPath.append(HomeDestination.settings)
         } label: {
-            Image(systemName: "gearshape")
+            Image(symbol: "gearshape")
                 .foregroundStyle(.primary)
         }
         .accessibilityLabel(String(localized: "settings.title"))
@@ -530,7 +530,7 @@ struct ContentView: View {
             showingTimeFilter = true
         }) {
             HStack(spacing: AppSpacing.xs) {
-                Image(systemName: "calendar")
+                Image(symbol: "calendar")
                 Text(timeFilterManager.currentFilter.displayName)
                     .font(AppTypography.bodySmall)
                     .fontWeight(.medium)

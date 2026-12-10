@@ -286,7 +286,7 @@ struct TransactionAddModal: View {
                 Button(action: {
                     showingCategoryHistory = true
                 }) {
-                    Image(systemName: "clock.arrow.circlepath")
+                    Image(symbol: "clock.arrow.circlepath")
                 }
                 .accessibilityLabel(String(localized: "accessibility.transaction.history"))
                 .matchedTransitionSource(id: "history", in: historyNamespace)
@@ -301,7 +301,7 @@ struct TransactionAddModal: View {
                 coordinator.formData.recurring = .never
             } label: {
                 if coordinator.formData.recurring == .never {
-                    Label(String(localized: "recurring.never"), systemImage: "checkmark")
+                    Label(String(localized: "recurring.never"), symbol: "checkmark")
                 } else {
                     Text(String(localized: "recurring.never"))
                 }
@@ -311,14 +311,14 @@ struct TransactionAddModal: View {
                     coordinator.formData.recurring = .frequency(freq)
                 } label: {
                     if coordinator.formData.recurring == .frequency(freq) {
-                        Label(freq.displayName, systemImage: "checkmark")
+                        Label(freq.displayName, symbol: "checkmark")
                     } else {
                         Text(freq.displayName)
                     }
                 }
             }
         } label: {
-            Image(systemName: "repeat")
+            Image(symbol: "repeat")
                 .foregroundStyle(isActive ? Color.accentColor : Color.primary)
         }
     }

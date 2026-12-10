@@ -46,7 +46,7 @@ struct CSVPreviewView: View {
                     Button {
                         onCancel()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                 }
             }

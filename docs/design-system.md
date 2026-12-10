@@ -81,6 +81,15 @@ exception carries `// section-rows-lint:ignore <reason>`.
 
   `DesignKitTheme.accent` keeps DesignKit's default, system indigo (= Tenra's `AccentColor`):
   Tenra's look is DesignKit's reference.
+
+  `DesignKitTheme.symbols = .phosphor` (DesignKit 8.29.0, the owner's decision of 2026-12-09):
+  every symbol DesignKit draws by name (`Icon`, its components, `Image(symbol:)`,
+  `Label(_:symbol:)`, `symbol:` on `Button`, `Menu`, `Toggle`, `Tab`) is Phosphor's pair for it,
+  or Apple's symbol where Phosphor has none. Names stay Apple's in code and data (CoreData,
+  CSV, `IconSource.sfSymbol`). The Phosphor catalog is the `DesignKitPhosphor` product, linked
+  in the Tenra target and in TenraWidgets; the widget extension sets the same in
+  `TenraWidgetsBundle.init()`. `IconPicker` offers only the symbols with a pair (8.32.0); a
+  category icon picked earlier without one still draws as Apple's.
 - **Tenra's colours of money**, `Color.income`, `.incomeText` and `.transfer` (DesignKit 8.21.0
   deprecated `AppColors.income`, `incomeText`, `expense` and `transfer`, which were Tenra's; the
   values are the same). Money out is `AppColors.Text.primary`, not red. DesignKit's components
@@ -724,7 +733,11 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
    (`Icon("checkmark", size: AppIconSize.md)`, at the text style's size: caption → `xs`,
    bodySmall → `sm`, body → `md`; `scalesWithText: false` in a control of a fixed size), from
    44 pt a tile on its plate (`HeroSymbol` for a screen's big symbol). A toolbar's, menu's, swipe
-   action's, tab's or segment's symbol stays an `Image`: iOS draws it.
+   action's, tab's or segment's symbol stays an `Image`: iOS draws it. Never `systemName:` /
+   `systemImage:`: `Image(symbol:)`, `UIImage.symbol(_:)`, `symbol:` on `Label`, `Button`,
+   `Menu`, `Toggle`, `Tab`, so the symbol follows Phosphor (§2). Apple's stay only where
+   another process draws them: App Shortcuts' `systemImageName:` and the Control Center control
+   (`QuickAddControl`).
 4. Strings in all 12 locales (CLAUDE.md rule #13), an action named as §4 Actions says; no em dashes in user-facing text.
 5. `scripts/designkit_lint.sh` passes. A new `safeAreaBar` names its scroll edge style, a new `NavigationStack` carries `.softScrollEdges()` (§4).
 6. Don't change a shipped screen's layout as a side effect; the owner checks UI on device.

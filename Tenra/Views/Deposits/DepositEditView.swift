@@ -106,7 +106,7 @@ struct DepositEditView: View {
                 if let onLinkPayments, account?.depositInfo != nil {
                     ToolbarItem(placement: .primaryAction) {
                         Button(action: onLinkPayments) {
-                            Image(systemName: "link.badge.plus")
+                            Image(symbol: "link.badge.plus")
                         }
                         .accessibilityLabel(String(localized: "deposit.linkInterest.title", defaultValue: "Link Interest Payments"))
                     }

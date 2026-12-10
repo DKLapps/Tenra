@@ -322,14 +322,14 @@ struct DepositDetailView: View {
             HapticManager.selection()
             showingEditView = true
         } label: {
-            Label(String(localized: "button.edit"), systemImage: "pencil")
+            Label(String(localized: "button.edit"), symbol: "pencil")
         }
 
         Button {
             HapticManager.selection()
             showingRateChange = true
         } label: {
-            Label(String(localized: "deposit.changeRate"), systemImage: "chart.line.uptrend.xyaxis")
+            Label(String(localized: "deposit.changeRate"), symbol: "chart.line.uptrend.xyaxis")
         }
 
         Button {
@@ -338,7 +338,7 @@ struct DepositDetailView: View {
         } label: {
             Label(
                 String(localized: "deposit.linkInterest.title", defaultValue: "Link Interest Payments"),
-                systemImage: "link.badge.plus"
+                symbol: "link.badge.plus"
             )
         }
 
@@ -355,7 +355,7 @@ struct DepositDetailView: View {
         } label: {
             Label(
                 String(localized: "deposit.recalculateInterest", defaultValue: "Recalculate Interest"),
-                systemImage: "arrow.clockwise"
+                symbol: "arrow.clockwise"
             )
         }
 
@@ -365,7 +365,7 @@ struct DepositDetailView: View {
             HapticManager.warning()
             showingDeleteConfirmation = true
         } label: {
-            Label(String(localized: "button.delete"), systemImage: "trash")
+            Label(String(localized: "button.delete"), symbol: "trash")
         }
     }
 

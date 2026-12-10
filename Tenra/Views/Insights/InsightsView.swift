@@ -69,14 +69,14 @@ struct InsightsView: View {
                 Menu {
                     Picker("", selection: $insightsViewModel.currentGranularity) {
                         ForEach(InsightGranularity.allCases) { g in
-                            Label(g.displayName, systemImage: g.icon)
+                            Label(g.displayName, symbol: g.icon)
                                 .tag(g)
                         }
                     }
                     .pickerStyle(.inline)
                 } label: {
                     HStack(spacing: AppSpacing.xs) {
-                        Image(systemName: insightsViewModel.currentGranularity.icon)
+                        Image(symbol: insightsViewModel.currentGranularity.icon)
                         Text(insightsViewModel.currentGranularity.displayName)
                     }
                 }
@@ -111,7 +111,7 @@ struct InsightsView: View {
                     insightsViewModel.selectFilter(.all)
                 }
             ) {
-                Image(systemName: "square.grid.2x2")
+                Image(symbol: "square.grid.2x2")
             }
 
             // «Важное» — the cross-section critical/warning slice + health score.
@@ -126,7 +126,7 @@ struct InsightsView: View {
                     )
                 }
             ) {
-                Image(systemName: "exclamationmark.circle")
+                Image(symbol: "exclamationmark.circle")
             }
 
             // Category filters
@@ -142,7 +142,7 @@ struct InsightsView: View {
                         )
                     }
                 ) {
-                    Image(systemName: category.icon)
+                    Image(symbol: category.icon)
                 }
             }
         }

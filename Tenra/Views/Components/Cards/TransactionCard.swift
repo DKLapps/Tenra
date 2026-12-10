@@ -162,7 +162,7 @@ struct TransactionCard: View, Equatable {
         .contextMenu {
             if let menuAction {
                 Button(action: menuAction.action) {
-                    Label(menuAction.title, systemImage: menuAction.systemImage)
+                    Label(menuAction.title, symbol: menuAction.systemImage)
                 }
                 Divider()
             }
@@ -171,7 +171,7 @@ struct TransactionCard: View, Equatable {
                 HapticManager.selection()
                 showingEditModal = true
             } label: {
-                Label(String(localized: "button.edit"), systemImage: "pencil")
+                Label(String(localized: "button.edit"), symbol: "pencil")
             }
 
             // The series' action is named by what it does ("Stop recurring"), as the alert's
@@ -180,7 +180,7 @@ struct TransactionCard: View, Equatable {
                 Button {
                     showingStopRecurringConfirmation = true
                 } label: {
-                    Label(String(localized: "transaction.stopRecurring.confirm"), systemImage: "stop.circle")
+                    Label(String(localized: "transaction.stopRecurring.confirm"), symbol: "stop.circle")
                 }
             }
 
@@ -189,7 +189,7 @@ struct TransactionCard: View, Equatable {
                     HapticManager.selection()
                     Task { await resumeRecurringSeries() }
                 } label: {
-                    Label(String(localized: "transaction.resumeRecurring", defaultValue: "Resume"), systemImage: "play.circle")
+                    Label(String(localized: "transaction.resumeRecurring", defaultValue: "Resume"), symbol: "play.circle")
                 }
             }
 
@@ -199,7 +199,7 @@ struct TransactionCard: View, Equatable {
                 HapticManager.warning()
                 showingDeleteConfirmation = true
             } label: {
-                Label(String(localized: "button.delete"), systemImage: "trash")
+                Label(String(localized: "button.delete"), symbol: "trash")
             }
         }
         .accessibilityAction(named: Text(String(localized: "button.delete"))) {

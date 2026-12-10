@@ -76,7 +76,7 @@ struct AssistantMemoryView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(String(localized: "assistant.memory.new"), systemImage: "plus") {
+                Button(String(localized: "assistant.memory.new"), symbol: "plus") {
                     editing = Editing(fact: nil)
                 }
                 .disabled(!memory.isLoaded || memory.facts.count >= AgentMemory.limit)
@@ -115,13 +115,13 @@ struct AssistantMemoryView: View {
             Button {
                 editing = Editing(fact: fact)
             } label: {
-                Label(String(localized: "button.edit"), systemImage: "pencil")
+                Label(String(localized: "button.edit"), symbol: "pencil")
             }
             Button(role: .destructive) {
                 HapticManager.warning()
                 Task { await memory.forget(fact.id) }
             } label: {
-                Label(String(localized: "assistant.memory.forget"), systemImage: "trash")
+                Label(String(localized: "assistant.memory.forget"), symbol: "trash")
             }
         }
     }

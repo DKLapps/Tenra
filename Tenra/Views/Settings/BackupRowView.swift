@@ -39,13 +39,13 @@ struct BackupRowView: View {
             Button {
                 onRestore()
             } label: {
-                Label(String(localized: "settings.cloud.restore"), systemImage: "arrow.counterclockwise")
+                Label(String(localized: "settings.cloud.restore"), symbol: "arrow.counterclockwise")
             }
             if let onDelete {
                 Button(role: .destructive) {
                     onDelete()
                 } label: {
-                    Label(String(localized: "button.delete"), systemImage: "trash")
+                    Label(String(localized: "button.delete"), symbol: "trash")
                 }
             }
         }

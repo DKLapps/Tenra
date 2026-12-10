@@ -17,7 +17,7 @@ struct QuickAddControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: Self.kind) {
             ControlWidgetButton(action: OpenURLIntent(TodayWidgetView.addURL(category: nil))) {
-                Label(String(localized: "widget.quickAdd.title"), systemImage: "plus.circle.fill")
+                Label(String(localized: "widget.quickAdd.title"), systemImage: "plus.circle.fill") // design-lint:ignore Control Center draws the control in its own process: Apple's symbol, as App Shortcuts
             }
         }
         .displayName(LocalizedStringResource("widget.quickAdd.title"))

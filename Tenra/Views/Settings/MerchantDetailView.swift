@@ -423,18 +423,18 @@ struct MerchantDetailView: View {
             Button {
                 editing = known
             } label: {
-                Label(String(localized: "button.edit"), systemImage: "pencil")
+                Label(String(localized: "button.edit"), symbol: "pencil")
             }
         }
         Button {
             showingMerge = true
         } label: {
-            Label(String(localized: "merchant.merge.action"), systemImage: "arrow.triangle.merge")
+            Label(String(localized: "merchant.merge.action"), symbol: "arrow.triangle.merge")
         }
         Button {
             showingLink = true
         } label: {
-            Label(String(localized: "merchant.link.action"), systemImage: "link.badge.plus")
+            Label(String(localized: "merchant.link.action"), symbol: "link.badge.plus")
         }
         if let group {
             if let activePoint {
@@ -451,7 +451,7 @@ struct MerchantDetailView: View {
             Button(role: .destructive) {
                 showingSplitConfirmation = true
             } label: {
-                Label(String(localized: "merchant.points.split"), systemImage: "arrow.triangle.branch")
+                Label(String(localized: "merchant.points.split"), symbol: "arrow.triangle.branch")
             }
         }
     }

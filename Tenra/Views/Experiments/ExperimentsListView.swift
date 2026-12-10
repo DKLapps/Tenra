@@ -10,7 +10,7 @@ struct ExperimentsListView: View {
             NavigationLink {
                 KeyboardToolbarExperiment()
             } label: {
-                Label("Keyboard Toolbar", systemImage: "keyboard")
+                Label("Keyboard Toolbar", symbol: "keyboard")
             }
 
             // Developer-only screen (the navigation title above is already

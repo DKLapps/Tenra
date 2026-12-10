@@ -50,7 +50,7 @@ struct WalletSetupGuideView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: openShortcuts) {
-                    Label(String(localized: "walletSetup.openShortcuts"), systemImage: "arrow.up.forward.app")
+                    Label(String(localized: "walletSetup.openShortcuts"), symbol: "arrow.up.forward.app")
                 }
             }
         }

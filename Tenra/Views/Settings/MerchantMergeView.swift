@@ -78,7 +78,7 @@ struct MerchantMergeView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark")
+                        Image(symbol: "xmark")
                     }
                     .accessibilityLabel(String(localized: "button.close"))
                 }
@@ -86,7 +86,7 @@ struct MerchantMergeView: View {
                     Button {
                         merge()
                     } label: {
-                        Image(systemName: "checkmark")
+                        Image(symbol: "checkmark")
                     }
                     .dsButton()
                     .disabled(picked.isEmpty)

@@ -244,13 +244,13 @@ struct SubscriptionDetailView: View {
         Button {
             showingEditView = true
         } label: {
-            Label(String(localized: "button.edit"), systemImage: "pencil")
+            Label(String(localized: "button.edit"), symbol: "pencil")
         }
 
         Button {
             showingLinkPayments = true
         } label: {
-            Label(String(localized: "subscription.linkPayments.title"), systemImage: "link.badge.plus")
+            Label(String(localized: "subscription.linkPayments.title"), symbol: "link.badge.plus")
         }
 
         if liveSubscription.subscriptionStatus == .active {
@@ -263,7 +263,7 @@ struct SubscriptionDetailView: View {
                     }
                 }
             } label: {
-                Label(String(localized: "subscriptions.pause"), systemImage: "pause.circle")
+                Label(String(localized: "subscriptions.pause"), symbol: "pause.circle")
             }
         } else if liveSubscription.subscriptionStatus == .paused {
             Button {
@@ -298,7 +298,7 @@ struct SubscriptionDetailView: View {
                     }
                 }
             } label: {
-                Label(String(localized: "subscriptions.resume"), systemImage: "play.circle")
+                Label(String(localized: "subscriptions.resume"), symbol: "play.circle")
             }
         }
 
@@ -308,7 +308,7 @@ struct SubscriptionDetailView: View {
                 showingUnlinkAllConfirmation = true
             } label: {
                 Label(String(localized: "subscription.unlinkAll", defaultValue: "Unlink all transactions"),
-                      systemImage: "link.slash")
+                      symbol: "link.slash")
             }
         }
 
@@ -317,7 +317,7 @@ struct SubscriptionDetailView: View {
         Button(role: .destructive) {
             showingDeleteConfirmation = true
         } label: {
-            Label(String(localized: "button.delete"), systemImage: "trash")
+            Label(String(localized: "button.delete"), symbol: "trash")
         }
     }
 

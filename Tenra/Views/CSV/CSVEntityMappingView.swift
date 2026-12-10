@@ -129,7 +129,7 @@ struct CSVEntityMappingView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "arrow.left")
+                        Image(symbol: "arrow.left")
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -144,7 +144,7 @@ struct CSVEntityMappingView: View {
                             onComplete(entityMapping)
                         }
                     } label: {
-                        Image(systemName: "square.and.arrow.down")
+                        Image(symbol: "square.and.arrow.down")
                     }
                     .dsButton()
                 }
