@@ -6,7 +6,8 @@
 //  founder's choice for 1.11 on 2026-12-10). An amount and one of the categories picked a step
 //  earlier, one tap each; the evening reminder sits below, on by default, so everyone is offered
 //  it, not only those who already logged something. "Log it" saves the expense with the rest;
-//  ✕ means later and keeps the reminder's choice.
+//  ✕ means later and keeps the reminder's choice. It takes the auto-capture step's place (the founder,
+//  2026-12-10): setting up auto-capture stays on Home (AutoCaptureSetupCard).
 //
 //  In review: rendered by ScreenMockupTests (Actions → Mockups); not in the flow yet.
 //

@@ -498,6 +498,15 @@ struct ScreenMockupTests {
         }
     }
 
+    /// The account step with its name filled in ("Card"), "Next" enabled at once.
+    @Test func onboardingAccountPrefilled() async throws {
+        let vm = OnboardingViewModel.makeForTesting()
+        vm.prefillAccountName(hasAccounts: false)
+        try await render("onboarding-account-prefilled") {
+            NavigationStack { OnboardingAccountStep(vm: vm) }
+        }
+    }
+
     // MARK: - Rendering
 
     /// Draws `content` in an iPhone-sized window, in the light and the dark theme, into

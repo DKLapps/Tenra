@@ -163,9 +163,20 @@ final class OnboardingViewModel {
     func advanceToAccountStep() async {
         guard let coordinator else { return }
         await coordinator.settingsViewModel.updateBaseCurrency(draftCurrency)
+        prefillAccountName(hasAccounts: !coordinator.transactionStore.accounts.isEmpty)
         path.append(.account)
         ActivationAttributes.noteOnboardingStep(.account)
         logger.info("onboarding_step_completed step=currency currency=\(self.draftCurrency, privacy: .public)")
+    }
+
+    /// The account step opens with a name ("Card") so "Next" works at once: with an empty name
+    /// and "Next" off, 20% of a week's installs left on that step (app-stats, 2026-W50). Not when
+    /// accounts exist (onboarding run again), where "Start" would add a second card, nor over a
+    /// name already typed.
+    func prefillAccountName(hasAccounts: Bool) {
+        guard !hasAccounts,
+              draftAccount.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        draftAccount.name = String(localized: "onboarding.account.defaultName")
     }
 
     func advanceToCategoriesStep() async {

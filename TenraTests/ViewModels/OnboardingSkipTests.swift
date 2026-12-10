@@ -76,4 +76,21 @@ struct OnboardingSkipTests {
             #expect(coordinator.transactionStore.categories.count == startingCategories)
         }
     }
+
+    @Test("The account step opens with a card's name, unless accounts exist or a name was typed")
+    func prefilledAccountName() {
+        let vm = OnboardingViewModel.makeForTesting()
+        vm.prefillAccountName(hasAccounts: false)
+        #expect(vm.draftAccount.name == String(localized: "onboarding.account.defaultName"))
+        #expect(vm.canAdvanceFromAccountStep)
+
+        let typed = OnboardingViewModel.makeForTesting()
+        typed.draftAccount.name = "Kaspi"
+        typed.prefillAccountName(hasAccounts: false)
+        #expect(typed.draftAccount.name == "Kaspi")
+
+        let again = OnboardingViewModel.makeForTesting()
+        again.prefillAccountName(hasAccounts: true)
+        #expect(again.draftAccount.name.isEmpty)
+    }
 }
