@@ -5,7 +5,7 @@ priority: 1
 size: s
 created: 2026-12-10
 updated: 2026-12-10
-needs-owner: "RevenueCat → PostHog integration; Discard client IP data in PostHog; App Privacy label in App Store Connect"
+needs-owner: "Discard client IP data in PostHog; App Privacy label in App Store Connect"
 ---
 # Turn PostHog on
 
@@ -14,8 +14,8 @@ needs-owner: "RevenueCat → PostHog integration; Discard client IP data in Post
 
 Готово, когда:
 - В PostHog: Project settings → «Discard client IP data» включено.
-- В RevenueCat: Integrations → PostHog подключено (ключ проекта PostHog, регион), события
-  `rc_*` видны в PostHog.
+- События `rc_*` видны в PostHog (интеграция в RevenueCat подключена 10.12: имена по
+  умолчанию, US, выручка после комиссии и налогов).
 - В App Store Connect → App Privacy добавлено (Analytics, не связано с человеком, не для
   слежки): Usage Data › Product Interaction, Diagnostics › Crash Data и Other Diagnostic Data,
   Identifiers › Device ID; до отправки версии с ключом.
