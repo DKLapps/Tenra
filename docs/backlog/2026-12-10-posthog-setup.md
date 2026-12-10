@@ -5,7 +5,7 @@ priority: 1
 size: s
 created: 2026-12-10
 updated: 2026-12-10
-needs-owner: "PostHog project key (phc_…) and region (US or EU); RevenueCat → PostHog integration; App Privacy label in App Store Connect"
+needs-owner: "RevenueCat → PostHog integration; Discard client IP data in PostHog; App Privacy label in App Store Connect"
 ---
 # Turn PostHog on
 
@@ -13,7 +13,6 @@ needs-owner: "PostHog project key (phc_…) and region (US or EU); RevenueCat �
 воронок, ни ошибок, ни churn ([domains/analytics.md](../domains/analytics.md) §PostHog).
 
 Готово, когда:
-- `PostHogAPIKey` и `PostHogHost` в `Tenra/Info.plist` заполнены ключом и регионом проекта.
 - В PostHog: Project settings → «Discard client IP data» включено.
 - В RevenueCat: Integrations → PostHog подключено (ключ проекта PostHog, регион), события
   `rc_*` видны в PostHog.
@@ -23,4 +22,4 @@ needs-owner: "PostHog project key (phc_…) and region (US or EU); RevenueCat �
 - В PostHog созданы инсайты из §PostHog: воронки онбординга, paywall и триала, retention,
   churn, `app_error` по `area`.
 
-Заметки: политика конфиденциальности уже описывает PostHog (docs/public/privacy-policy.html).
+Заметки: ключ проекта и регион US уже в `Tenra/Info.plist`, так что следующая сборка шлёт события. Политика конфиденциальности уже описывает PostHog (docs/public/privacy-policy.html).

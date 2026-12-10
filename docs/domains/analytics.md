@@ -97,7 +97,7 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
 - **Setup**: `AppDelegate` calls `configure()` before `PremiumManager.configure()`. The key and the
   host are Info.plist's `PostHogAPIKey` (the project's public `phc_…` key, made to ship inside the
   app) and `PostHogHost` (`https://us.i.posthog.com` or `https://eu.i.posthog.com`, the project's
-  region). An empty key leaves PostHog off. Silent in tests, UI tests and `-ScreenshotDemo`
+  region; the project's key and `us` are set). An empty key leaves PostHog off. Silent in tests, UI tests and `-ScreenshotDemo`
   (`PremiumManager.isAutomatedRun`).
 - **The person**: the SDK's random anonymous id, `personProfiles = .always`, never `identify()`.
   `PremiumManager` hands it to RevenueCat (`setPostHogUserID`), so RevenueCat's PostHog

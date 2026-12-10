@@ -110,7 +110,7 @@
 		</dict>
 	</dict>
 	<key>PostHogAPIKey</key>
-	<string></string>
+	<string>phc_ojoNPonoQjvzJNwpVLkogyHGPiQLAuhbVKmUsXdZa9S7</string>
 	<key>PostHogHost</key>
 	<string>https://us.i.posthog.com</string>
 	<key>TenraAssistantURL</key>
