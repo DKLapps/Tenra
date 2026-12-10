@@ -1,8 +1,9 @@
 # Usage counts (analytics)
 
-How far people get in the app and whether they come back, counted by Tenra's own server, with no
-identifier and no third-party analytics (the founder's decisions of 2026-11-25,
-[plan-sales.md](../plan-sales.md) §3-4). The plan that built it:
+How far people get in the app and whether they come back, counted two ways: by Tenra's own
+server, with no identifier (the founder's decisions of 2026-11-25,
+[plan-sales.md](../plan-sales.md) §3-4), and by PostHog, by person under a random install id
+(the founder's decision of 2026-12-10, [§PostHog](#posthog)). The plan that built it:
 [plan-usage-events.md](../plan-usage-events.md).
 
 ## What is counted
@@ -67,9 +68,11 @@ tests, UI tests and `-ScreenshotDemo` (`PremiumManager.isAutomatedRun`).
 
 **The switch**: Settings › Privacy › "Anonymous usage statistics" (`usage.enabled`, on by
 default). Off sends nothing and empties the buffer, and Ten's turns carry `stats: false`, so the
-server does not count their labels either. The privacy policy ("How far people get in the app")
-describes all of it; the App Privacy label's Usage Data › Product Interaction for Analytics, not
-linked, covers it.
+server does not count their labels either, and PostHog is opted out. The privacy policy ("How
+far people get in the app", "Product analytics (PostHog)") describes all of it; the App Privacy
+label needs, for Analytics, not linked, not tracking: Usage Data › Product Interaction,
+Diagnostics › Crash Data and Other Diagnostic Data, Identifiers › Device ID (the random install
+id), as `PrivacyInfo.xcprivacy` declares.
 
 ## Server and report
 
@@ -86,8 +89,50 @@ ask, and the installs that open the app twice or more each ISO week (new and kep
 Saturday session reads it into the founder's dashboard "Tenra с запуска" and promotion-plan §6.
 Its arithmetic is tested by `scripts/test_app_stats.py` in the server's test job.
 
+## PostHog
+
+[`ProductAnalytics`](../../Tenra/Services/Analytics/ProductAnalytics.swift) is the only file that
+imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md)).
+
+- **Setup**: `AppDelegate` calls `configure()` before `PremiumManager.configure()`. The key and the
+  host are Info.plist's `PostHogAPIKey` (the project's public `phc_…` key, made to ship inside the
+  app) and `PostHogHost` (`https://us.i.posthog.com` or `https://eu.i.posthog.com`, the project's
+  region). An empty key leaves PostHog off. Silent in tests, UI tests and `-ScreenshotDemo`
+  (`PremiumManager.isAutomatedRun`).
+- **The person**: the SDK's random anonymous id, `personProfiles = .always`, never `identify()`.
+  `PremiumManager` hands it to RevenueCat (`setPostHogUserID`), so RevenueCat's PostHog
+  integration puts `rc_trial_started_event`, `rc_renewal_event`, `rc_cancellation_event`,
+  `rc_expiration_event` and the rest (with revenue in USD) on the same person: churn and
+  conversion by person, also for people who no longer open the app.
+- **Events**: every event `UsageEvents` queues is mirrored (`UsageEvents.append` →
+  `ProductAnalytics.mirror`) under its wire name (`installed`, `onboarding`, `path`,
+  `onboarding_done`, `first_screen`, `entries`, `entry`, `paywall`, `paywall_first`,
+  `trial_started`, `renewal_off`, `converted`, `returned`, `open`, `active_week`, `feature`, `ten`,
+  `moment`, `rating`, …) with `value`, `kind` (milestone or counter), `day_since_install`,
+  `install_week`, `furthest_day0`; `paywall` also splits into `paywall_step`, `paywall_source`,
+  `paywall_plan`. Person properties on each: `plan`, `entries` (a range), `reminder`,
+  `auto_capture`, `onboarding`, `app_language`; `install_week` set once. The SDK adds
+  `Application Installed / Opened / Backgrounded` and the app version, OS and device model.
+- **Errors**: `app_error` with `area` (`AppErrorArea`: `transaction_add`, `transaction_edit`,
+  `statement_import`, `receipt_scan`, `csv_import`, `backup_auto`, `backup_manual`,
+  `backup_restore`, `voice`, `assistant`, `purchase`, `launch_database`, `launch_settings`,
+  `launch_purchases`), the error's `error_domain`, `error_code`, `error_type` and a `reason` from
+  code, each through `safeToken` (ASCII letters, digits, `._-:`, 80 at most). Never
+  `localizedDescription`, which can quote the person's data. A new failure point adds a case to
+  `AppErrorArea`. Crashes come as `$exception` on the next launch (crash autocapture).
+- **Off**: no session replay, no screen views (UIKit names), no autocaptured taps, no surveys,
+  no GeoIP. The Settings switch calls `setEnabled` (PostHog's opt-out, and the id is taken off
+  RevenueCat).
+- **In PostHog**, the insights the founder looks at: the onboarding funnel (`installed` →
+  `onboarding` by `value` → `onboarding_done` → `entries` 1 → `returned` 1), the paywall funnel
+  (`paywall` shown → purchase_started → purchased, broken down by `paywall_source`), the trial
+  funnel (`rc_trial_started_event` → `rc_trial_converted_event`), retention (`Application Opened`
+  after `installed`), churn (`rc_cancellation_event` and `rc_expiration_event` against people with
+  `plan` trial or pro), and `app_error` by `area` with the funnels' drop-off.
+
 ## Tests
 
+`ProductAnalyticsTests` (what an error event may carry, person properties, off in tests);
 `UsageEventsTests` (once per install, return days, ISO weeks, `furthest0`, the day an event
 happened, caps, the switch, silence, Pro transitions, failed sends, the wire's fields, safe
 language and build, existing installs, own records, the turn's `stats`, tabs);

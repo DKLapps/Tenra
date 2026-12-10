@@ -290,6 +290,7 @@ final class TransactionEditCoordinator {
             )
         } catch {
             // Nothing was saved: the series could not be created.
+            ProductAnalytics.shared.error(.transactionEdit, error, reason: "series")
             errorMessage = error.localizedDescription
             HapticManager.error()
             return
@@ -392,6 +393,7 @@ final class TransactionEditCoordinator {
                 onSuccess()
             }
         } catch {
+            ProductAnalytics.shared.error(.transactionEdit, error)
             errorMessage = error.localizedDescription
             HapticManager.error()
         }

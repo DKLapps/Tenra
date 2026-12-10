@@ -109,6 +109,10 @@
 			<string>Any</string>
 		</dict>
 	</dict>
+	<key>PostHogAPIKey</key>
+	<string></string>
+	<key>PostHogHost</key>
+	<string>https://us.i.posthog.com</string>
 	<key>TenraAssistantURL</key>
 	<string>https://tenra-assistant.dakacom.workers.dev</string>
 	<key>UIApplicationSceneManifest</key>

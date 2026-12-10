@@ -120,6 +120,7 @@ final class CloudSyncViewModel {
             // Retried at the next launch (no new backup, so it is still due); the Backups
             // screen shows it meanwhile.
             automaticBackupFailure = error.localizedDescription
+            ProductAnalytics.shared.error(.backupAuto, error)
             Self.logger.error("Automatic backup failed: \(error.localizedDescription, privacy: .public)")
         }
     }
@@ -190,6 +191,7 @@ final class CloudSyncViewModel {
                 : "settings.cloud.iCloud.movedToLocal"))
         } catch {
             iCloudEnabled = backupService.isICloudEnabled // revert toggle
+            ProductAnalytics.shared.error(.backupManual, error, reason: "icloud_switch")
             await showError(error.localizedDescription)
         }
         isMigratingICloud = false
@@ -208,6 +210,7 @@ final class CloudSyncViewModel {
             automaticBackupFailure = nil
             await showSuccess(String(localized: "settings.cloud.backupCreated"))
         } catch {
+            ProductAnalytics.shared.error(.backupManual, error)
             await showError(error.localizedDescription)
         }
         isCreatingBackup = false
@@ -232,6 +235,7 @@ final class CloudSyncViewModel {
             restoreProgress = 1
             await showSuccess(String(localized: "settings.cloud.restoreSuccess"))
         } catch {
+            ProductAnalytics.shared.error(.backupRestore, error)
             await showError(error.localizedDescription)
         }
 
@@ -312,6 +316,7 @@ final class CloudSyncViewModel {
             let files = try await service.restoreBackup(metadata, extraFiles: [TenWardrobeStore.backupFileName])
             applyTenFiles(files)
         } catch {
+            ProductAnalytics.shared.error(.backupRestore, error, reason: "onboarding")
             await showError(error.localizedDescription)
             return false
         }

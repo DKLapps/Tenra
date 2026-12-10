@@ -157,6 +157,7 @@ final class TransactionAddCoordinator {
             do {
                 createdSeriesId = try await createRecurringSeriesWithSubcategories()
             } catch {
+                ProductAnalytics.shared.error(.transactionAdd, error, reason: "series")
                 return ValidationResult(isValid: false, errors: [.custom(error.localizedDescription)])
             }
             // The generator creates occurrences for ALL dates (past, today, future).
@@ -178,6 +179,7 @@ final class TransactionAddCoordinator {
         do {
             createdTransaction = try await transactionStore.add(transaction)
         } catch {
+            ProductAnalytics.shared.error(.transactionAdd, error)
             return ValidationResult(isValid: false, errors: [.custom(error.localizedDescription)])
         }
 

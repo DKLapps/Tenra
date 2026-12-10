@@ -20,6 +20,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         CoreDataStack.shared.preWarm()
 
+        // PostHog first: RevenueCat gets its install id when it is configured below.
+        ProductAnalytics.shared.configure()
+
         // Configure RevenueCat as early as possible. Runs the one-time grandfathering
         // check while OnboardingState still reflects the pre-launch value (existing
         // user = already onboarded → Founding User). No-ops cleanly until the API key

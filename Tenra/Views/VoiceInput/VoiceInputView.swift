@@ -565,6 +565,7 @@ struct VoiceInputView: View {
                 try? await voiceService.startRecording()
             } catch {
                 // Say why instead of only buzzing: nothing was saved.
+                ProductAnalytics.shared.error(.transactionAdd, error, reason: "voice")
                 HapticManager.error()
                 errorAlertMessage = error.localizedDescription
                 showingErrorAlert = true
@@ -586,10 +587,12 @@ struct VoiceInputView: View {
                 do {
                     try await voiceService.startRecording()
                 } catch {
+                    ProductAnalytics.shared.error(.voice, error)
                     permissionMessage = error.localizedDescription
                     showingPermissionAlert = true
                 }
             } else {
+                ProductAnalytics.shared.error(.voice, reason: "permission_denied")
                 isPermissionDenied = true
                 showingPermissionAlert = true
             }

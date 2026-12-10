@@ -10,6 +10,7 @@
 		D686A8C92FE1CCCF00A8B7D5 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = D686A8C82FE1CCCF00A8B7D5 /* RevenueCat */; };
 		D686A8CB2FE1CCCF00A8B7D5 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = D686A8CA2FE1CCCF00A8B7D5 /* RevenueCatUI */; };
 		D6DE51A32FF0A00100DE5100 /* DesignKit in Frameworks */ = {isa = PBXBuildFile; productRef = D6DE51A22FF0A00100DE5100 /* DesignKit */; };
+		E1A0B0C32FF1000100E1A0B0 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = E1A0B0C22FF1000100E1A0B0 /* PostHog */; };
 		D7A1E00C2FF0B00100D7A1E0 /* TenraWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D7A1E0012FF0B00100D7A1E0 /* TenraWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -112,6 +113,7 @@
 				D686A8CB2FE1CCCF00A8B7D5 /* RevenueCatUI in Frameworks */,
 				D686A8C92FE1CCCF00A8B7D5 /* RevenueCat in Frameworks */,
 				D6DE51A32FF0A00100DE5100 /* DesignKit in Frameworks */,
+				E1A0B0C32FF1000100E1A0B0 /* PostHog in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -186,6 +188,7 @@
 				D686A8C82FE1CCCF00A8B7D5 /* RevenueCat */,
 				D686A8CA2FE1CCCF00A8B7D5 /* RevenueCatUI */,
 				D6DE51A22FF0A00100DE5100 /* DesignKit */,
+				E1A0B0C22FF1000100E1A0B0 /* PostHog */,
 			);
 			productName = Tenra;
 			productReference = D62A09912F0D7B0D004AF1FA /* Tenra.app */;
@@ -308,6 +311,7 @@
 			packageReferences = (
 				D686A8C72FE1CCCF00A8B7D5 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				D6DE51A12FF0A00100DE5100 /* XCRemoteSwiftPackageReference "DesignKit" */,
+				E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D62A09922F0D7B0D004AF1FA /* Products */;
@@ -809,6 +813,14 @@
 				version = 8.25.0;
 			};
 		};
+		E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -826,6 +838,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D6DE51A12FF0A00100DE5100 /* XCRemoteSwiftPackageReference "DesignKit" */;
 			productName = DesignKit;
+		};
+		E1A0B0C22FF1000100E1A0B0 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
