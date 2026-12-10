@@ -10,7 +10,8 @@
 > `manage_subscription`); сервер с промптом 2026-11-14.4 (eval 106 из 114). Не начаты: остальные
 > настройки через Тэна (сделаны вечернее напоминание и счёт), этап 3 (`<screen>`, `guide`, `plan`), остаток этапа 4. Как Тэн устроен сейчас:
 > [domains/assistant.md](domains/assistant.md). Соседний план (модели Apple и Siri):
-> [plan-assistant-ios27.md](plan-assistant-ios27.md). Когда план реализуется, файл уходит в
+> [plan-assistant-ios27.md](plan-assistant-ios27.md). Следующий шаг (Тэн делает всё, что человек делает руками, новый вид
+> диалога): [plans/2026-12-10-ten-full-agent.md](plans/2026-12-10-ten-full-agent.md), на одобрении. Когда план реализуется, файл уходит в
 > `archive/plans/`, а правила оседают в domains/assistant.md.
 
 ---
