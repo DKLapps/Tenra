@@ -123,12 +123,16 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
 - **Off**: no session replay, no screen views (UIKit names), no autocaptured taps, no surveys,
   no GeoIP. The Settings switch calls `setEnabled` (PostHog's opt-out, and the id is taken off
   RevenueCat).
-- **In PostHog**, the insights the founder looks at: the onboarding funnel (`installed` →
-  `onboarding` by `value` → `onboarding_done` → `entries` 1 → `returned` 1), the paywall funnel
-  (`paywall` shown → purchase_started → purchased, broken down by `paywall_source`), the trial
-  funnel (`rc_trial_started_event` → `rc_trial_converted_event`), retention (`Application Opened`
-  after `installed`), churn (`rc_cancellation_event` and `rc_expiration_event` against people with
-  `plan` trial or pro), and `app_error` by `area` with the funnels' drop-off.
+- **In PostHog**: the dashboard «Tenra: воронки и удержание»
+  (https://us.posthog.com/project/806327/dashboard/2485789), in three groups. Funnels: onboarding
+  (`installed` → `onboarding` currency, account, categories → `onboarding_done` → `entries` 1 →
+  `returned` 1, 14 days), the paywall (`paywall_step` shown → purchase_started → purchased, by
+  `paywall_source`), install → paywall shown → `rc_trial_started_event` →
+  `rc_trial_converted_event`, and trial → paid. Retention: `installed` → `Application Opened` by
+  week and by day (14 days), the lifecycle of `Application Opened` (dormant = stopped opening), and
+  churn (`rc_cancellation_event`, `rc_expiration_event` against new payments, by week). Errors:
+  `app_error` by `area`, and people with `app_error` or `$exception` per day. A new onboarding
+  step or paywall step is added to its funnel there.
 
 ## Tests
 
