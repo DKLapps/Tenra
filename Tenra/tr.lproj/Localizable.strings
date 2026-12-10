@@ -1673,14 +1673,6 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Maaş";
 "onboarding.preset.otherIncome" = "Diğer gelirler";
-"onboarding.autoCapture.title" = "Bırakın Tenra kaydetsin";
-"onboarding.autoCapture.subtitle" = "Banka girişi yok. Her biri birkaç dakika sürer, şimdi ya da sonra.";
-"onboarding.autoCapture.applePay.title" = "Apple Pay ödemeleri";
-"onboarding.autoCapture.applePay.hint" = "Terminalde iPhone veya Watch ile her ödeme kaydedilir";
-"onboarding.autoCapture.notifications.title" = "Banka bildirimleri";
-"onboarding.autoCapture.notifications.hint" = "Her bankanın bildirimlerinden havaleler, QR ve çevrimiçi ödemeler";
-"onboarding.autoCapture.statement.title" = "Banka ekstresi";
-"onboarding.autoCapture.statement.hint" = "Geçen ayın PDF’ini yükleyin, Ten işlemlere ayırsın";
 "onboarding.restore" = "Yedekten geri yükle";
 "onboarding.cta.nextWithCount" = "İleri • %d seçildi";
 

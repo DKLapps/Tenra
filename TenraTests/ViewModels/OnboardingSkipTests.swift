@@ -29,7 +29,7 @@ struct OnboardingSkipTests {
     }
 
     private func model(_ coordinator: AppCoordinator) -> OnboardingViewModel {
-        OnboardingViewModel(coordinator: coordinator, offersTrial: { true })
+        OnboardingViewModel(coordinator: coordinator, offersTrial: { true }, turnOnReminder: {})
     }
 
     private var startingCategories: Int { CategoryPreset.defaultExpense.count + CategoryPreset.defaultIncome.count }

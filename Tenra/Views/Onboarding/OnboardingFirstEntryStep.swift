@@ -6,10 +6,11 @@
 //  founder's choice for 1.11 on 2026-12-10). An amount and one of the categories picked a step
 //  earlier, one tap each; the evening reminder sits below, on by default, so everyone is offered
 //  it, not only those who already logged something. "Log it" saves the expense with the rest;
-//  ✕ means later and keeps the reminder's choice. It takes the auto-capture step's place (the founder,
-//  2026-12-10): setting up auto-capture stays on Home (AutoCaptureSetupCard).
-//
-//  In review: rendered by ScreenMockupTests (Actions → Mockups); not in the flow yet.
+//  Without an amount and a category the button reads "Get started" and saves the rest, so it is
+//  never off. ✕ means later and keeps the reminder's choice. It took the auto-capture step's place
+//  (the founder, 2026-12-10): setting up auto-capture is on Home (AutoCaptureSetupCard). Then, to
+//  a free person when the App Store has something to sell, Tenra Pro's paywall with its trial;
+//  Home comes once it closes.
 //
 
 import SwiftUI
@@ -24,20 +25,26 @@ struct OnboardingFirstEntryStep: View {
 
     var body: some View {
         OnboardingPageContainer(
-            progressStep: OnboardingViewModel.firstEntryStepSymbols.count,
+            progressStep: OnboardingViewModel.stepSymbols.count,
             title: String(localized: "onboarding.firstEntry.title"),
             subtitle: String(localized: "onboarding.firstEntry.subtitle"),
-            primaryButtonTitle: String(localized: "onboarding.firstEntry.save"),
-            primaryButtonEnabled: vm.canSaveFirstEntry,
-            onPrimaryTap: {},
-            onSkip: {},
-            stepSymbols: OnboardingViewModel.firstEntryStepSymbols
+            primaryButtonTitle: vm.hasFirstEntry
+                ? String(localized: "onboarding.firstEntry.save")
+                : String(localized: "onboarding.cta.start"),
+            primaryButtonEnabled: !vm.isFinishing,
+            onPrimaryTap: {
+                Task { await vm.finish() }
+            },
+            onSkip: {
+                Task { await vm.skipFirstEntry() }
+            },
+            stepSymbols: OnboardingViewModel.stepSymbols
         ) {
             ScrollView {
                 VStack(spacing: AppSpacing.xl) {
                     AmountInputView(
                         amount: $vm.draftFirstEntryAmount,
-                        selectedCurrency: $vm.draftCurrency,
+                        selectedCurrency: .constant(vm.draftCurrency),
                         errorMessage: nil,
                         baseCurrency: vm.draftCurrency,
                         accountCurrencies: [vm.draftCurrency],
@@ -65,6 +72,16 @@ struct OnboardingFirstEntryStep: View {
                 }
                 .screenPadding()
                 .padding(.top, AppSpacing.md)
+            }
+        }
+        // The trial offer once the button saved everything (OnboardingViewModel.finish); closing
+        // it, or a purchase, ends onboarding.
+        .paywallSheet(isPresented: $vm.showingTrialOffer, source: .onboarding)
+        .onChange(of: vm.showingTrialOffer) { _, showing in
+            if showing {
+                PremiumManager.shared.markOnboardingOfferShown()
+            } else {
+                vm.trialOfferClosed()
             }
         }
     }

@@ -1673,14 +1673,6 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Зарплата";
 "onboarding.preset.otherIncome" = "Прочие доходы";
-"onboarding.autoCapture.title" = "Пусть Tenra записывает сама";
-"onboarding.autoCapture.subtitle" = "Без входа в банк. Каждое займёт пару минут, сейчас или позже.";
-"onboarding.autoCapture.applePay.title" = "Оплаты Apple Pay";
-"onboarding.autoCapture.applePay.hint" = "Каждая оплата телефоном или часами запишется сама";
-"onboarding.autoCapture.notifications.title" = "Уведомления банка";
-"onboarding.autoCapture.notifications.hint" = "Переводы, оплаты по QR и онлайн из уведомлений любого банка";
-"onboarding.autoCapture.statement.title" = "Выписка из банка";
-"onboarding.autoCapture.statement.hint" = "Загрузите PDF за прошлый месяц, и Тэн разнесёт операции";
 "onboarding.restore" = "Восстановить из копии";
 "onboarding.cta.nextWithCount" = "Далее • выбрано %d";
 

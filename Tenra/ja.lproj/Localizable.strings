@@ -1673,14 +1673,6 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "給与";
 "onboarding.preset.otherIncome" = "その他の収入";
-"onboarding.autoCapture.title" = "記録はTenraにおまかせ";
-"onboarding.autoCapture.subtitle" = "銀行へのログインは不要。どれも数分で、今でも後でも設定できます。";
-"onboarding.autoCapture.applePay.title" = "Apple Payの支払い";
-"onboarding.autoCapture.applePay.hint" = "iPhoneやWatchで端末にタッチした支払いを記録します";
-"onboarding.autoCapture.notifications.title" = "銀行の通知";
-"onboarding.autoCapture.notifications.hint" = "どの銀行の通知からも、振込、QR決済、オンライン決済を記録します";
-"onboarding.autoCapture.statement.title" = "銀行の明細";
-"onboarding.autoCapture.statement.hint" = "先月のPDFを読み込むと、テンが取引に振り分けます";
 "onboarding.restore" = "バックアップから復元";
 "onboarding.cta.nextWithCount" = "次へ • %d件選択中";
 

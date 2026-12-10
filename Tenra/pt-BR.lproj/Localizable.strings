@@ -1673,14 +1673,6 @@
 /* Income presets and add-income-category action */
 "onboarding.preset.salary" = "Salário";
 "onboarding.preset.otherIncome" = "Outras receitas";
-"onboarding.autoCapture.title" = "Deixe o Tenra registrar";
-"onboarding.autoCapture.subtitle" = "Sem login no banco. Cada um leva alguns minutos, agora ou depois.";
-"onboarding.autoCapture.applePay.title" = "Pagamentos com Apple Pay";
-"onboarding.autoCapture.applePay.hint" = "Cada pagamento com iPhone ou Watch no terminal é registrado";
-"onboarding.autoCapture.notifications.title" = "Notificações do banco";
-"onboarding.autoCapture.notifications.hint" = "Transferências, pagamentos por QR e online das notificações de qualquer banco";
-"onboarding.autoCapture.statement.title" = "Um extrato bancário";
-"onboarding.autoCapture.statement.hint" = "Carregue o PDF do mês passado e o Ten organiza os lançamentos";
 "onboarding.restore" = "Restaurar um backup";
 "onboarding.cta.nextWithCount" = "Avançar • %d selecionadas";
 

@@ -15,8 +15,8 @@ enum OnboardingStep: Hashable {
     case currency
     case account
     case categories
-    /// What fills Tenra without typing: the Wallet automation, bank notifications, a statement.
-    case autoCapture
+    /// The first expense and the evening reminder (docs/plan-sales.md §5 A1, A2).
+    case firstEntry
 }
 
 /// Draft for the first account being created during onboarding.
@@ -35,6 +35,9 @@ final class OnboardingViewModel {
     @ObservationIgnored private let logger = Logger(subsystem: "Tenra", category: "Onboarding")
     /// Whether "Start" offers the trial (PremiumManager.onboardingOfferDue); tests pass their own.
     @ObservationIgnored private let offersTrial: @MainActor () -> Bool
+    /// Turns the evening reminder on and asks for notifications (SpendingReminder.acceptOffer);
+    /// tests pass their own.
+    @ObservationIgnored private let turnOnReminder: @MainActor () async -> Void
     /// The account and categories are saved: a second "Start" saves nothing again.
     @ObservationIgnored private var hasCommitted = false
     /// Onboarding is over: closing the offer twice ends it once.
@@ -58,15 +61,6 @@ final class OnboardingViewModel {
     /// True while the final commit pipeline is running (disables the Done button).
     var isFinishing: Bool = false
 
-    /// What onboarding opens once it is done, chosen on the auto-capture step.
-    enum FollowUp: Hashable {
-        /// Ten (or the import tab) with a statement to pick.
-        case statement
-    }
-
-    /// Step 4: the follow-up picked, if any. One at a time: a second tap clears it.
-    var afterFinish: FollowUp?
-
     /// iCloud Drive holds a backup of Tenra: the welcome screen offers to restore it.
     var hasCloudBackup = false
 
@@ -78,11 +72,11 @@ final class OnboardingViewModel {
     /// The list of iCloud backups to restore from, over the welcome screen.
     var showingRestore = false
 
-    /// Tenra Pro's paywall over the last step, after "Start" saved everything (the trial offer,
+    /// Tenra Pro's paywall over the last step, after "Log it" saved everything (the trial offer,
     /// promotion-plan §2, 2026-11-06). Onboarding ends once it closes (`trialOfferClosed`).
     var showingTrialOffer = false
 
-    /// The first expense (OnboardingFirstEntryStep, in review): its amount as typed.
+    /// The first expense (OnboardingFirstEntryStep): its amount as typed.
     var draftFirstEntryAmount: String = ""
 
     /// The first expense's category: a preset picked on the categories step.
@@ -96,29 +90,37 @@ final class OnboardingViewModel {
         Array(draftCategories.lazy.filter(\.isSelected).prefix(6))
     }
 
-    /// "Log it" needs an amount above zero and a category.
-    var canSaveFirstEntry: Bool {
-        let amount = Double(draftFirstEntryAmount.replacingOccurrences(of: ",", with: ".")) ?? 0
-        return amount > 0 && draftFirstEntryCategoryId != nil && !isFinishing
+    /// The first expense's amount, when one above zero is typed.
+    var firstEntryAmount: Double? {
+        let cleaned = AmountInputFormatting.cleanAmountString(draftFirstEntryAmount)
+        guard let amount = Double(cleaned), amount > 0 else { return nil }
+        return amount
     }
 
-    /// The step indicator with the first expense in place of auto-capture (in review).
-    static let firstEntryStepSymbols = OnboardingStepIndicator.tenraSymbols + ["plus.circle.fill"]
+    /// An amount and a category: the last step's button reads "Log it" and saves the expense.
+    /// Without them it reads "Get started" and saves the rest, so the button is never off.
+    var hasFirstEntry: Bool {
+        firstEntryAmount != nil && firstEntryCategoryPreset != nil
+    }
 
-    /// The step indicator's symbols: Tenra's three data steps and the auto-capture step.
-    static let stepSymbols = OnboardingStepIndicator.tenraSymbols + ["wave.3.right"]
+    private var firstEntryCategoryPreset: CategoryPreset? {
+        guard let id = draftFirstEntryCategoryId else { return nil }
+        return draftCategories.first { $0.id == id && $0.isSelected }?.preset
+    }
 
-    /// Whether the auto-capture step offers bank notifications: iOS 27's notification trigger.
-    static var offersBankNotifications: Bool { BankNotificationGuideView.isAvailable }
+    /// The step indicator's symbols: Tenra's three data steps and the first expense.
+    static let stepSymbols = OnboardingStepIndicator.tenraSymbols + ["plus.circle.fill"]
 
     // MARK: - Init
 
     init(
         coordinator: AppCoordinator,
-        offersTrial: @escaping @MainActor () -> Bool = { PremiumManager.shared.onboardingOfferDue }
+        offersTrial: @escaping @MainActor () -> Bool = { PremiumManager.shared.onboardingOfferDue },
+        turnOnReminder: @escaping @MainActor () async -> Void = { await SpendingReminder.acceptOffer() }
     ) {
         self.coordinator = coordinator
         self.offersTrial = offersTrial
+        self.turnOnReminder = turnOnReminder
     }
 
     /// Test-only convenience: builds a VM with no coordinator. The commit pipeline
@@ -130,6 +132,7 @@ final class OnboardingViewModel {
     private init() {
         self.coordinator = nil
         self.offersTrial = { false }
+        self.turnOnReminder = {}
     }
 
     // MARK: - Derived UI helpers
@@ -188,9 +191,10 @@ final class OnboardingViewModel {
         logger.info("onboarding_step_completed step=account")
     }
 
-    func advanceToAutoCaptureStep() {
+    func advanceToFirstEntryStep() {
         // The categories stay drafts too: `finish()` on the next step saves everything.
-        path.append(.autoCapture)
+        // The funnel keeps its `capture` slot for the last step (docs/domains/analytics.md).
+        path.append(.firstEntry)
         ActivationAttributes.noteOnboardingStep(.capture)
         logger.info("onboarding_step_completed step=categories selectedCount=\(self.selectedPresetCount, privacy: .public)")
     }
@@ -217,10 +221,6 @@ final class OnboardingViewModel {
         logger.info("onboarding_restored_backup")
     }
 
-    func toggleAfterFinish(_ followUp: FollowUp) {
-        afterFinish = afterFinish == followUp ? nil : followUp
-    }
-
     // MARK: - Skip
 
     /// User tapped the trailing «✕» button. Applies the currently selected base currency and
@@ -231,6 +231,15 @@ final class OnboardingViewModel {
     /// docs/promotion-plan.md §6). A person who already has accounts (onboarding run again) gets
     /// no new one.
     func skip() async {
+        await skip(applyingReminder: false)
+    }
+
+    /// The ✕ on the first-expense step: "later" for the expense, the reminder as switched.
+    func skipFirstEntry() async {
+        await skip(applyingReminder: true)
+    }
+
+    private func skip(applyingReminder: Bool) async {
         guard let coordinator, !isFinishing else { return }
         isFinishing = true
         defer { isFinishing = false }
@@ -241,6 +250,7 @@ final class OnboardingViewModel {
             let starter = starterData(fallbackAccount: !hasAccounts, allCategoriesIfNone: true)
             await commit(account: hasAccounts ? nil : starter.account, categories: starter.categories, coordinator: coordinator)
         }
+        if applyingReminder, remindInEvening { await turnOnReminder() }
         coordinator.completeOnboarding(.skipped)
         adoptICloudBackups(coordinator)
         logger.info("onboarding_skipped")
@@ -264,9 +274,13 @@ final class OnboardingViewModel {
         isFinishing = true
         defer { isFinishing = false }
 
-        // The account is deferred from Step 2: only "Start" (or the ✕, `skip`) saves it.
+        // The account is deferred from Step 2: only the last step's button (or the ✕, `skip`)
+        // saves it.
         let starter = starterData(fallbackAccount: false, allCategoriesIfNone: false)
         await commit(account: starter.account, categories: starter.categories, coordinator: coordinator)
+        await saveFirstEntry(account: starter.account, coordinator: coordinator)
+        // The system's permission question comes before the paywall, never over it.
+        if remindInEvening { await turnOnReminder() }
 
         // Everything is saved first, so a person who leaves on the paywall keeps it all.
         if offersTrial() {
@@ -275,6 +289,37 @@ final class OnboardingViewModel {
             return
         }
         complete(coordinator)
+    }
+
+    /// The first expense, today, on the new account (or the first one there is), in the
+    /// category picked: saved as the add form saves one (TransactionAddCoordinator).
+    private func saveFirstEntry(account: Account?, coordinator: AppCoordinator) async {
+        guard let amount = firstEntryAmount, let preset = firstEntryCategoryPreset,
+              let accountId = account?.id ?? coordinator.transactionStore.accounts.first?.id else { return }
+        let transaction = Transaction(
+            id: "",
+            date: DateFormatters.dateFormatter.string(from: Date()),
+            description: "",
+            amount: amount,
+            currency: draftCurrency,
+            convertedAmount: nil,
+            type: .expense,
+            category: String(localized: String.LocalizationValue(preset.nameKey)),
+            subcategory: nil,
+            accountId: accountId,
+            targetAccountId: nil,
+            recurringSeriesId: nil,
+            recurringOccurrenceId: nil,
+            createdAt: Date().timeIntervalSince1970
+        )
+        do {
+            _ = try await coordinator.transactionStore.add(transaction)
+            RatingPromptService.shared.recordTransactionAdded()
+            logger.info("onboarding_first_entry")
+        } catch {
+            ProductAnalytics.shared.error(.transactionAdd, error)
+            logger.error("onboarding_first_entry_failed error=\(error.localizedDescription, privacy: .public)")
+        }
     }
 
     /// What onboarding saves: the drafted account (built as AccountsViewModel.addAccount does)
@@ -331,8 +376,6 @@ final class OnboardingViewModel {
     private func complete(_ coordinator: AppCoordinator) {
         guard !hasCompleted else { return }
         hasCompleted = true
-        // Asked for before Home appears, so the tab bar finds it on its first pass.
-        if afterFinish == .statement { coordinator.pickStatement() }
         coordinator.completeOnboarding(.finished)
         adoptICloudBackups(coordinator)
         logger.info("onboarding_finished selectedCount=\(self.selectedPresetCount, privacy: .public)")
