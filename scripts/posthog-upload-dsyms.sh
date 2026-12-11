@@ -10,7 +10,7 @@
 # - Never fails the build: any upload error becomes a warning, so an archive for the App Store
 #   can't stop on PostHog. A crash from a build whose upload failed just shows raw addresses.
 # - In the TestFlight workflow hog logs in with the job's GitHub OIDC token (no stored key),
-#   once `hog ci setup --scope error_tracking:write` has been run and approved in PostHog.
+#   once PostHog trusts the repository's workflow_dispatch runs (see docs/domains/analytics.md).
 
 if [ "${CONFIGURATION:-}" != "Release" ]; then
     exit 0

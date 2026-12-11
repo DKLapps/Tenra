@@ -130,10 +130,12 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   Release builds with hog (PostHog's CLI) through posthog-ios's `upload-symbols.sh`; it never
   fails the build (no hog, no login or a failed upload is a warning), which is also why the
   target has `ENABLE_USER_SCRIPT_SANDBOXING = NO`. In `testflight.yml` the job installs hog
-  (`PostHog/setup-hog`) and logs in with its GitHub OIDC token; that works once
-  `hog ci setup --scope error_tracking:write` has been run for the repository and approved in
-  PostHog by an organization admin. Uploaded symbols show under Error tracking › Configuration ›
-  Symbol sets.
+  (`PostHog/setup-hog`) and logs in with its GitHub OIDC token; that needs a trusted workload in
+  PostHog (project settings › Trusted workloads, added by an organization admin): provider GitHub
+  Actions, repository `DKLapps/Tenra`, one claim `event_name` = `workflow_dispatch` (TestFlight
+  runs only on demand, so the default "Pushes to a branch" preset, which `hog ci setup` also
+  applies, never matches it), scope `error_tracking:write`. Uploaded symbols show under Error
+  tracking › Configuration › Symbol sets.
 - **Off**: no session replay, no screen views (UIKit names), no autocaptured taps, no surveys,
   no GeoIP. The Settings switch calls `setEnabled` (PostHog's opt-out, and the id is taken off
   RevenueCat).

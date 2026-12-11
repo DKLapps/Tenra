@@ -83,9 +83,10 @@ jobs:
 
       # hog on PATH for the Tenra target's "PostHog dSYMs" build phase
       # (scripts/posthog-upload-dsyms.sh): the archive's dSYMs go to PostHog error tracking, so
-      # crash stacks are readable. It logs in with this job's OIDC token, which works once
-      # `hog ci setup --scope error_tracking:write` was run for this repository and approved in
-      # PostHog. Until then, or if this step fails, the upload only warns: the build goes on.
+      # crash stacks are readable. It logs in with this job's OIDC token, which works once PostHog
+      # trusts this repository's on-demand runs (a trusted workload with event_name =
+      # workflow_dispatch and scope error_tracking:write; docs/domains/analytics.md). Until then,
+      # or if this step fails, the upload only warns: the build goes on.
       - uses: PostHog/setup-hog@v1
         continue-on-error: true
 
