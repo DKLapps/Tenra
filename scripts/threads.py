@@ -9,8 +9,11 @@
     python3 scripts/threads.py stats [--days 30]     # views, likes, replies and the account's clicks
     python3 scripts/threads.py comments [--days 3]   # other people's comments under Tenra's posts
 
-Everything is written in Tenra's voice (docs/threads.md) and published only once the founder
-approved it (`"approved": true`). `post-next` publishes the first approved post that is not in
+Everything is written in Tenra's voice (docs/threads.md) and published once it is approved
+(`"approved": true`): Claude approves posts itself, replies only with the founder's yes
+(docs/decisions/2026-12-11-threads-posts-without-approval.md). A post's `link` (an https URL,
+text posts only) goes out as the link preview card, `link_attachment`; the card's title and
+picture are the page's Open Graph tags (LINK_PAGE: the App Store page with Tenra's own card). `post-next` publishes the first approved post that is not in
 social/threads-posted.json and whose `notBefore` date (Almaty) has come: one post a day, between
 10:00 and 22:00 in Almaty (POST_HOURS; the scheduled runs reach GitHub hours late, a run outside
 those hours leaves the post to the next one).
@@ -51,6 +54,9 @@ TEXT_MAX = 500
 SITE = "https://dklapps.github.io/Tenra"
 VIDEO_DIR = "docs/public/media/threads/"
 VIDEO_MAX_BYTES = 20 * 1024 * 1024
+# The link of a post about the app: a site page whose Open Graph card (title, picture) Threads
+# shows, and which sends the visitor on to the App Store with this campaign (`ct`).
+LINK_PAGE = f"{SITE}/ru/app.html?ct=threads"
 REPLIES_PER_RUN = 3     # Meta treats a burst of replies with links as spam
 ALMATY = timezone(timedelta(hours=5))
 POST_HOURS = (10, 22)   # Almaty: a post at night gets no first likes, and Threads buries it
@@ -138,6 +144,12 @@ def media_problems(post: dict, root: Path = ROOT) -> list[str]:
     pid, found = post.get("id", "?"), []
     if post.get("image") and post.get("video"):
         found.append(f"{pid}: an image and a video, Threads takes one")
+    link = post.get("link")
+    if link:
+        if not str(link).startswith("https://"):
+            found.append(f"{pid}: the link is not an https URL")
+        if post.get("image") or post.get("video"):
+            found.append(f"{pid}: a link card goes on a text post only, not with an image or a video")
     for key in ("image", "video"):
         path = post.get(key)
         if path and not (root / path).is_file():
@@ -208,9 +220,12 @@ def me() -> None:
     print(f"Threads account: @{profile.get('username')} ({profile.get('name')}), id {profile.get('id')}")
 
 
-def publish(text: str, media: tuple[str | None, str | None] = (None, None), reply_to: str | None = None) -> str:
+def publish(text: str, media: tuple[str | None, str | None] = (None, None), reply_to: str | None = None,
+            link: str | None = None) -> str:
     kind, url = media
     params = {"media_type": kind or "TEXT", "text": text, "access_token": token()}
+    if link and not kind:
+        params["link_attachment"] = link
     if kind == "IMAGE":
         params["image_url"] = url
     elif kind == "VIDEO":
@@ -270,9 +285,10 @@ def post_next(dry_run: bool) -> None:
     media = media_url(post)
     if dry_run:
         print(f"Dry run: would post {post['id']} ({len(post['text'])} characters"
-              + (f", {media[0].lower()} {media[1]}" if media[0] else "") + ").")
+              + (f", {media[0].lower()} {media[1]}" if media[0] else "")
+              + (f", link card {post['link']}" if post.get("link") else "") + ").")
         return
-    media_id = publish(post["text"], media)
+    media_id = publish(post["text"], media, link=post.get("link"))
     record(posted, post["id"], media_id)
     print(f"Posted {post['id']} (media {media_id}).")
 

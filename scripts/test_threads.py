@@ -94,6 +94,12 @@ class MediaTests(unittest.TestCase):
         p = dict(post("v"), video="docs/public/media/threads/deposit.mp4", image="social/card.png")
         self.assertTrue(threads.media_problems(p, self.root))
 
+    def test_link_card_on_a_text_post(self):
+        self.assertEqual(threads.media_problems(dict(post("l"), link=threads.LINK_PAGE), self.root), [])
+        self.assertTrue(threads.media_problems(dict(post("l"), link="http://example.com"), self.root))
+        p = dict(post("l"), link=threads.LINK_PAGE, image="social/card.png")
+        self.assertTrue(threads.media_problems(p, self.root))
+
     def test_image_and_text(self):
         self.assertEqual(threads.media_url(dict(post("i"), image="social/card.png"))[0], "IMAGE")
         self.assertEqual(threads.media_url(post("t")), (None, None))
