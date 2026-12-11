@@ -35,6 +35,26 @@ struct ProductAnalyticsTests {
         #expect(Set(properties.keys) == ["plan", "entries", "reminder", "auto_capture", "onboarding", "app_language"])
     }
 
+    @Test func eventPropertiesSplitThePaywallAndAddPostHogOnlyDetails() {
+        func event(_ name: String, _ value: String) -> UsageEvent {
+            UsageEvent(
+                kind: "c", name: name, value: value, cohort: "2026-W50", day: 0,
+                plan: "free", entries: "1", reminder: false, capture: false,
+                onboarding: "finished", furthest0: "entry", build: "99", ios: "26", lang: "ru"
+            )
+        }
+        let entry = ProductAnalytics.eventProperties(event("entry", ""), extra: ["entry_type": "expense"])
+        #expect(entry["entry_type"] as? String == "expense")
+        #expect(entry["kind"] as? String == "counter")
+        // An extra never overwrites what the event itself says.
+        let kept = ProductAnalytics.eventProperties(event("entry", ""), extra: ["kind": "other"])
+        #expect(kept["kind"] as? String == "counter")
+        let paywall = ProductAnalytics.eventProperties(event("paywall", "shown:insights:none"))
+        #expect(paywall["paywall_step"] as? String == "shown")
+        #expect(paywall["paywall_source"] as? String == "insights")
+        #expect(paywall["paywall_plan"] as? String == "none")
+    }
+
     @Test func offWithoutSetup() {
         // Tests never set the SDK up, so nothing is captured and no id goes to RevenueCat.
         #expect(ProductAnalytics.shared.isConfigured == false)
