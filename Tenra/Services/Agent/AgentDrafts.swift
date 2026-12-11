@@ -264,8 +264,9 @@ final class AgentDraftBook {
     /// Saves every operation of the draft, or none: a failure part-way deletes what was saved.
     func save(_ id: String) async {
         guard let draft = drafts[id], states[id] == .pending || states[id] == .failed else { return }
+        // A plan with every change unticked has nothing to save.
+        if let plan = draft.plan, plan.includedCount == 0 { return }
         let operations = draft.plan.map { $0.includedOperations(of: draft.operations) } ?? draft.operations
-        guard !operations.isEmpty else { return }
         states[id] = .saving
         var saved: [AgentSavedRecord] = []
         do {
