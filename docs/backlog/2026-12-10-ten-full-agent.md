@@ -1,11 +1,11 @@
 ---
-status: blocked
+status: in-progress
 type: feature
 priority: 1
 size: l
 created: 2026-12-10
 updated: 2026-12-11
-needs-owner: "одобрить план и макеты диалога (решения D1-D5)"
+branch: claude/project-thread-0z1dzn
 plan: plans/2026-12-10-ten-full-agent.md
 ---
 # Тэн: полноценный агент в приложении

@@ -5,10 +5,13 @@
 //  `get_category_audit` (docs/plan-ten-agent.md, order in the data): how the person's
 //  categories and subcategories are used over the last twelve months, for the assistant to
 //  suggest a tidier set. Per category: records and their total in the base currency, its share
-//  of its type, the last record, the merchants that fill it, its subcategories with their use
-//  and the records left without one; apart, the records whose category no longer exists. A
-//  sweep over the history, run off the main actor on the read tools' snapshot. Nothing is
-//  written: the changes go through `draft_category_change` and `draft_recategorize`.
+//  of its type, the last record, the merchants that fill it with their share of its records,
+//  its subcategories with their use and the records left without one; apart, the pairs of
+//  categories of one type that share merchants (the ones that mean the same), and the records
+//  whose category no longer exists. A sweep over the history, run off the main actor on the
+//  read tools' snapshot. Nothing is written: the changes go through `propose_changes` (one card
+//  for the whole new order, docs/plans/2026-12-10-ten-full-agent.md §5.3),
+//  `draft_category_change` and `draft_recategorize`.
 //
 
 import Foundation
@@ -28,7 +31,10 @@ extension FinanceToolkitCompute {
     }
 
     /// The most merchants one category lists.
-    nonisolated static let auditMerchantLimit = 5
+    nonisolated static let auditMerchantLimit = 8
+    /// The most pairs of categories with shared merchants, and merchants named per pair.
+    nonisolated static let auditPairLimit = 10
+    nonisolated static let auditPairMerchantLimit = 5
 
     private nonisolated struct AuditTally {
         var records = 0
@@ -91,7 +97,13 @@ extension FinanceToolkitCompute {
             let merchants = tally.merchants
                 .sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
                 .prefix(auditMerchantLimit)
-                .map { JSONValue.object(["name": .string($0.key), "records": .number(Double($0.value))]) }
+                .map { merchant in
+                    JSONValue.object([
+                        "name": .string(merchant.key),
+                        "records": .number(Double(merchant.value)),
+                        "share_percent": .number(tally.records > 0 ? (Double(merchant.value) / Double(tally.records) * 1000).rounded() / 10 : 0),
+                    ])
+                }
             let subcategories = category.subcategories.map { sub in
                 JSONValue.object(["id": .string(sub.id), "name": .string(sub.name), "records": .number(Double(tally.bySubcategory[sub.id] ?? 0))])
             }
@@ -107,6 +119,7 @@ extension FinanceToolkitCompute {
                 "unused": .bool(tally.recordsAllTime == 0),
                 "idle": .bool(tally.recordsAllTime > 0 && tally.records == 0),
                 "has_budget": .bool(category.hasBudget),
+                "merchants": .number(Double(tally.merchants.count)),
                 "top_merchants": .array(Array(merchants)),
                 "subcategories": .array(subcategories),
                 "without_subcategory": .number(Double(category.subcategories.isEmpty ? 0 : tally.withoutSubcategory)),
@@ -119,7 +132,55 @@ extension FinanceToolkitCompute {
             "to": .string(s.today),
             "currency": .string(s.baseCurrency),
             "categories": .array(sorted.map(\.value)),
+            "shared_merchants": .array(sharedMerchantPairs(categories: categories, tallies: tallies, key: key)),
             "without_category": ["records": .number(Double(lostRecords)), "total": .number(round2(lostTotal))],
         ]
+    }
+
+    /// Pairs of categories of one type whose records name the same merchants, most shared
+    /// records first: the categories that mean the same thing.
+    private nonisolated static func sharedMerchantPairs(
+        categories: [AuditCategory],
+        tallies: [String: AuditTally],
+        key: (String, Bool) -> String
+    ) -> [JSONValue] {
+        struct Pair {
+            var merchants: [(name: String, records: Int)] = []
+            var records = 0
+        }
+        // Per merchant, the categories it fills, in the order the person keeps them.
+        var byMerchant: [String: [(category: AuditCategory, records: Int)]] = [:]
+        for category in categories {
+            for (merchant, records) in tallies[key(category.name, category.isIncome)]?.merchants ?? [:] {
+                byMerchant[merchant, default: []].append((category, records))
+            }
+        }
+        var pairs: [String: (first: AuditCategory, second: AuditCategory, pair: Pair)] = [:]
+        for (merchant, places) in byMerchant where places.count > 1 {
+            for i in places.indices {
+                for j in places.indices where j > i && places[i].category.isIncome == places[j].category.isIncome {
+                    let (a, b) = places[i].category.id < places[j].category.id ? (places[i], places[j]) : (places[j], places[i])
+                    let id = "\(a.category.id)|\(b.category.id)"
+                    var entry = pairs[id] ?? (a.category, b.category, Pair())
+                    entry.pair.merchants.append((merchant, a.records + b.records))
+                    entry.pair.records += a.records + b.records
+                    pairs[id] = entry
+                }
+            }
+        }
+        return pairs.values
+            .sorted { $0.pair.records != $1.pair.records ? $0.pair.records > $1.pair.records : $0.first.name < $1.first.name }
+            .prefix(auditPairLimit)
+            .map { entry in
+                let named = entry.pair.merchants
+                    .sorted { $0.records != $1.records ? $0.records > $1.records : $0.name < $1.name }
+                    .prefix(auditPairMerchantLimit)
+                return [
+                    "category_ids": .array([.string(entry.first.id), .string(entry.second.id)]),
+                    "categories": .array([.string(entry.first.name), .string(entry.second.name)]),
+                    "merchants": .array(named.map { JSONValue.string($0.name) }),
+                    "records": .number(Double(entry.pair.records)),
+                ]
+            }
     }
 }

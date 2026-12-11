@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Se pausará: sin cargos hasta que la reanudes";
 "assistant.draft.mergesInto" = "Sus %lld registros pasan a la categoría de abajo y esta se elimina";
 "assistant.draft.subcategory" = "Subcategoría «%@», registros marcados: %lld";
+"assistant.plan.apply" = "Aplicar %lld";
+"assistant.plan.applied" = "Cambios aplicados: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → subcategoría de «%2$@»";
+"assistant.plan.delete" = "Eliminar «%@»";
+"assistant.plan.budgetLost" = "Su presupuesto se elimina";
 "assistant.draft.resumes" = "Se reanudará";
 "assistant.voice.send" = "Preguntar a Ten";
 "assistant.voice.again" = "Decirlo otra vez";

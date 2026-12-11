@@ -138,6 +138,7 @@ final class FinanceToolkit: AgentToolExecuting {
             case "get_category_audit": return .success(await categoryAudit())
             case "draft_category_change": return try draftCategoryChange(input)
             case "draft_subcategory": return try draftSubcategory(input)
+            case "propose_changes": return try await proposeChanges(input)
             case "get_review_queue": return .success(reviewQueueResult())
             case "draft_review_confirm": return try draftReviewConfirm(input)
             case "get_loans": return .success(loansResult())

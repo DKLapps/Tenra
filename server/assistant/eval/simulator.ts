@@ -575,21 +575,145 @@ function getCategoryAudit() {
     const merchants: Record<string, number> = {};
     for (const t of recent) if (t.merchant) merchants[t.merchant] = (merchants[t.merchant] ?? 0) + 1;
     return {
-      c, total, records: recent.length, all: all.length,
+      c, total, records: recent.length, all: all.length, merchants,
       last: all.map((t) => t.date).sort().pop() ?? null,
-      top: Object.entries(merchants).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([name, records]) => ({ name, records })),
+      top: Object.entries(merchants).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8)
+        .map(([name, records]) => ({ name, records, share_percent: recent.length ? Math.round((records / recent.length) * 1000) / 10 : 0 })),
     };
   });
+  // Pairs of categories of one type that share merchants, as FinanceToolkitCompute does.
+  const pairs: Record<string, { ids: [string, string]; names: [string, string]; merchants: [string, number][]; records: number }> = {};
+  for (let i = 0; i < rows.length; i++) {
+    for (let j = 0; j < rows.length; j++) {
+      const a = rows[i]!;
+      const b = rows[j]!;
+      if (a.c.type !== b.c.type || a.c.id >= b.c.id) continue;
+      for (const [merchant, count] of Object.entries(a.merchants)) {
+        const other = b.merchants[merchant];
+        if (!other) continue;
+        const key = `${a.c.id}|${b.c.id}`;
+        const pair = (pairs[key] ??= { ids: [a.c.id, b.c.id], names: [a.c.name, b.c.name], merchants: [], records: 0 });
+        pair.merchants.push([merchant, count + other]);
+        pair.records += count + other;
+      }
+    }
+  }
+  const shared = Object.values(pairs)
+    .sort((x, y) => y.records - x.records || x.names[0].localeCompare(y.names[0]))
+    .slice(0, 10)
+    .map((p) => ({
+      category_ids: p.ids, categories: p.names, records: p.records,
+      merchants: p.merchants.sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, 5).map(([name]) => name),
+    }));
   return {
     from, to: TODAY, currency: BASE_CURRENCY,
     categories: rows.sort((a, b) => b.total - a.total || a.c.name.localeCompare(b.c.name)).map((r) => ({
       id: r.c.id, name: r.c.name, type: r.c.type, records: r.records, total: r.total,
       share_percent: totals[r.c.type] ? Math.round((r.total / totals[r.c.type]!) * 1000) / 10 : 0,
       last_date: r.last, unused: r.all === 0, idle: r.all > 0 && r.records === 0,
-      has_budget: BUDGETS.some((b) => b.categoryId === r.c.id), top_merchants: r.top, subcategories: [], without_subcategory: 0,
+      has_budget: BUDGETS.some((b) => b.categoryId === r.c.id), merchants: Object.keys(r.merchants).length, top_merchants: r.top,
+      subcategories: [], without_subcategory: 0,
     })),
+    shared_merchants: shared,
     without_category: { records: 0, total: 0 },
   };
+}
+
+// As FinanceToolkit+ChangePlan does: the changes are checked one by one, none may step on
+// another, and the draft runs merchants first, then renames, merges and subcategories, then
+// deletions.
+function proposeChanges(input: Input) {
+  const changes = input.changes;
+  if (!Array.isArray(changes) || changes.length === 0) throw new ToolInputError("changes is empty: give at least one change.");
+  if (changes.length > 20) throw new ToolInputError(`${changes.length} changes: at most 20 on one card. Keep the most useful ones.`);
+  const find = (raw: unknown, field: string, number: number) => {
+    const reference = String(raw ?? "").trim().toLowerCase();
+    const found = CATEGORIES.find((c) => c.id === reference) ?? CATEGORIES.find((c) => c.name.toLowerCase() === reference);
+    if (!found) throw new ToolInputError(`Change ${number}: Unknown category ${String(raw ?? "")} in ${field}. Use a category id from <app_context>.`);
+    return found;
+  };
+  const changed: Record<string, number> = {};
+  const targets: Record<string, number> = {};
+  const movedMerchants: Record<string, number> = {};
+  let moved = 0;
+  const stage: Record<string, number> = { move_merchant: 0, rename: 1, merge: 2, to_subcategory: 2, delete: 3 };
+  const out = (changes as Input[]).map((change, offset) => {
+    const number = offset + 1;
+    const fail = (message: string) => new ToolInputError(`Change ${number}: ${message}`);
+    const reason = String(change.reason ?? "").trim();
+    if (!reason || reason.length > 160) throw fail("reason must be one line of 1 to 160 characters.");
+    const claim = (c: { id: string; name: string }) => {
+      const other = changed[c.id] ?? targets[c.id];
+      if (other) throw fail(`${c.name} is already in change ${other}. One change per category; a category that takes records is not changed itself.`);
+      changed[c.id] = number;
+    };
+    const send = (c: { id: string; name: string }) => {
+      if (changed[c.id]) throw fail(`${c.name} is changed by change ${changed[c.id]}: send the records to a category that stays as it is.`);
+      targets[c.id] ??= number;
+    };
+    const records = (id: string) => TRANSACTIONS.filter((t) => t.categoryId === id).length;
+    switch (change.action) {
+      case "rename": {
+        const subject = find(change.category, "category", number);
+        const name = String(change.name ?? "").trim();
+        if (!name || name.length > 40) throw fail("rename needs name, 1 to 40 characters.");
+        if (name === subject.name) throw fail(`${subject.name} is already called that.`);
+        const twin = CATEGORIES.find((c) => c.id !== subject.id && c.type === subject.type && c.name.toLowerCase() === name.toLowerCase());
+        if (twin) throw fail(`A category called ${twin.name} exists (${twin.id}). To join them use merge.`);
+        claim(subject);
+        return { action: "rename", category_id: subject.id, category: subject.name, name };
+      }
+      case "merge":
+      case "to_subcategory": {
+        const subject = find(change.category, "category", number);
+        const into = find(change.into, "into", number);
+        if (into.id === subject.id) throw fail("a category cannot go into itself.");
+        if (into.type !== subject.type) throw fail(`${subject.name} and ${into.name} are of different types (expense and income).`);
+        claim(subject);
+        send(into);
+        const result: Record<string, unknown> = {
+          action: change.action, category_id: subject.id, category: subject.name, into_id: into.id, into: into.name,
+          records: records(subject.id), budget_lost: BUDGETS.some((b) => b.categoryId === subject.id),
+        };
+        if (change.action === "to_subcategory") result.subcategory = String(change.name ?? "").trim() || subject.name;
+        return result;
+      }
+      case "delete": {
+        const subject = find(change.category, "category", number);
+        const count = records(subject.id);
+        if (count > 0) throw fail(`${subject.name} has ${count} records: it cannot be deleted. Use merge, which keeps them.`);
+        if (RECURRING.some((r) => r.categoryId === subject.id)) throw fail(`a subscription or a regular payment uses ${subject.name}: use merge instead.`);
+        claim(subject);
+        return { action: "delete", category_id: subject.id, category: subject.name, budget_lost: BUDGETS.some((b) => b.categoryId === subject.id) };
+      }
+      case "move_merchant": {
+        const merchant = String(change.merchant ?? "").trim();
+        const needle = merchant.toLowerCase();
+        if (needle.length < 2) throw fail("move_merchant needs merchant, at least two characters of its name.");
+        if (movedMerchants[needle]) throw fail(`change ${movedMerchants[needle]} moves ${merchant} already.`);
+        const target = find(change.into, "into", number);
+        send(target);
+        const special = new Set(ACCOUNTS.filter((a) => a.kind !== "regular").map((a) => a.id));
+        const found = TRANSACTIONS.filter(
+          (t) => t.type === target.type && t.categoryId !== target.id && t.date <= TODAY && !special.has(t.accountId) && t.merchant.toLowerCase().includes(needle),
+        );
+        if (found.length === 0) throw fail(`no ${target.type} record of ${merchant} sits outside ${target.name}. Check the name in get_category_audit's top_merchants.`);
+        moved += found.length;
+        if (moved > 50) throw fail(`the merchants of this card move ${moved} records: at most 50 on one card. Keep the merchants with the most records, or propose the rest later.`);
+        movedMerchants[needle] = number;
+        return {
+          action: "move_merchant", merchant, into_id: target.id, into: target.name, records: found.length,
+          from_categories: [...new Set(found.map((t) => categoryName(t.categoryId)))].sort(),
+        };
+      }
+      default:
+        throw fail(`unknown action ${String(change.action)}. Use rename, merge, to_subcategory, delete or move_merchant.`);
+    }
+  });
+  const ordered = out.map((change, offset) => ({ change, offset }))
+    .sort((a, b) => stage[String(a.change.action)]! - stage[String(b.change.action)]! || a.offset - b.offset)
+    .map(({ change }, index) => ({ number: index + 1, ...change }));
+  return { draft_id: `draft_${++draftSeq}`, changes: ordered, saved: false };
 }
 
 // As FinanceToolkit+Categories does.
@@ -1389,6 +1513,7 @@ const HANDLERS: Record<string, (input: Input) => unknown> = {
   get_subscription_audit: getSubscriptionAudit,
   draft_category_change: draftCategoryChange,
   draft_subcategory: draftSubcategory,
+  propose_changes: proposeChanges,
   draft_balance_correction: draftBalanceCorrection,
   draft_feedback: draftFeedback,
   draft_reminder: draftReminder,

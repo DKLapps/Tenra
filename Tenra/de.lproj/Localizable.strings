@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Wird pausiert: keine Abbuchungen, bis Sie es fortsetzen";
 "assistant.draft.mergesInto" = "Ihre %lld Einträge wechseln in die Kategorie unten, diese wird gelöscht";
 "assistant.draft.subcategory" = "Unterkategorie „%@“, markierte Einträge: %lld";
+"assistant.plan.apply" = "Anwenden (%lld)";
+"assistant.plan.applied" = "Änderungen übernommen: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → Unterkategorie von „%2$@“";
+"assistant.plan.delete" = "„%@“ löschen";
+"assistant.plan.budgetLost" = "Ihr Budget entfällt";
 "assistant.draft.resumes" = "Wird fortgesetzt";
 "assistant.voice.send" = "Ten fragen";
 "assistant.voice.again" = "Noch mal sagen";

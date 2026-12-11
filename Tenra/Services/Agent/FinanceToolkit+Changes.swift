@@ -233,7 +233,7 @@ extension FinanceToolkit {
     }
 
     /// The record in another category: its subcategory belongs to the old one and goes.
-    private static func moved(_ before: Transaction, to category: String) -> Transaction {
+    static func moved(_ before: Transaction, to category: String) -> Transaction {
         Transaction(
             id: before.id,
             date: before.date,

@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Кідіртіледі: жалғастырғанша есептен шығарылмайды";
 "assistant.draft.mergesInto" = "Жазбалар: %lld. Олар төмендегі санатқа өтеді, ал бұл санат жойылады";
 "assistant.draft.subcategory" = "Ішкі санат «%@», белгіленетін жазбалар: %lld";
+"assistant.plan.apply" = "%lld өзгерісті қолдану";
+"assistant.plan.applied" = "Қолданылған өзгерістер: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → «%2$@» ішіндегі ішкі санат";
+"assistant.plan.delete" = "«%@» жою";
+"assistant.plan.budgetLost" = "Оның бюджеті де жойылады";
 "assistant.draft.resumes" = "Жалғастырылады";
 "assistant.voice.send" = "Тэннен сұрау";
 "assistant.voice.again" = "Қайта айту";

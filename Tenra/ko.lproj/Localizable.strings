@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "일시 중지됩니다. 다시 시작할 때까지 결제가 기록되지 않습니다";
 "assistant.draft.mergesInto" = "기록 %lld건이 아래 카테고리로 옮겨지고 이 카테고리는 삭제됩니다";
 "assistant.draft.subcategory" = "하위 카테고리 “%@”, 표시할 기록: %lld건";
+"assistant.plan.apply" = "%lld개 적용";
+"assistant.plan.applied" = "적용된 변경: %lld개";
+"assistant.plan.toSubcategory" = "%1$@ → ‘%2$@’의 하위 카테고리";
+"assistant.plan.delete" = "‘%@’ 삭제";
+"assistant.plan.budgetLost" = "예산도 함께 삭제됩니다";
 "assistant.draft.resumes" = "다시 시작됩니다";
 "assistant.voice.send" = "텐에게 묻기";
 "assistant.voice.again" = "다시 말하기";

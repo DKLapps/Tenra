@@ -118,7 +118,7 @@ extension FinanceToolkit {
     }
 
     /// An expense or income category by id, else by name; a name both types use needs the id.
-    private func category(_ raw: String, field: String) throws -> CustomCategory {
+    func category(_ raw: String, field: String) throws -> CustomCategory {
         let reference = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         let all = store.categories.filter { $0.type == .expense || $0.type == .income }
         if let byId = all.first(where: { $0.id == reference }) { return byId }

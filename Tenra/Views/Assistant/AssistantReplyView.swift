@@ -69,7 +69,11 @@ private struct AssistantBlockView: View {
             AssistantOpenLink(route: .create(kind, prefill), label: label)
         case .confirm(let draftId):
             if let drafts, let draft = drafts.drafts[draftId] {
-                AssistantDraftCard(book: drafts, draft: draft)
+                if let plan = draft.plan {
+                    AssistantPlanCard(book: drafts, draftId: draft.id, plan: plan)
+                } else {
+                    AssistantDraftCard(book: drafts, draft: draft)
+                }
             }
         case .forecast(let source):
             if let forecast = AgentReplyData.forecast(source: source, results: results) {

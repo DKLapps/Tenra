@@ -914,6 +914,10 @@ final class AssistantViewModel {
             if let message {
                 status = "made on the phone from the user's message \"\(message)\", not by you; " + (status ?? "not saved yet")
             }
+            // A plan's unticked changes, once it is saved: what the person left out.
+            if let plan = drafts.drafts[id]?.plan, let unticked = FinanceToolkit.unticked(plan), let saved = status {
+                status = "\(saved), \(unticked)"
+            }
             if edited || message != nil, var line = status, let describeDraft, let operations = drafts.drafts[id]?.operations {
                 line += ", items now: " + JSONValue.array(operations.map(describeDraft)).jsonString()
                 status = line
