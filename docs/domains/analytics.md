@@ -121,6 +121,19 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   code, each through `safeToken` (ASCII letters, digits, `._-:`, 80 at most). Never
   `localizedDescription`, which can quote the person's data. A new failure point adds a case to
   `AppErrorArea`. Crashes come as `$exception` on the next launch (crash autocapture).
+- **Crashes need two things outside the code**: the project setting **Exception autocapture**
+  (PostHog › Settings › Error tracking; the API's `autocapture_exceptions_opt_in`) must be on,
+  because posthog-ios turns its crash reporter off as soon as the project's remote config says
+  it is off, whatever `errorTrackingConfig.autoCapture` says; and the dSYMs must reach PostHog,
+  or a crash's stack is raw addresses. The Tenra target's last build phase, "PostHog dSYMs"
+  ([`scripts/posthog-upload-dsyms.sh`](../../scripts/posthog-upload-dsyms.sh)), uploads them in
+  Release builds with hog (PostHog's CLI) through posthog-ios's `upload-symbols.sh`; it never
+  fails the build (no hog, no login or a failed upload is a warning), which is also why the
+  target has `ENABLE_USER_SCRIPT_SANDBOXING = NO`. In `testflight.yml` the job installs hog
+  (`PostHog/setup-hog`) and logs in with its GitHub OIDC token; that works once
+  `hog ci setup --scope error_tracking:write` has been run for the repository and approved in
+  PostHog by an organization admin. Uploaded symbols show under Error tracking › Configuration ›
+  Symbol sets.
 - **Off**: no session replay, no screen views (UIKit names), no autocaptured taps, no surveys,
   no GeoIP. The Settings switch calls `setEnabled` (PostHog's opt-out, and the id is taken off
   RevenueCat).
