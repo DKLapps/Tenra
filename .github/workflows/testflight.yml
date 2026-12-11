@@ -63,6 +63,10 @@ jobs:
     needs: signing-room
     runs-on: xcode-27
     timeout-minutes: 60
+    # id-token: hog (PostHog's CLI) logs in with the job's OIDC token to upload the dSYMs.
+    permissions:
+      contents: read
+      id-token: write
     outputs:
       build: ${{ steps.version.outputs.build }}
       version: ${{ steps.version.outputs.version }}
@@ -76,6 +80,15 @@ jobs:
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: "27.0"
+
+      # hog on PATH for the Tenra target's "PostHog dSYMs" build phase
+      # (scripts/posthog-upload-dsyms.sh): the archive's dSYMs go to PostHog error tracking, so
+      # crash stacks are readable. It logs in with this job's OIDC token, which works once PostHog
+      # trusts this repository's on-demand runs (a trusted workload with event_name =
+      # workflow_dispatch and scope error_tracking:write; docs/domains/analytics.md). Until then,
+      # or if this step fails, the upload only warns: the build goes on.
+      - uses: PostHog/setup-hog@v1
+        continue-on-error: true
 
       - name: App Store Connect API key
         env:
@@ -117,6 +130,10 @@ jobs:
           echo "Tenra $VERSION ($BUILD) with $XCODE"
 
       - name: Archive
+        env:
+          # PostHog project "Tenra" (US Cloud) for the dSYM upload.
+          HOG_HOST: https://us.posthog.com
+          HOG_PROJECT_ID: "806327"
         run: |
           set -o pipefail
           xcodebuild archive \

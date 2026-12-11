@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → subcategoría de «%2$@»";
 "assistant.plan.delete" = "Eliminar «%@»";
 "assistant.plan.budgetLost" = "Su presupuesto se elimina";
+"assistant.plan.addSubcategory" = "%1$@ → nueva subcategoría «%2$@»";
+"assistant.plan.newCategory" = "Nueva categoría «%@»";
 "assistant.draft.resumes" = "Se reanudará";
 "assistant.voice.send" = "Preguntar a Ten";
 "assistant.voice.again" = "Decirlo otra vez";
@@ -2541,6 +2543,20 @@
 "yearReview.preview.header" = "Resumen del año";
 "yearReview.preview.row" = "Ver el resumen de %@";
 "yearReview.preview.footer" = "Solo en versiones de prueba (TestFlight, App Review): los demás ven el resumen del 15 de diciembre al 31 de enero.";
+
+"assistant.steps.title" = "Pasos";
+"assistant.stepDone.spending" = "Sumé los gastos";
+"assistant.stepDone.comparing" = "Comparé los periodos";
+"assistant.stepDone.searching" = "Revisé las transacciones";
+"assistant.stepDone.accounts" = "Revisé las cuentas";
+"assistant.stepDone.budgets" = "Revisé los presupuestos";
+"assistant.stepDone.recurring" = "Miré las suscripciones";
+"assistant.stepDone.insights" = "Leí tus análisis";
+"assistant.stepDone.plans" = "Revisé metas y deudas";
+"assistant.stepDone.assets" = "Revisé los activos";
+"assistant.stepDone.valuing" = "Miré anuncios";
+"assistant.stepDone.calculating" = "Hice las cuentas";
+"assistant.name" = "Ten";
 
 /* Ten's reply: what VoiceOver says after a capsule's name */
 "assistant.inline.category" = "categoría";

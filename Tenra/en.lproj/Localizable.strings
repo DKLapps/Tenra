@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → subcategory of “%2$@”";
 "assistant.plan.delete" = "Delete “%@”";
 "assistant.plan.budgetLost" = "Its budget goes with it";
+"assistant.plan.addSubcategory" = "%1$@ → new subcategory “%2$@”";
+"assistant.plan.newCategory" = "New category “%@”";
 "assistant.draft.resumes" = "It will be resumed";
 "assistant.voice.send" = "Ask Ten";
 "assistant.voice.again" = "Say it again";
@@ -2541,6 +2543,20 @@
 "yearReview.preview.header" = "Year in review";
 "yearReview.preview.row" = "Preview the %@ review";
 "yearReview.preview.footer" = "Test builds only (TestFlight, App Review): people see the review from 15 December to 31 January.";
+
+"assistant.steps.title" = "Steps";
+"assistant.stepDone.spending" = "Added up spending";
+"assistant.stepDone.comparing" = "Compared periods";
+"assistant.stepDone.searching" = "Looked through transactions";
+"assistant.stepDone.accounts" = "Checked accounts";
+"assistant.stepDone.budgets" = "Checked budgets";
+"assistant.stepDone.recurring" = "Looked at subscriptions";
+"assistant.stepDone.insights" = "Read your insights";
+"assistant.stepDone.plans" = "Checked goals and debts";
+"assistant.stepDone.assets" = "Checked assets";
+"assistant.stepDone.valuing" = "Looked at listings";
+"assistant.stepDone.calculating" = "Ran the numbers";
+"assistant.name" = "Ten";
 
 /* Ten's reply: what VoiceOver says after a capsule's name */
 "assistant.inline.category" = "category";

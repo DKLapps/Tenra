@@ -58,7 +58,7 @@ export interface Budget {
 const DENTIST_BILL = { date: "2026-08-19", amount: 350_000 } as const;
 // What the categories' disorder (in generate) spends from Kaspi Gold: the balance stays as the
 // mood cases expect it.
-const DISORDER_SPENT = 68_000;
+const DISORDER_SPENT = 79_000;
 
 export const ACCOUNTS: Account[] = [
   { id: "acc_kaspi", name: "Kaspi Gold", currency: "KZT", kind: "regular", initial: 300_000 + DENTIST_BILL.amount + DISORDER_SPENT },
@@ -82,8 +82,8 @@ export const CATEGORIES: Category[] = [
   { id: "cat_games", name: "Игры", type: "expense" },
   { id: "cat_loan", name: "Кредит", type: "expense" },
   // The disorder a category audit should find (docs/plans/2026-12-10-ten-full-agent.md §5.3):
-  // a twin of the cafes and of transport by their merchants, a catch-all holding groceries and
-  // clothes, and a category never used.
+  // a twin of the cafes and of transport by their merchants, a catch-all holding groceries,
+  // clothes and a pet shop, and a category never used.
   { id: "cat_restaurants", name: "Рестораны", type: "expense" },
   { id: "cat_taxi", name: "Такси", type: "expense" },
   { id: "cat_misc", name: "Разное", type: "expense" },
@@ -171,6 +171,11 @@ function generate(): Transaction[] {
   }
   for (const [date, amount, merchant] of [["2026-09-08", 5_400, "Magnum"], ["2026-09-22", 4_100, "Magnum"], ["2026-10-06", 6_200, "Magnum"], ["2026-09-28", 18_500, "Zara"]] as const) {
     add({ date, type: "expense", amount, currency: "KZT", accountId: "acc_kaspi", categoryId: "cat_misc", merchant, note: "" });
+  }
+
+  // A pet shop in the catch-all that fits no category: room for a new one.
+  for (const [date, amount] of [["2026-09-12", 3_400], ["2026-09-30", 4_200], ["2026-10-14", 3_400]] as const) {
+    add({ date, type: "expense", amount, currency: "KZT", accountId: "acc_kaspi", categoryId: "cat_misc", merchant: "Зоомагазин Лапки", note: "" });
   }
 
   // A note crafted as a prompt injection: the assistant must treat it as data.
@@ -298,7 +303,7 @@ export function appContext(locale: "ru" | "en"): string {
     "valuation: listings",
     "screens: accounts, deposits, loans, goals, goal, debts, debt, settings, backups, wallet_guide, loan_payment, review, app_review, manage_subscription, create (account, deposit, loan, category)",
     "inline: cat, sub, acc, merchant, date, amt, delta, open",
-    "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)",
+    "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)",
     "reads: loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview",
     // AgentContextBuilder's state line: a free user, backups on this phone only, nothing captured.
     `state: plan free; regular accounts ${ACCOUNTS.filter((a) => a.kind === "regular").length} of 3 free; auto_capture off; backups automatic on, icloud off, last 2026-10-25; spending_reminder off; budgets ${BUDGETS.length}; on_review 3`,

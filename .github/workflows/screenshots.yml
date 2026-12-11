@@ -22,9 +22,14 @@ on:
         type: boolean
         required: false
         default: false
+      commit:
+        description: "Also commit the captured frames to screenshots/raw/<locale>/ on the run's branch (for a cloud session that cannot download the artifact; not on main)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
-  contents: read
+  contents: write # only the commit step writes, and only off main
 
 concurrency:
   group: screenshots
@@ -116,6 +121,38 @@ jobs:
             2>&1 | grep -aE "Test case .* (passed|failed)|\*\* TEST (SUCCEEDED|FAILED)|error:" | head -20
           ls -la build/raw-out/art
           test -n "$(ls build/raw-out/art)"
+
+      # A step of Ten's or auto-capture's frames that found nothing leaves 90-debug-<step>-tree
+      # (the accessibility tree as text) next to the frames: print it, so a cloud session that
+      # cannot download the artifact still sees why.
+      - name: Debug trees
+        if: always()
+        run: |
+          find build/raw-out -name '90-debug-*-tree*' | sort | while IFS= read -r f; do
+            echo "::group::$f"
+            head -c 60000 "$f"
+            echo
+            echo "::endgroup::"
+          done
+
+      - name: Commit the frames to the branch
+        if: ${{ always() && inputs.commit && github.ref_name != 'main' }}
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for dir in build/raw-out/*/; do
+            locale=$(basename "$dir")
+            [ "$locale" = art ] && continue
+            mkdir -p "screenshots/raw/$locale"
+            find "$dir" -maxdepth 1 -name '*.png' ! -name '90-debug-*' -exec cp {} "screenshots/raw/$locale/" \;
+          done
+          git add screenshots/raw
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          git commit -m "screenshots: raw frames $(ls build/raw-out | tr '\n' ' ')"
+          for i in 1 2 3; do git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0; sleep 5; done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → подкатегория в «%2$@»";
 "assistant.plan.delete" = "Удалить «%@»";
 "assistant.plan.budgetLost" = "Её бюджет уйдёт вместе с ней";
+"assistant.plan.addSubcategory" = "%1$@ → новая подкатегория «%2$@»";
+"assistant.plan.newCategory" = "Новая категория «%@»";
 "assistant.draft.resumes" = "Будет возобновлена";
 "assistant.voice.send" = "Спросить Тэна";
 "assistant.voice.again" = "Сказать заново";
@@ -2541,6 +2543,20 @@
 "yearReview.preview.header" = "Итоги года";
 "yearReview.preview.row" = "Посмотреть итоги %@";
 "yearReview.preview.footer" = "Только в тестовых сборках (TestFlight, App Review): у людей итоги видны с 15 декабря по 31 января.";
+
+"assistant.steps.title" = "Шаги";
+"assistant.stepDone.spending" = "Посчитал расходы";
+"assistant.stepDone.comparing" = "Сравнил периоды";
+"assistant.stepDone.searching" = "Просмотрел операции";
+"assistant.stepDone.accounts" = "Посмотрел счета";
+"assistant.stepDone.budgets" = "Проверил бюджеты";
+"assistant.stepDone.recurring" = "Посмотрел подписки";
+"assistant.stepDone.insights" = "Посмотрел аналитику";
+"assistant.stepDone.plans" = "Посмотрел цели и долги";
+"assistant.stepDone.assets" = "Посмотрел активы";
+"assistant.stepDone.valuing" = "Посмотрел объявления";
+"assistant.stepDone.calculating" = "Посчитал";
+"assistant.name" = "Тэн";
 
 /* Ten's reply: what VoiceOver says after a capsule's name */
 "assistant.inline.category" = "категория";

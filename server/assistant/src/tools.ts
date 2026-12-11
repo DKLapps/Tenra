@@ -525,7 +525,7 @@ const draftTools: Tool[] = [
   {
     name: "propose_changes",
     description:
-      "Prepares a new order of the categories as one card of changes, for the user to tick through and apply with one tap (one Undo takes it all back). Call it once after get_category_audit with every change you would make, the most useful first. Each change: action rename (category, name), merge (category into another of the same type: its records, subscriptions and remembered merchants move there and it is deleted, its own budget goes with it), to_subcategory (as merge, and its records are tagged in the other category with a subcategory called name, or its own name without name), delete (a category no record and no subscription uses), move_merchant (every record of the merchant outside the category into, all time; at most 50 records moved per card); and reason, one short line in the user's language with the evidence from the audit. category and into are category ids from get_category_audit or <app_context>; merchant is a name from top_merchants. A category is changed by one change at most, and a category that takes records is not changed itself. Returns draft_id and changes (number, action, the categories, records, budget_lost). Use only when the changes line of <app_context> names categories with plan.",
+      "Prepares a new order of the categories as one card of changes, for the user to tick through and apply with one tap (one Undo takes it all back). Call it once after get_category_audit with every change you would make, the most useful first. Each change: action rename (category, name), merge (category into another of the same type: its records, subscriptions and remembered merchants move there and it is deleted, its own budget goes with it), to_subcategory (as merge, and its records are tagged in the other category with a subcategory called name, or its own name without name), delete (a category no record and no subscription uses), move_merchant (every record of the merchant outside the category into, all time; at most 50 records moved per card), add_subcategory (category, name, merchants: the category's records of those merchants get a new subcategory called name; only when the changes line names expand), new_category (name, icon, merchants: a new expense category, and every record of those merchants moves into it, counted in the 50; only when the changes line names expand); and reason, one short line in the user's language with the evidence from the audit. category and into are category ids from get_category_audit or <app_context>; merchant is a name from top_merchants. A category is changed by one change at most, and a category that takes records is not changed itself. Returns draft_id and changes (number, action, the categories, records, budget_lost). Use only when the changes line of <app_context> names categories with plan.",
     input_schema: object(
       {
         changes: {
@@ -533,11 +533,13 @@ const draftTools: Tool[] = [
           description: "1 to 20 changes",
           items: object(
             {
-              action: { type: "string", enum: ["rename", "merge", "to_subcategory", "delete", "move_merchant"] },
-              category: { type: "string", description: "The category changed (rename, merge, to_subcategory, delete)" },
+              action: { type: "string", enum: ["rename", "merge", "to_subcategory", "delete", "move_merchant", "add_subcategory", "new_category"] },
+              category: { type: "string", description: "The category changed (rename, merge, to_subcategory, delete) or split (add_subcategory)" },
               into: { type: "string", description: "The category that takes the records (merge, to_subcategory, move_merchant)" },
-              name: { type: "string", description: "The new name (rename) or the subcategory's name (to_subcategory), up to 40 characters" },
+              name: { type: "string", description: "The new name (rename, new_category) or the subcategory's name (to_subcategory, add_subcategory), up to 40 characters" },
               merchant: { type: "string", description: "The merchant whose records move (move_merchant)" },
+              merchants: { type: "array", items: { type: "string" }, description: "Merchant names from top_merchants (add_subcategory, new_category)" },
+              icon: { type: "string", description: "An SF Symbol name for the new category (new_category), such as tshirt or pawprint" },
               reason: { type: "string", description: "Why, one short line in the user's language" },
             },
             ["action", "reason"],

@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → ‘%2$@’의 하위 카테고리";
 "assistant.plan.delete" = "‘%@’ 삭제";
 "assistant.plan.budgetLost" = "예산도 함께 삭제됩니다";
+"assistant.plan.addSubcategory" = "%1$@ → 새 하위 카테고리 ‘%2$@’";
+"assistant.plan.newCategory" = "새 카테고리 ‘%@’";
 "assistant.draft.resumes" = "다시 시작됩니다";
 "assistant.voice.send" = "텐에게 묻기";
 "assistant.voice.again" = "다시 말하기";
@@ -2541,6 +2543,20 @@
 "yearReview.preview.header" = "연말 결산";
 "yearReview.preview.row" = "%@년 결산 미리 보기";
 "yearReview.preview.footer" = "테스트 빌드에서만(TestFlight, App Review): 다른 사용자에게는 12월 15일부터 1월 31일까지 보여요.";
+
+"assistant.steps.title" = "단계";
+"assistant.stepDone.spending" = "지출을 합산했어요";
+"assistant.stepDone.comparing" = "기간을 비교했어요";
+"assistant.stepDone.searching" = "거래를 살펴봤어요";
+"assistant.stepDone.accounts" = "계좌를 확인했어요";
+"assistant.stepDone.budgets" = "예산을 확인했어요";
+"assistant.stepDone.recurring" = "구독을 살펴봤어요";
+"assistant.stepDone.insights" = "분석을 읽었어요";
+"assistant.stepDone.plans" = "목표와 빚을 확인했어요";
+"assistant.stepDone.assets" = "자산을 확인했어요";
+"assistant.stepDone.valuing" = "매물을 살펴봤어요";
+"assistant.stepDone.calculating" = "계산했어요";
+"assistant.name" = "텐";
 
 /* Ten's reply: what VoiceOver says after a capsule's name */
 "assistant.inline.category" = "카테고리";

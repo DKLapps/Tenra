@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → “%2$@” alt kategorisi";
 "assistant.plan.delete" = "“%@” kategorisini sil";
 "assistant.plan.budgetLost" = "Bütçesi de kaldırılır";
+"assistant.plan.addSubcategory" = "%1$@ → yeni alt kategori “%2$@”";
+"assistant.plan.newCategory" = "Yeni kategori “%@”";
 "assistant.draft.resumes" = "Sürdürülecek";
 "assistant.voice.send" = "Ten’e sor";
 "assistant.voice.again" = "Yeniden söyle";
@@ -2541,6 +2543,20 @@
 "yearReview.preview.header" = "Yıl özeti";
 "yearReview.preview.row" = "%@ özetini gör";
 "yearReview.preview.footer" = "Yalnızca test sürümlerinde (TestFlight, App Review): diğer kullanıcılar özeti 15 Aralık ile 31 Ocak arasında görür.";
+
+"assistant.steps.title" = "Adımlar";
+"assistant.stepDone.spending" = "Harcamaları topladım";
+"assistant.stepDone.comparing" = "Dönemleri karşılaştırdım";
+"assistant.stepDone.searching" = "İşlemlere baktım";
+"assistant.stepDone.accounts" = "Hesapları kontrol ettim";
+"assistant.stepDone.budgets" = "Bütçeleri kontrol ettim";
+"assistant.stepDone.recurring" = "Abonelikleri inceledim";
+"assistant.stepDone.insights" = "Analizleri okudum";
+"assistant.stepDone.plans" = "Hedefleri ve borçları kontrol ettim";
+"assistant.stepDone.assets" = "Varlıkları kontrol ettim";
+"assistant.stepDone.valuing" = "İlanlara baktım";
+"assistant.stepDone.calculating" = "Hesapladım";
+"assistant.name" = "Ten";
 
 /* Ten's reply: what VoiceOver says after a capsule's name */
 "assistant.inline.category" = "kategori";
