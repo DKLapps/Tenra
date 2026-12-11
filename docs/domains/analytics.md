@@ -111,7 +111,9 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `trial_started`, `renewal_off`, `converted`, `returned`, `open`, `active_week`, `feature`, `ten`,
   `moment`, `rating`, …) with `value`, `kind` (milestone or counter), `day_since_install`,
   `install_week`, `furthest_day0`; `paywall` also splits into `paywall_step`, `paywall_source`,
-  `paywall_plan`. Person properties on each: `plan`, `entries` (a range), `reminder`,
+  `paywall_plan`, and `entry` carries `entry_type` (`expense`, `income` or `other`;
+  `UsageEntryType`: a batch with an expense is an expense), which only PostHog gets: the
+  server's `entry` keeps its empty value. Person properties on each: `plan`, `entries` (a range), `reminder`,
   `auto_capture`, `onboarding`, `app_language`; `install_week` set once. The SDK adds
   `Application Installed / Opened / Backgrounded` and the app version, OS and device model.
 - **Errors**: `app_error` with `area` (`AppErrorArea`: `transaction_add`, `transaction_edit`,
@@ -142,7 +144,8 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
 - **In PostHog**: the dashboard «Tenra: воронки и удержание»
   (https://us.posthog.com/project/806327/dashboard/2485789), in three groups. Funnels: onboarding
   (`installed` → `onboarding` currency, account, categories → `onboarding_done` → `entries` 1 →
-  `returned` 1, 14 days), the paywall (`paywall_step` shown → purchase_started → purchased, by
+  `returned` 1, 14 days), install → first expense (`installed` → `entry` with `entry_type`
+  `expense`, 14 days), the paywall (`paywall_step` shown → purchase_started → purchased, by
   `paywall_source`), install → paywall shown → `rc_trial_started_event` →
   `rc_trial_converted_event`, and trial → paid. Retention: `installed` → `Application Opened` by
   week and by day (14 days), the lifecycle of `Application Opened` (dormant = stopped opening), and

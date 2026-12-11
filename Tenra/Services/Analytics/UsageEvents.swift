@@ -187,6 +187,20 @@ enum UsageCounter: Equatable, Sendable {
     }
 }
 
+/// What an own entry was, for PostHog only (`entry_type` on `entry`), so the first expense is a
+/// funnel step of its own. Tenra's server never sees it: the wire's `entry` stays as it is.
+enum UsageEntryType: String, Sendable {
+    case expense, income, other
+
+    /// A batch of own records counts one entry: an expense if it holds one, else income, else
+    /// other (a transfer, a deposit top-up, a loan payment).
+    static func of(_ transactions: [Transaction]) -> UsageEntryType {
+        if transactions.contains(where: { $0.type == .expense }) { return .expense }
+        if transactions.contains(where: { $0.type == .income }) { return .income }
+        return .other
+    }
+}
+
 /// What every event says about where the person is now.
 struct UsageTraits: Equatable, Sendable {
     var plan = "free"
@@ -312,8 +326,8 @@ final class UsageEvents {
         defaults.set(Array(sent), forKey: Key.sent)
     }
 
-    /// A counter; a feature once a day.
-    func count(_ counter: UsageCounter, now: Date = .now) {
+    /// A counter; a feature once a day. `posthog` adds properties that only PostHog sees.
+    func count(_ counter: UsageCounter, now: Date = .now, posthog: [String: String] = [:]) {
         guard isActive else { return }
         ensureInstalled(now)
         if case .feature(let feature) = counter {
@@ -323,7 +337,7 @@ final class UsageEvents {
             days[feature.rawValue] = today
             defaults.set(days, forKey: Key.featureDays)
         }
-        append(kind: "c", wire: counter.wire, day: dayIndex(now), now: now)
+        append(kind: "c", wire: counter.wire, day: dayIndex(now), now: now, posthog: posthog)
     }
 
     /// The app came to the front: the first time is the install; later, the return days, and
@@ -354,11 +368,11 @@ final class UsageEvents {
     /// interest and a statement's rows count nothing.
     func noteOwnRecords(_ transactions: [Transaction], now: Date = .now) {
         guard isActive else { return }
-        let own = transactions.filter { SpendingReminderPlan.isUserRecord($0, now: now) }.count
-        guard own > 0 else { return }
-        let total = defaults.integer(forKey: Key.ownEntries) + own
+        let own = transactions.filter { SpendingReminderPlan.isUserRecord($0, now: now) }
+        guard !own.isEmpty else { return }
+        let total = defaults.integer(forKey: Key.ownEntries) + own.count
         defaults.set(total, forKey: Key.ownEntries)
-        count(.entry, now: now)
+        count(.entry, now: now, posthog: ["entry_type": UsageEntryType.of(own).rawValue])
         for milestone in UsageMilestone.entryMilestones where total >= milestone {
             reach(.entries(milestone), now: now)
         }
@@ -517,7 +531,10 @@ final class UsageEvents {
         for passed in Self.path[(old + 1)...new] { reach(.path(passed), now: now) }
     }
 
-    private func append(kind: String, wire: (name: String, value: String), day: Int, now: Date, capped: Bool = true) {
+    private func append(
+        kind: String, wire: (name: String, value: String), day: Int, now: Date, capped: Bool = true,
+        posthog: [String: String] = [:]
+    ) {
         // The day's cap for counters: past it, that day's counters are dropped.
         if capped {
             let today = Self.dayKey(now)
@@ -547,7 +564,7 @@ final class UsageEvents {
         buffer.append(Queued(id: nextID, event: event))
         nextID += 1
         // PostHog sees the same events, by person (ProductAnalytics; off without its key).
-        if self === Self.shared { ProductAnalytics.shared.mirror(event) }
+        if self === Self.shared { ProductAnalytics.shared.mirror(event, extra: posthog) }
         if buffer.count > Self.bufferLimit { buffer.removeFirst(buffer.count - Self.bufferLimit) }
         saveBuffer()
     }
