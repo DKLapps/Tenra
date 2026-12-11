@@ -117,6 +117,19 @@ jobs:
           ls -la build/raw-out/art
           test -n "$(ls build/raw-out/art)"
 
+      # A step of Ten's or auto-capture's frames that found nothing leaves 90-debug-<step>-tree
+      # (the accessibility tree as text) next to the frames: print it, so a cloud session that
+      # cannot download the artifact still sees why.
+      - name: Debug trees
+        if: always()
+        run: |
+          find build/raw-out -name '90-debug-*-tree*' | sort | while IFS= read -r f; do
+            echo "::group::$f"
+            head -c 60000 "$f"
+            echo
+            echo "::endgroup::"
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
