@@ -357,14 +357,14 @@ final class ScreenshotCaptureTests: XCTestCase {
         send.tap()
         sleep(5)
         snap("14-ten-draft")
-        goBack()
+        backToTenHome(presets)
 
         // ── 13, 17-19. The demo's questions answered on cards ────────────────
         // In order: this month's spending, subscriptions, all currencies, an early loan payment
         // (the custom product pages' Ten frames). Each answer opens its own chat.
         let answers = ["13-ten-answer", "17-ten-subscriptions", "18-ten-currencies", "19-ten-loan"]
         for (index, frame) in answers.enumerated() {
-            if index > 0 { goBack() }
+            if index > 0 { backToTenHome(presets) }
             _ = presets.waitForExistence(timeout: 10)
             let chips = presets.buttons.allElementsBoundByIndex
             guard chips.indices.contains(index), chips[index].isHittable else {
@@ -374,6 +374,24 @@ final class ScreenshotCaptureTests: XCTestCase {
             chips[index].tap()
             sleep(8)   // two scripted turns, the cards cascade in
             snap(frame)
+        }
+    }
+
+    /// From a chat back to Ten's home, where the demo's questions are. Not `goBack()`: once there
+    /// is a chat, the home's own toolbar (recent chats first) can still answer
+    /// `navigationBars.firstMatch` under the chat, and its first button opens the chat list.
+    /// The system back button is named "BackButton" in every language.
+    private func backToTenHome(_ presets: XCUIElement) {
+        for _ in 0..<4 {
+            if presets.exists && presets.isHittable { return }
+            let back = app.navigationBars.buttons["BackButton"].firstMatch
+            if back.exists && back.isHittable {
+                back.tap()
+            } else {
+                let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5))
+                edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
+            }
+            sleep(1)
         }
     }
 
