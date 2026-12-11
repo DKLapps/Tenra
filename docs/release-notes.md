@@ -60,8 +60,8 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
 - **Ten proposes a new order of the categories** ([plans/2026-12-10-ten-full-agent.md](plans/2026-12-10-ten-full-agent.md)
   §5.3): «наведи порядок в категориях» gives one card with every change (merge twins, make a small
   category a subcategory, move a catch-all's merchants, delete an unused one), each with its
-  reason and a tick; «Применить N» applies the ticked ones, one Undo takes them all back. Needs
-  the server deployed with prompt `2026-12-11.1`; an older server keeps the old four suggestions.
+  reason and a tick; «Применить N» applies the ticked ones, one Undo takes them all back. The server
+  runs prompt `2026-12-11.1` since 11.12 (eval on Haiku 10 of 10).
 
 ## Phone checks
 
