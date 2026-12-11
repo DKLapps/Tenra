@@ -105,6 +105,10 @@ struct AssistantPlanCard: View {
             return String(format: String(localized: "assistant.plan.toSubcategory"), change.subject, parts.first ?? target)
         case .delete:
             return String(format: String(localized: "assistant.plan.delete"), change.subject)
+        case .addSubcategory:
+            return String(format: String(localized: "assistant.plan.addSubcategory"), change.subject, target)
+        case .newCategory:
+            return String(format: String(localized: "assistant.plan.newCategory"), change.subject)
         }
     }
 
@@ -125,6 +129,8 @@ struct AssistantPlanCard: View {
         case .toSubcategory: "arrow.turn.down.right"
         case .delete: "trash"
         case .moveMerchant: "storefront"
+        case .addSubcategory: "plus.square.on.square"
+        case .newCategory: "plus.circle"
         }
     }
 }

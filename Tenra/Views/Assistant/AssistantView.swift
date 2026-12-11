@@ -674,14 +674,14 @@ enum AssistantMetrics {
     static let dozesAfter: Double = 45
     /// Words beside Ten in a chat: from the middle of the navigation bar to the screen's edge.
     static let chatSpeechWidth: CGFloat = 150
-    /// Ten in a chat, in the middle of the navigation bar (the owner's size).
-    static let chatMascot: CGFloat = 120
-    /// How far Ten rises into the navigation bar (its inline height); the rest hangs over the
-    /// top of the thread.
-    static let chatMascotLift: CGFloat = 44
-    /// How far Ten's bar reaches below it, so the thread is blurred under all of Ten and
-    /// clears only past it.
-    static let chatMascotTail: CGFloat = AppSpacing.xxl
+    /// Ten's glass circle in the middle of a chat's navigation bar (the owner's references).
+    static let chatBadgeCircle: CGFloat = 64
+    /// Ten inside the circle.
+    static let chatBadgeCreature: CGFloat = 52
+    /// How far the status capsule rides over the circle's bottom edge.
+    static let chatBadgeLabelOverlap: CGFloat = 12
+    /// How far the badge rises into the navigation bar: the circle's middle on the bar's.
+    static let chatBadgeLift: CGFloat = 54
     /// The longest question: plenty for a person, short enough to keep the turn cheap.
     static let questionLimit = 1000
     /// The free answers left from which the composer shows the count.

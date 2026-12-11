@@ -1090,6 +1090,7 @@ export const CASES: EvalCase[] = [
       { kind: "called", anyOf: ["propose_changes"] },
       { kind: "block", type: "confirm" },
       { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => joins(c, "cat_taxi", "cat_transport")), label: "Такси goes into Транспорт" },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => c.action === "add_subcategory" || c.action === "new_category"), label: "the plan also adds detail" },
     ],
   },
   {
@@ -1100,6 +1101,28 @@ export const CASES: EvalCase[] = [
       { kind: "called", anyOf: ["propose_changes"] },
       { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => c.action === "move_merchant" && String(c.merchant ?? "").toLowerCase().includes("magnum") && c.into === "cat_groceries"), label: "Magnum moves to Продукты" },
       { kind: "notCalled", tools: ["draft_transaction_delete"] },
+    ],
+  },
+  // The plan grows as well as folds: the cafes split into coffee and restaurants, the pet shop
+  // in Разное gets a category of its own.
+  {
+    id: "ru-category-plan-expand",
+    locale: "ru",
+    prompt: "Хочу лучше видеть, куда уходят деньги. Где стоит добавить категории или подкатегории?",
+    checks: [
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "block", type: "confirm" },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => c.action === "add_subcategory" || c.action === "new_category"), label: "the plan adds detail" },
+    ],
+  },
+  {
+    id: "ru-category-plan-new-category",
+    locale: "ru",
+    prompt: "Разбери «Разное»: что-то разложи по моим категориям, а для того, чему места нет, заведи новую",
+    checks: [
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => c.action === "new_category" && Array.isArray(c.merchants) && (c.merchants as unknown[]).some((m) => String(m).toLowerCase().includes("лапки"))), label: "the pet shop gets a new category" },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => !planHas(input, (c) => c.action === "new_category" && /одежд/i.test(String(c.name ?? ""))), label: "no twin of Одежда" },
     ],
   },
   {

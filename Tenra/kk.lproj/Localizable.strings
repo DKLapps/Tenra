@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → «%2$@» ішіндегі ішкі санат";
 "assistant.plan.delete" = "«%@» жою";
 "assistant.plan.budgetLost" = "Оның бюджеті де жойылады";
+"assistant.plan.addSubcategory" = "%1$@ → жаңа ішкі санат «%2$@»";
+"assistant.plan.newCategory" = "Жаңа санат «%@»";
 "assistant.draft.resumes" = "Жалғастырылады";
 "assistant.voice.send" = "Тэннен сұрау";
 "assistant.voice.again" = "Қайта айту";
@@ -2541,3 +2543,17 @@
 "yearReview.preview.header" = "Жыл қорытындысы";
 "yearReview.preview.row" = "%@ қорытындысын көру";
 "yearReview.preview.footer" = "Тек сынақ нұсқаларында (TestFlight, App Review): басқаларға қорытынды 15 желтоқсаннан 31 қаңтарға дейін көрінеді.";
+
+"assistant.steps.title" = "Қадамдар";
+"assistant.stepDone.spending" = "Шығындарды есептедім";
+"assistant.stepDone.comparing" = "Кезеңдерді салыстырдым";
+"assistant.stepDone.searching" = "Операцияларды қарадым";
+"assistant.stepDone.accounts" = "Шоттарды қарадым";
+"assistant.stepDone.budgets" = "Бюджеттерді тексердім";
+"assistant.stepDone.recurring" = "Жазылымдарды қарадым";
+"assistant.stepDone.insights" = "Аналитиканы қарадым";
+"assistant.stepDone.plans" = "Мақсаттар мен қарыздарды қарадым";
+"assistant.stepDone.assets" = "Активтерді қарадым";
+"assistant.stepDone.valuing" = "Хабарландыруларды қарадым";
+"assistant.stepDone.calculating" = "Есептедім";
+"assistant.name" = "Тэн";

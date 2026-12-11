@@ -81,6 +81,8 @@ enum AgentDraftOperation: Equatable {
     case balanceCorrection(account: Account, from: Double, to: Double)
     /// A subcategory in a category (made when it is new), and the records tagged with it.
     case subcategoryTag(category: CustomCategory, name: String, transactionIds: [String])
+    /// A new category, for records moved into it in the same plan (FinanceToolkit+ChangePlan).
+    case categoryCreate(CustomCategory)
 }
 
 /// A subscription or a regular payment, as the series it will become (it starts on its next
@@ -145,6 +147,7 @@ enum AgentSavedRecord: Equatable {
     case categoryDeleted(CustomCategory, subcategoryIds: [String])
     case categoryMerged(AgentCategoryMergeUndo)
     case subcategoryTagged(AgentSubcategoryUndo)
+    case categoryCreated(CustomCategory)
     case balanceCorrected(accountId: String, previous: Double)
     case merchantRuleSet(AgentMerchantRuleUndo)
     /// Words that went to the developer: they cannot be taken back.
@@ -184,6 +187,7 @@ struct AgentDraft: Equatable, Identifiable {
 struct AgentChangePlan: Equatable {
     enum Kind: String, Equatable {
         case rename, merge, toSubcategory = "to_subcategory", delete, moveMerchant = "move_merchant"
+        case addSubcategory = "add_subcategory", newCategory = "new_category"
     }
 
     struct Change: Equatable, Identifiable {
@@ -394,7 +398,7 @@ extension AgentDraftBook.Writer {
                     guard abs(current - from) < 0.01 else { throw AgentDraftError.recordChanged }
                     try setBalance(to, of: account.id)
                     return .balanceCorrected(accountId: account.id, previous: from)
-                case .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag:
+                case .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .categoryCreate:
                     return try Self.saveCategoryChange(operation, store: store, categoriesViewModel: categoriesViewModel)
                 case .reviewConfirm(let transaction):
                     guard let current = store.transactionById[transaction.id], current == transaction else { throw AgentDraftError.recordChanged }
@@ -479,7 +483,7 @@ extension AgentDraftBook.Writer {
                     accountsViewModel.updateAccount(current)
                 case .balanceCorrected(let accountId, let previous):
                     try? setBalance(previous, of: accountId)
-                case .categoryRenamed, .categoryDeleted, .categoryMerged, .subcategoryTagged:
+                case .categoryRenamed, .categoryDeleted, .categoryMerged, .subcategoryTagged, .categoryCreated:
                     Self.undoCategoryChange(record, store: store, categoriesViewModel: categoriesViewModel)
                 case .reviewConfirmed(let undo):
                     if let undo { AgentReviewConfirm.undo(undo) }

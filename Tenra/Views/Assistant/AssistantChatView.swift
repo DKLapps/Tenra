@@ -3,22 +3,23 @@
 //  Tenra
 //
 //  One chat with the assistant, pushed from its home (AssistantView) as a page of its own
-//  (docs/domains/assistant.md §4, §9): the person's questions in bubbles, the replies as the
-//  app's own cards, the step the assistant is on while it works, and the field with Ten's
-//  suggestions for what to ask next in one row over it, where the thumb is. The navigation bar
-//  holds only the way back to the home and Ten in the middle, 120 pt (the owner's size): it
-//  rises into the bar and hangs over the top of the thread in a bar of its own (safeAreaBar),
-//  which reaches a little below it. The thread scrolls under both, behind the system's hard
-//  scroll edge effect (DesignKit 5.0, the owner's call after comparing it with a hand-drawn blur
-//  on a device), so Ten always sits on the bar's backing and the text never runs through the
-//  particles. The tab bar steps aside (TabBarVisibility), so the chat has the screen.
+//  (docs/domains/assistant.md §4, §9): the person's questions in bubbles on the right, Ten's
+//  replies in grey bubbles on the left with the app's own cards under them, the steps of the
+//  turn as they happen (DesignKit's ActionLog), and the field with Ten's suggestions for what to
+//  ask next in one row over it, where the thumb is. The navigation bar holds the way back to the
+//  home and Ten in the middle: in a glass circle, with a glass capsule over its bottom edge that
+//  says "Тэн" at rest and the step it is on while it works (the owner's references and
+//  mockups, 2026-12-11). The badge hangs a little below the bar in a bar of its own
+//  (safeAreaBar); the thread scrolls under it behind the system's hard scroll edge effect. The
+//  tab bar steps aside (TabBarVisibility), so the chat has the screen.
 //
 //  Ten shows what is going on: thinking while it runs tools, answering while it writes, the
-//  reply's mood after, confused or sad when a question could not be answered; its reactions
-//  play their haptics (DesignKit 5.3.0). Until the first word of a reply the step it is on
-//  shimmers under the thread (no typing dots: owner's decision, 2026-11-12). The reply's text streams in as the model writes it
-//  (AssistantStreamingReply) and can be selected and copied. A question sent here enters as a
-//  message does (`.messageBubble`); the history the chat opened with does not move.
+//  reply's mood after, confused or sad when a question could not be answered; its gestures
+//  play their haptics (DesignKit 5.3.0). Until the first step or word, three dots wait under
+//  the question (TypingIndicator); each step the assistant runs rises into the log and folds
+//  into one line when the reply comes. The reply's text streams into its bubble as the model
+//  writes it (AssistantStreamingReply) and can be selected and copied. A question sent here
+//  enters as a message does (`.messageBubble`); the history the chat opened with does not move.
 //
 //  Sending a question scrolls it to the top of the screen, and its turn is at least a screen
 //  tall, so a long reply is read from its start. A tap on the thread puts the keyboard away.
@@ -61,12 +62,14 @@ struct AssistantChatView: View {
     @State private var scrollPosition = ScrollPosition(idType: UUID.self)
     /// The thread's visible height, which the latest turn fills at least.
     @State private var viewportHeight: CGFloat = 0
-    // Ten's thoughts and reactions (AssistantChatter).
-    @AppStorage(AssistantChatter.enabledKey) private var chatterOn = true
-    @State private var speech: CreatureSpeech?
+    // Ten's reactions.
     @State private var gesture: CreatureGesture = .nod
     @State private var gestureCount = 0
-    @State private var thoughtTurn = 0
+    /// The steps of the latest turn, for its log, and the question they belong to.
+    @State private var steps: [ActionLog.Step] = []
+    @State private var stepsTurn: UUID?
+    /// What each logged step says once done, by its id.
+    @State private var doneTitles: [String: String] = [:]
     /// The entries on screen when the chat opened: they do not enter as new messages.
     @State private var openedWith: Set<UUID> = []
     // Ten's offer of the evening reminder, under the turn once something was recorded while this
@@ -78,8 +81,10 @@ struct AssistantChatView: View {
 
     var body: some View {
         thread
-            .task(id: model.isWorking) { await thinkWhileWorking() }
-            .onChange(of: model.phase) { old, new in react(from: old, to: new) }
+            .onChange(of: model.phase) { old, new in
+                logStep(from: old, to: new)
+                react(from: old, to: new)
+            }
             .navigationBarTitleDisplayMode(.inline)
             // The chat has the screen: the tab bar steps aside while it is open (the stable owner
             // restores it, as for TransactionAddModal).
@@ -136,6 +141,10 @@ struct AssistantChatView: View {
                     ForEach(currentTurn) { entry in
                         entryRow(entry, day: days[entry.id])
                             .id(entry.id)
+                        if entry.id == stepsTurn, !steps.isEmpty {
+                            ActionLog(steps, title: String(localized: "assistant.steps.title"))
+                                .transition(.opacity)
+                        }
                     }
                     turnFooter
                     if showsReminderOffer {
@@ -160,6 +169,7 @@ struct AssistantChatView: View {
             .animation(AppAnimation.smooth, value: model.entries.count)
             .animation(AppAnimation.smooth, value: model.isWorking)
             .animation(AppAnimation.smooth, value: readingAttachment)
+            .animation(AppAnimation.smooth, value: steps)
         }
         .scrollPosition($scrollPosition)
         .defaultScrollAnchor(.bottom, for: .initialOffset)
@@ -179,7 +189,7 @@ struct AssistantChatView: View {
         .scrollEdgeEffectStyle(.hard, for: .top)
         // Under the composer the soft edge, named: built with Xcode 27 it would be hard too.
         .scrollEdgeEffectStyle(.soft, for: .bottom)
-        .safeAreaBar(edge: .top) { mascotBar }
+        .safeAreaBar(edge: .top) { mascotBadge }
         .safeAreaBar(edge: .bottom) {
             AssistantComposerBar(
                 model: model,
@@ -216,22 +226,42 @@ struct AssistantChatView: View {
 
     // MARK: - Thread
 
-    /// Ten in the middle of the navigation bar, hanging over the top of the thread as a bar of
-    /// its own: its part below the navigation bar plus a tail is the bar's height, so the
-    /// thread's hard edge effect covers all of Ten. Touches go through to the thread.
-    private var mascotBar: some View {
-        // Its words go beside it, on the free side of the bar (VoiceOver reads them; Ten itself
-        // is hidden from VoiceOver by ParticleCreature).
-        ParticleCreature(mood: mascotMood, speech: chatterOn ? speech : nil,
-                         accessory: wardrobe.accessory())
-            .creatureGesture(gesture, trigger: gestureCount, haptic: true)
-            // It looks round and stretches between replies (DesignKit 4.11).
-            .creatureAmbience(.lively)
-            .frame(width: AssistantMetrics.chatMascot, height: AssistantMetrics.chatMascot)
-            .padding(.top, -AssistantMetrics.chatMascotLift)
-            .padding(.bottom, AssistantMetrics.chatMascotTail)
-            .frame(maxWidth: .infinity)
-            .allowsHitTesting(false)
+    /// Ten in a glass circle in the middle of the navigation bar, a glass capsule over the
+    /// circle's bottom edge with its name or the step it is on; the badge hangs a little below
+    /// the bar in a bar of its own, so the thread's hard edge effect covers it. Touches go
+    /// through to the thread.
+    private var mascotBadge: some View {
+        VStack(spacing: -AssistantMetrics.chatBadgeLabelOverlap) {
+            ParticleCreature(mood: mascotMood, style: .compact, accessory: wardrobe.accessory())
+                .creatureGesture(gesture, trigger: gestureCount, haptic: true)
+                // It looks round and stretches between replies (DesignKit 4.11).
+                .creatureAmbience(.lively)
+                .frame(width: AssistantMetrics.chatBadgeCreature, height: AssistantMetrics.chatBadgeCreature)
+                .frame(width: AssistantMetrics.chatBadgeCircle, height: AssistantMetrics.chatBadgeCircle)
+                .glassEffect(.regular, in: Circle())
+            Text(statusLabel)
+                .font(AppTypography.caption.weight(.semibold))
+                .foregroundStyle(AppColors.Text.primary)
+                .lineLimit(1)
+                .contentTransition(.opacity)
+                .padding(.horizontal, AppSpacing.md)
+                .padding(.vertical, AppSpacing.xs)
+                .glassEffect(.regular, in: Capsule())
+                .animation(AppAnimation.smooth, value: statusLabel)
+        }
+        .padding(.top, -AssistantMetrics.chatBadgeLift)
+        .padding(.bottom, AppSpacing.sm)
+        .frame(maxWidth: .infinity)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(statusLabel)
+    }
+
+    /// "Тэн" at rest, the step while it works, reading while an attachment is read.
+    private var statusLabel: String {
+        if readingAttachment { return String(localized: "assistant.attachment.reading") }
+        if case .working(let step) = model.phase { return step.title }
+        return String(localized: "assistant.name")
     }
 
     /// Where the latest turn starts: the last question or attachment.
@@ -264,10 +294,10 @@ struct AssistantChatView: View {
     private var turnFooter: some View {
         if model.isWorking, !model.streamingReply.isEmpty {
             AssistantStreamingReply(texts: model.streamingReply)
-        } else if case .working(let step) = model.phase {
-            // Until the reply's first word: the step Ten is on, shimmering.
-            workingRow(step.title)
-                .transition(.opacity)
+        } else if case .working = model.phase, !steps.contains(where: { $0.status == .running }) {
+            // Until a step runs or the reply's first word: three dots.
+            TypingIndicator()
+                .transition(.popIn)
         } else if readingAttachment {
             workingRow(String(localized: "assistant.attachment.reading"))
                 .transition(.opacity)
@@ -407,40 +437,54 @@ struct AssistantChatView: View {
         gestureCount += 1
     }
 
-    /// A thought once Ten has worked a moment; gone when the work ends.
-    private func thinkWhileWorking() async {
-        guard model.isWorking else {
-            if speech?.emotion == .thought { speech = nil }
-            return
+    /// Each step of the turn into its log: a new step rises in running, the one before it is
+    /// done; when the work ends every step is done, or the last failed. A new question starts
+    /// a new log.
+    private func logStep(from old: AssistantViewModel.Phase, to new: AssistantViewModel.Phase) {
+        let question = currentTurn.first?.id
+        if stepsTurn != question {
+            steps = []
+            stepsTurn = question
         }
-        try? await Task.sleep(for: AssistantChatter.thoughtDelay)
-        guard !Task.isCancelled, model.isWorking else { return }
-        speech = AssistantChatter.thought(thoughtTurn)
-        thoughtTurn += 1
+        func finishRunning(_ status: ActionLog.Step.Status) {
+            for index in steps.indices where steps[index].status == .running {
+                steps[index].status = status
+                // Once done, the step says what was done.
+                if status == .done, let done = doneTitles[steps[index].id] { steps[index].title = done }
+            }
+        }
+        switch new {
+        case .working(let step):
+            guard let done = step.doneTitle else { return }
+            // The same step again right after itself is one step; later it is a new one.
+            if let last = steps.last, last.status == .running, last.id.hasSuffix("|\(step)") { return }
+            let id = "\(steps.count)|\(step)"
+            finishRunning(.done)
+            doneTitles[id] = done
+            steps.append(ActionLog.Step(id: id, step.title, systemImage: step.systemImage, status: .running))
+        case .idle:
+            finishRunning(.done)
+        case .failed:
+            finishRunning(.failed)
+        }
     }
 
-    /// When the work ends: a nod for a reply, a cheer for a celebrated one, a word for a
-    /// proud, a kind or a worrying one, a shake when nothing was found, a word for a question
-    /// that was not answered.
+    /// When the work ends: a nod for a reply, a hop for a celebrated, proud or kind one, a
+    /// shake when nothing was found, Ten's reaction to a question that was not answered.
     private func react(from old: AssistantViewModel.Phase, to new: AssistantViewModel.Phase) {
         guard case .working = old else { return }
         switch new {
         case .idle:
-            if speech?.emotion == .thought { speech = nil }
             switch model.replyMood {
             case .celebrate:
-                speech = AssistantChatter.cheer
                 play(.hop)
                 // A crown for the rest of the day (AssistantWardrobe).
                 wardrobe.celebrate()
             case .proud:
-                speech = AssistantChatter.wellDone
                 play(.hop)
             case .love:
-                speech = AssistantChatter.aww
                 play(.hop)
             case .concerned, .sad:
-                speech = AssistantChatter.sympathy
                 play(.nod)
             case .surprised:
                 play(.perk)
@@ -450,9 +494,7 @@ struct AssistantChatView: View {
                 play(.nod)
             }
         case .failed(let failure):
-            let (line, reaction) = AssistantChatter.reaction(to: failure)
-            speech = line
-            play(reaction)
+            play(AssistantChatter.reaction(to: failure).1)
         case .working:
             break
         }

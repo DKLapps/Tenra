@@ -288,5 +288,23 @@ describe("planning formulas (same figures as AgentPlanningTests)", () => {
       ],
     })).toThrow("Change 2");
     expect(() => executeTool("propose_changes", { changes: [{ action: "delete", category: "cat_misc", reason: "Свалка" }] })).toThrow("cannot be deleted");
+    // The plan grows too: a subcategory by merchants, a new category for the pet shop.
+    const grown = executeTool("propose_changes", {
+      changes: [
+        { action: "add_subcategory", category: "cat_cafe", name: "Кофейни", merchants: ["Coffee Boom", "Starbucks"], reason: "Кофе отдельно" },
+        { action: "new_category", name: "Питомцы", icon: "pawprint", merchants: ["Лапки"], reason: "Зоомагазин в «Разном»" },
+      ],
+    }) as { changes: { action: string; records: number }[] };
+    expect(grown.changes.map((c) => c.action)).toEqual(["new_category", "add_subcategory"]);
+    expect(grown.changes[0]!.records).toBe(3);
+    expect(() => executeTool("propose_changes", {
+      changes: [{ action: "new_category", name: "Одежда", merchants: ["Zara"], reason: "Одежда" }],
+    })).toThrow("exists");
+    expect(() => executeTool("propose_changes", {
+      changes: [
+        { action: "new_category", name: "Питомцы", merchants: ["Лапки"], reason: "Зоомагазин" },
+        { action: "move_merchant", merchant: "Лапки", into: "cat_misc", reason: "Обратно" },
+      ],
+    })).toThrow("Change 2");
   });
 });

@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → Unterkategorie von „%2$@“";
 "assistant.plan.delete" = "„%@“ löschen";
 "assistant.plan.budgetLost" = "Ihr Budget entfällt";
+"assistant.plan.addSubcategory" = "%1$@ → neue Unterkategorie „%2$@“";
+"assistant.plan.newCategory" = "Neue Kategorie „%@“";
 "assistant.draft.resumes" = "Wird fortgesetzt";
 "assistant.voice.send" = "Ten fragen";
 "assistant.voice.again" = "Noch mal sagen";
@@ -2541,3 +2543,17 @@
 "yearReview.preview.header" = "Jahresrückblick";
 "yearReview.preview.row" = "Rückblick %@ ansehen";
 "yearReview.preview.footer" = "Nur in Testversionen (TestFlight, App Review): Alle anderen sehen den Rückblick vom 15. Dezember bis 31. Januar.";
+
+"assistant.steps.title" = "Schritte";
+"assistant.stepDone.spending" = "Ausgaben addiert";
+"assistant.stepDone.comparing" = "Zeiträume verglichen";
+"assistant.stepDone.searching" = "Buchungen durchgesehen";
+"assistant.stepDone.accounts" = "Konten geprüft";
+"assistant.stepDone.budgets" = "Budgets geprüft";
+"assistant.stepDone.recurring" = "Abos angesehen";
+"assistant.stepDone.insights" = "Auswertungen gelesen";
+"assistant.stepDone.plans" = "Ziele und Schulden geprüft";
+"assistant.stepDone.assets" = "Vermögenswerte geprüft";
+"assistant.stepDone.valuing" = "Inserate angesehen";
+"assistant.stepDone.calculating" = "Nachgerechnet";
+"assistant.name" = "Ten";

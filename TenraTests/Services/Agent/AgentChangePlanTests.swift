@@ -132,6 +132,47 @@ struct AgentChangePlanTests {
         #expect(FinanceToolkit.unticked(after) == "the user unticked changes 3")
     }
 
+    @Test func aPlanAddsDetailAsWellAsFolding() async throws {
+        let (toolkit, book, store, _) = Self.make()
+        let plan = await toolkit.execute(name: "propose_changes", input: [
+            "changes": [
+                ["action": "add_subcategory", "category": "cat_cafe", "name": "Рестораны", "merchants": ["Del Papa"], "reason": "Отдельно от кофе"],
+                ["action": "new_category", "name": "Супермаркеты", "icon": "cart", "merchants": ["Magnum"], "reason": "Отдельно от рынка"],
+            ],
+        ])
+        let value = try #require(plan.value, "\(plan.error ?? "")")
+        let id = try #require(value["draft_id"]?.stringValue)
+        let draft = try #require(book.drafts[id])
+        let changes = try #require(draft.plan?.changes)
+        // The new category comes first, then the subcategory.
+        #expect(changes.map(\.kind) == [.newCategory, .addSubcategory])
+        // Magnum outside the new category: one record in Продукты, two in Разное.
+        #expect(changes[0].records == 3)
+        #expect(changes[1].records == 2)
+        guard case .categoryCreate(let created) = draft.operations.first else {
+            Issue.record("expected the category to be created before its records move")
+            return
+        }
+        #expect(created.name == "Супермаркеты")
+        #expect(created.type == .expense)
+        #expect(draft.operations.contains { if case .subcategoryTag(_, "Рестораны", let ids) = $0 { ids.count == 2 } else { false } })
+        // Nothing changes before the tap.
+        #expect(store.categories.count == 6)
+
+        // A name the person already has, or a merchant two changes claim: refused.
+        let twin = await toolkit.execute(name: "propose_changes", input: [
+            "changes": [["action": "new_category", "name": "продукты", "merchants": ["Magnum"], "reason": "Еда"]],
+        ])
+        #expect(twin.value == nil)
+        let clash = await toolkit.execute(name: "propose_changes", input: [
+            "changes": [
+                ["action": "add_subcategory", "category": "cat_food", "name": "Сети", "merchants": ["Magnum"], "reason": "Сети"],
+                ["action": "move_merchant", "merchant": "Magnum", "into": "cat_food", "reason": "Это продукты"],
+            ],
+        ])
+        #expect(clash.error?.contains("Change 2") == true)
+    }
+
     @Test func aPlanRefusesWhatWouldLoseRecords() async throws {
         let (toolkit, _, store, _) = Self.make()
         _ = store

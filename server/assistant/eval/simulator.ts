@@ -636,7 +636,10 @@ function proposeChanges(input: Input) {
   const targets: Record<string, number> = {};
   const movedMerchants: Record<string, number> = {};
   let moved = 0;
-  const stage: Record<string, number> = { move_merchant: 0, rename: 1, merge: 2, to_subcategory: 2, delete: 3 };
+  const subcategories: Record<string, number> = {};
+  const newNames: Record<string, number> = {};
+  const stage: Record<string, number> = { new_category: 0, move_merchant: 0, rename: 1, merge: 2, to_subcategory: 2, add_subcategory: 2, delete: 3 };
+  const needlesOf = (raw: unknown) => (Array.isArray(raw) ? raw : []).map((m) => String(m ?? "").trim()).filter((m) => m.length >= 2);
   const out = (changes as Input[]).map((change, offset) => {
     const number = offset + 1;
     const fail = (message: string) => new ToolInputError(`Change ${number}: ${message}`);
@@ -706,8 +709,49 @@ function proposeChanges(input: Input) {
           from_categories: [...new Set(found.map((t) => categoryName(t.categoryId)))].sort(),
         };
       }
+      case "add_subcategory": {
+        const subject = find(change.category, "category", number);
+        const name = String(change.name ?? "").trim();
+        if (!name || name.length > 40) throw fail("add_subcategory needs name, 1 to 40 characters.");
+        const needles = needlesOf(change.merchants).map((m) => m.toLowerCase());
+        if (needles.length === 0) throw fail("add_subcategory needs merchants: the names whose records get the subcategory.");
+        const key = `${subject.id}|${name.toLowerCase()}`;
+        if (subcategories[key]) throw fail(`change ${subcategories[key]} makes the same subcategory.`);
+        for (const needle of needles) if (movedMerchants[needle]) throw fail(`change ${movedMerchants[needle]} takes ${needle} already.`);
+        send(subject);
+        const found = TRANSACTIONS.filter((t) => t.categoryId === subject.id && needles.some((n) => t.merchant.toLowerCase().includes(n)));
+        if (found.length === 0) throw fail(`no record of ${subject.name} names those merchants. Use names from its top_merchants.`);
+        subcategories[key] = number;
+        for (const needle of needles) movedMerchants[needle] = number;
+        return { action: "add_subcategory", category_id: subject.id, category: subject.name, subcategory: name, records: found.length };
+      }
+      case "new_category": {
+        const name = String(change.name ?? "").trim();
+        if (!name || name.length > 40) throw fail("new_category needs name, 1 to 40 characters.");
+        const twin = CATEGORIES.find((c) => c.type === "expense" && c.name.toLowerCase() === name.toLowerCase());
+        if (twin) throw fail(`a category called ${twin.name} exists (${twin.id}): move the merchants there with move_merchant.`);
+        if (newNames[name.toLowerCase()]) throw fail(`change ${newNames[name.toLowerCase()]} gives the same name.`);
+        const merchants = needlesOf(change.merchants);
+        if (merchants.length === 0) throw fail("new_category needs merchants: the names whose records move into it.");
+        const special = new Set(ACCOUNTS.filter((a) => a.kind !== "regular").map((a) => a.id));
+        let count = 0;
+        for (const merchant of merchants) {
+          const needle = merchant.toLowerCase();
+          if (movedMerchants[needle]) throw fail(`change ${movedMerchants[needle]} moves ${merchant} already.`);
+          const found = TRANSACTIONS.filter(
+            (t) => t.type === "expense" && t.date <= TODAY && !special.has(t.accountId) && t.merchant.toLowerCase().includes(needle),
+          );
+          if (found.length === 0) throw fail(`no expense record names ${merchant}. Use names from get_category_audit's top_merchants.`);
+          movedMerchants[needle] = number;
+          count += found.length;
+        }
+        moved += count;
+        if (moved > 50) throw fail(`the merchants of this card move ${moved} records: at most 50 on one card. Keep the merchants with the most records, or propose the rest later.`);
+        newNames[name.toLowerCase()] = number;
+        return { action: "new_category", category: name, icon: String(change.icon ?? "square.grid.2x2"), merchants, records: count };
+      }
       default:
-        throw fail(`unknown action ${String(change.action)}. Use rename, merge, to_subcategory, delete or move_merchant.`);
+        throw fail(`unknown action ${String(change.action)}. Use rename, merge, to_subcategory, delete, move_merchant, add_subcategory or new_category.`);
     }
   });
   const ordered = out.map((change, offset) => ({ change, offset }))
