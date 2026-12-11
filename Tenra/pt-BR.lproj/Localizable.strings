@@ -2543,3 +2543,17 @@
 "yearReview.preview.header" = "Retrospectiva do ano";
 "yearReview.preview.row" = "Ver a retrospectiva de %@";
 "yearReview.preview.footer" = "Só em versões de teste (TestFlight, App Review): as pessoas veem a retrospectiva de 15 de dezembro a 31 de janeiro.";
+
+"assistant.steps.title" = "Etapas";
+"assistant.stepDone.spending" = "Somei os gastos";
+"assistant.stepDone.comparing" = "Comparei os períodos";
+"assistant.stepDone.searching" = "Revisei as transações";
+"assistant.stepDone.accounts" = "Conferi as contas";
+"assistant.stepDone.budgets" = "Conferi os orçamentos";
+"assistant.stepDone.recurring" = "Olhei as assinaturas";
+"assistant.stepDone.insights" = "Li suas análises";
+"assistant.stepDone.plans" = "Conferi metas e dívidas";
+"assistant.stepDone.assets" = "Conferi os bens";
+"assistant.stepDone.valuing" = "Olhei anúncios";
+"assistant.stepDone.calculating" = "Fiz as contas";
+"assistant.name" = "Ten";

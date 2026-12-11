@@ -2543,3 +2543,17 @@
 "yearReview.preview.header" = "Riepilogo dell'anno";
 "yearReview.preview.row" = "Vedi il riepilogo del %@";
 "yearReview.preview.footer" = "Solo nelle versioni di prova (TestFlight, App Review): gli altri vedono il riepilogo dal 15 dicembre al 31 gennaio.";
+
+"assistant.steps.title" = "Passaggi";
+"assistant.stepDone.spending" = "Spese sommate";
+"assistant.stepDone.comparing" = "Periodi confrontati";
+"assistant.stepDone.searching" = "Transazioni esaminate";
+"assistant.stepDone.accounts" = "Conti controllati";
+"assistant.stepDone.budgets" = "Budget controllati";
+"assistant.stepDone.recurring" = "Abbonamenti esaminati";
+"assistant.stepDone.insights" = "Analisi lette";
+"assistant.stepDone.plans" = "Obiettivi e debiti controllati";
+"assistant.stepDone.assets" = "Beni controllati";
+"assistant.stepDone.valuing" = "Annunci esaminati";
+"assistant.stepDone.calculating" = "Calcoli fatti";
+"assistant.name" = "Ten";

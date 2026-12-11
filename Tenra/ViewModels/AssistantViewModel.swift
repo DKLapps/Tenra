@@ -1065,6 +1065,43 @@ enum AssistantStep: Equatable {
         case .composing: String(localized: "assistant.step.composing")
         }
     }
+
+    /// The step once done, for the chat's step log (ActionLog); nil for thinking and composing,
+    /// which are not actions a person would count.
+    var doneTitle: String? {
+        switch self {
+        case .understanding, .composing: nil
+        case .spending: String(localized: "assistant.stepDone.spending")
+        case .comparing: String(localized: "assistant.stepDone.comparing")
+        case .searching: String(localized: "assistant.stepDone.searching")
+        case .accounts: String(localized: "assistant.stepDone.accounts")
+        case .budgets: String(localized: "assistant.stepDone.budgets")
+        case .recurring: String(localized: "assistant.stepDone.recurring")
+        case .insights: String(localized: "assistant.stepDone.insights")
+        case .plans: String(localized: "assistant.stepDone.plans")
+        case .assets: String(localized: "assistant.stepDone.assets")
+        case .valuing: String(localized: "assistant.stepDone.valuing")
+        case .calculating: String(localized: "assistant.stepDone.calculating")
+        }
+    }
+
+    /// The step's symbol in the log.
+    var systemImage: String {
+        switch self {
+        case .understanding, .composing: "sparkles"
+        case .spending: "chart.pie"
+        case .comparing: "arrow.left.arrow.right"
+        case .searching: "magnifyingglass"
+        case .accounts: "creditcard"
+        case .budgets: "chart.bar"
+        case .recurring: "repeat"
+        case .insights: "lightbulb"
+        case .plans: "target"
+        case .assets: "house"
+        case .valuing: "building.2"
+        case .calculating: "function"
+        }
+    }
 }
 
 /// Why a question was not answered, in words for the person.

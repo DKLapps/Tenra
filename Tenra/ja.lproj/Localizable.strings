@@ -2543,3 +2543,17 @@
 "yearReview.preview.header" = "1年の振り返り";
 "yearReview.preview.row" = "%@年の振り返りを見る";
 "yearReview.preview.footer" = "テスト版のみ（TestFlight、App Review）：通常は12月15日から1月31日まで表示されます。";
+
+"assistant.steps.title" = "ステップ";
+"assistant.stepDone.spending" = "支出を集計しました";
+"assistant.stepDone.comparing" = "期間を比較しました";
+"assistant.stepDone.searching" = "取引を確認しました";
+"assistant.stepDone.accounts" = "口座を確認しました";
+"assistant.stepDone.budgets" = "予算を確認しました";
+"assistant.stepDone.recurring" = "サブスクを確認しました";
+"assistant.stepDone.insights" = "分析を読みました";
+"assistant.stepDone.plans" = "目標と貸し借りを確認しました";
+"assistant.stepDone.assets" = "資産を確認しました";
+"assistant.stepDone.valuing" = "掲載情報を確認しました";
+"assistant.stepDone.calculating" = "計算しました";
+"assistant.name" = "テン";

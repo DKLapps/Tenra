@@ -57,6 +57,10 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
   - The auto-capture step is gone from onboarding: its setup stays on Home's card.
   - The account step opens with «Карта» typed in, so «Далее» works at once.
 
+- **Ten's chat has a new look**: Ten sits in a glass circle in the middle of the bar with a
+  capsule that says what it is doing, its replies come in grey bubbles, and the steps of each
+  answer appear live under the question and fold into one line when the answer is ready.
+
 - **Ten proposes a new order of the categories** ([plans/2026-12-10-ten-full-agent.md](plans/2026-12-10-ten-full-agent.md)
   §5.3): «наведи порядок в категориях» gives one card with every change (merge twins, make a small
   category a subcategory, move a catch-all's merchants, delete an unused one, and to see more:

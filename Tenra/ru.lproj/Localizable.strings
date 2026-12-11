@@ -2543,3 +2543,17 @@
 "yearReview.preview.header" = "Итоги года";
 "yearReview.preview.row" = "Посмотреть итоги %@";
 "yearReview.preview.footer" = "Только в тестовых сборках (TestFlight, App Review): у людей итоги видны с 15 декабря по 31 января.";
+
+"assistant.steps.title" = "Шаги";
+"assistant.stepDone.spending" = "Посчитал расходы";
+"assistant.stepDone.comparing" = "Сравнил периоды";
+"assistant.stepDone.searching" = "Просмотрел операции";
+"assistant.stepDone.accounts" = "Посмотрел счета";
+"assistant.stepDone.budgets" = "Проверил бюджеты";
+"assistant.stepDone.recurring" = "Посмотрел подписки";
+"assistant.stepDone.insights" = "Посмотрел аналитику";
+"assistant.stepDone.plans" = "Посмотрел цели и долги";
+"assistant.stepDone.assets" = "Посмотрел активы";
+"assistant.stepDone.valuing" = "Посмотрел объявления";
+"assistant.stepDone.calculating" = "Посчитал";
+"assistant.name" = "Тэн";

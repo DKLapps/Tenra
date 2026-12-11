@@ -208,9 +208,9 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   The eval's `blocks_decode` check keeps models within the schema. Drafts stay strict except goals
   and debts, whose optional fields are simply left out (`tools.test.ts`).
 - Text blocks are Markdown (a bold main point, "- " lists, "1. " steps, rarely "### "):
-  DesignKit's `ArticleBody.Block.parse(markdown:)` (8.9.0, the reader of `MessageBubble(markdown:)`)
-  splits them into `ArticleBody` blocks, drawn on the page between the cards, not in a bubble
-  (the chat's look: the person's questions in bubbles, Ten's replies as the app's own page).
+  each is Ten's grey reply bubble, DesignKit's `MessageBubble(markdown:role: .incoming)` (8.9.0),
+  with the cards under it, never inside (the chat's look since 2026-12-11: the person's questions
+  on the right, Ten's on the left, as in the owner's references).
 - `AssistantReplyView` maps blocks onto the app's cards: `TransactionCardView`,
   `BudgetProgressRow`, `SubscriptionCard`, `InsightsCardView`, `MetricCard`, `CategoryBreakdownRow`,
   the charts through `PeriodChartAdapters`, drafts as `AssistantDraftCard` (on `AssistantCard` and
@@ -434,10 +434,15 @@ once every store has loaded), and
 - **Navigation** (owner's decisions, 2026-10-14): the tab's root is the assistant's home
   (`AssistantView`: Ten, ready questions or questions about the screen, recent chats, the
   composer); each chat is a page over it (`AssistantChatView`), and "Ask Ten" on another screen
-  opens a new, empty one directly (§1 Entry points). The chat has only "back" and Ten
-  in the middle of the navigation bar, 120 pt, on the bar's backing (`safeAreaBar`), its lower half
-  over the start of the thread, which scrolls under the hard scroll edge (the owner's choice,
-  [design-system.md](../design-system.md) §4); Ten stays on top (thinking, answering, mood). No
+  opens a new, empty one directly (§1 Entry points). The chat has "back" and, in the middle of
+  the navigation bar, Ten (`.compact`, 52 pt) in a 64 pt glass circle with a glass capsule over
+  its bottom edge: "Тэн" at rest, the step it is on while it works (`AssistantStep.title`), the
+  badge hanging a little below the bar in a `safeAreaBar` over the hard scroll edge
+  ([design-system.md](../design-system.md) §4); its mood and gestures follow the turn, it says no
+  lines in a chat. Under the question the turn's steps come in live (DesignKit's `ActionLog`, each
+  tool's `AssistantStep` once, in the past tense when done, `assistant.stepDone.*`) and fold into
+  one line when the work ends; until the first step or word three dots wait (`TypingIndicator`).
+  The log lives with the open chat only. No
   history, "new chat" or tab bar (`TabBarVisibility`). A thread that is not all from today (one
   kept from another day and picked up again) has a day line, DesignKit's `ConversationDivider`
   ("Yesterday", "3 November"), over the first question or attachment of each day

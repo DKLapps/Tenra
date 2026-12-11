@@ -2543,3 +2543,17 @@
 "yearReview.preview.header" = "Підсумки року";
 "yearReview.preview.row" = "Переглянути підсумки %@";
 "yearReview.preview.footer" = "Лише в тестових збірках (TestFlight, App Review): люди бачать підсумки з 15 грудня по 31 січня.";
+
+"assistant.steps.title" = "Кроки";
+"assistant.stepDone.spending" = "Порахував витрати";
+"assistant.stepDone.comparing" = "Порівняв періоди";
+"assistant.stepDone.searching" = "Переглянув операції";
+"assistant.stepDone.accounts" = "Переглянув рахунки";
+"assistant.stepDone.budgets" = "Перевірив бюджети";
+"assistant.stepDone.recurring" = "Переглянув підписки";
+"assistant.stepDone.insights" = "Переглянув аналітику";
+"assistant.stepDone.plans" = "Переглянув цілі й борги";
+"assistant.stepDone.assets" = "Переглянув активи";
+"assistant.stepDone.valuing" = "Переглянув оголошення";
+"assistant.stepDone.calculating" = "Порахував";
+"assistant.name" = "Тен";

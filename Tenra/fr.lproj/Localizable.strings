@@ -2543,3 +2543,17 @@
 "yearReview.preview.header" = "Bilan de l'année";
 "yearReview.preview.row" = "Voir le bilan %@";
 "yearReview.preview.footer" = "Versions de test uniquement (TestFlight, App Review) : les autres voient le bilan du 15 décembre au 31 janvier.";
+
+"assistant.steps.title" = "Étapes";
+"assistant.stepDone.spending" = "Dépenses additionnées";
+"assistant.stepDone.comparing" = "Périodes comparées";
+"assistant.stepDone.searching" = "Opérations parcourues";
+"assistant.stepDone.accounts" = "Comptes vérifiés";
+"assistant.stepDone.budgets" = "Budgets vérifiés";
+"assistant.stepDone.recurring" = "Abonnements consultés";
+"assistant.stepDone.insights" = "Analyses lues";
+"assistant.stepDone.plans" = "Objectifs et dettes vérifiés";
+"assistant.stepDone.assets" = "Actifs vérifiés";
+"assistant.stepDone.valuing" = "Annonces consultées";
+"assistant.stepDone.calculating" = "Calculs faits";
+"assistant.name" = "Ten";
