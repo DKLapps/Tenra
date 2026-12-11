@@ -4,7 +4,7 @@ type: growth
 priority: 1
 size: m
 created: 2026-12-07
-updated: 2026-12-08
+updated: 2026-12-11
 branch: claude/wizardly-bardeen-bri3lu
 pr: 173
 ---
@@ -41,4 +41,5 @@ Notes:
   people still have Ten's feedback talk.
 - No rewards for ratings: Apple forbids incentivized reviews.
 - Quick win outside the code: the founder asks people who use Tenra to rate it, with the link
-  https://apps.apple.com/app/id6761530361?action=write-review.
+  https://apps.apple.com/app/id6761530361?action=write-review. The founder took it on 2026-12-11
+  (done on our side).
