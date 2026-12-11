@@ -10,7 +10,8 @@
 //  home and Ten in the middle: in a glass circle, with a glass capsule over its bottom edge that
 //  says "Тэн" at rest and the step it is on while it works (the owner's references and
 //  mockups, 2026-12-11). The badge hangs a little below the bar in a bar of its own
-//  (safeAreaBar); the thread scrolls under it behind the system's hard scroll edge effect. The
+//  (safeAreaBar); the thread scrolls under it behind the system's soft scroll edge effect (no line under
+//  the bar: the owner's call, 2026-12-11). The
 //  tab bar steps aside (TabBarVisibility), so the chat has the screen.
 //
 //  Ten shows what is going on: thinking while it runs tools, answering while it writes, the
@@ -184,10 +185,10 @@ struct AssistantChatView: View {
         .scrollDismissesKeyboard(.interactively)
         // A tap anywhere on the thread puts the keyboard away (buttons still work).
         .simultaneousGesture(TapGesture().onEnded { composerFocused = false })
-        // Under the navigation bar and Ten the system's hard edge effect: the bars' backing
-        // reaches down to the end of Ten's bar, so the thread never runs through the particles.
-        .scrollEdgeEffectStyle(.hard, for: .top)
-        // Under the composer the soft edge, named: built with Xcode 27 it would be hard too.
+        // Under the navigation bar and Ten the soft edge, named (built with Xcode 27 the
+        // default is hard): the thread fades under the bar with no line (owner, 2026-12-11).
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        // Under the composer the soft edge too.
         .scrollEdgeEffectStyle(.soft, for: .bottom)
         .safeAreaBar(edge: .top) { mascotBadge }
         .safeAreaBar(edge: .bottom) {
@@ -228,7 +229,7 @@ struct AssistantChatView: View {
 
     /// Ten in a glass circle in the middle of the navigation bar, a glass capsule over the
     /// circle's bottom edge with its name or the step it is on; the badge hangs a little below
-    /// the bar in a bar of its own, so the thread's hard edge effect covers it. Touches go
+    /// the bar in a bar of its own, so the thread's soft edge effect covers it. Touches go
     /// through to the thread.
     private var mascotBadge: some View {
         VStack(spacing: -AssistantMetrics.chatBadgeLabelOverlap) {
