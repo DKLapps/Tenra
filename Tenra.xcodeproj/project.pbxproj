@@ -180,6 +180,7 @@
 				D62A098E2F0D7B0D004AF1FA /* Frameworks */,
 				D62A098F2F0D7B0D004AF1FA /* Resources */,
 				D7A1E00B2FF0B00100D7A1E0 /* Embed Foundation Extensions */,
+				E1A0B0D12FF2000100E1A0B0 /* PostHog dSYMs */,
 			);
 			buildRules = (
 			);
@@ -366,6 +367,28 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		E1A0B0D12FF2000100E1A0B0 /* PostHog dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXECUTABLE_NAME)",
+			);
+			name = "PostHog dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/scripts/posthog-upload-dsyms.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		D62A098D2F0D7B0D004AF1FA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -546,6 +569,7 @@
 				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = SY2L2VMQP7;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Tenra/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tenra;
@@ -583,6 +607,7 @@
 				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = SY2L2VMQP7;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Tenra/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Tenra;
