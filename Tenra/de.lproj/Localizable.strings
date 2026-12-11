@@ -2541,3 +2541,9 @@
 "yearReview.preview.header" = "Jahresrückblick";
 "yearReview.preview.row" = "Rückblick %@ ansehen";
 "yearReview.preview.footer" = "Nur in Testversionen (TestFlight, App Review): Alle anderen sehen den Rückblick vom 15. Dezember bis 31. Januar.";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "Kategorie";
+"assistant.inline.subcategory" = "Unterkategorie";
+"assistant.inline.account" = "Konto";
+"assistant.inline.merchant" = "Händler";

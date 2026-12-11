@@ -139,6 +139,33 @@ const BLOCK_FIELDS: Record<string, Record<string, (v: unknown) => boolean>> = {
   },
 };
 
+/** Why a ten: link inside text would show nothing on the phone; null when it resolves. */
+export function inlineProblem(record: RunRecord, link: string): string | null {
+  const [path, query = ""] = link.slice("ten:".length).split("?");
+  const parts = (path ?? "").split("/").filter(Boolean).map((p) => decodeURIComponent(p));
+  const [kind, value] = parts;
+  if (!kind || !value) return `${link}: incomplete`;
+  switch (kind) {
+    case "cat": return CATEGORIES.some((c) => c.id === value) ? null : `${link}: unknown category`;
+    case "acc": return ACCOUNTS.some((a) => a.id === value) ? null : `${link}: unknown account`;
+    case "sub":
+    case "merchant": return null;
+    case "date": return /^\d{4}-\d{2}-\d{2}$/.test(value) ? null : `${link}: not a day`;
+    case "amt":
+    case "delta": {
+      if (parts.length !== 3) return `${link}: wants a result_id and a path`;
+      const { call, value: figure } = resolveBlock(record, { type: kind, source: value, path: parts[2] } as Block);
+      if (!call) return `${link}: unknown result ${value}`;
+      if (typeof figure !== "number") return `${link}: ${parts[2]} is not a number`;
+      if (kind === "delta" && !/percent/.test(parts[2] ?? "")) return `${link}: not a percent`;
+      if (query && query !== "good=down") return `${link}: unknown ${query}`;
+      return null;
+    }
+    case "open": return BLOCK_FIELDS.open?.destination?.(value) ? null : `${link}: unknown screen`;
+    default: return `${link}: unknown kind`;
+  }
+}
+
 export function blockProblems(block: unknown): string[] {
   if (!block || typeof block !== "object" || Array.isArray(block)) return ["not an object"];
   const node = block as Record<string, unknown>;
@@ -199,6 +226,14 @@ export function universalChecks(record: RunRecord, locale: "ru" | "en", prompt =
   }
   results.push({ name: "refs_resolve", pass: broken.length === 0, detail: broken.join("; ") || undefined });
 
+  // ten: links inside text (AgentInlineReference): each names something the phone can show.
+  const inlineBroken: string[] = [];
+  for (const match of textOf(record).matchAll(/\]\((ten:[^)\s]*)\)/g)) {
+    const problem = inlineProblem(record, match[1] ?? "");
+    if (problem) inlineBroken.push(problem);
+  }
+  results.push({ name: "inline_resolves", pass: inlineBroken.length === 0, detail: inlineBroken.join("; ") || undefined });
+
   // The turn's labels for the developer's counts: values of their lists, the reply's language.
   if (record.reply) {
     const { topic, outcome, language } = record.reply;
@@ -210,7 +245,8 @@ export function universalChecks(record: RunRecord, locale: "ru" | "en", prompt =
     results.push({ name: "labels", pass: problems.length === 0, detail: problems.join("; ") || undefined });
   }
 
-  const text = textOf(record);
+  // A link's destination is the app's, not words the person reads.
+  const text = textOf(record).replace(/\]\(ten:[^)\s]*\)/g, "]");
   const digits = (value: string) => value.replace(/\D/g, "");
   const typed = new Set((prompt.match(/\d[\d\s\u00a0\u202f.,]*\d|\d/g) ?? []).map(digits));
   // "600 тысяч" typed and "600 000" in the reply are one amount: the user's, written out in full.

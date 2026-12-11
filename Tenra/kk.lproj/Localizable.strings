@@ -2541,3 +2541,9 @@
 "yearReview.preview.header" = "Жыл қорытындысы";
 "yearReview.preview.row" = "%@ қорытындысын көру";
 "yearReview.preview.footer" = "Тек сынақ нұсқаларында (TestFlight, App Review): басқаларға қорытынды 15 желтоқсаннан 31 қаңтарға дейін көрінеді.";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "санат";
+"assistant.inline.subcategory" = "ішкі санат";
+"assistant.inline.account" = "шот";
+"assistant.inline.merchant" = "сатушы";

@@ -211,6 +211,21 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   DesignKit's `ArticleBody.Block.parse(markdown:)` (8.9.0, the reader of `MessageBubble(markdown:)`)
   splits them into `ArticleBody` blocks, drawn on the page between the cards, not in a bubble
   (the chat's look: the person's questions in bubbles, Ten's replies as the app's own page).
+- **Links inside text** (`ten:`, [plans/2026-12-11-ten-reply-ui.md](../plans/2026-12-11-ten-reply-ui.md)):
+  when `<app_context>` has the `inline` line, the model marks things in text with Markdown links,
+  `[Кафе](ten:cat/<id>)`, `ten:sub`, `ten:acc`, `ten:merchant/<name>`, `ten:date/<day>`,
+  `ten:amt/<result_id>/<path>`, `ten:delta/<result_id>/<path>[?good=down]` and
+  `ten:open/<destination>[/<id>]` (`AgentInlineReference`). `AssistantInlineTokens` turns them into
+  DesignKit's `InlineToken`s through `.inlineTokens` on the reply: a category, a subcategory, an
+  account or a merchant as a capsule with its icon and colour and its stored name (a brand's logo
+  once `LogoService` has it in memory; the reply loads the missing ones and draws again), a day in
+  the app's format, an amount (`Formatting.formatCurrencySmart`) and a change from a tool result
+  by reference, so text still never carries a made-up figure, and a screen as an action link. A
+  link that names nothing the phone knows shows its own words as plain text (`InlineToken.plain`);
+  a web link stays a link. A tap opens the capsule's screen in the assistant's stack
+  (`AssistantView`'s `openURL`). While a reply streams, capsules come from the store and figures
+  show their words. The eval's `inline_resolves` checks every link against the fixture and its
+  results, and `no_money_in_text` ignores the links' destinations.
 - `AssistantReplyView` maps blocks onto the app's cards: `TransactionCardView`,
   `BudgetProgressRow`, `SubscriptionCard`, `InsightsCardView`, `MetricCard`, `CategoryBreakdownRow`,
   the charts through `PeriodChartAdapters`, drafts as `AssistantDraftCard` (on `AssistantCard` and

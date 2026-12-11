@@ -47,6 +47,16 @@ final class LogoService {
         diskCache.save(image, for: key)
     }
 
+    /// A brand logo already in memory, without loading it: for text that is drawn at once (a
+    /// merchant's or an account's capsule in Ten's reply, AssistantInlineTokens).
+    @MainActor
+    func cachedLogo(brandName: String) -> UIImage? {
+        let name = brandName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return nil }
+        let key = UserLogoStore.isPhotoKey(name) ? name : ServiceLogoRegistry.resolveDomain(from: name)
+        return memoryCache.object(forKey: key as NSString)
+    }
+
     /// Loads a brand logo through the provider chain.
     /// Resolves brandName to domain before cache/fetch.
     /// Never throws — LettermarkProvider always succeeds.

@@ -2541,3 +2541,9 @@
 "yearReview.preview.header" = "Riepilogo dell'anno";
 "yearReview.preview.row" = "Vedi il riepilogo del %@";
 "yearReview.preview.footer" = "Solo nelle versioni di prova (TestFlight, App Review): gli altri vedono il riepilogo dal 15 dicembre al 31 gennaio.";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "categoria";
+"assistant.inline.subcategory" = "sottocategoria";
+"assistant.inline.account" = "conto";
+"assistant.inline.merchant" = "esercente";

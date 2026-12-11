@@ -1,5 +1,5 @@
 ---
-status: approved
+status: in-progress
 kind: design
 created: 2026-12-11
 updated: 2026-12-11
@@ -136,7 +136,8 @@ Mockups), ru и en.
 
 ## 7. Этапы
 
-1. **Вставки в текст.** DesignKit PR (`InlineToken`, `tokens:` у `ArticleBody` и `MessageBubble`),
+1. **Вставки в текст** (в работе: DesignKit `InlineToken`, в Tenra `AgentInlineReference`,
+   `AssistantInlineTokens`, строка `inline`, промпт 2026-12-11.2, eval `inline_resolves`). DesignKit PR (`InlineToken`, `tokens:` у `ArticleBody` и `MessageBubble`),
    `AgentInlineResolver`, id в результатах, строка `inline`, правила §4.2 и §5 в промпте, eval.
    Макеты в `ScreenMockupTests`. Проверка на телефоне.
 2. **Блоки, которые чаще всего нужны:** `breakdown`, `compare`, `callout`, спарклайн у `metric`.

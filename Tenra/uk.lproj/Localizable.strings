@@ -2541,3 +2541,9 @@
 "yearReview.preview.header" = "Підсумки року";
 "yearReview.preview.row" = "Переглянути підсумки %@";
 "yearReview.preview.footer" = "Лише в тестових збірках (TestFlight, App Review): люди бачать підсумки з 15 грудня по 31 січня.";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "категорія";
+"assistant.inline.subcategory" = "підкатегорія";
+"assistant.inline.account" = "рахунок";
+"assistant.inline.merchant" = "продавець";

@@ -345,6 +345,9 @@ struct AssetToolsTests {
         // The line the server reads before offering the newer `open` destinations; its words
         // are the eval fixture's (server/assistant/eval/fixture.ts).
         #expect(text.contains("\nscreens: accounts, deposits, loans, goals, goal, debts, debt, settings, backups, wallet_guide, loan_payment, review, app_review, manage_subscription, create (account, deposit, loan, category)\n"))
+        // The ten: links this version draws inside text (AgentInlineReference); the eval fixture
+        // carries the same line.
+        #expect(text.contains("\ninline: cat, sub, acc, merchant, date, amt, delta, open\n"))
         #expect(AssistantStep(tool: "estimate_asset_value") == .valuing)
     }
 

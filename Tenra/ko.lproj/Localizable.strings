@@ -2541,3 +2541,9 @@
 "yearReview.preview.header" = "연말 결산";
 "yearReview.preview.row" = "%@년 결산 미리 보기";
 "yearReview.preview.footer" = "테스트 빌드에서만(TestFlight, App Review): 다른 사용자에게는 12월 15일부터 1월 31일까지 보여요.";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "카테고리";
+"assistant.inline.subcategory" = "하위 카테고리";
+"assistant.inline.account" = "계좌";
+"assistant.inline.merchant" = "가맹점";

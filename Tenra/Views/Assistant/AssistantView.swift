@@ -167,6 +167,14 @@ struct AssistantView: View {
                 AssistantDestinationView(route: route)
             }
         }
+        .environment(\.openURL, OpenURLAction { url in
+            // A capsule or an action in Ten's text (AssistantInlineTokens) opens its screen here.
+            guard url.scheme?.lowercased() == AgentInlineReference.scheme else { return .systemAction }
+            if let route = AssistantInlineTokens.route(for: url, store: coordinator.transactionStore) {
+                path.append(route)
+            }
+            return .handled
+        })
         .softScrollEdges()
         .assistantAttachmentSources(
             source: $attachmentSource,

@@ -95,6 +95,17 @@ describe("grader", () => {
     expect(labels({ topic: "budgets", outcome: "done", language: "en" })?.detail).toBe("language en");
   });
 
+  it("checks the ten: links inside text and keeps their destinations out of the money check", () => {
+    const inline = (text: string) => universalChecks(record(text), "ru").find((c) => c.name === "inline_resolves");
+    const good = "В октябре на [Кафе](ten:cat/cat_cafe) ушло [немало](ten:amt/r1/total), с [Kaspi](ten:acc/acc_kaspi) до [25 декабря](ten:date/2026-12-25). [Бюджеты](ten:open/budgets).";
+    expect(inline(good)?.pass).toBe(true);
+    expect(universalChecks(record(good), "ru").find((c) => c.name === "no_money_in_text")?.pass).toBe(true);
+    expect(inline("[Кафе](ten:cat/cat_nope)")?.detail).toContain("unknown category");
+    expect(inline("[много](ten:amt/r9/total)")?.detail).toContain("unknown result r9");
+    expect(inline("[много](ten:delta/r1/total)")?.detail).toContain("not a percent");
+    expect(inline("[экран](ten:open/nowhere)")?.detail).toContain("unknown screen");
+  });
+
   it("passes a correct reply", () => {
     const r = record("В октябре кафе заметно выросли.");
     expect(universalChecks(r, "ru").filter((c) => !c.pass)).toEqual([]);
