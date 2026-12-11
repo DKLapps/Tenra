@@ -386,16 +386,16 @@ final class ScreenshotCaptureTests: XCTestCase {
         }
     }
 
-    /// From a chat back to Ten's home, where the demo's questions are. Not `goBack()`: once there
-    /// is a chat, the home's own toolbar (recent chats first) can still answer
-    /// `navigationBars.firstMatch` under the chat, and its first button opens the chat list.
-    /// The system back button is named "BackButton" in every language.
+    /// From a chat back to Ten's home, where the demo's questions are. Not `goBack()`: on the home
+    /// the first toolbar button opens the chat list. The system back button is named
+    /// "BackButton" in every language, and the home has none.
     private func backToTenHome(_ presets: XCUIElement) {
         for _ in 0..<4 {
-            if presets.exists && presets.isHittable { return }
             let back = app.navigationBars.buttons["BackButton"].firstMatch
             if back.exists && back.isHittable {
                 back.tap()
+            } else if presets.exists {
+                return
             } else {
                 let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5))
                 edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
