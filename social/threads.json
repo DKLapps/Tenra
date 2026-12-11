@@ -84,14 +84,14 @@
       "replyTo": "https://www.threads.com/@christian.paraschiv/post/DgxNh3ngCT1",
       "byHand": true,
       "text": "Tenra: a money tracker for iPhone, built mostly for Kazakhstan, that puts everyday spending, deposits, loans and even your flat and car into one net worth number.\nhttps://apps.apple.com/app/apple-store/id6761530361?pt=128728453&ct=threads&mt=8",
-      "approved": false
+      "approved": true
     },
     {
       "id": "r-20261211-2",
       "replyTo": "https://www.threads.com/@zvonko.biskup/post/DgxkRhamhSW",
       "byHand": true,
       "text": "Ours, building Tenra, a money tracker for iPhone: weekdays are for shipping and for replies like this one. Saturday is review day, when we look at downloads and trials and pick what to build next week.",
-      "approved": false
+      "approved": true
     }
   ]
 }
