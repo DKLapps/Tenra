@@ -18,7 +18,7 @@ import { addUsage, cost, emptyUsage, estimate, PRICING, type Usage } from "./pri
 import { executeTool, resetDrafts, ToolInputError } from "./simulator";
 
 /** Tools 1.8.3 does not have (an "older" case answers them as the app does). */
-const NEWER_TOOLS = new Set(["draft_feedback", "draft_reminder", "draft_spending_reminder", "draft_account_change"]);
+const NEWER_TOOLS = new Set(["draft_feedback", "draft_reminder", "draft_spending_reminder", "draft_account_change", "propose_changes"]);
 
 type MessageParam = Anthropic.Beta.BetaMessageParam;
 

@@ -264,4 +264,29 @@ describe("planning formulas (same figures as AgentPlanningTests)", () => {
     const savings = executeTool("project_savings", { monthly: 50_000, years: 10, annual_return_percent: 8 }) as { series: { key: string }[] };
     expect(savings.series[0]?.key).toBe("2027-10");
   });
+
+  it("finds the categories' disorder and orders a plan as the phone does", () => {
+    const audit = executeTool("get_category_audit", {}) as { shared_merchants: { category_ids: string[]; merchants: string[] }[] };
+    const pairs = audit.shared_merchants.map((p) => p.category_ids.join("+"));
+    expect(pairs).toContain("cat_cafe+cat_restaurants");
+    expect(pairs).toContain("cat_taxi+cat_transport");
+    resetDrafts();
+    const plan = executeTool("propose_changes", {
+      changes: [
+        { action: "delete", category: "cat_hobby", reason: "Ни одной записи" },
+        { action: "to_subcategory", category: "cat_taxi", into: "cat_transport", reason: "Yandex Go в обеих" },
+        { action: "move_merchant", merchant: "Magnum", into: "cat_groceries", reason: "Это продукты" },
+      ],
+    }) as { draft_id: string; changes: { number: number; action: string }[] };
+    expect(plan.draft_id).toBe("draft_1");
+    expect(plan.changes.map((c) => c.action)).toEqual(["move_merchant", "to_subcategory", "delete"]);
+    // Транспорт takes Такси's records: it is not changed in the same plan.
+    expect(() => executeTool("propose_changes", {
+      changes: [
+        { action: "merge", category: "cat_taxi", into: "cat_transport", reason: "Одно и то же" },
+        { action: "rename", category: "cat_transport", name: "Поездки", reason: "Понятнее" },
+      ],
+    })).toThrow("Change 2");
+    expect(() => executeTool("propose_changes", { changes: [{ action: "delete", category: "cat_misc", reason: "Свалка" }] })).toThrow("cannot be deleted");
+  });
 });

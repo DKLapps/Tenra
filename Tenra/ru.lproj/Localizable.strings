@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Встанет на паузу: списаний не будет, пока не возобновите";
 "assistant.draft.mergesInto" = "Записей: %lld. Они перейдут в категорию ниже, а эта будет удалена";
 "assistant.draft.subcategory" = "Подкатегория «%@», записей с ней: %lld";
+"assistant.plan.apply" = "Применить %lld";
+"assistant.plan.applied" = "Применено изменений: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → подкатегория в «%2$@»";
+"assistant.plan.delete" = "Удалить «%@»";
+"assistant.plan.budgetLost" = "Её бюджет уйдёт вместе с ней";
 "assistant.draft.resumes" = "Будет возобновлена";
 "assistant.voice.send" = "Спросить Тэна";
 "assistant.voice.again" = "Сказать заново";

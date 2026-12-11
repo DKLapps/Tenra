@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Sera mis en pause : aucun prélèvement jusqu’à la reprise";
 "assistant.draft.mergesInto" = "Ses %lld opérations passent dans la catégorie ci-dessous, celle-ci est supprimée";
 "assistant.draft.subcategory" = "Sous-catégorie « %@ », opérations marquées : %lld";
+"assistant.plan.apply" = "Appliquer %lld";
+"assistant.plan.applied" = "Modifications appliquées : %lld";
+"assistant.plan.toSubcategory" = "%1$@ → sous-catégorie de « %2$@ »";
+"assistant.plan.delete" = "Supprimer « %@ »";
+"assistant.plan.budgetLost" = "Son budget est supprimé";
 "assistant.draft.resumes" = "Sera repris";
 "assistant.voice.send" = "Demander à Ten";
 "assistant.voice.again" = "Redire";

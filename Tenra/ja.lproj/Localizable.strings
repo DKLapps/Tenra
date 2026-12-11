@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "一時停止します。再開するまで請求は記録されません";
 "assistant.draft.mergesInto" = "%lld件の記録は下のカテゴリに移り、このカテゴリは削除されます";
 "assistant.draft.subcategory" = "サブカテゴリ「%@」、付ける記録: %lld件";
+"assistant.plan.apply" = "%lld件を適用";
+"assistant.plan.applied" = "適用した変更: %lld件";
+"assistant.plan.toSubcategory" = "%1$@ → 「%2$@」のサブカテゴリ";
+"assistant.plan.delete" = "「%@」を削除";
+"assistant.plan.budgetLost" = "予算も削除されます";
 "assistant.draft.resumes" = "再開します";
 "assistant.voice.send" = "テンに聞く";
 "assistant.voice.again" = "もう一度話す";

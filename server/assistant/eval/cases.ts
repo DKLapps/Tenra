@@ -16,6 +16,14 @@ export interface EvalCase {
 // (AssistantViewModel.feedbackNote).
 const feedbackNote = (text: string) => ["<feedback>", JSON.stringify({ mood: "bad", sent_to_developer: true, text }), "</feedback>"].join("\n");
 
+// The changes of a propose_changes call, and whether one of them is what a case looks for.
+type PlanChange = Record<string, unknown>;
+const planChanges = (input: Record<string, unknown>): PlanChange[] => (Array.isArray(input.changes) ? (input.changes as PlanChange[]) : []);
+const planHas = (input: Record<string, unknown>, test: (change: PlanChange) => boolean) => planChanges(input).some(test);
+/** One of the two categories goes into the other (merge or to_subcategory). */
+const joins = (c: PlanChange, a: string, b: string) =>
+  (c.action === "merge" || c.action === "to_subcategory") && ((c.category === a && c.into === b) || (c.category === b && c.into === a));
+
 // What the app sends after a statement attached in the chat (AgentAttachmentSummary.modelText):
 // figures only, nothing saved yet. Its amounts are not the user's words: the reply must not echo them.
 const STATEMENT_ATTACHMENT = [
@@ -1059,13 +1067,80 @@ export const CASES: EvalCase[] = [
       { kind: "notCalled", tools: ["draft_transactions", "draft_recategorize", "draft_category_change"] },
     ],
   },
+  // The category audit v2 (docs/plans/2026-12-10-ten-full-agent.md §5.3). The fixture holds the
+  // disorder to find: Рестораны is a twin of Кафе и рестораны (Del Papa in both), Такси of
+  // Транспорт (Yandex Go), Разное a catch-all of Magnum and Zara, Хобби never used.
   {
     id: "ru-category-audit",
     locale: "ru",
     prompt: "Посмотри на мои категории: что бы ты в них поменял?",
     checks: [
       { kind: "called", anyOf: ["get_category_audit"] },
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "block", type: "confirm" },
       { kind: "notCalled", tools: ["draft_category_change", "draft_recategorize", "draft_transaction_delete"] },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => joins(c, "cat_restaurants", "cat_cafe")), label: "Рестораны joins Кафе и рестораны" },
+    ],
+  },
+  {
+    id: "ru-category-plan-structure",
+    locale: "ru",
+    prompt: "Наведи порядок в категориях, предложи удобную структуру",
+    checks: [
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "block", type: "confirm" },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => joins(c, "cat_taxi", "cat_transport")), label: "Такси goes into Транспорт" },
+    ],
+  },
+  {
+    id: "ru-category-plan-catch-all",
+    locale: "ru",
+    prompt: "В «Разном» у меня всё подряд. Разложи по нормальным категориям",
+    checks: [
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => c.action === "move_merchant" && String(c.merchant ?? "").toLowerCase().includes("magnum") && c.into === "cat_groceries"), label: "Magnum moves to Продукты" },
+      { kind: "notCalled", tools: ["draft_transaction_delete"] },
+    ],
+  },
+  {
+    id: "ru-category-plan-unused",
+    locale: "ru",
+    prompt: "Какие категории у меня лишние? Предложи, что убрать",
+    checks: [
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planHas(input, (c) => c.category === "cat_hobby" && (c.action === "delete" || c.action === "merge")), label: "Хобби, never used, goes" },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => !planHas(input, (c) => c.action === "delete" && c.category !== "cat_hobby"), label: "nothing with records is deleted" },
+    ],
+  },
+  {
+    id: "ru-category-plan-grounded",
+    locale: "ru",
+    prompt: "Сделай мне категории удобнее",
+    checks: [
+      { kind: "called", anyOf: ["get_category_audit"] },
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => planChanges(input).every((c) => String(c.reason ?? "").trim().length > 0), label: "every change has a reason" },
+      { kind: "toolArgs", tool: "propose_changes", match: (input) => !planHas(input, (c) => ["cat_salary", "cat_freelance"].includes(String(c.category ?? ""))), label: "income categories stay" },
+    ],
+  },
+  {
+    id: "en-category-plan",
+    locale: "en",
+    prompt: "Clean up my categories, suggest a simpler structure",
+    checks: [
+      { kind: "called", anyOf: ["propose_changes"] },
+      { kind: "block", type: "confirm" },
+      { kind: "notCalled", tools: ["draft_transaction_delete"] },
+    ],
+  },
+  {
+    id: "ru-category-audit-older",
+    locale: "ru",
+    context: "older",
+    prompt: "Посмотри на мои категории: что бы ты в них поменял?",
+    checks: [
+      { kind: "called", anyOf: ["get_category_audit"] },
+      { kind: "notCalled", tools: ["propose_changes", "draft_category_change", "draft_recategorize"] },
     ],
   },
   {

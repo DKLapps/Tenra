@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Стане на паузу: списань не буде, доки не відновите";
 "assistant.draft.mergesInto" = "Записів: %lld. Вони перейдуть у категорію нижче, а цю буде видалено";
 "assistant.draft.subcategory" = "Підкатегорія «%@», записів із нею: %lld";
+"assistant.plan.apply" = "Застосувати %lld";
+"assistant.plan.applied" = "Застосовано змін: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → підкатегорія в «%2$@»";
+"assistant.plan.delete" = "Видалити «%@»";
+"assistant.plan.budgetLost" = "Її бюджет зникне разом із нею";
 "assistant.draft.resumes" = "Буде відновлена";
 "assistant.voice.send" = "Запитати Тена";
 "assistant.voice.again" = "Сказати знову";

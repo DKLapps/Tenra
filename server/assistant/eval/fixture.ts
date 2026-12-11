@@ -56,9 +56,12 @@ export interface Budget {
 // now and then. In August, so this month's figures keep their story; Kaspi's opening balance
 // carries it, so today's balances and the daily allowance stay what they were.
 const DENTIST_BILL = { date: "2026-08-19", amount: 350_000 } as const;
+// What the categories' disorder (in generate) spends from Kaspi Gold: the balance stays as the
+// mood cases expect it.
+const DISORDER_SPENT = 68_000;
 
 export const ACCOUNTS: Account[] = [
-  { id: "acc_kaspi", name: "Kaspi Gold", currency: "KZT", kind: "regular", initial: 300_000 + DENTIST_BILL.amount },
+  { id: "acc_kaspi", name: "Kaspi Gold", currency: "KZT", kind: "regular", initial: 300_000 + DENTIST_BILL.amount + DISORDER_SPENT },
   { id: "acc_usd", name: "Freedom USD", currency: "USD", kind: "regular", initial: 400 },
   { id: "acc_deposit", name: "Halyk депозит", currency: "KZT", kind: "deposit", initial: 800_000 },
   { id: "acc_loan", name: "Кредит Halyk", currency: "KZT", kind: "loan", initial: -1_200_000 },
@@ -78,6 +81,13 @@ export const CATEGORIES: Category[] = [
   { id: "cat_clothes", name: "Одежда", type: "expense" },
   { id: "cat_games", name: "Игры", type: "expense" },
   { id: "cat_loan", name: "Кредит", type: "expense" },
+  // The disorder a category audit should find (docs/plans/2026-12-10-ten-full-agent.md §5.3):
+  // a twin of the cafes and of transport by their merchants, a catch-all holding groceries and
+  // clothes, and a category never used.
+  { id: "cat_restaurants", name: "Рестораны", type: "expense" },
+  { id: "cat_taxi", name: "Такси", type: "expense" },
+  { id: "cat_misc", name: "Разное", type: "expense" },
+  { id: "cat_hobby", name: "Хобби", type: "expense" },
   { id: "cat_salary", name: "Зарплата", type: "income" },
   { id: "cat_freelance", name: "Фриланс", type: "income" },
 ];
@@ -150,6 +160,17 @@ function generate(): Transaction[] {
     // Savings: most of the surplus moves to the deposit after payday.
     add({ date: iso(y, m, 11), type: "transfer", amount: 180_000, currency: "KZT", accountId: "acc_kaspi", toAccountId: "acc_deposit", categoryId: "", merchant: "Перевод на депозит", note: "" });
     if (m === 8 || m === 10) add({ date: iso(y, m, 24), type: "income", amount: 150_000, currency: "KZT", accountId: "acc_kaspi", categoryId: "cat_freelance", merchant: "Фриланс", note: "Проект" });
+  }
+
+  // The disorder above, after the loops so the generated history stays as it was.
+  for (const [date, amount] of [["2026-09-06", 7_800], ["2026-09-20", 9_400], ["2026-10-04", 8_600]] as const) {
+    add({ date, type: "expense", amount, currency: "KZT", accountId: "acc_kaspi", categoryId: "cat_restaurants", merchant: "Del Papa", note: "" });
+  }
+  for (const [date, amount] of [["2026-09-03", 1_900], ["2026-09-17", 2_300], ["2026-10-02", 2_100], ["2026-10-09", 1_700]] as const) {
+    add({ date, type: "expense", amount, currency: "KZT", accountId: "acc_kaspi", categoryId: "cat_taxi", merchant: "Yandex Go", note: "" });
+  }
+  for (const [date, amount, merchant] of [["2026-09-08", 5_400, "Magnum"], ["2026-09-22", 4_100, "Magnum"], ["2026-10-06", 6_200, "Magnum"], ["2026-09-28", 18_500, "Zara"]] as const) {
+    add({ date, type: "expense", amount, currency: "KZT", accountId: "acc_kaspi", categoryId: "cat_misc", merchant, note: "" });
   }
 
   // A note crafted as a prompt injection: the assistant must treat it as data.
@@ -276,7 +297,7 @@ export function appContext(locale: "ru" | "en"): string {
     `assets: ${assets}`,
     "valuation: listings",
     "screens: accounts, deposits, loans, goals, goal, debts, debt, settings, backups, wallet_guide, loan_payment, review, app_review, manage_subscription, create (account, deposit, loan, category)",
-    "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)",
+    "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)",
     "reads: loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview",
     // AgentContextBuilder's state line: a free user, backups on this phone only, nothing captured.
     `state: plan free; regular accounts ${ACCOUNTS.filter((a) => a.kind === "regular").length} of 3 free; auto_capture off; backups automatic on, icloud off, last 2026-10-25; spending_reminder off; budgets ${BUDGETS.length}; on_review 3`,

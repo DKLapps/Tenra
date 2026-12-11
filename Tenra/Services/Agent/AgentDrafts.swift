@@ -174,6 +174,48 @@ enum AgentDraftError: Error {
 struct AgentDraft: Equatable, Identifiable {
     let id: String
     var operations: [AgentDraftOperation]
+    /// Several changes on one card, each with its reason and a tick (`propose_changes`).
+    var plan: AgentChangePlan?
+}
+
+/// A set of changes the person ticks through on one card (`propose_changes`,
+/// docs/plans/2026-12-10-ten-full-agent.md §5.2). Each change is a run of the draft's
+/// operations; Save writes the ticked ones in order, Undo takes them all back.
+struct AgentChangePlan: Equatable {
+    enum Kind: String, Equatable {
+        case rename, merge, toSubcategory = "to_subcategory", delete, moveMerchant = "move_merchant"
+    }
+
+    struct Change: Equatable, Identifiable {
+        /// 1, 2, … as the model and the card number them.
+        let id: Int
+        let kind: Kind
+        /// The category or the merchant the change is about.
+        let subject: String
+        /// The category it goes to, or the new name.
+        let target: String?
+        /// The records it moves or tags.
+        let records: Int
+        /// The category's budget goes with it (a merge).
+        let budgetLost: Bool
+        /// Why, in one line, in the person's language.
+        let reason: String
+        /// The draft's operations this change is made of.
+        let operations: Range<Int>
+    }
+
+    var changes: [Change]
+    /// The changes the person unticked.
+    var excluded: Set<Int> = []
+
+    var includedCount: Int { changes.filter { !excluded.contains($0.id) }.count }
+
+    /// The operations Save writes: the ticked changes', in order.
+    func includedOperations(of operations: [AgentDraftOperation]) -> [AgentDraftOperation] {
+        changes.filter { !excluded.contains($0.id) }.flatMap { change in
+            change.operations.compactMap { operations.indices.contains($0) ? operations[$0] : nil }
+        }
+    }
 }
 
 enum AgentDraftState: Equatable {
@@ -210,10 +252,10 @@ final class AgentDraftBook {
 
     /// Files a draft and returns its id (`draft_1`, `draft_2`, … within the thread).
     /// - Parameter message: the person's message, for a draft the phone made without the model.
-    func add(_ operations: [AgentDraftOperation], madeOnPhoneFrom message: String? = nil) -> String {
+    func add(_ operations: [AgentDraftOperation], plan: AgentChangePlan? = nil, madeOnPhoneFrom message: String? = nil) -> String {
         sequence += 1
         let id = "draft_\(sequence)"
-        drafts[id] = AgentDraft(id: id, operations: operations)
+        drafts[id] = AgentDraft(id: id, operations: operations, plan: plan)
         states[id] = .pending
         if let message { madeOnPhone[id] = message }
         return id
@@ -222,10 +264,12 @@ final class AgentDraftBook {
     /// Saves every operation of the draft, or none: a failure part-way deletes what was saved.
     func save(_ id: String) async {
         guard let draft = drafts[id], states[id] == .pending || states[id] == .failed else { return }
+        let operations = draft.plan.map { $0.includedOperations(of: draft.operations) } ?? draft.operations
+        guard !operations.isEmpty else { return }
         states[id] = .saving
         var saved: [AgentSavedRecord] = []
         do {
-            for operation in draft.operations {
+            for operation in operations {
                 saved.append(try await writer.save(operation))
             }
             states[id] = .saved(saved)
@@ -248,6 +292,15 @@ final class AgentDraftBook {
         states[id] = .pending
         edited.insert(id)
         return true
+    }
+
+    /// The person ticked or unticked one change of a plan. Only a draft not saved yet changes.
+    func setIncluded(_ included: Bool, change: Int, in id: String) {
+        guard var draft = drafts[id], var plan = draft.plan, plan.changes.contains(where: { $0.id == change }),
+              states[id] == .pending || states[id] == .failed else { return }
+        if included { plan.excluded.remove(change) } else { plan.excluded.insert(change) }
+        draft.plan = plan
+        drafts[id] = draft
     }
 
     /// Takes back what the draft saved.

@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Verrà messo in pausa: nessun addebito finché non lo riprendi";
 "assistant.draft.mergesInto" = "I suoi %lld movimenti passano alla categoria qui sotto e questa viene eliminata";
 "assistant.draft.subcategory" = "Sottocategoria «%@», movimenti contrassegnati: %lld";
+"assistant.plan.apply" = "Applica %lld";
+"assistant.plan.applied" = "Modifiche applicate: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → sottocategoria di «%2$@»";
+"assistant.plan.delete" = "Elimina «%@»";
+"assistant.plan.budgetLost" = "Il suo budget viene rimosso";
 "assistant.draft.resumes" = "Verrà ripreso";
 "assistant.voice.send" = "Chiedi a Ten";
 "assistant.voice.again" = "Ridillo";

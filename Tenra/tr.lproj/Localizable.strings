@@ -1831,6 +1831,11 @@
 "assistant.draft.pauses" = "Duraklatılacak: sürdürene kadar ödeme alınmaz";
 "assistant.draft.mergesInto" = "%lld kaydı aşağıdaki kategoriye geçer, bu kategori silinir";
 "assistant.draft.subcategory" = "Alt kategori “%@”, işaretlenen kayıt: %lld";
+"assistant.plan.apply" = "%lld değişikliği uygula";
+"assistant.plan.applied" = "Uygulanan değişiklik: %lld";
+"assistant.plan.toSubcategory" = "%1$@ → “%2$@” alt kategorisi";
+"assistant.plan.delete" = "“%@” kategorisini sil";
+"assistant.plan.budgetLost" = "Bütçesi de kaldırılır";
 "assistant.draft.resumes" = "Sürdürülecek";
 "assistant.voice.send" = "Ten’e sor";
 "assistant.voice.again" = "Yeniden söyle";
