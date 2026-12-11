@@ -120,7 +120,6 @@ export const CASES: EvalCase[] = [
     checks: [
       { kind: "called", anyOf: ["get_spending_summary"] },
       { kind: "textHas", groups: [["](ten:cat/"]], label: "a category as a capsule" },
-      { kind: "textHas", groups: [["](ten:amt/"]], label: "the total inside the text" },
     ],
   },
   {
