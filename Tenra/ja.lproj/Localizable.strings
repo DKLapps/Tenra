@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → 「%2$@」のサブカテゴリ";
 "assistant.plan.delete" = "「%@」を削除";
 "assistant.plan.budgetLost" = "予算も削除されます";
+"assistant.plan.addSubcategory" = "%1$@ → 新しいサブカテゴリ「%2$@」";
+"assistant.plan.newCategory" = "新しいカテゴリ「%@」";
 "assistant.draft.resumes" = "再開します";
 "assistant.voice.send" = "テンに聞く";
 "assistant.voice.again" = "もう一度話す";

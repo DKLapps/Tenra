@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → «%2$@» ішіндегі ішкі санат";
 "assistant.plan.delete" = "«%@» жою";
 "assistant.plan.budgetLost" = "Оның бюджеті де жойылады";
+"assistant.plan.addSubcategory" = "%1$@ → жаңа ішкі санат «%2$@»";
+"assistant.plan.newCategory" = "Жаңа санат «%@»";
 "assistant.draft.resumes" = "Жалғастырылады";
 "assistant.voice.send" = "Тэннен сұрау";
 "assistant.voice.again" = "Қайта айту";

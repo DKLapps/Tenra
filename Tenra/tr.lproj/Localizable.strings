@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → “%2$@” alt kategorisi";
 "assistant.plan.delete" = "“%@” kategorisini sil";
 "assistant.plan.budgetLost" = "Bütçesi de kaldırılır";
+"assistant.plan.addSubcategory" = "%1$@ → yeni alt kategori “%2$@”";
+"assistant.plan.newCategory" = "Yeni kategori “%@”";
 "assistant.draft.resumes" = "Sürdürülecek";
 "assistant.voice.send" = "Ten’e sor";
 "assistant.voice.again" = "Yeniden söyle";

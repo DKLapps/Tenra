@@ -1410,7 +1410,7 @@ final class FinanceToolkit: AgentToolExecuting {
             return describeSubscriptionState(operation)
         case .reviewConfirm:
             return describeReview(operation)
-        case .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag:
+        case .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .categoryCreate:
             return describeCategoryChange(operation)
         case .balanceCorrection:
             return describeBalanceCorrection(operation)

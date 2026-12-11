@@ -207,6 +207,8 @@ extension FinanceToolkit {
             ]
         case .categoryDelete(let category):
             return ["type": "category_delete", "category_id": .string(category.id), "category": .string(category.name)]
+        case .categoryCreate(let category):
+            return ["type": "category_create", "category_id": .string(category.id), "category": .string(category.name)]
         case .subcategoryTag(let category, let name, let transactionIds):
             return [
                 "type": "subcategory", "category_id": .string(category.id), "category": .string(category.name),
@@ -257,6 +259,13 @@ extension AgentDraftBook.Writer {
             return .categoryMerged(AgentCategoryMergeUndo(
                 merge: merge, subcategoryIds: subcategoryIds, newlyLinkedSubcategoryIds: newlyLinked, merchantIds: merchantIds
             ))
+        case .categoryCreate(let category):
+            guard store.categoryById[category.id] == nil,
+                  !store.categories.contains(where: { $0.type == category.type && $0.name.lowercased() == category.name.lowercased() })
+            else { throw AgentDraftError.recordChanged }
+            categoriesViewModel.addCategory(category)
+            guard store.categoryById[category.id] != nil else { throw AgentDraftError.recordChanged }
+            return .categoryCreated(category)
         case .subcategoryTag(let category, let name, let transactionIds):
             guard store.categoryById[category.id] != nil else { throw AgentDraftError.categoryGone }
             let existing = store.subcategories.first { $0.name.lowercased() == name.lowercased() }
@@ -306,6 +315,12 @@ extension AgentDraftBook.Writer {
             for id in undo.subcategoryIds { categoriesViewModel.linkSubcategoryToCategory(subcategoryId: id, categoryId: undo.merge.removed.id) }
             for id in undo.newlyLinkedSubcategoryIds { categoriesViewModel.unlinkSubcategoryFromCategory(subcategoryId: id, categoryId: undo.merge.intoId) }
             Self.point(undo.merchantIds, at: undo.merge.removed.id, in: merchants)
+        case .categoryCreated(let category):
+            // Only while nothing uses it: the records moved into it went back first.
+            guard let current = store.categoryById[category.id],
+                  !store.transactions.contains(where: { $0.category == current.name && $0.type.categoryPickerSourceType == current.type })
+            else { return }
+            categoriesViewModel.deleteCategory(current)
         case .subcategoryTagged(let undo):
             let current = undo.previous.filter { store.transactionById[$0.key] != nil }
             if !current.isEmpty { categoriesViewModel.batchLinkSubcategoriesToTransaction(current) }

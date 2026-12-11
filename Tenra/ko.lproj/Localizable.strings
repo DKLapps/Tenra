@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → ‘%2$@’의 하위 카테고리";
 "assistant.plan.delete" = "‘%@’ 삭제";
 "assistant.plan.budgetLost" = "예산도 함께 삭제됩니다";
+"assistant.plan.addSubcategory" = "%1$@ → 새 하위 카테고리 ‘%2$@’";
+"assistant.plan.newCategory" = "새 카테고리 ‘%@’";
 "assistant.draft.resumes" = "다시 시작됩니다";
 "assistant.voice.send" = "텐에게 묻기";
 "assistant.voice.again" = "다시 말하기";

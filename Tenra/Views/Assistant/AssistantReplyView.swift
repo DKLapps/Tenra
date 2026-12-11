@@ -658,7 +658,7 @@ private struct AssistantDraftCard: View {
         draft.operations.contains { operation in
             switch operation {
             case .transactionEdit, .transactionDelete, .goalChange, .debtChange, .subscriptionState, .reviewConfirm,
-                 .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .balanceCorrection,
+                 .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .categoryCreate, .balanceCorrection,
                  .merchantRule, .merchantBrand, .spendingReminder, .accountChange: true
             default: false
             }
@@ -765,7 +765,7 @@ private struct AssistantDraftCard: View {
             )
             .padding(.vertical, AppSpacing.md)
             categoryRow(into.name)
-        case .categoryDelete(let category):
+        case .categoryDelete(let category), .categoryCreate(let category):
             categoryRow(category.name)
         case .merchantRule(let merchant, let category):
             ItemRow(merchant, meta: [MetaLine([.text(category.name)])], leading: .symbol("storefront"), style: .large)
@@ -841,7 +841,7 @@ private struct AssistantDraftCard: View {
 
     private static func isTidy(_ operation: AgentDraftOperation) -> Bool {
         switch operation {
-        case .reviewConfirm, .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .merchantRule, .merchantBrand,
+        case .reviewConfirm, .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .categoryCreate, .merchantRule, .merchantBrand,
              .balanceCorrection, .feedback, .reminder, .spendingReminder, .accountChange:
             true
         default:
@@ -1000,7 +1000,7 @@ private struct AssistantDraftCard: View {
         switch operation {
         case .budget, .recurring, .fact, .goal, .goalContribution, .debt, .debtRepayment, .asset, .assetValuation,
              .transactionEdit, .transactionDelete, .goalChange, .debtChange, .subscriptionState, .reviewConfirm,
-             .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .balanceCorrection,
+             .categoryRename, .categoryMerge, .categoryDelete, .subcategoryTag, .categoryCreate, .balanceCorrection,
              .merchantRule, .merchantBrand, .feedback, .reminder, .spendingReminder, .accountChange:
             return nil
         case .single(let draft):

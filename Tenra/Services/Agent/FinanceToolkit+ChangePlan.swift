@@ -6,18 +6,20 @@
 //  of the categories on one card. The model sends the changes it would make after
 //  `get_category_audit`, each with its reason: rename a category, fold it into another, make
 //  it a subcategory of another, delete an unused one, move a merchant's records to another
-//  category. The phone resolves each into the draft operations the single-change tools make
+//  category; and the other way, splitting what is too broad: a new subcategory for some of a
+//  category's merchants, a new category for merchants that sit where they do not belong. The phone resolves each into the draft operations the single-change tools make
 //  (`draft_category_change`, `draft_subcategory`, `draft_recategorize`), files them as one
 //  draft with an `AgentChangePlan`, and the card lists the changes with a tick each. Save
 //  writes the ticked ones in order, Undo takes them all back. Nothing changes before the tap.
 //
 //  The changes of one plan must not step on each other: a category changed by one change is
 //  not touched by another, nor is it where another sends records. The operations run in an
-//  order that keeps every check of the writers true: merchants move first, then renames,
-//  merges and subcategories, then deletions.
+//  order that keeps every check of the writers true: new categories and merchants move first,
+//  then renames, merges and subcategories, then deletions.
 //
 
 import Foundation
+import UIKit
 
 extension FinanceToolkit {
     /// The most changes on one card.
@@ -30,6 +32,8 @@ extension FinanceToolkit {
             let into: String?
             let name: String?
             let merchant: String?
+            let merchants: [String]?
+            let icon: String?
             let reason: String?
         }
 
@@ -50,13 +54,16 @@ extension FinanceToolkit {
         /// The order the operations run in (see the header).
         var stage: Int {
             switch kind {
-            case .moveMerchant: 0
+            case .newCategory, .moveMerchant: 0
             case .rename: 1
-            case .merge, .toSubcategory: 2
+            case .merge, .toSubcategory, .addSubcategory: 2
             case .delete: 3
             }
         }
     }
+
+    /// The colours a new category takes in turn (the onboarding presets').
+    static let newCategoryColors = ["#22c55e", "#f97316", "#3b82f6", "#a855f7", "#ec4899", "#14b8a6", "#eab308", "#ef4444"]
 
     /// `propose_changes`: several changes to the categories as one draft, each with a tick.
     func proposeChanges(_ input: JSONValue) async throws -> AgentToolOutput {
@@ -73,6 +80,7 @@ extension FinanceToolkit {
         var targets: [String: Int] = [:]
         var newNames: [String: Int] = [:]
         var merchants: [String: Int] = [:]
+        var subcategories: [String: Int] = [:]
         var moved = 0
         for (offset, change) in args.changes.enumerated() {
             let number = offset + 1
@@ -190,8 +198,79 @@ extension FinanceToolkit {
                     ]
                 ))
 
+            case "add_subcategory":
+                let subject = try category(change.category ?? "", field: "category")
+                let name = change.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                guard !name.isEmpty, name.count <= 40 else { throw fail("add_subcategory needs name, 1 to 40 characters.") }
+                let needles = (change.merchants ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }.filter { $0.count >= 2 }
+                guard !needles.isEmpty else { throw fail("add_subcategory needs merchants: the names whose records get the subcategory.") }
+                let key = "\(subject.id)|\(name.lowercased())"
+                if let other = subcategories[key] { throw fail("change \(other) makes the same subcategory.") }
+                for needle in needles {
+                    if let other = merchants[needle] { throw fail("change \(other) takes \(needle) already.") }
+                }
+                try send(to: subject)
+                let ids = store.transactions.compactMap { tx -> String? in
+                    guard tx.category == subject.name, tx.type != .internalTransfer, tx.type.categoryPickerSourceType == subject.type else { return nil }
+                    let merchant = tx.description.lowercased()
+                    return needles.contains(where: { merchant.contains($0) }) ? tx.id : nil
+                }
+                guard !ids.isEmpty else {
+                    throw fail("no record of \(subject.name) names those merchants. Use names from its top_merchants.")
+                }
+                subcategories[key] = number
+                for needle in needles { merchants[needle] = number }
+                resolved.append(ResolvedChange(
+                    kind: .addSubcategory, subject: subject.name, target: name, records: ids.count, budgetLost: false,
+                    reason: reason, operations: [.subcategoryTag(category: subject, name: name, transactionIds: ids)],
+                    result: [
+                        "action": "add_subcategory", "category_id": .string(subject.id), "category": .string(subject.name),
+                        "subcategory": .string(name), "records": .number(Double(ids.count)),
+                    ]
+                ))
+
+            case "new_category":
+                let name = change.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                guard !name.isEmpty, name.count <= 40 else { throw fail("new_category needs name, 1 to 40 characters.") }
+                if let twin = store.categories.first(where: { $0.type == .expense && $0.name.lowercased() == name.lowercased() }) {
+                    throw fail("a category called \(twin.name) exists (\(twin.id)): move the merchants there with move_merchant.")
+                }
+                let nameKey = "\(TransactionType.expense.rawValue)|\(name.lowercased())"
+                if let other = newNames[nameKey] { throw fail("change \(other) gives the same name.") }
+                let needles = (change.merchants ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { $0.count >= 2 }
+                guard !needles.isEmpty else { throw fail("new_category needs merchants: the names whose records move into it.") }
+                let symbol = change.icon.flatMap { UIImage(systemName: $0) != nil ? $0 : nil } ?? "square.grid.2x2"
+                let created = CustomCategory(
+                    name: name,
+                    iconSource: .sfSymbol(symbol),
+                    colorHex: Self.newCategoryColors[store.categories.count % Self.newCategoryColors.count],
+                    type: .expense
+                )
+                var edits: [AgentDraftOperation] = []
+                for merchant in needles {
+                    let needle = merchant.lowercased()
+                    if let other = merchants[needle] { throw fail("change \(other) moves \(merchant) already.") }
+                    let found = await merchantRecords(needle, outside: created)
+                    guard !found.isEmpty else { throw fail("no expense record names \(merchant). Use names from get_category_audit's top_merchants.") }
+                    merchants[needle] = number
+                    edits += found.map { .transactionEdit(AgentTransactionEdit(before: $0, after: Self.moved($0, to: name))) }
+                }
+                moved += edits.count
+                guard moved <= Self.recategorizeLimit else {
+                    throw fail("the merchants of this card move \(moved) records: at most \(Self.recategorizeLimit) on one card. Keep the merchants with the most records, or propose the rest later.")
+                }
+                newNames[nameKey] = number
+                resolved.append(ResolvedChange(
+                    kind: .newCategory, subject: name, target: nil, records: edits.count, budgetLost: false,
+                    reason: reason, operations: [.categoryCreate(created)] + edits,
+                    result: [
+                        "action": "new_category", "category": .string(name), "icon": .string(symbol),
+                        "merchants": .array(needles.map(JSONValue.string)), "records": .number(Double(edits.count)),
+                    ]
+                ))
+
             default:
-                throw fail("unknown action \(change.action). Use rename, merge, to_subcategory, delete or move_merchant.")
+                throw fail("unknown action \(change.action). Use rename, merge, to_subcategory, delete, move_merchant, add_subcategory or new_category.")
             }
         }
 

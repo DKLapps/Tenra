@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → підкатегорія в «%2$@»";
 "assistant.plan.delete" = "Видалити «%@»";
 "assistant.plan.budgetLost" = "Її бюджет зникне разом із нею";
+"assistant.plan.addSubcategory" = "%1$@ → нова підкатегорія «%2$@»";
+"assistant.plan.newCategory" = "Нова категорія «%@»";
 "assistant.draft.resumes" = "Буде відновлена";
 "assistant.voice.send" = "Запитати Тена";
 "assistant.voice.again" = "Сказати знову";

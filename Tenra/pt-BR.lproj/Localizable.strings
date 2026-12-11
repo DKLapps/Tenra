@@ -1836,6 +1836,8 @@
 "assistant.plan.toSubcategory" = "%1$@ → subcategoria de “%2$@”";
 "assistant.plan.delete" = "Excluir “%@”";
 "assistant.plan.budgetLost" = "O orçamento dela é removido";
+"assistant.plan.addSubcategory" = "%1$@ → nova subcategoria “%2$@”";
+"assistant.plan.newCategory" = "Nova categoria “%@”";
 "assistant.draft.resumes" = "Será retomada";
 "assistant.voice.send" = "Perguntar ao Ten";
 "assistant.voice.again" = "Falar de novo";
