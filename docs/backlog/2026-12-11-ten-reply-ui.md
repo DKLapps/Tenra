@@ -1,11 +1,10 @@
 ---
-status: blocked
+status: ready
 type: feature
 priority: 2
 size: l
 created: 2026-12-11
 updated: 2026-12-11
-needs-owner: "одобрить план и решения R1-R4"
 plan: plans/2026-12-11-ten-reply-ui.md
 ---
 # Тэн: живые ответы вместо сплошного текста
