@@ -5,6 +5,7 @@ priority: 2
 size: s
 created: 2026-12-11
 updated: 2026-12-11
+pr: 197
 ---
 # Первая трата в PostHog
 
