@@ -366,8 +366,17 @@ final class ScreenshotCaptureTests: XCTestCase {
         for (index, frame) in answers.enumerated() {
             if index > 0 { backToTenHome(presets) }
             _ = presets.waitForExistence(timeout: 10)
+            // Ten's card over the questions ("Ten writes") pushes them under the composer and the
+            // tab bar, where a tap lands on the composer: bring the chip up above the composer.
+            for _ in 0..<4 {
+                let chip = presets.buttons.element(boundBy: index)
+                guard chip.exists, chip.frame.maxY > composer.frame.minY - 8 else { break }
+                app.scrollViews.firstMatch.swipeUp()
+                sleep(1)
+            }
             let chips = presets.buttons.allElementsBoundByIndex
-            guard chips.indices.contains(index), chips[index].isHittable else {
+            guard chips.indices.contains(index), chips[index].isHittable,
+                  chips[index].frame.maxY <= composer.frame.minY else {
                 debugSnapshot("presets-\(index)")
                 return
             }
