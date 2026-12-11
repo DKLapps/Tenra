@@ -1,158 +1,29 @@
-name: DesignKit update
+name: PostHog OIDC check (temporary)
 
-# Keeps the design system current. Once a day (and on demand) it looks up the latest DesignKit
-# release (tag X.Y.Z in github.com/DKLapps/DesignKit). When it is newer than the version
-# pinned in Tenra.xcodeproj, it bumps the pin, re-resolves Package.resolved, builds the app and
-# runs TenraTests (same as CI), and if everything is green commits the bump to main.
-#
-# DesignKit releases are already checked against the consumers that DesignKit's own CI builds,
-# and a red build here leaves main untouched (the log says why). No token needed: this
-# repository's GITHUB_TOKEN (contents: write) is enough.
-#
-# Visual changes to shared components are listed in the DesignKit release notes linked from
-# the commit message.
+# Temporary branch only: checks that a workflow_dispatch run can trade its GitHub OIDC token
+# for a PostHog token (trusted workload, scope error_tracking:write). Never merged.
 on:
-  schedule:
-    - cron: "23 3 * * *" # 03:23 UTC, 08:23 in Almaty
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: designkit-update
-  cancel-in-progress: false
-
-env:
-  PBXPROJ: Tenra.xcodeproj/project.pbxproj
-  RESOLVED: Tenra.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+  contents: read
 
 jobs:
   check:
-    name: Newer DesignKit?
     runs-on: ubuntu-latest
-    outputs:
-      current: ${{ steps.versions.outputs.current }}
-      latest: ${{ steps.versions.outputs.latest }}
-      update: ${{ steps.versions.outputs.update }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - id: versions
-        run: |
-          # The `version = X.Y.Z;` line inside the DesignKit package reference block.
-          CURRENT=$(awk '/XCRemoteSwiftPackageReference "DesignKit" \*\/ = \{/,/^\t\t\};/' "$PBXPROJ" \
-            | sed -nE 's/.*[^A-Za-z]version = "?([0-9]+\.[0-9]+\.[0-9]+)"?;.*/\1/p')
-          LATEST=$(git ls-remote --tags --refs https://github.com/DKLapps/DesignKit \
-            | sed -E 's#.*refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
-          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
-          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
-          if [ -z "$CURRENT" ]; then
-            echo "::error::$PBXPROJ has no DesignKit dependency pinned to an exact version (kind = exactVersion)"
-            exit 1
-          fi
-          if [ -n "$LATEST" ] && [ "$LATEST" != "$CURRENT" ] \
-             && [ "$(printf '%s\n%s\n' "$CURRENT" "$LATEST" | sort -V | tail -1)" = "$LATEST" ]; then
-            echo "update=true" >> "$GITHUB_OUTPUT"
-            echo "DesignKit $CURRENT → $LATEST" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "update=false" >> "$GITHUB_OUTPUT"
-            echo "DesignKit $CURRENT is the latest release" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-  update:
-    name: Build and commit DesignKit ${{ needs.check.outputs.latest }}
-    needs: check
-    if: needs.check.outputs.update == 'true'
-    # Xcode 27, as CI and TestFlight (ci.yml explains the pin).
-    runs-on: xcode-27
-    timeout-minutes: 90 # builds and tests, as ci.yml
+    permissions:
+      contents: read
+      id-token: write
     env:
-      CURRENT: ${{ needs.check.outputs.current }}
-      LATEST: ${{ needs.check.outputs.latest }}
+      HOG_HOST: https://us.posthog.com
+      HOG_PROJECT_ID: "806327"
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # for git pull --rebase before pushing to main
-
-      - name: Bump the version
+      - uses: PostHog/setup-hog@v1
+      - name: hog version
+        run: hog --version
+      - name: auth status
+        run: hog auth status -o text || true
+      - name: symbol sets (needs a real token exchange)
         run: |
-          # Only inside the DesignKit block, so another package pinned to the same version
-          # is never touched.
-          perl -0pi -e 's/(XCRemoteSwiftPackageReference "DesignKit" \*\/ = \{.*?version = "?)\Q$ENV{CURRENT}\E("?;)/${1}$ENV{LATEST}${2}/s' "$PBXPROJ"
-          git diff --stat
-          grep -q "version = \"\?$LATEST\"\?;" "$PBXPROJ"
-
-      - uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: "27.0"
-
-      - name: Resolve packages
-        run: |
-          xcodebuild -resolvePackageDependencies -project Tenra.xcodeproj -scheme Tenra
-          grep -A6 '"designkit"' "$RESOLVED"
-
-      # An iPhone on the newest iOS runtime, by id: since Xcode 27 a bare `name=` destination
-      # means the newest OS, and a model missing from it is "not found".
-      - name: Resolve simulator destination
-        id: sim
-        run: |
-          xcrun simctl list devices available -j > simulators.json
-          SIM=$(python3 -c '
-          import json, re
-          best = None
-          for runtime, devices in json.load(open("simulators.json"))["devices"].items():
-              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
-              phones = [d for d in devices if d["name"].startswith("iPhone")]
-              if m and phones:
-                  version = (int(m.group(1)), int(m.group(2)))
-                  if best is None or version > best[0]:
-                      best = (version, phones[0])
-          if best:
-              print(best[1]["udid"], "%s, iOS %d.%d" % (best[1]["name"], *best[0]))
-          ')
-          if [ -z "$SIM" ]; then echo "::error::No iPhone simulator available"; exit 1; fi
-          echo "id=${SIM%% *}" >> "$GITHUB_OUTPUT"
-          echo "Using simulator: ${SIM#* }"
-
-      - name: Build and run unit tests
-        run: |
-          set -o pipefail
-          xcodebuild test \
-            -scheme Tenra \
-            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
-            -only-testing:TenraTests \
-            2>&1 | tee xcodebuild.log | grep -aE "Test case .* (passed|failed)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
-          grep -aq "\*\* TEST SUCCEEDED \*\*" xcodebuild.log
-
-      - name: Upload log on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: xcodebuild-log
-          path: xcodebuild.log
-
-      # The DesignKit block of CLAUDE.md (its rules, "what a screen needs -> the component") from
-      # the new version (DesignKit's scripts/sync_agents_block.py, since 8.9.0), so it never lags.
-      - name: Update the DesignKit block in CLAUDE.md
-        run: |
-          git clone --depth 1 --branch "$LATEST" https://github.com/DKLapps/DesignKit "$RUNNER_TEMP/designkit"
-          python3 "$RUNNER_TEMP/designkit/scripts/sync_agents_block.py" CLAUDE.md
-
-      - name: Design lint with the new DesignKit
-        run: bash scripts/designkit_lint.sh
-
-      - name: Commit to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$PBXPROJ" "$RESOLVED" CLAUDE.md
-          git commit -m "chore(deps): update DesignKit to $LATEST" \
-            -m "Automatic update (workflow DesignKit update): Tenra builds and TenraTests pass with DesignKit $LATEST. Release notes: https://github.com/DKLapps/DesignKit/releases/tag/$LATEST"
-          # main may have moved during the build; replay on top, a conflict stops here.
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            sleep 10
-          done
-          echo "::error::Could not push the update to main (conflict or race). Bump the version by hand."
-          exit 1
+          hog commands -o json | python3 -c 'import json,sys; d=json.load(sys.stdin); print([c.get("name") or c for c in (d if isinstance(d,list) else d.get("commands",[])) if "symbol" in json.dumps(c).lower()][:20])' || true
+          hog error-tracking --help || true
