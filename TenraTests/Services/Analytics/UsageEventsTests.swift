@@ -306,9 +306,21 @@ struct UsageEventsTests {
 
     // MARK: - Wiring
 
-    private func record(at date: Date, seriesId: String? = nil) -> Transaction {
+    private func record(at date: Date, seriesId: String? = nil, type: TransactionType = .expense) -> Transaction {
         Transaction(id: UUID().uuidString, date: "2026-12-01", description: "coffee", amount: 1500, currency: "KZT",
-                    type: .expense, category: "Food", recurringSeriesId: seriesId, createdAt: date.timeIntervalSince1970)
+                    type: type, category: "Food", recurringSeriesId: seriesId, createdAt: date.timeIntervalSince1970)
+    }
+
+    @Test("An entry's type for PostHog: an expense first, then income, else other")
+    func entryTypeOfABatch() {
+        let now = at(1)
+        #expect(UsageEntryType.of([record(at: now)]) == .expense)
+        #expect(UsageEntryType.of([record(at: now, type: .income), record(at: now)]) == .expense)
+        #expect(UsageEntryType.of([record(at: now, type: .income)]) == .income)
+        #expect(UsageEntryType.of([record(at: now, type: .internalTransfer)]) == .other)
+        // The server's wire keeps `entry` with an empty value: the type is PostHog's alone.
+        #expect(UsageCounter.entry.wire.name == "entry")
+        #expect(UsageCounter.entry.wire.value == "")
     }
 
     @Test("Own records count an entry and reach the entry milestones; a series' payments do not")

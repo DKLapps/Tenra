@@ -452,7 +452,7 @@ once every store has loaded), and
   opens a new, empty one directly (§1 Entry points). The chat has "back" and, in the middle of
   the navigation bar, Ten (`.compact`, 52 pt) in a 64 pt glass circle with a glass capsule over
   its bottom edge: "Тэн" at rest, the step it is on while it works (`AssistantStep.title`), the
-  badge hanging a little below the bar in a `safeAreaBar` over the hard scroll edge
+  badge hanging a little below the bar in a `safeAreaBar` over the soft scroll edge (no line under the bar, the owner's call 2026-12-11)
   ([design-system.md](../design-system.md) §4); its mood and gestures follow the turn, it says no
   lines in a chat. Under the question the turn's steps come in live (DesignKit's `ActionLog`, each
   tool's `AssistantStep` once, in the past tense when done, `assistant.stepDone.*`) and fold into

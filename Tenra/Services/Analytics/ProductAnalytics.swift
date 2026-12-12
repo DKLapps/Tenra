@@ -119,28 +119,13 @@ final class ProductAnalytics {
 
     // MARK: - Events
 
-    /// An event `UsageEvents` queued for Tenra's server, mirrored with the person's state.
-    func mirror(_ event: UsageEvent) {
+    /// An event `UsageEvents` queued for Tenra's server, mirrored with the person's state;
+    /// `extra` is what only PostHog gets (`entry_type` on `entry`).
+    func mirror(_ event: UsageEvent, extra: [String: String] = [:]) {
         guard isConfigured, UsageEvents.shared.isEnabled else { return }
-        var properties: [String: Any] = [
-            "kind": event.kind == "m" ? "milestone" : "counter",
-            "value": event.value,
-            "day_since_install": event.day,
-            "install_week": event.cohort,
-            "furthest_day0": event.furthest0,
-        ]
-        // `paywall`: step:gate:plan, split so a funnel can filter each.
-        if event.name == "paywall" {
-            let parts = event.value.split(separator: ":").map(String.init)
-            if parts.count == 3 {
-                properties["paywall_step"] = parts[0]
-                properties["paywall_source"] = parts[1]
-                properties["paywall_plan"] = parts[2]
-            }
-        }
         PostHogSDK.shared.capture(
             event.name,
-            properties: properties,
+            properties: Self.eventProperties(event, extra: extra),
             userProperties: Self.personProperties(event),
             userPropertiesSetOnce: ["install_week": event.cohort]
         )
@@ -162,6 +147,27 @@ final class ProductAnalytics {
     }
 
     // MARK: - Helpers
+
+    nonisolated static func eventProperties(_ event: UsageEvent, extra: [String: String] = [:]) -> [String: Any] {
+        var properties: [String: Any] = [
+            "kind": event.kind == "m" ? "milestone" : "counter",
+            "value": event.value,
+            "day_since_install": event.day,
+            "install_week": event.cohort,
+            "furthest_day0": event.furthest0,
+        ]
+        // `paywall`: step:gate:plan, split so a funnel can filter each.
+        if event.name == "paywall" {
+            let parts = event.value.split(separator: ":").map(String.init)
+            if parts.count == 3 {
+                properties["paywall_step"] = parts[0]
+                properties["paywall_source"] = parts[1]
+                properties["paywall_plan"] = parts[2]
+            }
+        }
+        for (key, value) in extra where properties[key] == nil { properties[key] = value }
+        return properties
+    }
 
     nonisolated static func personProperties(_ event: UsageEvent) -> [String: Any] {
         [
