@@ -56,7 +56,8 @@ VIDEO_DIR = "docs/public/media/threads/"
 VIDEO_MAX_BYTES = 20 * 1024 * 1024
 # The link of a post about the app: a site page whose Open Graph card (title, picture) Threads
 # shows, and which sends the visitor on to the App Store with this campaign (`ct`).
-LINK_PAGE = f"{SITE}/ru/app.html?ct=threads"
+LINK_PAGE = f"{SITE}/ru/app"      # Russian card; campaign `threads` by default
+LINK_PAGE_EN = f"{SITE}/app"       # English card, for replies in English
 REPLIES_PER_RUN = 3     # Meta treats a burst of replies with links as spam
 ALMATY = timezone(timedelta(hours=5))
 POST_HOURS = (10, 22)   # Almaty: a post at night gets no first likes, and Threads buries it

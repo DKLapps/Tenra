@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenra: all your money in one place</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Spending, deposits with compound interest, loans with a schedule, your home and car in one net worth. No bank login.">
+<meta property="og:title" content="Tenra: all your money in one place">
+<meta property="og:description" content="Spending, deposits with compound interest, loans with a schedule, your home and car in one net worth. No bank login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dklapps.github.io/Tenra/app">
+<meta property="og:image" content="https://dklapps.github.io/Tenra/media/threads/link-card-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tenra: all your money in one place">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dklapps.github.io/Tenra/media/threads/link-card-en.jpg">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #0d0d10; color: #fff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  a { color: #0d0d10; background: #fff; padding: 14px 24px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+</style>
+<script>
+  // A visitor goes straight to the App Store; link previews (Threads, Telegram) do not run
+  // scripts, so they read this page's card. The campaign in App Store Connect is `threads`
+  // unless ?ct= names another.
+  (function () {
+    var ct = new URLSearchParams(location.search).get("ct") || "threads";
+    var url = "https://apps.apple.com/app/apple-store/id6761530361?pt=128728453&mt=8&ct=" + encodeURIComponent(ct);
+    document.addEventListener("DOMContentLoaded", function () { document.getElementById("store").href = url; });
+    location.replace(url);
+  })();
+</script>
+</head>
+<body>
+<a id="store" href="https://apps.apple.com/app/apple-store/id6761530361?pt=128728453&amp;ct=threads&amp;mt=8">Open Tenra on the App Store</a>
+</body>
+</html>

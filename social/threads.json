@@ -38,21 +38,21 @@
     {
       "id": "p-20261212-capital",
       "notBefore": "2026-12-12",
-      "link": "https://dklapps.github.io/Tenra/ru/app.html?ct=threads",
+      "link": "https://dklapps.github.io/Tenra/ru/app",
       "approved": true,
       "text": "Траты ведутся в одном приложении, депозит виден только в банковском, а квартиру и машину никто не считает. Так и непонятно, сколько у вас на самом деле.\n\nВ Tenra это складывается в одно число: деньги на счетах, депозиты с процентами по дням, квартира и машина с оценкой по объявлениям, минус остаток по кредитам. Без входа в банк."
     },
     {
       "id": "p-20261215-year",
       "notBefore": "2026-12-15",
-      "link": "https://dklapps.github.io/Tenra/ru/app.html?ct=threads",
+      "link": "https://dklapps.github.io/Tenra/ru/app",
       "approved": true,
       "text": "С сегодняшнего дня в Tenra готовы итоги года. Тэн соберёт ваш 2026 по страницам: куда ушли деньги, самый дорогой и самый спокойный месяц, любимые места, подписки, самая длинная серия записей.\n\nИтоги можно отправить в сторис картинкой, суммы на ней видны, только если вы их включите. Бесплатно."
     },
     {
       "id": "p-20261219-ten",
       "notBefore": "2026-12-19",
-      "link": "https://dklapps.github.io/Tenra/ru/app.html?ct=threads",
+      "link": "https://dklapps.github.io/Tenra/ru/app",
       "approved": true,
       "text": "Не хочется разбираться в графиках? Спросите Тэна словами, например: на что больше всего ушло в ноябре. Он ответит и покажет.\n\nА если написать «вчера обед в кафе», Тэн подготовит черновик записи. Ничего не сохранится, пока вы не нажмёте «Сохранить»."
     }
@@ -118,7 +118,7 @@
       "id": "r-20261212-1",
       "replyTo": "https://www.threads.com/@jeffbullas/post/DgzdtUnG1Gi",
       "byHand": true,
-      "text": "Tenra, a money tracker for iPhone, built mostly for Kazakhstan. From Tuesday it shows people their year in money, page by page, and lets them share it as a picture without the amounts.\nhttps://apps.apple.com/app/apple-store/id6761530361?pt=128728453&ct=threads&mt=8",
+      "text": "Tenra puts spending, deposits with daily interest, loans and even your home and car into one net worth number. From Tuesday it also shows your year in money, page by page, as a picture you can share without the amounts.\nhttps://dklapps.github.io/Tenra/app",
       "approved": true
     }
   ]

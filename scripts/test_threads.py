@@ -95,7 +95,7 @@ class MediaTests(unittest.TestCase):
         self.assertTrue(threads.media_problems(p, self.root))
 
     def test_link_card_on_a_text_post(self):
-        self.assertEqual(threads.media_problems(dict(post("l"), link=threads.LINK_PAGE), self.root), [])
+        self.assertEqual(threads.media_problems(dict(post("l"), link=threads.LINK_PAGE_EN), self.root), [])
         self.assertTrue(threads.media_problems(dict(post("l"), link="http://example.com"), self.root))
         p = dict(post("l"), link=threads.LINK_PAGE, image="social/card.png")
         self.assertTrue(threads.media_problems(p, self.root))
