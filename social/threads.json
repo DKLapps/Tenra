@@ -113,6 +113,13 @@
       "byHand": true,
       "text": "Ours, building Tenra, a money tracker for iPhone: weekdays are for shipping and for replies like this one. Saturday is review day, when we look at downloads and trials and pick what to build next week.",
       "approved": true
+    },
+    {
+      "id": "r-20261212-1",
+      "replyTo": "https://www.threads.com/@jeffbullas/post/DgzdtUnG1Gi",
+      "byHand": true,
+      "text": "Tenra, a money tracker for iPhone, built mostly for Kazakhstan. From Tuesday it shows people their year in money, page by page, and lets them share it as a picture without the amounts.\nhttps://apps.apple.com/app/apple-store/id6761530361?pt=128728453&ct=threads&mt=8",
+      "approved": false
     }
   ]
 }
