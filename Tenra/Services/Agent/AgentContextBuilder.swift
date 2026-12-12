@@ -139,6 +139,9 @@ nonisolated enum AgentContextBuilder {
             // What this version's `open` blocks reach (plan-ten-agent 4.2): the lists of
             // Finances, goals and debts by id, Settings, and the forms for a new one.
             "screens: accounts, deposits, loans, goals, goal, debts, debt, settings, backups, wallet_guide, loan_payment, review, app_review, manage_subscription, create (account, deposit, loan, category)",
+            // The `ten:` links this version draws inside text as capsules, figures and actions
+            // (AgentInlineReference); the prompt writes them only when this line is there.
+            "inline: cat, sub, acc, merchant, date, amt, delta, open",
         ]
         if let state = snapshot.state {
             let regular = snapshot.accounts.filter { $0.kind == "regular" }.count

@@ -2557,3 +2557,9 @@
 "assistant.stepDone.valuing" = "掲載情報を確認しました";
 "assistant.stepDone.calculating" = "計算しました";
 "assistant.name" = "テン";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "カテゴリ";
+"assistant.inline.subcategory" = "サブカテゴリ";
+"assistant.inline.account" = "口座";
+"assistant.inline.merchant" = "店舗";

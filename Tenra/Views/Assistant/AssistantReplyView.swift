@@ -20,6 +20,9 @@ struct AssistantReplyView: View {
     let reply: AgentReply
     let results: [String: JSONValue]
     var drafts: AgentDraftBook?
+    @Environment(AppCoordinator.self) private var coordinator
+    /// Bumped once the logos of the text's capsules are in memory, so they are drawn again.
+    @State private var logosLoaded = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
@@ -28,7 +31,27 @@ struct AssistantReplyView: View {
                     .cascadeIn(index: index)
             }
         }
+        .inlineTokens { [logosLoaded] url in
+            _ = logosLoaded
+            return AssistantInlineTokens(store: coordinator.transactionStore, results: results).token(for: url)
+        }
+        .task(id: reply.blocks.count) { await loadLogos() }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The capsules' logos that are not in memory yet; text without capsules loads nothing.
+    private func loadLogos() async {
+        let texts = reply.blocks.compactMap { block -> String? in
+            if case .text(let text) = block { return text }
+            return nil
+        }
+        let brands = AssistantInlineTokens.brands(in: texts, store: coordinator.transactionStore)
+            .filter { LogoService.shared.cachedLogo(brandName: $0) == nil }
+        guard !brands.isEmpty else { return }
+        for brand in brands {
+            _ = await LogoService.shared.logoImage(brandName: brand)
+        }
+        logosLoaded += 1
     }
 }
 
@@ -104,12 +127,17 @@ struct AssistantText: View {
 /// The reply's text while the model writes it; the finished reply takes its place, cards and all.
 struct AssistantStreamingReply: View {
     let texts: [String]
+    @Environment(AppCoordinator.self) private var coordinator
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
             ForEach(Array(texts.enumerated()), id: \.offset) { _, text in
                 AssistantText(text)
             }
+        }
+        // Capsules from the store at once; a figure shows its words until the reply is done.
+        .inlineTokens { url in
+            AssistantInlineTokens(store: coordinator.transactionStore, results: [:]).token(for: url)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

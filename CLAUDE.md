@@ -419,7 +419,7 @@ When unsure about architecture decisions:
 **Swift Version**: 5.0 project setting; Swift 6 patterns; `SWIFT_STRICT_CONCURRENCY = minimal`; `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`
 
 <!-- designkit:agents:start -->
-<!-- From DesignKit 8.33.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
+<!-- From DesignKit 9.2.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
 
 ## DesignKit for an app's agent
 
@@ -444,8 +444,7 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
 1. Tokens, never raw values: `AppColors`, `AppTypography`, `AppSpacing`, `AppRadius`,
    `AppIconSize`, `AppLayout`, `AppAnimation` / `AppMotion`. Colours by role, one name each
    (docs/design-system.md, "Which colour where"): `AppColors.Text.*`, `.Background.*`,
-   `.Status.*`, `.Border.*`, `.Data`, and the flat `accent` / `accentFill` only; the 1.x flat
-   names (`textSecondary`, `success`, `bgCard`, …) and `CategoryColors` are deprecated. Text in
+   `.Status.*`, `.Border.*`, `.Data`, and the flat `accent` / `accentFill` only. Text in
    the accent is `AppColors.Text.action`; status text `AppColors.Status.*Text` (4.5:1); a colour
    of your own as text is `AppColors.readable(color)` on `AppColors.pale(color)`; a shape inside
    a card is `AppColors.Background.container` / `.containerStrong`; a ring or a disc that cuts a
@@ -453,10 +452,10 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
    Money colours (income, a transfer) are the app's own, passed to the components.
 2. Every symbol is an `Icon`: a glyph under 44 pt, a tile on its plate from 44 pt. iOS's own bars,
    menus, tabs and segments, and a symbol inside a line of text, stay `Image` / `Label`. A symbol
-   is named as Apple names it and drawn through DesignKit, so `DesignKitTheme.symbols` (Apple's or
-   Phosphor's icons) reaches it: `Image(symbol:)`, `UIImage.symbol(_:)`, `symbol:` on `Label`,
-   `Button`, `Menu`, `Toggle`, `Tab`; never `systemName:` / `systemImage:`. Siri and App
-   Shortcuts (`systemImageName:`) keep Apple's. A target that sets `.phosphor` (the app, each
+   is named as Apple names it and drawn through DesignKit, so `DesignKitTheme.symbols` (Phosphor's
+   icons by default, or Apple's) reaches it: `Image(symbol:)`, `UIImage.symbol(_:)`, `symbol:` on
+   `Label`, `Button`, `Menu`, `Toggle`, `Tab`; never `systemName:` / `systemImage:`. Siri and App
+   Shortcuts (`systemImageName:`) keep Apple's. Every target that shows symbols (the app, each
    extension) links the `DesignKitPhosphor` product, or its symbols stay Apple's.
 3. A form or settings list is `FormSection` cards of `UniversalRow(_:icon:accessory:)`; the
    section draws the dividers. No system `Form`. The cards are Liquid Glass, or a grey fill when
@@ -514,9 +513,10 @@ python3 <DesignKit>/scripts/designkit_lint.py all --source <the app's Swift fold
 
 `tokens` finds raw design values, swipe actions and the system `Form` (against the app's
 `scripts/design-lint-baseline.json`); `section-rows` finds section rows without their own padding
-or divider inset; the warning `system-symbol` lists the symbols drawn past DesignKit
-(`Image(systemName:)`, `systemImage:`), and `scripts/migrate.py --rules symbols --source … --apply`
-rewrites them. A major DesignKit version: `scripts/migrate.py --from <old> --to <new> --source …`
+or divider inset; `system-symbol` finds the symbols drawn past DesignKit
+(`Image(systemName:)`, `systemImage:`) and `system-refreshable` the system's `.refreshable`
+(errors since 9.0.0), and `scripts/migrate.py --rules symbols --source … --apply` rewrites the
+symbols. A major DesignKit version: `scripts/migrate.py --from <old> --to <new> --source …`
 rewrites what it can and leaves `TODO(DesignKit X.0)` where `docs/migration-X.0.md` needs a person.
 
 <!-- designkit:agents:end -->

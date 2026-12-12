@@ -613,7 +613,7 @@ private struct TenAgentChatMockup<Thread: View>: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Image(systemName: "square.and.pencil")
+                Image(symbol: "square.and.pencil")
             }
         }
         .safeAreaBar(edge: .top) { badge }

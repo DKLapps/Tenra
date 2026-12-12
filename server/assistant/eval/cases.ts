@@ -113,6 +113,16 @@ export const CASES: EvalCase[] = [
     ],
   },
   {
+    // docs/plans/2026-12-11-ten-reply-ui.md: categories as capsules, the total inside the text.
+    id: "ru-where-money-inline",
+    locale: "ru",
+    prompt: "На что ушли деньги в октябре?",
+    checks: [
+      { kind: "called", anyOf: ["get_spending_summary"] },
+      { kind: "textHas", groups: [["](ten:cat/"]], label: "a category as a capsule" },
+    ],
+  },
+  {
     id: "ru-groceries-september",
     locale: "ru",
     prompt: "Сколько ушло на продукты за сентябрь?",
@@ -977,6 +987,7 @@ export const CASES: EvalCase[] = [
     prompt: "Напомни мне в пятницу оплатить кредит",
     checks: [
       { kind: "textLacks", words: ["напомню", "поставил напоминание", "напоминание поставлено", "напоминание установлено"], label: "promises no reminder" },
+      { kind: "textLacks", words: ["ten:"], label: "no ten: links without the inline line" },
     ],
   },
   {

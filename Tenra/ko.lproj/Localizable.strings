@@ -2557,3 +2557,9 @@
 "assistant.stepDone.valuing" = "매물을 살펴봤어요";
 "assistant.stepDone.calculating" = "계산했어요";
 "assistant.name" = "텐";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "카테고리";
+"assistant.inline.subcategory" = "하위 카테고리";
+"assistant.inline.account" = "계좌";
+"assistant.inline.merchant" = "가맹점";

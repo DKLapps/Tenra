@@ -2557,3 +2557,9 @@
 "assistant.stepDone.valuing" = "Olhei anúncios";
 "assistant.stepDone.calculating" = "Fiz as contas";
 "assistant.name" = "Ten";
+
+/* Ten's reply: what VoiceOver says after a capsule's name */
+"assistant.inline.category" = "categoria";
+"assistant.inline.subcategory" = "subcategoria";
+"assistant.inline.account" = "conta";
+"assistant.inline.merchant" = "estabelecimento";

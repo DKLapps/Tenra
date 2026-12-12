@@ -239,7 +239,7 @@ extension FinanceToolkit {
                 if let other = newNames[nameKey] { throw fail("change \(other) gives the same name.") }
                 let needles = (change.merchants ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { $0.count >= 2 }
                 guard !needles.isEmpty else { throw fail("new_category needs merchants: the names whose records move into it.") }
-                let symbol = change.icon.flatMap { UIImage(systemName: $0) != nil ? $0 : nil } ?? "square.grid.2x2"
+                let symbol = change.icon.flatMap { UIImage(systemName: $0) != nil ? $0 : nil } ?? "square.grid.2x2" // design-lint:ignore checks that the model's icon is a real Apple symbol name; nothing is drawn
                 let created = CustomCategory(
                     name: name,
                     iconSource: .sfSymbol(symbol),
