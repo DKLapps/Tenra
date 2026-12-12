@@ -17,6 +17,160 @@ de-DE, es-ES, es-MX, fr-FR, fr-CA, tr, pt-BR, it, uk, ja, ko), as in
 [archive/release-notes-1.10.md](archive/release-notes-1.10.md). `prepare-version` (Actions → App
 Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashes (user rule).
 
+## en-US
+
+```
+What's new in Tenra:
+• A new chat with Ten: replies come in bubbles, and the steps of each answer show right under your question and fold into one line when the answer is ready. Categories, accounts and merchants in Ten's replies are now capsules with their icon: tap one to open it.
+• Ten tidies up your categories: ask "tidy up my categories", and Ten shows every change on one card: merge similar categories, make a small one a subcategory, move merchants, delete one you don't use. Each change has its reason and a checkmark, and one Undo puts everything back.
+• New icons: every icon in the app and in the "For today" widget now comes from one set, crisp and in one style. Pick a new category's icon from the updated list.
+• A quicker start: getting to know the app ends with your first expense, and the "Card" account is already filled in. The evening reminder is on from the start, so no expense slips by.
+• "Rate Tenra" in Settings › About opens the App Store review page at any time.
+```
+
+## ru
+
+```
+Что нового в Tenra:
+• Новый чат с Тэном: ответы приходят в пузырях, а шаги ответа видны прямо под вопросом и сворачиваются в одну строку, когда ответ готов. Категории, счета и продавцы в ответах Тэна теперь капсулы с иконкой: нажмите, чтобы открыть.
+• Тэн наводит порядок в категориях: попросите «наведи порядок в категориях», и Тэн покажет одной карточкой все изменения: объединить похожие категории, сделать маленькую подкатегорией, перенести продавцов, удалить ненужную. У каждого изменения своя причина и галочка, а одна отмена вернёт всё как было.
+• Новые иконки: все значки в приложении и в виджете «На сегодня» теперь из одного набора, чёткие и одинаковые по стилю. Для новой категории выбирайте иконку из обновлённого списка.
+• Быстрый старт: знакомство с приложением заканчивается первой тратой, а счёт «Карта» уже заполнен. Вечернее напоминание включено сразу, чтобы траты не забывались.
+• «Оценить Tenra» в Настройках › О приложении открывает страницу отзыва в App Store в любой момент.
+```
+
+## en-GB
+
+```
+Что нового в Tenra:
+• Новый чат с Тэном: ответы приходят в пузырях, а шаги ответа видны прямо под вопросом и сворачиваются в одну строку, когда ответ готов. Категории, счета и продавцы в ответах Тэна теперь капсулы с иконкой: нажмите, чтобы открыть.
+• Тэн наводит порядок в категориях: попросите «наведи порядок в категориях», и Тэн покажет одной карточкой все изменения: объединить похожие категории, сделать маленькую подкатегорией, перенести продавцов, удалить ненужную. У каждого изменения своя причина и галочка, а одна отмена вернёт всё как было.
+• Новые иконки: все значки в приложении и в виджете «На сегодня» теперь из одного набора, чёткие и одинаковые по стилю. Для новой категории выбирайте иконку из обновлённого списка.
+• Быстрый старт: знакомство с приложением заканчивается первой тратой, а счёт «Карта» уже заполнен. Вечернее напоминание включено сразу, чтобы траты не забывались.
+• «Оценить Tenra» в Настройках › О приложении открывает страницу отзыва в App Store в любой момент.
+```
+
+## de-DE
+
+```
+Neu in Tenra:
+• Ein neuer Chat mit Ten: Antworten erscheinen in Sprechblasen, und die Schritte jeder Antwort stehen direkt unter Ihrer Frage und klappen zu einer Zeile zusammen, sobald die Antwort fertig ist. Kategorien, Konten und Händler in Tens Antworten sind jetzt Kapseln mit ihrem Symbol: Tippen Sie darauf, um sie zu öffnen.
+• Ten räumt Ihre Kategorien auf: Bitten Sie „Räum meine Kategorien auf“, und Ten zeigt alle Änderungen auf einer Karte: ähnliche Kategorien zusammenführen, eine kleine zur Unterkategorie machen, Händler verschieben, eine ungenutzte löschen. Jede Änderung hat ihren Grund und ein Häkchen, und ein einziges Widerrufen stellt alles wieder her.
+• Neue Symbole: Alle Symbole in der App und im Widget „Für heute“ stammen jetzt aus einem Satz, klar und in einem Stil. Wählen Sie das Symbol einer neuen Kategorie aus der aktualisierten Liste.
+• Schneller Start: Das Kennenlernen der App endet mit Ihrer ersten Ausgabe, und das Konto „Karte“ ist schon ausgefüllt. Die Abenderinnerung ist von Anfang an eingeschaltet, damit keine Ausgabe vergessen wird.
+• „Tenra bewerten“ unter Einstellungen › Über die App öffnet jederzeit die Bewertungsseite im App Store.
+```
+
+## es-ES
+
+```
+Novedades en Tenra:
+• Un chat nuevo con Ten: las respuestas llegan en burbujas, y los pasos de cada respuesta se ven justo debajo de tu pregunta y se pliegan en una línea cuando la respuesta está lista. Las categorías, cuentas y comercios en las respuestas de Ten ahora son cápsulas con su icono: toca una para abrirla.
+• Ten ordena tus categorías: pídele «ordena mis categorías» y Ten te muestra todos los cambios en una tarjeta: unir categorías parecidas, convertir una pequeña en subcategoría, mover comercios, eliminar una que no usas. Cada cambio tiene su motivo y su casilla, y un solo Deshacer lo deja todo como estaba.
+• Iconos nuevos: todos los iconos de la app y del widget «Para hoy» ahora son de un mismo conjunto, nítidos y del mismo estilo. Elige el icono de una categoría nueva en la lista actualizada.
+• Un comienzo más rápido: la presentación de la app termina con tu primer gasto, y la cuenta «Tarjeta» ya está rellenada. El recordatorio de la noche está activado desde el principio para que no se te olvide ningún gasto.
+• «Valorar Tenra» en Ajustes › Acerca de abre la página de reseñas del App Store en cualquier momento.
+```
+
+## es-MX
+
+```
+Novedades en Tenra:
+• Un chat nuevo con Ten: las respuestas llegan en burbujas, y los pasos de cada respuesta se ven justo debajo de tu pregunta y se pliegan en una línea cuando la respuesta está lista. Las categorías, cuentas y comercios en las respuestas de Ten ahora son cápsulas con su icono: toca una para abrirla.
+• Ten ordena tus categorías: pídele «ordena mis categorías» y Ten te muestra todos los cambios en una tarjeta: unir categorías parecidas, convertir una pequeña en subcategoría, mover comercios, eliminar una que no usas. Cada cambio tiene su motivo y su casilla, y un solo Deshacer lo deja todo como estaba.
+• Iconos nuevos: todos los iconos de la app y del widget «Para hoy» ahora son de un mismo conjunto, nítidos y del mismo estilo. Elige el icono de una categoría nueva en la lista actualizada.
+• Un comienzo más rápido: la presentación de la app termina con tu primer gasto, y la cuenta «Tarjeta» ya está completa. El recordatorio de la noche está activado desde el principio para que no se te olvide ningún gasto.
+• «Valorar Tenra» en Ajustes › Acerca de abre la página de reseñas del App Store en cualquier momento.
+```
+
+## fr-FR
+
+```
+Nouveautés de Tenra :
+• Un nouveau chat avec Ten : les réponses arrivent dans des bulles, et les étapes de chaque réponse s’affichent juste sous votre question puis se replient en une ligne quand la réponse est prête. Les catégories, comptes et marchands dans les réponses de Ten sont désormais des capsules avec leur icône : touchez-en une pour l’ouvrir.
+• Ten range vos catégories : demandez « range mes catégories », et Ten montre tous les changements sur une seule carte : fusionner des catégories proches, faire d’une petite catégorie une sous-catégorie, déplacer des marchands, supprimer une catégorie inutilisée. Chaque changement a sa raison et sa case à cocher, et une seule annulation remet tout comme avant.
+• Nouvelles icônes : toutes les icônes de l’app et du widget « Pour aujourd’hui » viennent désormais d’un même ensemble, nettes et du même style. Choisissez l’icône d’une nouvelle catégorie dans la liste mise à jour.
+• Un démarrage plus rapide : la découverte de l’app se termine par votre première dépense, et le compte « Carte » est déjà rempli. Le rappel du soir est activé dès le départ pour qu’aucune dépense ne soit oubliée.
+• « Noter Tenra » dans Réglages › À propos ouvre la page d’avis de l’App Store à tout moment.
+```
+
+## fr-CA
+
+```
+Nouveautés de Tenra :
+• Un nouveau chat avec Ten : les réponses arrivent dans des bulles, et les étapes de chaque réponse s’affichent juste sous votre question puis se replient en une ligne quand la réponse est prête. Les catégories, comptes et commerçants dans les réponses de Ten sont maintenant des capsules avec leur icône : touchez-en une pour l’ouvrir.
+• Ten range vos catégories : demandez « range mes catégories », et Ten montre tous les changements sur une seule carte : fusionner des catégories proches, faire d’une petite catégorie une sous-catégorie, déplacer des commerçants, supprimer une catégorie inutilisée. Chaque changement a sa raison et sa case à cocher, et une seule annulation remet tout comme avant.
+• Nouvelles icônes : toutes les icônes de l’app et du widget « Pour aujourd’hui » viennent maintenant d’un même ensemble, nettes et du même style. Choisissez l’icône d’une nouvelle catégorie dans la liste mise à jour.
+• Un démarrage plus rapide : la découverte de l’app se termine par votre première dépense, et le compte « Carte » est déjà rempli. Le rappel du soir est activé dès le départ pour qu’aucune dépense ne soit oubliée.
+• « Noter Tenra » dans Réglages › À propos ouvre la page d’avis de l’App Store à tout moment.
+```
+
+## tr
+
+```
+Tenra'daki yenilikler:
+• Ten ile yeni sohbet: Cevaplar baloncuklarda gelir, her cevabın adımları sorunun hemen altında görünür ve cevap hazır olunca tek satıra katlanır. Ten'in cevaplarındaki kategoriler, hesaplar ve satıcılar artık simgeli kapsüller: açmak için birine dokun.
+• Ten kategorilerini düzenler: "kategorilerimi düzenle" de, Ten tüm değişiklikleri tek bir kartta göstersin: benzer kategorileri birleştirmek, küçük bir kategoriyi alt kategori yapmak, satıcıları taşımak, kullanılmayan bir kategoriyi silmek. Her değişikliğin bir nedeni ve onay kutusu var, tek bir Geri Al her şeyi eski haline getirir.
+• Yeni simgeler: Uygulamadaki ve "Bugün için" widget'ındaki tüm simgeler artık tek bir setten, net ve aynı tarzda. Yeni bir kategorinin simgesini güncellenmiş listeden seç.
+• Daha hızlı başlangıç: Uygulamayla tanışma ilk harcamanla biter ve "Kart" hesabı hazır gelir. Akşam hatırlatıcısı baştan açıktır, böylece hiçbir harcama unutulmaz.
+• Ayarlar › Hakkında'daki "Tenra'yı değerlendir", App Store'daki değerlendirme sayfasını istediğin zaman açar.
+```
+
+## pt-BR
+
+```
+Novidades no Tenra:
+• Um novo chat com o Ten: as respostas chegam em balões, e os passos de cada resposta aparecem logo abaixo da sua pergunta e se recolhem em uma linha quando a resposta fica pronta. Categorias, contas e estabelecimentos nas respostas do Ten agora são cápsulas com o ícone: toque em uma para abrir.
+• O Ten organiza suas categorias: peça "organize minhas categorias", e o Ten mostra todas as mudanças em um só cartão: juntar categorias parecidas, transformar uma pequena em subcategoria, mover estabelecimentos, excluir uma que você não usa. Cada mudança tem seu motivo e sua caixa de seleção, e um único Desfazer deixa tudo como estava.
+• Ícones novos: todos os ícones do app e do widget "Para hoje" agora vêm de um mesmo conjunto, nítidos e no mesmo estilo. Escolha o ícone de uma nova categoria na lista atualizada.
+• Um começo mais rápido: a apresentação do app termina com o seu primeiro gasto, e a conta "Cartão" já vem preenchida. O lembrete da noite já vem ativado, para nenhum gasto ser esquecido.
+• "Avaliar o Tenra" em Ajustes › Sobre abre a página de avaliação na App Store a qualquer momento.
+```
+
+## it
+
+```
+Novità in Tenra:
+• Una nuova chat con Ten: le risposte arrivano in fumetti, e i passaggi di ogni risposta compaiono subito sotto la tua domanda e si chiudono in una riga quando la risposta è pronta. Categorie, conti ed esercenti nelle risposte di Ten ora sono capsule con la loro icona: toccane una per aprirla.
+• Ten mette in ordine le tue categorie: chiedi «metti in ordine le mie categorie» e Ten mostra tutte le modifiche in un’unica scheda: unire categorie simili, trasformare una piccola in sottocategoria, spostare esercenti, eliminare quella che non usi. Ogni modifica ha il suo motivo e la sua spunta, e un solo Annulla riporta tutto com’era.
+• Nuove icone: tutte le icone dell’app e del widget «Per oggi» ora vengono da un unico set, nitide e nello stesso stile. Scegli l’icona di una nuova categoria dall’elenco aggiornato.
+• Un inizio più rapido: la presentazione dell’app finisce con la tua prima spesa, e il conto «Carta» è già compilato. Il promemoria serale è attivo fin da subito, così nessuna spesa viene dimenticata.
+• «Valuta Tenra» in Impostazioni › Informazioni apre in qualsiasi momento la pagina delle recensioni dell’App Store.
+```
+
+## uk
+
+```
+Що нового в Tenra:
+• Новий чат із Теном: відповіді приходять у бульбашках, а кроки кожної відповіді видно просто під запитанням, і вони згортаються в один рядок, коли відповідь готова. Категорії, рахунки й продавці у відповідях Тена тепер капсули з іконкою: торкніться, щоб відкрити.
+• Тен наводить лад у категоріях: попросіть «наведи лад у категоріях», і Тен покаже однією карткою всі зміни: об’єднати схожі категорії, зробити маленьку підкатегорією, перенести продавців, видалити непотрібну. У кожної зміни своя причина й позначка, а одне скасування поверне все як було.
+• Нові іконки: усі значки в застосунку й у віджеті «На сьогодні» тепер з одного набору, чіткі й однакові за стилем. Для нової категорії обирайте іконку з оновленого списку.
+• Швидкий старт: знайомство із застосунком закінчується першою витратою, а рахунок «Картка» вже заповнений. Вечірнє нагадування ввімкнене одразу, щоб витрати не забувалися.
+• «Оцінити Tenra» в Налаштуваннях › Про застосунок відкриває сторінку відгуку в App Store будь-коли.
+```
+
+## ja
+
+```
+Tenraの新機能:
+• テンとの新しいチャット：回答は吹き出しで届き、回答のステップは質問のすぐ下に表示され、回答ができあがると1行にまとまります。テンの回答に出てくるカテゴリ、口座、店舗はアイコン付きのカプセルになり、タップすると開きます。
+• テンがカテゴリを整理：「カテゴリを整理して」と頼むと、テンがすべての変更を1枚のカードで見せます。似たカテゴリの統合、小さなカテゴリのサブカテゴリ化、店舗の移動、使っていないカテゴリの削除。変更ごとに理由とチェックがあり、1回の取り消しですべて元に戻ります。
+• 新しいアイコン：アプリと「今日の予算」ウィジェットのアイコンがすべて1つのセットになり、くっきりと統一されたスタイルになりました。新しいカテゴリのアイコンは更新されたリストから選べます。
+• すばやいスタート：アプリの紹介は最初の支出の記録で終わり、「カード」口座は最初から入力済みです。夜のリマインダーも最初からオンなので、支出を忘れません。
+• 設定 › 情報 の「Tenraを評価」から、いつでもApp Storeのレビューページを開けます。
+```
+
+## ko
+
+```
+Tenra의 새로운 기능:
+• 텐과의 새로운 채팅: 답변이 말풍선으로 오고, 답변의 단계가 질문 바로 아래에 보이다가 답변이 준비되면 한 줄로 접혀요. 텐의 답변 속 카테고리, 계좌, 가맹점은 이제 아이콘이 있는 캡슐이라 탭하면 열려요.
+• 텐이 카테고리를 정리해요: "카테고리 정리해 줘"라고 하면 텐이 모든 변경 사항을 카드 한 장에 보여 줘요. 비슷한 카테고리 합치기, 작은 카테고리를 하위 카테고리로 만들기, 가맹점 옮기기, 쓰지 않는 카테고리 삭제. 변경마다 이유와 체크 표시가 있고, 실행 취소 한 번이면 모두 원래대로 돌아가요.
+• 새 아이콘: 앱과 "오늘의 예산" 위젯의 모든 아이콘이 하나의 세트로 바뀌어 선명하고 스타일이 통일됐어요. 새 카테고리의 아이콘은 업데이트된 목록에서 골라 주세요.
+• 더 빠른 시작: 앱 소개가 첫 지출 기록으로 끝나고, "카드" 계좌는 미리 채워져 있어요. 저녁 알림도 처음부터 켜져 있어 지출을 잊지 않아요.
+• 설정 › 정보의 "Tenra 평가하기"에서 언제든 App Store 리뷰 페이지를 열 수 있어요.
+```
+
 ## In this version (in `main`)
 
 - **The rating ask** (the founder's decision of 2026-12-07,
@@ -116,8 +270,29 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
 2. **CI is green**, then a TestFlight build of 1.11 on 15.12.
 3. **The phone checks above**, on that build.
 4. **What's New** in the 14 blocks, then `prepare-version --version 1.11 --build <n>`.
-5. **App Review notes** (`asc.py review-notes --version 1.11 --apply`). The rating ask uses
-   `AppStore.requestReview`, and the Settings row links to the App Store's review page.
+5. **App Review notes**, in English, set from this block by
+   `asc.py review-notes --version 1.11 --apply`:
+
+```
+New in 1.11:
+
+Ratings: the app asks for a rating only with Apple's own window (AppStore.requestReview), after three of the person's own entries and on a later day than the install, at most once per version; Apple decides whether it shows. Settings > About > "Rate Tenra" opens the App Store's write-review page.
+
+Ten's chat has a new look. In Ten's replies, categories, accounts and merchants are small capsules; a tap opens that item. Asking Ten "Tidy up my categories" returns one card of proposed changes (merge two categories, make one a subcategory, move merchants, delete an unused one), each with its reason and a checkbox; nothing changes until the person taps Apply, and one Undo reverts all of it.
+
+Onboarding now ends with the first expense: an amount, a category and an "evening reminder" switch that is on by default. The notification permission is requested when the person taps "Log it" or "Get started" on that last step, before the subscription offer; the close button skips the expense.
+
+All icons in the app and the widget now come from one icon set (Phosphor).
+
+The assistant answers through Claude by Anthropic only after the person turns cloud answers on in the consent screen shown before the first question (Settings > Assistant has the same switch and screen). Nothing Ten prepares is saved until the person taps Save or Delete on its card, and Undo puts it back.
+
+Bank notification capture uses the Shortcuts personal automation "When I get a notification from an app" (iOS 27), which runs the Tenra action "Log a bank notification". To try it without a bank app: create a shortcut with that action, set Text to "Card ending 4321 was charged $25.00 at COFFEE SHOP" and App to "My Bank", and run it. Apple Pay capture uses the Shortcuts "Wallet" automation; to try it without a payment, create a shortcut with the Tenra action "Log an Apple Pay payment", fill in an amount and a merchant and run it. The setup guides are in Settings > Siri & Shortcuts.
+
+Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Personal debts, loans and assets are Pro only; goals are free.
+
+Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the paywall shown, a trial started, the days a person comes back) and sends the counts in batches to Tenra's own server, with no identifier of the person, the install or the device, and no amounts, texts, names or region. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns it off, and the privacy policy describes it. This matches the App Privacy label (Usage Data, Product Interaction, Analytics, not linked to the user, not used for tracking). There is no third-party analytics SDK.
+```
+
 6. **One submission**, `asc.py prepare-review --version 1.11`, sent by 19.12 with manual release
    on 26.12. The founder sends it, or `--submit` on the founder's word.
 7. **Two weeks after release**: the number of ratings goes into
