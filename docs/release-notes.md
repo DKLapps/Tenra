@@ -68,7 +68,18 @@ Store Connect, [asc.md](asc.md)) pastes them into App Store Connect. No em dashe
   none), each with its reason and a tick; «Применить N» applies the ticked ones, one Undo takes
   them all back.
 
+- **Ten's replies name things as capsules** ([plans/2026-12-11-ten-reply-ui.md](plans/2026-12-11-ten-reply-ui.md),
+  stage 1, DesignKit 9.2.0 `InlineToken`): a category, an account, a merchant or a subcategory in
+  Ten's text is a small capsule with its icon and colour, a tap opens it; amounts and changes from
+  Ten's results sit in the line, a change on a green or red capsule; a day is in the app's format.
+
 ## Phone checks
+
+- **Ten's capsules**: ask «На что ушли деньги в октябре?» and «Сколько я потратил в кафе?».
+  Categories in the text are capsules on the line's baseline, the same size as the text, in
+  light and dark and at a large text size; a tap opens the category inside Ten's screen; a
+  merchant shows its logo once loaded. Text in Ten's bubble is no longer selectable when it has
+  capsules.
 
 - **Rating ask**:
   1. Use a build run from Xcode on a fresh install. Apple never shows its window in TestFlight
