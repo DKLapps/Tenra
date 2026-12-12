@@ -293,7 +293,13 @@ Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings
 Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the paywall shown, a trial started, the days a person comes back) and sends the counts in batches to Tenra's own server, with no identifier of the person, the install or the device, and no amounts, texts, names or region. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns it off, and the privacy policy describes it. This matches the App Privacy label (Usage Data, Product Interaction, Analytics, not linked to the user, not used for tracking). There is no third-party analytics SDK.
 ```
 
-6. **One submission**, `asc.py prepare-review --version 1.11`, sent by 19.12 with manual release
-   on 26.12. The founder sends it, or `--submit` on the founder's word.
+6. **One submission**, `asc.py prepare-review --version 1.11`. The plan was to send it by 19.12
+   with manual release on 26.12. The founder checked build 101 on the phone and asked to release
+   it on 2026-12-12: **submitted 2026-12-12 07:08 UTC** with `prepare-review --build 101 --submit`
+   (submission `90f5123e`, the version alone), released on approval. Version 1.11 was created by
+   `prepare-version --build 101` the same morning, with the 14 What's New blocks above, the
+   screenshots of PR 198 (`push-version-screenshots`, 10 frames in each locale) and the notes
+   above (`review-notes --apply`). The retention changes planned for 15.12 go in the next
+   version.
 7. **Two weeks after release**: the number of ratings goes into
    [promotion-plan.md](promotion-plan.md) §6. The backlog task closes then.
