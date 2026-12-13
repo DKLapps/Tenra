@@ -307,6 +307,10 @@ export function caseCheck(record: RunRecord, check: Check): CheckResult {
       const values = blocks
         .filter((b) => b.type === "metric")
         .map((b) => resolveBlock(record, b).value)
+        .concat(
+          // A compare card shows its current period's total as its headline figure.
+          blocks.filter((b) => b.type === "compare").map((b) => resolveBlock(record, { ...b, path: "current.total" }).value),
+        )
         .filter((v): v is number => typeof v === "number");
       const pass = values.some((v) => near(v, check.expected, check.tolerance));
       return { name: check.label, pass, detail: pass ? undefined : `expected ${check.expected}, metrics ${values.join(",") || "none"}` };

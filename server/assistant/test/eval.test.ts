@@ -120,6 +120,19 @@ describe("grader", () => {
     expect(failed([{ type: "callout", tone: "warning", text: "Ушло 82 310 ₸." }]).join()).toContain("no_money_in_text");
   });
 
+  it("reads a compare card's current total as the month's figure", () => {
+    const current = { from: "2026-10-01", to: "2026-10-28" };
+    const result = simulate.comparePeriods({ type: "expense", current, previous: { from: "2026-09-01", to: "2026-09-30" }, group_by: "category" });
+    const reviewCase = CASES.find((c) => c.id === "ru-month-review")!;
+    const metric = reviewCase.checks.find((c) => c.kind === "metric")!;
+    const r = {
+      id: "ru-month-review",
+      calls: [{ name: "compare_periods", input: { current }, result, ref: "r1" }],
+      reply: { blocks: [{ type: "text", text: "Октябрь." }, { type: "compare", title: null, source: "r1" }] },
+    } as unknown as RunRecord;
+    expect(caseCheck(r, metric).pass).toBe(true);
+  });
+
   it("passes a correct reply", () => {
     const r = record("В октябре кафе заметно выросли.");
     expect(universalChecks(r, "ru").filter((c) => !c.pass)).toEqual([]);
