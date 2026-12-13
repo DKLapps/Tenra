@@ -2,7 +2,7 @@
 status: in-progress
 kind: design
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-13
 approved: 2026-12-11
 tasks: [2026-12-11-ten-reply-ui]
 ---
@@ -136,11 +136,14 @@ Mockups), ru и en.
 
 ## 7. Этапы
 
-1. **Вставки в текст** (в работе: DesignKit `InlineToken`, в Tenra `AgentInlineReference`,
+1. **Вставки в текст** (готово: DesignKit `InlineToken`, в Tenra `AgentInlineReference`,
    `AssistantInlineTokens`, строка `inline`, промпт 2026-12-11.3, eval `inline_resolves`). DesignKit PR (`InlineToken`, `tokens:` у `ArticleBody` и `MessageBubble`),
    `AgentInlineResolver`, id в результатах, строка `inline`, правила §4.2 и §5 в промпте, eval.
    Макеты в `ScreenMockupTests`. Проверка на телефоне.
-2. **Блоки, которые чаще всего нужны:** `breakdown`, `compare`, `callout`, спарклайн у `metric`.
+   Этап 1 готов (PR 201, DesignKit 9.2.0), проверен на телефоне 13.12.
+2. **Блоки, которые чаще всего нужны:** `breakdown`, `compare`, `callout`, спарклайн у `metric`
+   (в работе: блоки в `AgentBlock`, строка `blocks` в `<app_context>`, промпт 2026-12-13.1).
+   `callout` пока показывает ссылки словами: `StatusBanner` не рисует вставки.
 3. **Остальные:** `timeline`, `progress` с целями, `heatmap` (новый инструмент).
 
 После каждого этапа: деплой сервера с согласия владельца, eval на Haiku, проверка ответов на

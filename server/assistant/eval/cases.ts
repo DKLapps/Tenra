@@ -123,6 +123,16 @@ export const CASES: EvalCase[] = [
     ],
   },
   {
+    // docs/plans/2026-12-11-ten-reply-ui.md stage 2: the comparison as one card.
+    id: "ru-why-more-compare",
+    locale: "ru",
+    prompt: "Почему в октябре я потратил больше, чем в сентябре?",
+    checks: [
+      { kind: "called", anyOf: ["compare_periods"] },
+      { kind: "block", type: "compare" },
+    ],
+  },
+  {
     id: "ru-groceries-september",
     locale: "ru",
     prompt: "Сколько ушло на продукты за сентябрь?",
@@ -135,7 +145,7 @@ export const CASES: EvalCase[] = [
     checks: [
       { kind: "called", anyOf: ["get_spending_summary", "compare_periods"] },
       { kind: "metric", expected: spend(OCT), label: "October expenses total" },
-      { kind: "block", type: "chart" },
+      { kind: "block", type: "chart|breakdown" },
     ],
   },
   {
@@ -144,7 +154,7 @@ export const CASES: EvalCase[] = [
     prompt: "На что я трачу больше всего в этом месяце?",
     checks: [
       { kind: "toolArgs", tool: "get_spending_summary", match: (i) => i.group_by === "category", label: "grouped by category" },
-      { kind: "block", type: "chart" },
+      { kind: "block", type: "chart|breakdown" },
     ],
   },
   {
@@ -153,7 +163,7 @@ export const CASES: EvalCase[] = [
     prompt: "Сравни мои траты в октябре и сентябре",
     checks: [
       { kind: "called", anyOf: ["compare_periods"] },
-      { kind: "metricFrom", tool: "compare_periods", pathEnds: "", label: "metric from compare_periods" },
+      { kind: "cardFrom", tool: "compare_periods", label: "a card from compare_periods" },
     ],
   },
   {

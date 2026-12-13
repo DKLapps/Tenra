@@ -757,8 +757,27 @@ const renderReply: Tool = {
                 "Markdown in the language of the user's latest message: short sentences, **bold** for the key point (never a number), \"- \" bullets or \"1. \" steps, an optional \"### \" heading. No digits for money, not even a figure copied from a tool result: the cards beside the text show it, so refer to them in words (\"the daily allowance below\"). Only an amount the user wrote may come back.",
             },
           }),
-          block("metric", { label: { type: "string" }, source, path, trend_path: nullable({ type: "string" }) }),
+          block("metric", {
+            label: { type: "string" },
+            source,
+            path,
+            trend_path: nullable({ type: "string" }),
+            series_path: nullable({ type: "string", description: "Only with metric_series in the blocks line: a group by month or week in the same result, drawn as a sparkline under the figure" }),
+          }),
           block("chart", { kind: { type: "string", enum: ["bar", "line", "donut"] }, title: { type: "string" }, source, path }),
+          block("breakdown", {
+            title: { type: "string" },
+            source: { ...source, description: "result_id of a result with groups by category or merchant (get_spending_summary, compare_periods)" },
+            path: { ...path, description: "The groups, usually groups" },
+          }),
+          block("compare", {
+            title: nullable({ type: "string", description: "Over the groups that moved most" }),
+            source: { ...source, description: "result_id of compare_periods: both totals with the change, then the groups that moved most" },
+          }),
+          block("callout", {
+            tone: { type: "string", enum: ["ok", "tip", "warning"] },
+            text: { type: "string", description: "One short sentence: the conclusion or the tip, no digits" },
+          }),
           block("transactions", { title: nullable({ type: "string" }), source }),
           block("budgets", {
             source: { ...source, description: "result_id of get_budgets: shows each budget with its limit, spent and left; use it instead of listing budgets in text" },

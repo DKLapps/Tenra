@@ -64,10 +64,23 @@ private struct AssistantBlockView: View {
         switch block {
         case .text(let text):
             AssistantText(text)
-        case .metric(let label, let source, let path, let trendPath):
+        case .metric(let label, let source, let path, let trendPath, let seriesPath):
             if let metric = AgentReplyData.metric(label: label, source: source, path: path, trendPath: trendPath, results: results) {
-                AssistantMetricCard(metric: metric)
+                AssistantMetricCard(
+                    metric: metric,
+                    series: seriesPath.flatMap { AgentReplyData.series(source: source, path: $0, results: results) }
+                )
             }
+        case .breakdown(let title, let source, let path):
+            if let chart = AgentReplyData.chart(source: source, path: path, results: results), !chart.isTimeline {
+                AssistantBreakdownCard(title: title, chart: chart)
+            }
+        case .compare(let title, let source):
+            if let comparison = AgentReplyData.comparison(source: source, results: results) {
+                AssistantCompareCard(title: title, comparison: comparison)
+            }
+        case .callout(let tone, let text):
+            AssistantCallout(tone: tone, text: text)
         case .chart(let kind, let title, let source, let path):
             if let chart = AgentReplyData.chart(source: source, path: path, results: results) {
                 AssistantChartCard(kind: kind, title: title, chart: chart)
@@ -148,9 +161,17 @@ struct AssistantStreamingReply: View {
 
 private struct AssistantMetricCard: View {
     let metric: AgentReplyData.Metric
+    /// The periods under the figure, oldest first; nil without a series.
+    var series: [Double]? = nil
 
     var body: some View {
-        MetricCard(title: metric.label, subtitle: "", value: value, unit: unit, trend: trend)
+        if let series {
+            MetricCard(title: metric.label, subtitle: "", value: value, unit: unit, trend: trend, chartPlacement: .bottom) {
+                Sparkline(values: series, coloring: .solid(metric.isExpense ? AppColors.Status.negative : AppColors.accent))
+            }
+        } else {
+            MetricCard(title: metric.label, subtitle: "", value: value, unit: unit, trend: trend)
+        }
     }
 
     private var value: MetricCardValue {
@@ -174,6 +195,153 @@ private struct AssistantMetricCard: View {
             ? (change > 0 ? AppColors.Status.negative : change < 0 ? Color.income : nil)
             : nil
         return MetricCardTrend(direction: direction, changePercent: change, color: color)
+    }
+}
+
+// MARK: - Breakdown, compare, callout
+
+/// Shares of a whole on one bar (`HeroProportionBar`), its legend naming each with its share
+/// and amount: the five largest, the rest as one "Other".
+private struct AssistantBreakdownCard: View {
+    @Environment(AppCoordinator.self) private var coordinator
+
+    let title: String
+    let chart: AgentReplyData.Chart
+
+    private static let segmentLimit = 5
+
+    var body: some View {
+        AssistantCard(title) {
+            // A piece of the card's section pads itself (AssistantCard).
+            HeroProportionBar(segments: segments, currency: chart.currency)
+                .padding(.vertical, AppSpacing.md)
+        }
+    }
+
+    private var segments: [DonutSlice] {
+        let positive = chart.groups.filter { $0.value > 0 }.sorted { $0.value > $1.value }
+        let total = positive.reduce(0) { $0 + $1.value }
+        guard total > 0 else { return [] }
+        let style = AssistantGroupStyle(categories: coordinator.transactionStore.categories)
+        var slices = positive.prefix(Self.segmentLimit).map { group in
+            DonutSlice(id: group.id, amount: group.value, color: style.color(group),
+                       label: style.name(group), percentage: group.value / total * 100)
+        }
+        let rest = positive.dropFirst(Self.segmentLimit).reduce(0) { $0 + $1.value }
+        if rest > 0 {
+            slices.append(DonutSlice(id: "other", amount: rest, color: AppColors.Text.tertiary,
+                                     label: String(localized: "insights.other"), percentage: rest / total * 100))
+        }
+        return slices
+    }
+}
+
+/// Two periods side by side with the change (`ComparisonCard`), then the groups that moved
+/// most, each with its total now, what it was and its change.
+private struct AssistantCompareCard: View {
+    @Environment(AppCoordinator.self) private var coordinator
+
+    let title: String?
+    let comparison: AgentReplyData.Comparison
+
+    private static let rowLimit = 5
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppSpacing.md) {
+            ComparisonCard(
+                previousLabel: Self.periodLabel(from: comparison.previousFrom, to: comparison.previousTo),
+                previousAmount: comparison.previousTotal,
+                currentLabel: Self.periodLabel(from: comparison.currentFrom, to: comparison.currentTo),
+                currentAmount: comparison.currentTotal,
+                currency: comparison.currency,
+                increaseIsGood: !comparison.isExpense
+            )
+            if !comparison.groups.isEmpty {
+                AssistantCard(title) {
+                    ForEach(comparison.groups.prefix(Self.rowLimit)) { group in
+                        row(group)
+                    }
+                }
+            }
+        }
+    }
+
+    private func row(_ group: AgentReplyData.ChartGroup) -> some View {
+        let style = AssistantGroupStyle(categories: coordinator.transactionStore.categories)
+        let previous = group.previous ?? 0
+        let change: Double? = previous != 0 ? (group.value - previous) / previous * 100 : nil
+        let direction: TrendBadge.Direction = group.value > previous ? .up : group.value < previous ? .down : .flat
+        let bad = comparison.isExpense ? direction == .up : direction == .down
+        let color: Color? = direction == .flat ? nil : (bad ? AppColors.Status.negative : Color.income)
+        let was = String(format: String(localized: "assistant.compare.was"),
+                         Formatting.formatCurrencySmart(previous, currency: comparison.currency))
+        return AmountRow(
+            style.name(group),
+            leading: .tinted(style.icon(group), style.color(group)),
+            value: .amount(group.value, caption: was),
+            currency: comparison.currency
+        ) {
+            TrendBadge(direction: direction, changePercent: change, color: color)
+        }
+    }
+
+    /// A whole month as its name ("October"), any other span as its two days.
+    static func periodLabel(from: String, to: String) -> String {
+        guard let start = FastDateParser.date(from: from), let end = FastDateParser.date(from: to) else { return from }
+        let calendar = Calendar.current
+        let thisYear = calendar.isDate(start, equalTo: Date(), toGranularity: .year)
+        if calendar.component(.day, from: start) == 1, calendar.isDate(start, equalTo: end, toGranularity: .month) {
+            let format: Date.FormatStyle = thisYear ? .dateTime.month(.wide) : .dateTime.month(.wide).year()
+            return start.formatted(format)
+        }
+        return DateFormatters.day(start, includeYear: !thisYear, abbreviated: true)
+            + " – " + DateFormatters.day(end, includeYear: !thisYear, abbreviated: true)
+    }
+}
+
+/// A conclusion or a tip on its own banner; its ten: links show their words.
+private struct AssistantCallout: View {
+    let tone: AgentCalloutTone
+    let text: String
+
+    var body: some View {
+        StatusBanner(Self.plain(text), status: status)
+    }
+
+    private var status: StatusBanner.Status {
+        switch tone {
+        case .ok: .positive
+        case .tip: .info
+        case .warning: .warning
+        }
+    }
+
+    /// The Markdown's words: links keep their own words, emphasis marks go.
+    static func plain(_ markdown: String) -> String {
+        guard let attributed = try? AttributedString(
+            markdown: markdown,
+            options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        ) else { return markdown }
+        return String(attributed.characters)
+    }
+}
+
+/// A group's name, icon and colour: a category keeps its own, a loan payment or deposit
+/// interest the system style Insights gives them, a merchant takes the accent.
+private struct AssistantGroupStyle {
+    let categories: [CustomCategory]
+
+    func name(_ group: AgentReplyData.ChartGroup) -> String {
+        categories.first { $0.id == group.id }?.name ?? group.label
+    }
+
+    func color(_ group: AgentReplyData.ChartGroup) -> Color {
+        if let category = categories.first(where: { $0.id == group.id }) { return Color(hex: category.colorHex) }
+        return InsightsService.syntheticCategoryStyle(for: group.id)?.color ?? AppColors.accent
+    }
+
+    func icon(_ group: AgentReplyData.ChartGroup) -> IconSource? {
+        categories.first { $0.id == group.id }?.iconSource ?? InsightsService.syntheticCategoryStyle(for: group.id)?.icon
     }
 }
 

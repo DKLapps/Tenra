@@ -106,6 +106,33 @@ describe("grader", () => {
     expect(inline("[экран](ten:open/nowhere)")?.detail).toContain("unknown screen");
   });
 
+  it("checks the second stage's cards", () => {
+    const withBlocks = (blocks: Record<string, unknown>[]) => {
+      const r = record("Готово.");
+      return universalChecks({ ...r, reply: { ...r.reply!, blocks: [{ type: "text", text: "Готово." }, ...blocks] } } as RunRecord, "ru");
+    };
+    const failed = (blocks: Record<string, unknown>[]) => withBlocks(blocks).filter((c) => !c.pass).map((c) => `${c.name}: ${c.detail}`);
+    expect(failed([{ type: "breakdown", title: "Октябрь", source: "r1", path: "groups" }])).toEqual([]);
+    expect(failed([{ type: "callout", tone: "tip", text: "Кафе можно урезать." }])).toEqual([]);
+    expect(failed([{ type: "breakdown", title: "Октябрь", source: "r1", path: "total" }]).join()).toContain("not a list");
+    expect(failed([{ type: "compare", title: null, source: "r1" }]).join()).toContain("not compare_periods");
+    expect(failed([{ type: "callout", tone: "loud", text: "Совет" }]).join()).toContain("blocks_decode");
+    expect(failed([{ type: "callout", tone: "warning", text: "Ушло 82 310 ₸." }]).join()).toContain("no_money_in_text");
+  });
+
+  it("reads a compare card's current total as the month's figure", () => {
+    const current = { from: "2026-10-01", to: "2026-10-28" };
+    const result = simulate.comparePeriods({ type: "expense", current, previous: { from: "2026-09-01", to: "2026-09-30" }, group_by: "category" });
+    const reviewCase = CASES.find((c) => c.id === "ru-month-review")!;
+    const metric = reviewCase.checks.find((c) => c.kind === "metric")!;
+    const r = {
+      id: "ru-month-review",
+      calls: [{ name: "compare_periods", input: { current }, result, ref: "r1" }],
+      reply: { blocks: [{ type: "text", text: "Октябрь." }, { type: "compare", title: null, source: "r1" }] },
+    } as unknown as RunRecord;
+    expect(caseCheck(r, metric).pass).toBe(true);
+  });
+
   it("passes a correct reply", () => {
     const r = record("В октябре кафе заметно выросли.");
     expect(universalChecks(r, "ru").filter((c) => !c.pass)).toEqual([]);

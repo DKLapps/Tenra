@@ -2563,3 +2563,6 @@
 "assistant.inline.subcategory" = "sous-catégorie";
 "assistant.inline.account" = "compte";
 "assistant.inline.merchant" = "commerçant";
+
+/* Ten's comparison card: what a category was in the earlier period */
+"assistant.compare.was" = "avant %@";

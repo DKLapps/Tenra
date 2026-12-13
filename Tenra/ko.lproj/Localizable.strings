@@ -2563,3 +2563,6 @@
 "assistant.inline.subcategory" = "하위 카테고리";
 "assistant.inline.account" = "계좌";
 "assistant.inline.merchant" = "가맹점";
+
+/* Ten's comparison card: what a category was in the earlier period */
+"assistant.compare.was" = "이전 %@";

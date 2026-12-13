@@ -226,6 +226,9 @@ Tenra의 새로운 기능:
   stage 1, DesignKit 9.2.0 `InlineToken`): a category, an account, a merchant or a subcategory in
   Ten's text is a small capsule with its icon and colour, a tap opens it; amounts and changes from
   Ten's results sit in the line, a change on a green or red capsule; a day is in the app's format.
+- **New cards in Ten's replies** (the plan's stage 2): where the money went on one bar of
+  shares, a comparison of two periods with the categories that moved most, a conclusion or a
+  tip on its own banner, and a main figure with its trend line.
 
 ## Phone checks
 
@@ -234,6 +237,10 @@ Tenra의 새로운 기능:
   light and dark and at a large text size; a tap opens the category inside Ten's screen; a
   merchant shows its logo once loaded. Text in Ten's bubble is no longer selectable when it has
   capsules.
+- **Ten's new cards**: ask «На что ушли деньги в октябре?» (a bar of shares with "Other"),
+  «Почему в ноябре я потратил больше, чем в октябре?» (two periods, then the categories with
+  what they were and their change, red for a rise of spending), «Как менялись мои траты по
+  месяцам?» (a figure with a trend line). Light and dark, a large text size.
 
 - **Rating ask**:
   1. Use a build run from Xcode on a fresh install. Apple never shows its window in TestFlight

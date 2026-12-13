@@ -83,6 +83,54 @@ struct AgentProtocolTests {
         #expect(reply.suggestions == ["Сравни с сентябрём"])
     }
 
+    // plans/2026-12-11-ten-reply-ui.md stage 2: the breakdown, the comparison, the callout and
+    // a metric's sparkline; a callout without a known tone reads as a tip.
+    @Test func replyDecodesTheSecondStageBlocks() throws {
+        let raw = """
+        {"blocks":[
+          {"type":"breakdown","title":"Октябрь","source":"r1","path":"groups"},
+          {"type":"compare","title":null,"source":"r2"},
+          {"type":"callout","tone":"warning","text":"Кафе растут"},
+          {"type":"callout","tone":"loud","text":"Совет"},
+          {"type":"metric","label":"Расходы","source":"r3","path":"total","trend_path":null,"series_path":"groups"},
+          {"type":"breakdown","title":"Без пути","source":"r1"}
+        ],"mood":"idle","suggestions":[]}
+        """
+        let reply = try JSONDecoder().decode(AgentReply.self, from: Data(raw.utf8))
+        #expect(reply.blocks[0] == .breakdown(title: "Октябрь", source: "r1", path: "groups"))
+        #expect(reply.blocks[1] == .compare(title: nil, source: "r2"))
+        #expect(reply.blocks[1].source == "r2")
+        #expect(reply.blocks[2] == .callout(tone: .warning, text: "Кафе растут"))
+        #expect(reply.blocks[3] == .callout(tone: .tip, text: "Совет"))
+        #expect(reply.blocks[4] == .metric(label: "Расходы", source: "r3", path: "total", trendPath: nil, seriesPath: "groups"))
+        #expect(reply.blocks[5] == .unsupported(type: "breakdown"))
+    }
+
+    @Test func aComparisonReadsBothPeriodsAndItsGroups() {
+        let result: JSONValue = [
+            "currency": "KZT", "type": "expense",
+            "current": ["from": "2026-11-01", "to": "2026-11-30", "total": 120],
+            "previous": ["from": "2026-10-01", "to": "2026-10-31", "total": 100],
+            "groups": [["key": "cat_cafe", "label": "Кафе", "current": 50, "previous": 30, "change": 20]],
+        ]
+        let comparison = AgentReplyData.comparison(source: "r1", results: ["r1": result])
+        #expect(comparison?.currentTotal == 120)
+        #expect(comparison?.previousTotal == 100)
+        #expect(comparison?.isExpense == true)
+        #expect(comparison?.groups.first?.previous == 30)
+        #expect(AgentReplyData.comparison(source: "r2", results: ["r1": result]) == nil)
+    }
+
+    @Test func aMetricSeriesNeedsPeriods() {
+        let result: JSONValue = [
+            "currency": "KZT", "total": 300,
+            "groups": [["key": "2026-10", "total": 100], ["key": "2026-09", "total": 200]],
+        ]
+        #expect(AgentReplyData.series(source: "r1", path: "groups", results: ["r1": result]) == [200, 100])
+        let byCategory: JSONValue = ["currency": "KZT", "groups": [["key": "cat_cafe", "total": 1], ["key": "cat_taxi", "total": 2]]]
+        #expect(AgentReplyData.series(source: "r1", path: "groups", results: ["r1": byCategory]) == nil)
+    }
+
     // plan-ten-agent 4.2: Ten's buttons to the lists, to a goal or a debt, to Settings, and
     // to the form for a new one with what the person already said.
     @Test func anOpenBlockReachesTheNewScreensAndTheForms() throws {
