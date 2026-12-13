@@ -142,6 +142,9 @@ nonisolated enum AgentContextBuilder {
             // The `ten:` links this version draws inside text as capsules, figures and actions
             // (AgentInlineReference); the prompt writes them only when this line is there.
             "inline: cat, sub, acc, merchant, date, amt, delta, open",
+            // The reply blocks this version draws beyond the first ones (AgentBlock); an older
+            // version reads them as unsupported, so the prompt uses them only with this line.
+            "blocks: breakdown, compare, callout, metric_series",
         ]
         if let state = snapshot.state {
             let regular = snapshot.accounts.filter { $0.kind == "regular" }.count

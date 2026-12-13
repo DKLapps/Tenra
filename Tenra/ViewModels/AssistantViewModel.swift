@@ -136,7 +136,7 @@ final class AssistantViewModel {
     var replyTotalCurrency: String? {
         guard case .reply(let reply, let results)? = entries.last?.content else { return nil }
         for block in reply.blocks {
-            guard case .metric(let label, let source, let path, let trendPath) = block,
+            guard case .metric(let label, let source, let path, let trendPath, _) = block,
                   let metric = AgentReplyData.metric(label: label, source: source, path: path,
                                                      trendPath: trendPath, results: results),
                   case .amount(_, currency: let currency) = metric.value else { continue }

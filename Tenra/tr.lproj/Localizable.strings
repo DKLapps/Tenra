@@ -2563,3 +2563,6 @@
 "assistant.inline.subcategory" = "alt kategori";
 "assistant.inline.account" = "hesap";
 "assistant.inline.merchant" = "satıcı";
+
+/* Ten's comparison card: what a category was in the earlier period */
+"assistant.compare.was" = "önce %@";

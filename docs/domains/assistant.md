@@ -185,8 +185,11 @@ struct AgentReply {
 
 enum AgentBlock {                // AgentReply.swift; source = a tool result's result_id
     case text(String)
-    case metric(label: String, source: String, path: String, trendPath: String?)
+    case metric(label: String, source: String, path: String, trendPath: String?, seriesPath: String?)
     case chart(kind: AgentChartKind, title: String, source: String, path: String)
+    case breakdown(title: String, source: String, path: String)  // shares on one bar
+    case compare(title: String?, source: String)                 // a compare_periods result
+    case callout(tone: AgentCalloutTone, text: String)          // ok, tip, warning
     case transactions(title: String?, source: String)
     case budgets(source: String, categoryIds: [String]?)
     case recurring(source: String)
@@ -202,6 +205,15 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   (`source` = the result's `result_id`, `path` = a dotted path inside it; `AgentReplyData`). A
   made-up amount is impossible by construction, and amounts go through `FormattedAmountText`
   (red flag 7). Lists turn back into the app's own models by id.
+- **Cards of the second stage** ([plans/2026-12-11-ten-reply-ui.md](../plans/2026-12-11-ten-reply-ui.md) §6),
+  only when `<app_context>` has the line `blocks: breakdown, compare, callout, metric_series`
+  (an older app reads them as unsupported and shows nothing): `breakdown` is DesignKit's
+  `HeroProportionBar` over groups by category or merchant (the five largest, the rest as
+  "Other"); `compare` is a `ComparisonCard` of the two totals, then `AmountRow`s of the groups
+  that moved most with what each was and a `TrendBadge`; `callout` is a `StatusBanner` (ok as
+  positive, tip as info, warning), its ten: links read as their words; a metric's
+  `series_path` (a group by month or week of the same result) puts a `Sparkline` under the
+  figure. The eval checks each against its result (`refs_resolve`).
 - `render_reply` is not strict: the API compiles all strict schemas into one grammar and refuses
   the union of blocks ("compiled grammar is too large", a 400 on every request). The app decodes
   each block on its own and skips one with a missing or wrong field; the rest of the reply stays.

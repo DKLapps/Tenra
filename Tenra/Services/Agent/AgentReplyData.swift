@@ -109,6 +109,53 @@ nonisolated enum AgentReplyData {
         return Chart(groups: groups, currency: currency, isTimeline: isTimeline)
     }
 
+    // MARK: - Comparison
+
+    /// A `compare_periods` result: both periods' totals and the groups that moved most.
+    struct Comparison: Equatable {
+        let currentFrom: String
+        let currentTo: String
+        let currentTotal: Double
+        let previousFrom: String
+        let previousTo: String
+        let previousTotal: Double
+        let currency: String
+        /// Expenses: a rise is bad news.
+        let isExpense: Bool
+        /// Each with `previous` set.
+        let groups: [ChartGroup]
+    }
+
+    static func comparison(source: String, results: [String: JSONValue]) -> Comparison? {
+        guard let result = results[source],
+              let currency = result["currency"]?.stringValue,
+              let current = result["current"], let previous = result["previous"],
+              let currentTotal = current["total"]?.numberValue,
+              let previousTotal = previous["total"]?.numberValue else { return nil }
+        let groups: [ChartGroup] = (result["groups"]?.arrayValue ?? []).compactMap { row in
+            guard let key = row["key"]?.stringValue,
+                  let now = row["current"]?.numberValue,
+                  let before = row["previous"]?.numberValue else { return nil }
+            return ChartGroup(id: key, label: row["label"]?.stringValue ?? key, value: now, previous: before)
+        }
+        return Comparison(
+            currentFrom: current["from"]?.stringValue ?? "", currentTo: current["to"]?.stringValue ?? "",
+            currentTotal: currentTotal,
+            previousFrom: previous["from"]?.stringValue ?? "", previousTo: previous["to"]?.stringValue ?? "",
+            previousTotal: previousTotal,
+            currency: currency,
+            isExpense: result["type"]?.stringValue == "expense",
+            groups: groups
+        )
+    }
+
+    /// The values of a metric's `series_path`: periods in order, at least two to draw a line.
+    static func series(source: String, path: String, results: [String: JSONValue]) -> [Double]? {
+        guard let chart = chart(source: source, path: path, results: results), chart.isTimeline,
+              chart.groups.count >= 2 else { return nil }
+        return chart.groups.sorted { $0.id < $1.id }.map(\.value)
+    }
+
     private static func isMonthKey(_ key: String) -> Bool {
         key.count == 7 && FastDateParser.date(from: key + "-01") != nil
     }

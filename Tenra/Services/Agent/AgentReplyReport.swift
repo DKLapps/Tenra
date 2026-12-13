@@ -71,6 +71,9 @@ nonisolated enum AgentReplyReport {
         case .text: nil
         case .metric: "metric"
         case .chart: "chart"
+        case .breakdown: "breakdown"
+        case .compare: "compare"
+        case .callout: "callout"
         case .transactions: "transactions"
         case .budgets: "budgets"
         case .recurring: "recurring"

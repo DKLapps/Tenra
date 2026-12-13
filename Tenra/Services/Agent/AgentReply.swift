@@ -39,6 +39,11 @@ nonisolated enum AgentChartKind: String, Sendable, Equatable, Decodable {
     case bar, line, donut
 }
 
+/// How a `callout` block reads: a good outcome, a tip, or something to watch.
+nonisolated enum AgentCalloutTone: String, Sendable, Equatable, Decodable {
+    case ok, tip, warning
+}
+
 nonisolated enum AgentDestination: String, Sendable, Equatable, Decodable {
     case category, account, analytics, history, budgets, subscriptions
     /// The assets list, and one asset by its id (plan-assets-roadmap 1.4). A version without
@@ -127,8 +132,16 @@ nonisolated struct AgentFormPrefill: Sendable, Hashable, Decodable {
 
 nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
     case text(String)
-    case metric(label: String, source: String, path: String, trendPath: String?)
+    /// `seriesPath`: the periods under the figure (a group by month or week), drawn as a
+    /// sparkline under it.
+    case metric(label: String, source: String, path: String, trendPath: String?, seriesPath: String? = nil)
     case chart(kind: AgentChartKind, title: String, source: String, path: String)
+    /// Shares of a whole (groups by category or merchant) on one bar, the largest first.
+    case breakdown(title: String, source: String, path: String)
+    /// A `compare_periods` result: the two totals with the change, then the groups that moved.
+    case compare(title: String?, source: String)
+    /// A conclusion or a tip on its own, in words (its ten: links read as their words).
+    case callout(tone: AgentCalloutTone, text: String)
     case transactions(title: String?, source: String)
     case budgets(source: String, categoryIds: [String]?)
     case recurring(source: String)
@@ -141,8 +154,9 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
     case unsupported(type: String)
 
     private enum CodingKeys: String, CodingKey {
-        case type, text, label, source, path, kind, title, destination, prefill
+        case type, text, label, source, path, kind, title, destination, prefill, tone
         case trendPath = "trend_path"
+        case seriesPath = "series_path"
         case categoryIds = "category_ids"
         case insightId = "insight_id"
         case draftId = "draft_id"
@@ -160,7 +174,8 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
                 label: try c.decode(String.self, forKey: .label),
                 source: try c.decode(String.self, forKey: .source),
                 path: try c.decode(String.self, forKey: .path),
-                trendPath: try c.decodeIfPresent(String.self, forKey: .trendPath)
+                trendPath: try c.decodeIfPresent(String.self, forKey: .trendPath),
+                seriesPath: try? c.decodeIfPresent(String.self, forKey: .seriesPath)
             )
         case "chart":
             self = .chart(
@@ -168,6 +183,19 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
                 title: try c.decode(String.self, forKey: .title),
                 source: try c.decode(String.self, forKey: .source),
                 path: try c.decode(String.self, forKey: .path)
+            )
+        case "breakdown":
+            self = .breakdown(
+                title: try c.decode(String.self, forKey: .title),
+                source: try c.decode(String.self, forKey: .source),
+                path: try c.decode(String.self, forKey: .path)
+            )
+        case "compare":
+            self = .compare(title: try c.decodeIfPresent(String.self, forKey: .title), source: try c.decode(String.self, forKey: .source))
+        case "callout":
+            self = .callout(
+                tone: (try? c.decode(AgentCalloutTone.self, forKey: .tone)) ?? .tip,
+                text: try c.decode(String.self, forKey: .text)
             )
         case "transactions":
             self = .transactions(title: try c.decodeIfPresent(String.self, forKey: .title), source: try c.decode(String.self, forKey: .source))
@@ -209,7 +237,8 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
     /// The tool result this block reads its data from, if any.
     var source: String? {
         switch self {
-        case .metric(_, let source, _, _), .chart(_, _, let source, _), .transactions(_, let source),
+        case .metric(_, let source, _, _, _), .chart(_, _, let source, _), .transactions(_, let source),
+             .breakdown(_, let source, _), .compare(_, let source),
              .budgets(let source, _), .recurring(let source), .forecast(let source), .insight(let source, _):
             return source
         default:

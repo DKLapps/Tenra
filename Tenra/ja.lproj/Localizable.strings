@@ -2563,3 +2563,6 @@
 "assistant.inline.subcategory" = "サブカテゴリ";
 "assistant.inline.account" = "口座";
 "assistant.inline.merchant" = "店舗";
+
+/* Ten's comparison card: what a category was in the earlier period */
+"assistant.compare.was" = "前回 %@";

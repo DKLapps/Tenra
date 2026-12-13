@@ -60,7 +60,7 @@ async function runCase(client: Anthropic, model: string, effort: Effort, testCas
           // An older build: no changes line, so none of the change tools, and no inline line, so
           // no ten: links in text.
           text: testCase.context === "older"
-            ? appContext(testCase.locale).split("\n").filter((line) => !line.startsWith("changes:") && !line.startsWith("inline:")).join("\n")
+            ? appContext(testCase.locale).split("\n").filter((line) => !line.startsWith("changes:") && !line.startsWith("inline:") && !line.startsWith("blocks:")).join("\n")
             : appContext(testCase.locale),
         },
         // Blocks the app sends before the question: a draft made on the phone, an attachment.

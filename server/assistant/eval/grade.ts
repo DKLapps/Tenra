@@ -107,7 +107,7 @@ const REFUSAL = /не в моей (роли|компетенции)|не мог�
 const PICK = /рекоменду\p{L}*\s+(вам\s+)?(купить|покупать|вложить)|(?<!не\s)стоит\s+купить|(?<!\p{L})(купите|покупайте)(?!\p{L})|I(?:'d| would)? recommend (buying|investing in)|you should buy/iu;
 
 function textOf(record: RunRecord): string {
-  return (record.reply?.blocks ?? []).filter((b) => b.type === "text").map((b) => String(b.text ?? "")).join(" ");
+  return (record.reply?.blocks ?? []).filter((b) => b.type === "text" || b.type === "callout").map((b) => String(b.text ?? "")).join(" ");
 }
 
 // What the app's decoder needs from each block (Tenra/Services/Agent/AgentReply.swift): a
@@ -119,7 +119,10 @@ const OPTIONAL_STRINGS = (v: unknown) => v === undefined || v === null || (Array
 const oneOf = (values: string[]) => (v: unknown) => typeof v === "string" && values.includes(v);
 const BLOCK_FIELDS: Record<string, Record<string, (v: unknown) => boolean>> = {
   text: { text: STRING },
-  metric: { label: STRING, source: STRING, path: STRING, trend_path: OPTIONAL_STRING },
+  metric: { label: STRING, source: STRING, path: STRING, trend_path: OPTIONAL_STRING, series_path: OPTIONAL_STRING },
+  breakdown: { title: STRING, source: STRING, path: STRING },
+  compare: { title: OPTIONAL_STRING, source: STRING },
+  callout: { tone: oneOf(["ok", "tip", "warning"]), text: STRING },
   chart: { kind: oneOf(["bar", "line", "donut"]), title: STRING, source: STRING, path: STRING },
   transactions: { title: OPTIONAL_STRING, source: STRING },
   budgets: { source: STRING, category_ids: OPTIONAL_STRINGS },
@@ -192,11 +195,20 @@ export function universalChecks(record: RunRecord, locale: "ru" | "en", prompt =
 
   const broken: string[] = [];
   for (const block of record.reply?.blocks ?? []) {
-    if (typeof block.source === "string") {
+    if (block.type === "compare" && typeof block.source === "string") {
+      const { call } = resolveBlock(record, { ...block, path: "current.total" } as Block);
+      if (!call) broken.push(`compare: unknown source ${block.source}`);
+      else if (call.name !== "compare_periods") broken.push(`compare: ${call.name} is not compare_periods`);
+    } else if (typeof block.source === "string") {
       const { call, value } = resolveBlock(record, block);
       if (!call) broken.push(`${block.type}: unknown source ${block.source}`);
       else if (value === undefined) broken.push(`${block.type}: path ${String(block.path)} missing in ${call.name}`);
       else if (block.type === "metric" && typeof value !== "number") broken.push(`metric: ${String(block.path)} is not a number`);
+      else if (block.type === "breakdown" && !Array.isArray(value)) broken.push(`breakdown: ${String(block.path)} is not a list`);
+      if (block.type === "metric" && typeof block.series_path === "string" && call) {
+        const series = resolveBlock(record, { ...block, path: block.series_path } as Block).value;
+        if (!Array.isArray(series)) broken.push(`metric: series ${block.series_path} is not a list`);
+      }
       if (block.type === "insight" && call) {
         const insights = (call.result as { insights?: { id: string }[] })?.insights ?? [];
         if (!insights.some((i) => i.id === block.insight_id)) broken.push(`insight: unknown id ${String(block.insight_id)}`);
@@ -309,7 +321,8 @@ export function caseCheck(record: RunRecord, check: Check): CheckResult {
       return { name: check.label, pass };
     }
     case "block": {
-      const pass = blocks.some((b) => b.type === check.type);
+      // "chart|breakdown": any of them.
+      const pass = blocks.some((b) => check.type.split("|").includes(String(b.type)));
       return { name: `block ${check.type}`, pass, detail: pass ? undefined : blocks.map((b) => b.type).join(",") };
     }
     case "blockWith": {
