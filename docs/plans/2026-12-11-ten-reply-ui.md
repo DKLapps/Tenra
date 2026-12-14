@@ -2,7 +2,7 @@
 status: in-progress
 kind: design
 created: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-14
 approved: 2026-12-11
 tasks: [2026-12-11-ten-reply-ui]
 ---
@@ -142,7 +142,8 @@ Mockups), ru и en.
    Макеты в `ScreenMockupTests`. Проверка на телефоне.
    Этап 1 готов (PR 201, DesignKit 9.2.0), проверен на телефоне 13.12.
 2. **Блоки, которые чаще всего нужны:** `breakdown`, `compare`, `callout`, спарклайн у `metric`
-   (в работе: блоки в `AgentBlock`, строка `blocks` в `<app_context>`, промпт 2026-12-13.1).
+   (готово: блоки в `AgentBlock`, строка `blocks` в `<app_context>`, промпт 2026-12-13.1).
+   Этап 2 готов (PR 204), проверен на телефоне 14.12.
    `callout` пока показывает ссылки словами: `StatusBanner` не рисует вставки.
 3. **Остальные:** `timeline`, `progress` с целями, `heatmap` (новый инструмент).
 
