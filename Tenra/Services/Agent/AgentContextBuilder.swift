@@ -160,7 +160,7 @@ nonisolated enum AgentContextBuilder {
             "inline: cat, sub, acc, merchant, date, amt, delta, open",
             // The reply blocks this version draws beyond the first ones (AgentBlock); an older
             // version reads them as unsupported, so the prompt uses them only with this line.
-            "blocks: breakdown, compare, callout, metric_series",
+            "blocks: breakdown, compare, callout, metric_series, timeline, goals, heatmap",
         ]
         if let state = snapshot.state {
             let regular = snapshot.accounts.filter { $0.kind == "regular" }.count

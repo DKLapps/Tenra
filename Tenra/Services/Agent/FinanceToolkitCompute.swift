@@ -234,6 +234,9 @@ nonisolated enum FinanceToolkitCompute {
                     key = tx.category
                     label = tx.category
                 }
+            case "day":
+                key = tx.date
+                label = key
             case "week":
                 key = weekStart(of: tx.date, calendar: weekCalendar)
                 label = key
@@ -241,7 +244,7 @@ nonisolated enum FinanceToolkitCompute {
                 key = String(tx.date.prefix(7))
                 label = key
             default:
-                throw FinanceToolError(message: "group_by must be none, category, merchant, week or month.")
+                throw FinanceToolError(message: "group_by must be none, category, merchant, day, week or month.")
             }
             buckets[key, default: []].append(tx)
             labels[key] = label
@@ -254,7 +257,7 @@ nonisolated enum FinanceToolkitCompute {
     static func groups(_ txs: [Transaction], by: String, kind: Kind, period: Period, snapshot s: FinanceSnapshot, total: Double) throws -> [JSONValue] {
         guard by != "none" else { return [] }
         var rows = try groupTotals(txs, by: by, kind: kind, period: period, snapshot: s)
-        if by == "week" || by == "month" {
+        if by == "day" || by == "week" || by == "month" {
             rows.sort { $0.key < $1.key }
         } else {
             rows.sort { $0.total > $1.total }

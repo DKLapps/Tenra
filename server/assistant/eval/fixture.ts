@@ -313,7 +313,7 @@ export function appContext(locale: "ru" | "en"): string {
     "valuation: listings",
     "screens: accounts, deposits, loans, goals, goal, debts, debt, settings, backups, wallet_guide, loan_payment, review, app_review, manage_subscription, create (account, deposit, loan, category)",
     "inline: cat, sub, acc, merchant, date, amt, delta, open",
-    "blocks: breakdown, compare, callout, metric_series",
+    "blocks: breakdown, compare, callout, metric_series, timeline, goals, heatmap",
     "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)",
     "reads: loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview",
     // AgentContextBuilder's state line: a free user, backups on this phone only, nothing captured.

@@ -228,7 +228,9 @@ Tenra의 새로운 기능:
   Ten's results sit in the line, a change on a green or red capsule; a day is in the app's format.
 - **New cards in Ten's replies** (the plan's stage 2): where the money went on one bar of
   shares, a comparison of two periods with the categories that moved most, a conclusion or a
-  tip on its own banner, and a main figure with its trend line.
+  tip on its own banner, and a main figure with its trend line. Then (stage 3) the payments
+  ahead by date, savings goals as their own cards, and a calendar of the days tinted by what
+  was spent.
 
 ## Phone checks
 
@@ -241,6 +243,9 @@ Tenra의 새로운 기능:
   «Почему в ноябре я потратил больше, чем в октябре?» (two periods, then the categories with
   what they were and their change, red for a rise of spending), «Как менялись мои траты по
   месяцам?» (a figure with a trend line). Light and dark, a large text size.
+- **Ten's cards, stage 3**: «Какие платежи впереди до зарплаты?» (payments with dates and
+  amounts), «Как дела с моими целями?» (goal cards, a tap opens the goal), «В какие дни
+  октября я тратил больше всего?» (a calendar of days tinted red, a tap on a day shows its sum).
 
 - **Rating ask**:
   1. Use a build run from Xcode on a fresh install. Apple never shows its window in TestFlight

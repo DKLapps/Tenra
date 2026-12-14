@@ -348,7 +348,7 @@ struct AssetToolsTests {
         // The ten: links this version draws inside text (AgentInlineReference); the eval fixture
         // carries the same line.
         #expect(text.contains("\ninline: cat, sub, acc, merchant, date, amt, delta, open\n"))
-        #expect(text.contains("\nblocks: breakdown, compare, callout, metric_series\n"))
+        #expect(text.contains("\nblocks: breakdown, compare, callout, metric_series, timeline, goals, heatmap\n"))
         #expect(AssistantStep(tool: "estimate_asset_value") == .valuing)
     }
 
