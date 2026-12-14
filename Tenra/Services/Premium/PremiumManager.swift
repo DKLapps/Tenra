@@ -266,6 +266,7 @@ final class PremiumManager {
     func linkAnalyticsId(_ id: String?) {
         guard isConfigured else { return }
         Purchases.shared.attribution.setPostHogUserID(id)
+        ProductAnalytics.shared.linkPurchaseId(Purchases.shared.appUserID)
     }
 
     #if DEBUG
