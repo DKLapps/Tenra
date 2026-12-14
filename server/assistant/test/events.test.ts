@@ -88,6 +88,11 @@ describe("events batch", () => {
       ["c", "paywall", "closed:onboarding:none"],
       ["c", "feature", "statement"],
       ["c", "ten", "notice_hidden"],
+      ["c", "ten_turn", "phone"],
+      ["c", "ten_turn", "too_long"],
+      ["c", "ten_draft", "expense:prepared"],
+      ["c", "ten_draft", "plan:undone"],
+      ["c", "ten_not_that", "not_done"],
       ["c", "moment", "budget"],
       ["c", "rating", "asked"],
       ["c", "rating", "settings"],
@@ -98,6 +103,7 @@ describe("events batch", () => {
 
   it("refuses an unknown name, value or field", () => {
     expect(code({ events: [event({ name: "salary" })] })).toBe("events");
+    expect(code({ events: [event({ kind: "c", name: "ten_draft", value: "expense:deleted" })] })).toBe("events");
     expect(code({ events: [event({ value: "password" })] })).toBe("events");
     expect(code({ events: [event({ kind: "x" })] })).toBe("events");
     expect(code({ events: [event({ kind: "c", name: "installed", value: "" })] })).toBe("events");

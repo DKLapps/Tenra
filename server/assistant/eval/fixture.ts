@@ -92,6 +92,15 @@ export const CATEGORIES: Category[] = [
   { id: "cat_freelance", name: "Фриланс", type: "income" },
 ];
 
+// The subcategories line of <app_context> and the audit's subcategories: «Комуналка» is the
+// owner's own spelling, kept as written.
+export const SUBCATEGORIES: Record<string, { id: string; name: string }[]> = {
+  cat_housing: [
+    { id: "sub_utilities", name: "Комуналка" },
+    { id: "sub_rent", name: "Аренда" },
+  ],
+};
+
 export const BUDGETS: Budget[] = [
   { categoryId: "cat_cafe", limit: 150_000 },
   { categoryId: "cat_groceries", limit: 120_000 },
@@ -299,12 +308,13 @@ export function appContext(locale: "ru" | "en"): string {
     `accounts: ${accounts}`,
     `expense categories: ${expense}`,
     `income categories: ${income}`,
+    `subcategories: ${Object.entries(SUBCATEGORIES).map(([id, subs]) => `${id}: ${subs.map((s) => `"${s.name}"`).join(", ")}`).join("; ")}`,
     `assets: ${assets}`,
     "valuation: listings",
     "screens: accounts, deposits, loans, goals, goal, debts, debt, settings, backups, wallet_guide, loan_payment, review, app_review, manage_subscription, create (account, deposit, loan, category)",
     "inline: cat, sub, acc, merchant, date, amt, delta, open",
     "blocks: breakdown, compare, callout, metric_series",
-    "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)",
+    "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)",
     "reads: loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview",
     // AgentContextBuilder's state line: a free user, backups on this phone only, nothing captured.
     `state: plan free; regular accounts ${ACCOUNTS.filter((a) => a.kind === "regular").length} of 3 free; auto_capture off; backups automatic on, icloud off, last 2026-10-25; spending_reminder off; budgets ${BUDGETS.length}; on_review 3`,

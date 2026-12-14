@@ -109,6 +109,7 @@ struct AssistantReplyReportSheet: View {
         Task {
             do {
                 try await transport.feedback(message)
+                UsageEvents.shared.count(.tenNotThat(reason))
                 HapticManager.success()
                 AccessibilityAnnouncer.announce(String(localized: "assistant.report.sent"))
                 onSent()

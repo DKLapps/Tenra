@@ -316,7 +316,7 @@ const draftTools: Tool[] = [
   {
     name: "draft_transactions",
     description:
-      "Prepares one or more operations as a draft for the user to confirm. Nothing is saved. Category and account accept an id or a name; the phone resolves names and fills gaps from the user's history. Returns draft_id and the resolved fields.",
+      "Prepares one or more operations as a draft for the user to confirm. Nothing is saved. Category and account accept an id or a name; the phone resolves names and fills gaps from the user's history. subcategory is one listed for the category on the subcategories line of <app_context>, null otherwise. A transfer needs to_account; it may go to or from a deposit, never a loan (a loan payment is the loan_payment form); with account null the phone picks the usual source and marks it as a guess. Returns draft_id and the resolved fields.",
     strict: true,
     input_schema: strictObject({
       items: {
@@ -326,6 +326,7 @@ const draftTools: Tool[] = [
           amount: { type: "number" },
           currency: nullable({ type: "string", description: "ISO 4217; null for the account's currency" }),
           category: nullable({ type: "string" }),
+          subcategory: nullable({ type: "string", description: "Incomes and expenses only" }),
           account: nullable({ type: "string" }),
           to_account: nullable({ type: "string", description: "Transfers only" }),
           date: nullable(date),

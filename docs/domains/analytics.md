@@ -29,6 +29,13 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   loan, deposit, asset, CSV export, year review, voice, statement), and the rating ask
   (`rating`: `asked` when Apple's window is requested, `settings` when «Оценить Tenra» is
   tapped; since 1.11).
+- **Ten's outcomes** (no text, amount or name): `ten_turn` once per question, how it
+  ended (`phone` for a record parsed on the phone, `answered`, or the failure: `consent`, `region`,
+  `limit`, `offline`, `busy`, `quota`, `pro_required`, `unavailable`, `refused`, `unsupported`,
+  `too_long`, `failed`; `UsageTenTurn`); `ten_draft` `kind:status` for each card (`UsageTenDraftKind`:
+  expense, income, transfer, budget, plan, … and `phone`; status `prepared`, `saved`, `undone`,
+  `failed`, `edited` once per card; counted in `AgentDraftBook`); `ten_not_that` with the reason of
+  a "Не то" report that reached the server (`wrong`, `misunderstood`, `not_done`, `other`).
 - **`active_week`** (since 1.11): sent on the second open of an ISO week, so once a week per
   install that opens the app at least twice that week (`usage.weekOpens` keeps the week and its
   opens). Its count for a week is the number of such installs among those on 1.11 or later with
@@ -53,7 +60,8 @@ The milestones sit next to the activation attributes sent to RevenueCat
 background, not after Face ID or a system sheet), `MainTabView` (tabs, widgets, the periodic
 send), `PremiumManager` (paywall shown; the Pro phase, `UsageEvents.notePro`, compared with the
 phase kept on the phone so a trial paid while the app was closed counts as converted), `PaywallSheet` (the paywall's outcomes), `SpendingReminder`,
-`NotificationPermissionManager`, `WalletCaptureStore`, `AssistantViewModel.send`, Ten's notices,
+`NotificationPermissionManager`, `WalletCaptureStore`, `AssistantViewModel.send`, `AgentDraftBook`,
+`AssistantReplyReportSheet`, Ten's notices,
 `TenMoments`, and `.usageFeature(_:)` / `.usageFirstScreen(_:)` (`Extensions/View+Usage.swift`)
 on the feature screens. A new event is added to the server's list (`server/assistant/src/events.ts`)
 and the app's enum (`UsageMilestone`, `UsageCounter`) in one commit: the server refuses a batch
@@ -87,7 +95,9 @@ funnel by install week, where people are lost on their first day (biggest loss f
 back on each return day by the furthest step of day 0 and by the reminder and auto-capture, the
 day of the first entry, the paywall by step, gate and plan, trials, features and opens, the rating
 ask, the installs that open the app twice or more each ISO week (new and kept), and opens,
-own entries, Ten's questions and `active_week` by days since install (0-6, 7-29, 30-89, 90+). The
+own entries, Ten's questions and `active_week` by days since install (0-6, 7-29, 30-89, 90+), and
+how Ten's turns end (`ten_turn`), his cards by kind (`ten_draft`: prepared, saved, undone, failed,
+edited, and the share kept) and the "Не то" reports by reason (`ten_not_that`). The
 Saturday session reads it into the founder's dashboard "Tenra с запуска" and promotion-plan §6.
 Its arithmetic is tested by `scripts/test_app_stats.py` in the server's test job.
 

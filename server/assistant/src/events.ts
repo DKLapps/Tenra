@@ -35,6 +35,18 @@ const SCREENS = ["home", "history", "analytics", "finances", "assistant", "add",
 const PAYWALL_STEPS = ["shown", "closed", "purchase_started", "purchased", "cancelled", "failed", "restored"];
 const PAYWALL_PLANS = ["monthly", "annual", "lifetime", "none"];
 
+const TEN_TURNS = [
+  "phone", "answered", "consent", "region", "limit", "offline", "busy", "quota", "pro_required", "unavailable", "refused",
+  "unsupported", "too_long", "failed",
+];
+const TEN_DRAFT_KINDS = [
+  "phone", "expense", "income", "transfer", "budget", "recurring", "fact", "goal", "goal_contribution", "debt", "debt_repayment",
+  "asset", "asset_valuation", "transaction_edit", "transaction_delete", "goal_change", "debt_change", "subscription_state",
+  "review_confirm", "category_rename", "category_merge", "category_delete", "reminder", "spending_reminder", "account_change",
+  "feedback", "merchant_rule", "merchant_brand", "balance_correction", "subcategory_tag", "category_create", "plan",
+];
+const TEN_DRAFT_STATUSES = ["prepared", "saved", "undone", "failed", "edited"];
+
 /** Milestones (kind "m"): name → its values. "" for one without a value. */
 const MILESTONES: Record<string, readonly string[]> = {
   installed: [""],
@@ -64,6 +76,12 @@ const COUNTERS: Record<string, readonly string[]> = {
   paywall: PAYWALL_STEPS.flatMap((step) => GATES.flatMap((gate) => PAYWALL_PLANS.map((plan) => `${step}:${gate}:${plan}`))),
   feature: ["budget", "goal", "debt", "loan", "deposit", "asset", "csv_export", "year_review", "voice", "statement"],
   ten: ["asked", "notice_opened", "notice_hidden"],
+  /** How a message to Ten ended (UsageTenTurn). */
+  ten_turn: TEN_TURNS,
+  /** A card of Ten's and what became of it, `kind:status` (UsageTenDraftKind, UsageTenDraftStatus). */
+  ten_draft: TEN_DRAFT_KINDS.flatMap((kind) => TEN_DRAFT_STATUSES.map((status) => `${kind}:${status}`)),
+  /** "Не то" under a reply, by its reason (AgentFeedbackMessage.ReplyReason). */
+  ten_not_that: ["wrong", "misunderstood", "not_done", "other"],
   moment: ["goal", "debt", "loan", "asset", "budget", "capture"],
   /** Apple's rating prompt asked for, or "Rate Tenra" in Settings tapped. */
   rating: ["asked", "settings"],

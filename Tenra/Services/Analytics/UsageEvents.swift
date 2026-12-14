@@ -49,6 +49,112 @@ enum UsageTenAction: String, Sendable {
     case noticeHidden = "notice_hidden"
 }
 
+/// How a message to Ten ended (`ten_turn`): drafted on the phone, answered by the model, or why
+/// it was not.
+enum UsageTenTurn: String, Sendable, CaseIterable {
+    /// A plain record drafted on the phone without the model (AgentFastPath).
+    case phone
+    case answered
+    /// The cloud was not allowed yet: the consent screen came instead.
+    case consent
+    case region
+    /// The free answers are used up: the Pro card came instead.
+    case limit
+    case offline, busy, quota
+    case proRequired = "pro_required"
+    case unavailable, refused, unsupported
+    case tooLong = "too_long"
+    case failed
+
+    init(_ failure: AssistantFailure) {
+        switch failure {
+        case .offline: self = .offline
+        case .busy: self = .busy
+        case .limitReached: self = .quota
+        case .proRequired: self = .proRequired
+        case .regionUnavailable: self = .region
+        case .unavailable: self = .unavailable
+        case .refused: self = .refused
+        case .freeLimit: self = .limit
+        case .unsupportedDevice: self = .unsupported
+        case .tooLong: self = .tooLong
+        case .generic: self = .failed
+        }
+    }
+}
+
+/// What a card of Ten's prepares (`ten_draft`), by its first operation; never its amount,
+/// category or name. `phone` is a record the phone drafted from a message without the model.
+enum UsageTenDraftKind: String, Sendable, CaseIterable {
+    case phone, expense, income, transfer, budget, recurring, fact, goal
+    case goalContribution = "goal_contribution"
+    case debt
+    case debtRepayment = "debt_repayment"
+    case asset
+    case assetValuation = "asset_valuation"
+    case transactionEdit = "transaction_edit"
+    case transactionDelete = "transaction_delete"
+    case goalChange = "goal_change"
+    case debtChange = "debt_change"
+    case subscriptionState = "subscription_state"
+    case reviewConfirm = "review_confirm"
+    case categoryRename = "category_rename"
+    case categoryMerge = "category_merge"
+    case categoryDelete = "category_delete"
+    case reminder
+    case spendingReminder = "spending_reminder"
+    case accountChange = "account_change"
+    case feedback
+    case merchantRule = "merchant_rule"
+    case merchantBrand = "merchant_brand"
+    case balanceCorrection = "balance_correction"
+    case subcategoryTag = "subcategory_tag"
+    case categoryCreate = "category_create"
+    case plan
+
+    static func of(_ operations: [AgentDraftOperation], isPlan: Bool, madeOnPhone: Bool) -> UsageTenDraftKind {
+        if isPlan { return .plan }
+        guard let first = operations.first else { return .plan }
+        switch first {
+        case .single(let draft): return madeOnPhone ? .phone : draft.type == .income ? .income : .expense
+        case .transfer: return madeOnPhone ? .phone : .transfer
+        case .budget: return .budget
+        case .recurring: return .recurring
+        case .fact: return .fact
+        case .goal: return .goal
+        case .goalContribution: return .goalContribution
+        case .debt: return .debt
+        case .debtRepayment: return .debtRepayment
+        case .asset: return .asset
+        case .assetValuation: return .assetValuation
+        case .transactionEdit: return .transactionEdit
+        case .transactionDelete: return .transactionDelete
+        case .goalChange: return .goalChange
+        case .debtChange: return .debtChange
+        case .subscriptionState: return .subscriptionState
+        case .reviewConfirm: return .reviewConfirm
+        case .categoryRename: return .categoryRename
+        case .categoryMerge: return .categoryMerge
+        case .categoryDelete: return .categoryDelete
+        case .reminder: return .reminder
+        case .spendingReminder: return .spendingReminder
+        case .accountChange: return .accountChange
+        case .feedback: return .feedback
+        case .merchantRule: return .merchantRule
+        case .merchantBrand: return .merchantBrand
+        case .balanceCorrection: return .balanceCorrection
+        case .subcategoryTag: return .subcategoryTag
+        case .categoryCreate: return .categoryCreate
+        }
+    }
+}
+
+/// What happened to a card of Ten's: prepared for the chat, saved, taken back with Undo, failed to
+/// save, or changed by the person before saving. Prepared minus saved is what was left unsaved.
+enum UsageTenDraftStatus: String, Sendable, CaseIterable {
+    case prepared, saved, undone, failed, edited
+}
+
 /// The App Store rating: Apple's prompt asked for, or the Settings row tapped.
 enum UsageRatingAction: String, Sendable {
     /// Apple's prompt was asked for (RatingPromptService); Apple decides whether it shows.
@@ -145,6 +251,12 @@ enum UsageCounter: Equatable, Sendable {
     case paywall(UsagePaywallStep, source: PaywallSource, plan: ProStatus.Plan?)
     case feature(UsageFeature)
     case ten(UsageTenAction)
+    /// How a message to Ten ended.
+    case tenTurn(UsageTenTurn)
+    /// A card of Ten's and what became of it.
+    case tenDraft(UsageTenDraftKind, UsageTenDraftStatus)
+    /// "Не то" under a reply was sent, with its reason.
+    case tenNotThat(AgentFeedbackMessage.ReplyReason)
     case moment(TenMomentEvent)
     case rating(UsageRatingAction)
     /// The second open in an ISO week: this install was active that week more than once. Sent
@@ -161,6 +273,9 @@ enum UsageCounter: Equatable, Sendable {
             ("paywall", "\(step.rawValue):\(source.rawValue):\(Self.planName(plan))")
         case .feature(let feature): ("feature", feature.rawValue)
         case .ten(let action): ("ten", action.rawValue)
+        case .tenTurn(let turn): ("ten_turn", turn.rawValue)
+        case .tenDraft(let kind, let status): ("ten_draft", "\(kind.rawValue):\(status.rawValue)")
+        case .tenNotThat(let reason): ("ten_not_that", reason.rawValue)
         case .moment(let event): ("moment", Self.momentName(event))
         }
     }

@@ -13,6 +13,7 @@ import {
   GOALS,
   LOAN_TERMS,
   RECURRING,
+  SUBCATEGORIES,
   TODAY,
   TRANSACTIONS,
   USD_RATE,
@@ -289,22 +290,51 @@ export function resetDrafts(locale: "ru" | "en" = "ru") {
 function draftTransactions(input: Input) {
   const items = input.items;
   if (!Array.isArray(items) || items.length === 0) throw new ToolInputError("items must be a non-empty array");
-  // As FinanceToolkit.draftOperation does: a transfer needs two different everyday accounts,
-  // both named (a deposit or a loan is refused); such an item is skipped, and with nothing
-  // left the call fails, as on the phone.
-  const regular = (value: unknown) => {
+  // As FinanceToolkit.draftOperation does: a transfer goes between two different accounts that
+  // are not loans (a deposit may be either end); to_account is required, and without account
+  // the phone takes the usual source (the main card here) and marks it as a guess. An item that
+  // fails is skipped, and with nothing left the call fails, as on the phone.
+  const eligible = (value: unknown) => {
     if (typeof value !== "string" || !value) return null;
     const id = resolveAccount(value);
-    return ACCOUNTS.find((a) => a.id === id)?.kind === "regular" ? id : null;
+    const kind = ACCOUNTS.find((a) => a.id === id)?.kind;
+    return kind && kind !== "loan" ? id : null;
   };
   const skipped: { index: number; reason: string }[] = [];
-  const kept = (items as Input[]).filter((item, index) => {
-    if (item.type !== "transfer") return true;
-    const from = regular(item.account);
-    const to = regular(item.to_account);
-    if (from && to && from !== to) return true;
-    skipped.push({ index, reason: "a transfer needs two different regular accounts in account and to_account" });
-    return false;
+  const kept: { item: Input; account: string; guessed: boolean; subcategory: string | null }[] = [];
+  (items as Input[]).forEach((item, index) => {
+    if (item.type === "transfer") {
+      const to = eligible(item.to_account);
+      const named = item.account ? eligible(item.account) : null;
+      if (!to) {
+        skipped.push({ index, reason: "a transfer needs to_account, an account that is not a loan (a loan payment is the loan_payment form)" });
+        return;
+      }
+      if (item.account && !named) {
+        skipped.push({ index, reason: "account is not an account that can send a transfer (a loan never does)" });
+        return;
+      }
+      const from = named ?? (to === "acc_kaspi" ? "acc_usd" : "acc_kaspi");
+      if (from === to) {
+        skipped.push({ index, reason: "account and to_account are the same" });
+        return;
+      }
+      kept.push({ item, account: from, guessed: !named, subcategory: null });
+      return;
+    }
+    let subcategory: string | null = null;
+    const wanted = typeof item.subcategory === "string" ? item.subcategory.trim() : "";
+    if (wanted) {
+      const category = resolveCategory((item.category as string | null) ?? undefined, (item.note as string | null) ?? undefined);
+      const subs = category ? SUBCATEGORIES[category] ?? [] : [];
+      const found = subs.find((s) => s.id === wanted || s.name.toLowerCase() === wanted.toLowerCase());
+      if (!found) {
+        skipped.push({ index, reason: `${category ? categoryName(category) : "the category"} has no subcategory ${wanted}; use one listed in <app_context>, or draft without it` });
+        return;
+      }
+      subcategory = found.name;
+    }
+    kept.push({ item, account: resolveAccount(item.account as string | null), guessed: false, subcategory });
   });
   if (kept.length === 0) {
     throw new ToolInputError(`Nothing could be drafted: ${skipped.map((s) => s.reason).join("; ")}. Ask the user for what is missing.`);
@@ -312,12 +342,15 @@ function draftTransactions(input: Input) {
   return {
     draft_id: `draft_${++draftSeq}`,
     skipped,
-    items: kept.map((item) => {
-      const account = resolveAccount(item.account as string | null);
-      const category = resolveCategory((item.category as string | null) ?? undefined, (item.note as string | null) ?? undefined);
+    items: kept.map(({ item, account, guessed, subcategory }) => {
+      const category = item.type === "transfer" ? null : resolveCategory((item.category as string | null) ?? undefined, (item.note as string | null) ?? undefined);
+      const to = item.type === "transfer" ? resolveAccount(item.to_account as string) : null;
       return {
         type: item.type, amount: item.amount, currency: (item.currency as string | null) ?? ACCOUNTS.find((a) => a.id === account)!.currency,
-        category_id: category, category: category ? categoryName(category) : null, account_id: account, account: accountName(account),
+        category_id: category, category: category ? categoryName(category) : null, subcategory,
+        account_id: account, account: accountName(account),
+        ...(to ? { to_account_id: to, to_account: accountName(to) } : {}),
+        ...(guessed ? { guessed: ["account"] } : {}),
         date: (item.date as string | null) ?? TODAY, note: item.note ?? null,
       };
     }),
@@ -552,7 +585,7 @@ function draftBalanceCorrection(input: Input) {
   return { draft_id: `draft_${++draftSeq}`, account_id: account.id, account: account.name, currency: account.currency, before, after, difference: round(after - before), saved: false };
 }
 
-// As FinanceToolkit+Categories.draftSubcategory does; the fixture has no subcategories.
+// As FinanceToolkit+Categories.draftSubcategory does.
 function draftSubcategory(input: Input) {
   const reference = (str(input, "category", true) ?? "").trim().toLowerCase();
   const subject = CATEGORIES.find((c) => c.id === reference) ?? CATEGORIES.find((c) => c.name.toLowerCase() === reference);
@@ -633,7 +666,8 @@ function getCategoryAudit() {
       share_percent: totals[r.c.type] ? Math.round((r.total / totals[r.c.type]!) * 1000) / 10 : 0,
       last_date: r.last, unused: r.all === 0, idle: r.all > 0 && r.records === 0,
       has_budget: BUDGETS.some((b) => b.categoryId === r.c.id), merchants: Object.keys(r.merchants).length, top_merchants: r.top,
-      subcategories: [], without_subcategory: 0,
+      subcategories: (SUBCATEGORIES[r.c.id] ?? []).map((sub) => ({ id: sub.id, name: sub.name, records: 0 })),
+      without_subcategory: SUBCATEGORIES[r.c.id] ? r.records : 0,
     })),
     shared_merchants: shared,
     without_category: { records: 0, total: 0 },

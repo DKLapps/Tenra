@@ -35,7 +35,14 @@ extension AgentContextSnapshot {
             },
             categories: store.categories
                 .filter { $0.type == .expense || $0.type == .income }
-                .map { Category(id: $0.id, name: $0.name, isIncome: $0.type == .income) },
+                .map { category in
+                    Category(
+                        id: category.id,
+                        name: category.name,
+                        isIncome: category.type == .income,
+                        subcategories: (store.subcategoryIdsByCategoryId[category.id] ?? []).compactMap { store.subcategoryById[$0]?.name }
+                    )
+                },
             facts: facts.map { Fact(id: $0.id, text: $0.text) },
             goals: goals.map { Goal(id: $0.id, name: $0.name, currency: $0.currency) },
             debts: debts.filter { !$0.isSettled }.map {

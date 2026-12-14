@@ -783,6 +783,7 @@ final class AssistantViewModel {
         if phoneMayAnswer, let operations = await draftOnPhone(text, spoken: spoken, cloudAllowed: cloudAllowed), let drafts {
             dropFailedQuestion()
             let id = drafts.add(operations, madeOnPhoneFrom: text)
+            UsageEvents.shared.count(.tenTurn(.phone))
             if !cloudAllowed { draftsBeforeConsent.insert(id) }
             local.append(AgentThreadSnapshot.LocalExchange(position: conversation.messages.count, question: text, draftId: id, date: access.now()))
             entries.append(Entry(id: UUID(), content: .question(text), date: access.now()))
@@ -792,7 +793,10 @@ final class AssistantViewModel {
             await persist()
             return true
         }
-        guard cloudAllowed else { return false }
+        guard cloudAllowed else {
+            UsageEvents.shared.count(.tenTurn(.consent))
+            return false
+        }
         // A chat where Ten forgot something goes no further to the model: a new one starts.
         if isSealed { reset() }
         dropFailedQuestion()
@@ -935,12 +939,14 @@ final class AssistantViewModel {
         // The server refuses this country (learned, AssistantRegion): no call, the short answer.
         if access.region.isOutOfRegion(now: access.now()) {
             phase = .failed(.regionUnavailable)
+            UsageEvents.shared.count(.tenTurn(.region))
             return
         }
         refreshAllowance()
         // Help with a complaint spends no free answer, and is given with none left.
         if feedbackHelping == nil, let allowance, allowance.isExhausted {
             phase = .failed(.freeLimit)
+            UsageEvents.shared.count(.tenTurn(.limit))
             return
         }
         phase = .working(.understanding)
@@ -991,10 +997,12 @@ final class AssistantViewModel {
             replyMood = outcome.reply.mood
             failedEntryId = nil
             phase = .idle
+            UsageEvents.shared.count(.tenTurn(.answered))
             await persist()
         } catch {
             streamingReply = []
             let failure = AssistantFailure(error)
+            UsageEvents.shared.count(.tenTurn(UsageTenTurn(failure)))
             ProductAnalytics.shared.error(.assistant, error, reason: String(describing: failure))
             if failure == .regionUnavailable, access.region.markOutOfRegion(now: access.now()) {
                 // Said once, as Ten's own message rather than an error: questions are not

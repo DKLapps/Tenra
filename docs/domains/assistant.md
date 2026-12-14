@@ -136,8 +136,10 @@ database, only the results of the tools it asked for.
 Rules:
 - **Writes only through a draft.** A draft tool returns a `draftId`; the person saves it with the
   card's button (the confirmation rule of [intents.md](intents.md) §2.1), and "Undo" removes what
-  was saved. `draft_transactions` (expenses, incomes, transfers between ordinary accounts) goes
-  through `makeDraft` as voice and Siri do; the `confirm` card shows the operations as they will
+  was saved. `draft_transactions` (expenses and incomes, with a subcategory from `<app_context>`, and
+  transfers between two accounts that are not loans, a deposit included, as the manual form allows;
+  without `account` the phone takes the usual source of transfers into the target and the card marks
+  it as a guess) goes through `makeDraft` as voice and Siri do; the `confirm` card shows the operations as they will
   stand in History, marks a guessed account or category, and saves all or nothing.
   `draft_budget` changes a category's limit (Undo restores it); `draft_recurring` creates a
   subscription or a regular payment through `SubscriptionCreationService`, the subscription
@@ -550,13 +552,14 @@ The app runs the agent loop, because the tools run on the phone: one server call
 - The first message of a thread carries `<app_context>`: today's date, locale, base currency,
   `date_format` (2026-11-03 in the person's date style) and `week_starts` (their first weekday; the
   prompt follows both when present, older apps send neither),
-  accounts and categories with ids, the held assets with ids (always a line, "none" when empty: it
+  accounts and categories with ids, `subcategories` (per category the names of its first 12
+  subcategories, 120 in all, or "none": a record may take one in `subcategory`), the held assets with ids (always a line, "none" when empty: it
   tells the prompt this app version has assets, and an older one, with no line, gets no asset
   tools), `valuation: listings` (this version runs `estimate_asset_value`), `screens` (the `open`
   destinations this version adds to the first eight, and the form kinds of `create`; an app
   without the line gets none of them), `changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause,
-  resume), review (confirm), categories (rename, merge, delete, subcategory, plan), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)` (what this version changes in what is
-  saved; an app without the line, or without the word, is told to do it in History), `reads:
+  resume), review (confirm), categories (rename, merge, delete, subcategory, plan), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)` (what this version changes in what is
+  saved; `records` lets a record carry a subcategory and a transfer go to or from a deposit; an app without the line, or without the word, is told to do it in History), `reads:
   loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview` (it runs `get_loans`, `get_deposits`,
   `find_recurring_candidates`, `get_review_queue`, `get_category_audit`, `find_duplicates`, `suggest_budgets`, `get_subscription_audit`, `get_merchants` and `get_cleanup_overview`), `state` (how the app is set up for this person:
   `plan free|pro; regular accounts N of M free; auto_capture on|off; backups automatic on|off,
@@ -855,10 +858,10 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 - **Pro for a person on the server**: the server sees only RevenueCat, so a Founding User (kept on
   the phone) needs `pro` granted there (Actions → RevenueCat → `grant`).
 - **Eval** (`server/assistant/eval/`): a synthetic user (`fixture.ts`; never real statements), a
-  tool simulator that refuses what the phone refuses (a transfer needs two different everyday
-  accounts, both named), 147 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
-  amounts, several at once, dates in words, a transfer with one account named, money to a
-  deposit, a loan payment next to an expense, a correction of an unsaved draft; the reply's mood, a `mood` check
+  tool simulator that refuses what the phone refuses (a transfer needs `to_account`, never a loan,
+  a subcategory must be one of the category's), 149 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
+  amounts, several at once, dates in words, a transfer with one account named, money to and from a
+  deposit, a subcategory, a loan payment next to an expense, a correction of an unsaved draft; the reply's mood, a `mood` check
   with the moods it may take: `ru-mood-thanks` love, `en-mood-joke` playful, `ru-mood-goal-reached`
   celebrate (the fixture's `goal_phone` is reached), `ru-mood-nothing-found` and
   `en-mood-empty-period` empty, `ru-mood-budget-kept` proud, `ru-mood-unusual-expense` surprised

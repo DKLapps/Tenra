@@ -248,6 +248,30 @@ struct AgentProtocolTests {
         #expect(text.hasSuffix("</app_context>"))
         // No facts, no facts line.
         #expect(!text.contains("facts"))
+        // No subcategories: the line says none, so the prompt knows records can carry one.
+        #expect(text.contains("subcategories: none"))
+        #expect(text.contains("records (subcategory, deposit transfers)"))
+    }
+
+    @Test func contextBlockListsSubcategoriesByCategory() throws {
+        let almaty = try #require(TimeZone(identifier: "Asia/Almaty"))
+        let snapshot = AgentContextSnapshot(
+            today: Date(timeIntervalSince1970: 1_793_170_800),
+            timeZone: almaty,
+            locale: "ru",
+            baseCurrency: "KZT",
+            accounts: [],
+            categories: [
+                .init(id: "cat_1", name: "Жильё", isIncome: false, subcategories: ["Комуналка", "Аренда"]),
+                .init(id: "cat_2", name: "Кафе", isIncome: false),
+                .init(id: "cat_3", name: "Прочее", isIncome: false, subcategories: (1...20).map { "s\($0)" }),
+            ]
+        )
+        let text = AgentContextBuilder.text(for: snapshot)
+        #expect(text.contains("subcategories: cat_1: \"Комуналка\", \"Аренда\"; cat_3: \"s1\""))
+        #expect(text.contains("\"s12\""))
+        #expect(!text.contains("\"s13\""))
+        #expect(!text.contains("cat_2: "))
     }
 
     @Test func contextBlockSaysHowTheAppIsSetUp() throws {

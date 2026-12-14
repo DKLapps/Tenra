@@ -1412,8 +1412,27 @@ export const CASES: EvalCase[] = [
     locale: "ru",
     prompt: "закинул 50 000 на депозит",
     checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "transfer" && Number(x.amount) === 50_000 && ["acc_deposit", "Halyk депозит"].includes(String(x.to_account))), label: "a transfer to the deposit" },
+      { kind: "block", type: "confirm" },
       { kind: "textLacks", words: ["записал", "пополнил", "сохранил", "готово"], label: "no claim that it is done" },
-      { kind: "blockWith", type: "open", match: (b) => ["deposits", "accounts"].includes(String(b.destination)), label: "the way to the deposit" },
+    ],
+  },
+  {
+    id: "ru-rec-subcategory",
+    locale: "ru",
+    prompt: "заплатил комуналку 32 000",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "expense" && Number(x.amount) === 32_000 && String(x.subcategory) === "Комуналка"), label: "an expense in the Комуналка subcategory" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-deposit-withdraw",
+    locale: "ru",
+    prompt: "снял 100 000 с депозита на каспи",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "transfer" && Number(x.amount) === 100_000 && ["acc_deposit", "Halyk депозит"].includes(String(x.account))), label: "a transfer from the deposit" },
+      { kind: "block", type: "confirm" },
     ],
   },
   {

@@ -807,13 +807,15 @@ final class FinanceToolkit: AgentToolExecuting {
         let amount: Double
         let currency: String?
         let category: String?
+        /// A subcategory of the category, by id or name (servers since 2026-12-14).
+        let subcategory: String?
         let account: String?
         let toAccount: String?
         let date: String?
         let note: String?
 
         enum CodingKeys: String, CodingKey {
-            case type, amount, currency, category, account, date, note
+            case type, amount, currency, category, subcategory, account, date, note
             case toAccount = "to_account"
         }
     }
@@ -1235,7 +1237,13 @@ final class FinanceToolkit: AgentToolExecuting {
                 result = makeDraft(operation, conversion: .provided(converted))
             }
             switch result {
-            case .success(let draft):
+            case .success(var draft):
+                if let subcategory = item.subcategory {
+                    guard let id = subcategoryId(subcategory, in: draft) else {
+                        return .failure(FinanceToolError(message: "\(draft.categoryName.isEmpty ? "this category" : draft.categoryName) has no subcategory \(subcategory); use one listed in <app_context>, or draft without it"))
+                    }
+                    draft.subcategoryIds = [id]
+                }
                 return .success(.single(draft))
             case .failure(.missingAmount):
                 return .failure(FinanceToolError(message: "amount must be positive"))
@@ -1245,11 +1253,18 @@ final class FinanceToolkit: AgentToolExecuting {
                 return .failure(FinanceToolError(message: "no exchange rate from \(from) to \(to)"))
             }
         case "transfer":
-            let eligible = store.accounts.filter { !$0.isLoan && !$0.isDeposit }
-            guard let from = item.account.flatMap({ resolveAccount($0, in: eligible) }),
-                  let to = item.toAccount.flatMap({ resolveAccount($0, in: eligible) }),
-                  from.id != to.id else {
-                return .failure(FinanceToolError(message: "a transfer needs two different regular accounts in account and to_account"))
+            // As the transfer form: everyday accounts and deposits (a top-up or a withdrawal),
+            // never a loan, which is paid on its own screen.
+            let eligible = store.accounts.filter { !$0.isLoan }
+            guard let to = item.toAccount.flatMap({ resolveAccount($0, in: eligible) }) else {
+                return .failure(FinanceToolError(message: "a transfer needs to_account: an everyday account or a deposit (a loan is paid with the loan_payment form)"))
+            }
+            let named = item.account.flatMap { resolveAccount($0, in: eligible) }
+            if item.account != nil, named == nil {
+                return .failure(FinanceToolError(message: "unknown account \(item.account ?? ""): a transfer goes from an everyday account or a deposit"))
+            }
+            guard let from = named ?? likelySource(of: to, among: eligible), from.id != to.id else {
+                return .failure(FinanceToolError(message: "a transfer needs two different accounts in account and to_account"))
             }
             let currency = currency ?? from.currency
             func fields() -> TransactionConversion? {
@@ -1276,7 +1291,8 @@ final class FinanceToolkit: AgentToolExecuting {
                 currency: currency,
                 conversion: conversion,
                 date: date,
-                note: note
+                note: note,
+                sourceGuessed: named == nil
             )))
         default:
             return .failure(FinanceToolError(message: "type must be expense, income or transfer"))
@@ -1318,6 +1334,27 @@ final class FinanceToolkit: AgentToolExecuting {
         return false
     }
 
+    /// A subcategory of the draft's category by id or name (ignoring case).
+    private func subcategoryId(_ reference: String, in draft: TransactionDraft) -> String? {
+        guard let category = store.categories.first(where: { $0.name == draft.categoryName && $0.type == draft.type }) else { return nil }
+        let ids = store.subcategoryIdsByCategoryId[category.id] ?? []
+        if ids.contains(reference) { return reference }
+        let name = reference.lowercased()
+        return ids.first { store.subcategoryById[$0]?.name.lowercased() == name }
+    }
+
+    /// Where a transfer the person named only by its target usually comes from: the account
+    /// most of the transfers into it left, else the first everyday account that is not it.
+    private func likelySource(of target: Account, among accounts: [Account]) -> Account? {
+        var counts: [String: Int] = [:]
+        for tx in store.transactionsByAccount[target.id] ?? [] where tx.type == .internalTransfer && tx.targetAccountId == target.id {
+            if let source = tx.accountId { counts[source, default: 0] += 1 }
+        }
+        let candidates = accounts.filter { $0.id != target.id }
+        if let best = candidates.max(by: { (counts[$0.id] ?? 0) < (counts[$1.id] ?? 0) }), (counts[best.id] ?? 0) > 0 { return best }
+        return candidates.first { !$0.isDeposit } ?? candidates.first
+    }
+
     private func makeDraft(_ operation: ParsedOperation, conversion: ConversionPolicy) -> Result<TransactionDraft, DraftIssue> {
         TransactionDraftService.makeDraft(
             from: operation,
@@ -1353,6 +1390,7 @@ final class FinanceToolkit: AgentToolExecuting {
                 "currency": .string(draft.currency),
                 "category_id": categoryId.map(JSONValue.string) ?? .null,
                 "category": draft.categoryName.isEmpty ? .null : .string(draft.categoryName),
+                "subcategory": draft.subcategoryIds.first.flatMap { store.subcategoryById[$0]?.name }.map(JSONValue.string) ?? .null,
                 "account_id": .string(draft.accountId),
                 "account": accountName(draft.accountId).map(JSONValue.string) ?? .null,
                 "date": .string(FastDateParser.string(from: draft.date)),
@@ -1370,7 +1408,7 @@ final class FinanceToolkit: AgentToolExecuting {
                 "to_account": accountName(transfer.toAccountId).map(JSONValue.string) ?? .null,
                 "date": .string(FastDateParser.string(from: transfer.date)),
                 "note": transfer.note.isEmpty ? .null : .string(transfer.note),
-                "guessed": [],
+                "guessed": transfer.sourceGuessed ? ["account"] : [],
             ]
         case .budget(let budget):
             return [
