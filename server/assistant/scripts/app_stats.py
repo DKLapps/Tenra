@@ -5,9 +5,9 @@ Reads the Workers Analytics Engine dataset `tenra_app_events` through Cloudflare
 prints Markdown tables: the funnel by install week, where people are lost on their first day,
 who comes back on days 1, 2, 3, 7, 14 and 30 (and in the second week) by how far they got on
 day 0, by the evening reminder and auto-capture, how soon the first entry comes, the paywall by
-step, gate and plan, trials, features, opens, the rating, and the installs active more than once
-in each calendar week. The app sends milestones once per install and
-no identifier, so each milestone's count in a week is the number of installs that reached it.
+step, gate and plan, trials, features, opens, the rating, the installs active more than once
+in each calendar week, and opens, entries and Ten's questions by how long the app has been
+installed. The app sends milestones once per install and no identifier, so each milestone's count in a week is the number of installs that reached it.
 Every value is a label from a fixed list, so the output may go to a public log.
 
     CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... python3 scripts/app_stats.py --days 28
@@ -185,6 +185,31 @@ def weekly_active(rows: list[dict]) -> list[dict]:
     return [weeks[key] for key in sorted(weeks)]
 
 
+# How long the app has been installed, in days: (label, first day, last day). A phone that used
+# Tenra before 1.10 counts from its first day (`rating.installDate`); the app caps the day at 400.
+TENURE = [("0-6", 0, 6), ("7-29", 7, 29), ("30-89", 30, 89), ("90+", 90, 10_000)]
+
+# The counters `by_tenure` adds up, in its columns' order.
+TENURE_COUNTERS = ["open", "entry", "ten", "active_week"]
+
+
+def by_tenure(rows: list[dict]) -> list[dict]:
+    """Opens, own entries, Ten's questions and `active_week` (an install opening the app twice or
+    more in a calendar week) by how long the app has been installed. Rows: counter, value, since,
+    count; Ten counts only questions (`asked`), not notices."""
+    out = [{"installed": label, **{name: 0 for name in TENURE_COUNTERS}} for label, _, _ in TENURE]
+    for row in rows:
+        name = row["counter"]
+        if name not in TENURE_COUNTERS or (name == "ten" and row.get("value") != "asked"):
+            continue
+        since = _int(row["since"])
+        for bucket, (_, first, last) in zip(out, TENURE):
+            if first <= since <= last:
+                bucket[name] += _int(row["count"])
+                break
+    return [bucket for bucket in out if any(bucket[name] for name in TENURE_COUNTERS)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=28)
@@ -247,6 +272,14 @@ def main() -> None:
             "AND blob2 = 'active_week' GROUP BY day, since"
         )),
         ["week", "active_2plus", "new", "kept"],
+    )
+    table(
+        "By days since install (active_week: installs opening twice or more in a week, summed over the weeks)",
+        by_tenure(query(
+            f"SELECT blob2 AS counter, blob3 AS value, double2 AS since, {count} AS count {counters} "
+            "AND blob2 IN ('open', 'entry', 'ten', 'active_week') GROUP BY counter, value, since"
+        )),
+        ["installed"] + TENURE_COUNTERS,
     )
     table(
         "Opens, entries, Ten, moments and the rating",

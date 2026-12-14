@@ -86,7 +86,8 @@ the address (never stored), one Analytics Engine point per event in `tenra_app_e
 funnel by install week, where people are lost on their first day (biggest loss first), who comes
 back on each return day by the furthest step of day 0 and by the reminder and auto-capture, the
 day of the first entry, the paywall by step, gate and plan, trials, features and opens, the rating
-ask, and the installs that open the app twice or more each ISO week (new and kept). The
+ask, the installs that open the app twice or more each ISO week (new and kept), and opens,
+own entries, Ten's questions and `active_week` by days since install (0-6, 7-29, 30-89, 90+). The
 Saturday session reads it into the founder's dashboard "Tenra с запуска" and promotion-plan §6.
 Its arithmetic is tested by `scripts/test_app_stats.py` in the server's test job.
 
