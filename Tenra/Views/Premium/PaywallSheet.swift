@@ -36,9 +36,14 @@ struct PaywallSheet: ViewModifier {
     let source: PaywallSource
     /// Optional callback fired after a purchase or a restore unlocked Pro (sheet auto-dismisses).
     var onUnlocked: (() -> Void)?
+    /// Fired once the sheet has finished going away, however it closed. A screen that swaps the
+    /// view under the sheet when it closes (the trial offer ends onboarding) does it here, not on
+    /// the binding: swapped mid-dismissal, the sheet came back for a moment (Tenra 1.11, every
+    /// onboarding offer logged shown, closed, shown, closed).
+    var onDismiss: (() -> Void)?
 
     func body(content: Content) -> some View {
-        content.sheet(isPresented: $isPresented) {
+        content.sheet(isPresented: $isPresented, onDismiss: onDismiss) {
             PaywallSheetContent(isPresented: $isPresented, source: source, onUnlocked: onUnlocked)
                 .onAppear { PremiumManager.shared.notePaywallShown(from: source) }
                 // Closed without Pro (a purchase or a restore leaves it with Pro on).
@@ -225,8 +230,9 @@ extension View {
     func paywallSheet(
         isPresented: Binding<Bool>,
         source: PaywallSource,
-        onUnlocked: (() -> Void)? = nil
+        onUnlocked: (() -> Void)? = nil,
+        onDismiss: (() -> Void)? = nil
     ) -> some View {
-        modifier(PaywallSheet(isPresented: isPresented, source: source, onUnlocked: onUnlocked))
+        modifier(PaywallSheet(isPresented: isPresented, source: source, onUnlocked: onUnlocked, onDismiss: onDismiss))
     }
 }
