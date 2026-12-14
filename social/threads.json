@@ -120,6 +120,20 @@
       "byHand": true,
       "text": "Tenra puts spending, deposits with daily interest, loans and even your home and car into one net worth number. From Tuesday it also shows your year in money, page by page, as a picture you can share without the amounts.\nhttps://dklapps.github.io/Tenra/app",
       "approved": true
+    },
+    {
+      "id": "r-20261214-1",
+      "replyTo": "https://www.threads.com/@jeyanth_k/post/Dg5SHAfGDyp",
+      "byHand": true,
+      "approved": false,
+      "text": "Building Tenra, a money app where deposits grow day by day like at the bank, loans show how much of each payment goes to interest, and your home and car count toward your net worth. Happy to connect.\nhttps://dklapps.github.io/Tenra/app"
+    },
+    {
+      "id": "r-20261214-2",
+      "replyTo": "https://www.threads.com/@appsdeveloperblog/post/Dg5FAhjpd3B",
+      "byHand": true,
+      "approved": false,
+      "text": "We're working on Tenra, a money tracker with an assistant you can simply ask: where did my money go last month? Or write \"lunch yesterday\" and it drafts the entry for you to save.\nhttps://dklapps.github.io/Tenra/app"
     }
   ]
 }
