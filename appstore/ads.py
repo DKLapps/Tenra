@@ -73,7 +73,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 
 try:
@@ -830,10 +830,12 @@ def new_campaign(args) -> None:
 
 def new_adgroup_body(campaign: dict, name: str, bid: dict, like: dict | None) -> dict:
     """AdGroupCreate: manual CPT at `bid`, no automated keywords (Search Match), the targeting of
-    `like` if given (devices, audience; never its keywords)."""
+    `like` if given (devices, audience; never its keywords). startTime is required: the campaign's,
+    else now."""
     strategy = {k: v for k, v in (campaign.get("bidStrategy") or {}).items() if k in ("bidStrategyType", "bidStrategyGoal")}
+    start = campaign.get("startTime") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000")
     body = {"name": name, "campaignId": campaign["id"], "pricingModel": "CPT", "status": "ENABLED",
-            "automatedKeywordsOptIn": False,
+            "automatedKeywordsOptIn": False, "startTime": start,
             "bidStrategy": {**(strategy or {"bidStrategyType": "MANUAL_CPT", "bidStrategyGoal": "TAP"}), "bid": bid}}
     if like and like.get("targeting"):
         body["targeting"] = like["targeting"]

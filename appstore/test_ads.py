@@ -474,6 +474,9 @@ class CreateBodiesTest(unittest.TestCase):
         self.assertEqual(body["pricingModel"], "CPT")
         self.assertEqual(body["bidStrategy"]["bid"], {"amount": "1.50", "currency": "USD"})
         self.assertEqual(body["targeting"], like["targeting"])
+        self.assertTrue(body["startTime"])
+        self.assertEqual(ads.new_adgroup_body({**self.SOURCE, "startTime": "2026-12-14T08:15:00.000"}, "G",
+                                              {"amount": "1", "currency": "USD"}, None)["startTime"], "2026-12-14T08:15:00.000")
         self.assertNotIn("targeting", ads.new_adgroup_body(self.SOURCE, "G", {"amount": "1", "currency": "USD"}, None))
 
 
