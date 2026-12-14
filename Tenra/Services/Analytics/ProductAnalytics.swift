@@ -106,6 +106,22 @@ final class ProductAnalytics {
         return PostHogSDK.shared.getDistinctId()
     }
 
+    /// RevenueCat's app user id joined to this person (`$create_alias`), once per id: the
+    /// `rc_*` events RevenueCat sent under it before `$posthogUserId` reached RevenueCat
+    /// (installs from versions without PostHog, events before the attribute synced) move onto
+    /// the app's person. Both ids are random and anonymous.
+    func linkPurchaseId(_ appUserID: String?) {
+        guard isConfigured, UsageEvents.shared.isEnabled,
+              let appUserID, !appUserID.isEmpty,
+              appUserID != PostHogSDK.shared.getDistinctId(),
+              UserDefaults.standard.string(forKey: Self.linkedPurchaseIdKey) != appUserID
+        else { return }
+        PostHogSDK.shared.alias(appUserID)
+        UserDefaults.standard.set(appUserID, forKey: Self.linkedPurchaseIdKey)
+    }
+
+    private static let linkedPurchaseIdKey = "ProductAnalytics.linkedPurchaseId"
+
     /// The Settings switch moved.
     func setEnabled(_ on: Bool) {
         guard isConfigured else { return }

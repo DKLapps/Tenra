@@ -104,7 +104,12 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `PremiumManager` hands it to RevenueCat (`setPostHogUserID`), so RevenueCat's PostHog
   integration puts `rc_trial_started_event`, `rc_renewal_event`, `rc_cancellation_event`,
   `rc_expiration_event` and the rest (with revenue in USD) on the same person: churn and
-  conversion by person, also for people who no longer open the app.
+  conversion by person, also for people who no longer open the app. It also aliases
+  RevenueCat's app user id onto the person (`ProductAnalytics.linkPurchaseId`, once per id), so
+  the `rc_*` events RevenueCat sent under `$RCAnonymousID:…` before the attribute reached it
+  (people who started a trial on 1.10, which had no PostHog) join the same person. Purchases
+  in TestFlight and the sandbox never reach PostHog (the integration has no sandbox key), so the
+  link shows only with App Store purchases.
 - **Events**: every event `UsageEvents` queues is mirrored (`UsageEvents.append` →
   `ProductAnalytics.mirror`) under its wire name (`installed`, `onboarding`, `path`,
   `onboarding_done`, `first_screen`, `entries`, `entry`, `paywall`, `paywall_first`,
