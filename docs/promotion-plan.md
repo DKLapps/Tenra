@@ -364,9 +364,10 @@ tenra, тенра, учёт расходов, учет расходов, бюд�
 отдельная кампания, страна только США, $5 в день, «Управление ставками», «Результаты поиска»;
 KZ на это время: Competitor $4, Category $1, Brand $0,5. Группы: `Long-tail` (exact: subscription
 tracker, multi currency budget, multi currency expense tracker, expense tracker no bank, voice
-expense tracker, private budget app; CPT до $1,5; подписочные ключи ведут на спецстраницу
-Subscriptions) и `Competitors` (exact: cashew, cashew budget, spendee, monefy, money manager,
-bluecoins, money lover; CPT до $1,2). Минус-слова кампании: tenra. Стоп: пробный дороже $40 после
+expense tracker, private budget app; CPT до $1,5; реклама на основной странице, спецстраница
+Subscriptions не подключена) и `Competitors` (exact: cashew, cashew budget, spendee, monefy, money manager,
+bluecoins, money lover; CPT до $1,2). Минус-слова кампании: tenra, тенра. Заведено через API 14.12 (`ads.py set-budget`, `new-campaign`,
+`new-adgroup`, `add-keywords`, `negatives`; US-Test ID 2145338856): идущие кампании вместе $10,5 в день. Стоп: пробный дороже $40 после
 ~100 установок (3-4 недели). Правило «США после 10+ оценок» для теста снято
 (CPT там $1-3). Еженедельно: конвертящие запросы в exact, мусор в negative; пауза ключам со 100+
 тапов и 0 установок; impression share < 50% на важном ключе → ставка +20%.

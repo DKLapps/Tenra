@@ -25,6 +25,17 @@
     python3 appstore/ads.py add-keywords --campaign C --adgroup G --add "t1, t2"
                                     [--match EXACT|BROAD] [--bid 0.40] [--apply]
                                     keywords for an ad group, the same dry run
+    python3 appstore/ads.py set-budget --campaign C --budget 4.00 [--apply]
+                                    a campaign's daily budget, the same dry run
+    python3 appstore/ads.py new-campaign --campaign C --name N --country US --budget 5.00
+                                    [--paused] [--apply]
+                                    a campaign like C (app, placement, bid strategy) for other
+                                    countries, with its own name and daily budget
+    python3 appstore/ads.py new-adgroup --campaign C --name G --bid 1.50
+                                    [--like "C2/G2"] [--apply]
+                                    an ad group of C with its own default bid, no automated
+                                    keywords; --like copies another ad group's targeting
+                                    (devices, audience); keywords then come from add-keywords
 
 C and G are an id, a name or a unique part of a name (KZ-Discovery, discovery). The days end
 yesterday, in the ad account's time zone. Nothing is written without --apply; --match is EXACT
@@ -62,7 +73,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 
 try:
@@ -73,6 +84,7 @@ except ImportError:
 API = "https://api.ads.apple.com/v1"
 TOKEN_URL = "https://appleid.apple.com/auth/oauth2/token"
 CREDENTIALS = ("ADS_CLIENT_ID", "ADS_TEAM_ID", "ADS_KEY_ID", "ADS_PRIVATE_KEY")
+CREATES = ("set-budget", "new-campaign", "new-adgroup")
 DISCOVERY = "KZ-Discovery"     # docs/promotion-plan.md §5 B: every exact keyword elsewhere is a negative here
 HIDDEN = "hidden"
 QUERY_PAGE = 1000              # QueryPagination.pageSize maximum
@@ -735,9 +747,123 @@ def add_keywords(args) -> None:
                 "/keywords/bulk-create", terms, {(k.get("text", "").casefold(), k.get("matchType")) for k in existing},
                 args.match, lambda term: {"adGroupId": group["id"], "text": term, "matchType": args.match,
                                           "status": "ENABLED", **({"bid": bid} if bid else {})}, args.apply)
-    if new and args.match == "EXACT" and DISCOVERY.casefold() not in campaign.get("name", "").casefold():
+    if (new and args.match == "EXACT" and DISCOVERY.casefold() not in campaign.get("name", "").casefold()
+            and "KZ" in include(campaign.get("targeting") or {}, "countryOrRegion")):
         say(f"Plan §5 B: a new exact keyword is a negative in {DISCOVERY} too: "
             f'negatives --campaign {DISCOVERY} --add "{", ".join(new)}" --apply')
+
+
+def amount_arg(text: str, flag: str) -> Decimal:
+    try:
+        value = Decimal(text or "")
+    except InvalidOperation:
+        value = Decimal(0)
+    if not (value.is_finite() and value > 0):
+        sys.exit(f"{flag} is an amount in the ad account's currency, e.g. 5.00.")
+    return value
+
+
+def money(amount: Decimal) -> dict:
+    return {"amount": f"{amount:.2f}", "currency": account_currency()}
+
+
+def created(response: dict, what: str) -> dict:
+    result = response.get("result") or {}
+    if response.get("error") or not result.get("id"):
+        raise ApiError(0, f"{what}: {error_text(response.get('error') or response)}")
+    return result
+
+
+def set_budget(args) -> None:
+    """PUT /v1/campaigns/{id} with only dailyBudget: every other field keeps its value."""
+    new = money(amount_arg(args.budget, "--budget"))
+    campaign, _ = target(args)
+    old = (campaign.get("dailyBudget") or {}).get("value")
+    table(f"Daily budget, {campaign.get('name', '')}", ["Campaign", "Now", "New"], [[campaign.get("name", ""), cash(old), cash(new)]])
+    if not args.apply:
+        say("Dry run: nothing written. With --apply the budget changes.")
+        return
+    result = call("PUT", f"/campaigns/{campaign['id']}", {"dailyBudget": {"value": new}})
+    say(f"Done: daily budget of {(result.get('result') or {}).get('name', campaign.get('name', ''))} is "
+        f"{cash(((result.get('result') or {}).get('dailyBudget') or {}).get('value'))}.")
+
+
+def new_campaign_body(source: dict, name: str, countries: list[str], budget: dict, paused: bool) -> dict:
+    """CampaignCreate from an existing campaign: the same app, billing, bid strategy and placement;
+    its own name, countries and daily budget. Starts now (no start time: the API's default)."""
+    targeting = source.get("targeting") or {}
+    body = {
+        "name": name,
+        "adAccountId": source.get("adAccountId") or account()["id"],
+        "status": "PAUSED" if paused else "ENABLED",
+        "billingEvent": source.get("billingEvent", "TAPS"),
+        "promotedObjectType": source.get("promotedObjectType", "APPSTORE_APP"),
+        "promotedObjectId": str(source["promotedObjectId"]),
+        "dailyBudget": {"value": budget},
+        "targeting": {"countryOrRegion": {"include": countries}},
+        "bidStrategy": {k: v for k, v in (source.get("bidStrategy") or {}).items() if k in ("bidStrategyType", "bidStrategyGoal")},
+    }
+    if include(targeting, "supplyPlacement"):
+        body["targeting"]["supplyPlacement"] = {"include": include(targeting, "supplyPlacement")}
+    return body
+
+
+def new_campaign(args) -> None:
+    if not args.name or not args.country:
+        sys.exit("new-campaign needs --name and --country (e.g. US, or US,CA).")
+    countries = [c.strip().upper() for c in args.country.split(",") if c.strip()]
+    budget = money(amount_arg(args.budget, "--budget"))
+    source, _ = target(args)
+    existing = query("/campaigns/query")
+    if any(c.get("name", "").casefold() == args.name.casefold() for c in existing):
+        sys.exit(f"A campaign named {args.name!r} already exists.")
+    body = new_campaign_body(source, args.name, countries, budget, args.paused)
+    shown = {**body, "dailyBudget": {"value": {"amount": cash(budget)}}}
+    say(f"### New campaign like {source.get('name', '')}\n\n```json\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n```")
+    if not args.apply:
+        say("Dry run: nothing written. With --apply the campaign is created.")
+        return
+    result = created(call("POST", "/campaigns", body), "POST /campaigns")
+    say(f"Created campaign {result.get('name')} ({result['id']}), status {result.get('status')}, "
+        f"{result.get('displayStatus', '')}.")
+
+
+def new_adgroup_body(campaign: dict, name: str, bid: dict, like: dict | None) -> dict:
+    """AdGroupCreate: manual CPT at `bid`, no automated keywords (Search Match), the targeting of
+    `like` if given (devices, audience; never its keywords). startTime is required: the campaign's,
+    else now."""
+    strategy = {k: v for k, v in (campaign.get("bidStrategy") or {}).items() if k in ("bidStrategyType", "bidStrategyGoal")}
+    start = campaign.get("startTime") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000")
+    body = {"name": name, "campaignId": campaign["id"], "pricingModel": "CPT", "status": "ENABLED",
+            "automatedKeywordsOptIn": False, "startTime": start,
+            "bidStrategy": {**(strategy or {"bidStrategyType": "MANUAL_CPT", "bidStrategyGoal": "TAP"}), "bid": bid}}
+    if like and like.get("targeting"):
+        body["targeting"] = like["targeting"]
+    return body
+
+
+def new_adgroup(args) -> None:
+    if not args.name:
+        sys.exit("new-adgroup needs --name.")
+    bid = money(amount_arg(args.bid, "--bid"))
+    campaign, _ = target(args)
+    if any(g.get("name", "").casefold() == args.name.casefold() for g in campaign_groups(campaign)):
+        sys.exit(f"{campaign.get('name')} already has an ad group named {args.name!r}.")
+    like = None
+    if args.like:
+        if "/" not in args.like:
+            sys.exit('--like is "campaign/ad group", e.g. "KZ-Competitor/Competitors".')
+        like_campaign, like_group = args.like.split("/", 1)
+        source = find(query("/campaigns/query"), like_campaign, "campaign")
+        like = find(campaign_groups(source), like_group, f"ad group of {source['name']}")
+    body = new_adgroup_body(campaign, args.name, bid, like)
+    shown = {**body, "bidStrategy": {**body["bidStrategy"], "bid": {"amount": cash(bid)}}}
+    say(f"### New ad group of {campaign.get('name', '')}\n\n```json\n{json.dumps(shown, ensure_ascii=False, indent=1)}\n```")
+    if not args.apply:
+        say("Dry run: nothing written. With --apply the ad group is created.")
+        return
+    result = created(call("POST", "/adgroups", body), "POST /adgroups")
+    say(f"Created ad group {result.get('name')} ({result['id']}) in {campaign.get('name')}, status {result.get('status')}.")
 
 
 def days_arg(text: str) -> int:
@@ -771,12 +897,26 @@ def main(argv: list[str]) -> None:
         "keywords": (keywords, "a campaign's keywords"),
         "negatives": (negatives, "a campaign's negative keywords; --add, --apply"),
         "add-keywords": (add_keywords, "keywords for an ad group; --add, --apply"),
+        "set-budget": (set_budget, "a campaign's daily budget; --budget, --apply"),
+        "new-campaign": (new_campaign, "a campaign like --campaign for other countries; --apply"),
+        "new-adgroup": (new_adgroup, "an ad group with its own bid; --apply"),
     }
+    apply_only = argparse.ArgumentParser(add_help=False)
+    apply_only.add_argument("--apply", action="store_true", help="write; without it only shows what would change")
     for name, (_, help_text) in handlers.items():
-        sub = commands.add_parser(name, parents=[common] + ([writes] if name in ("negatives", "add-keywords") else []),
-                                  help=help_text)
-        if name == "add-keywords":
-            sub.add_argument("--bid", help="keyword bid in the ad account's currency (default: the ad group's)")
+        extra = [writes] if name in ("negatives", "add-keywords") else [apply_only] if name in CREATES else []
+        sub = commands.add_parser(name, parents=[common] + extra, help=help_text)
+        if name in ("add-keywords", "new-adgroup"):
+            sub.add_argument("--bid", help="bid in the ad account's currency" + (" (default: the ad group's)" if name == "add-keywords" else ""))
+        if name in ("set-budget", "new-campaign"):
+            sub.add_argument("--budget", help="daily budget in the ad account's currency, e.g. 5.00")
+        if name in ("new-campaign", "new-adgroup"):
+            sub.add_argument("--name", help="the new campaign's or ad group's name")
+        if name == "new-campaign":
+            sub.add_argument("--country", help="countries or regions, ISO codes: US, or US,CA")
+            sub.add_argument("--paused", action="store_true", help="create it paused")
+        if name == "new-adgroup":
+            sub.add_argument("--like", help='copy the targeting of "campaign/ad group"')
     args = parser.parse_args(argv)
     if args.account:
         os.environ["ADS_ACCOUNT_ID"] = args.account.strip()

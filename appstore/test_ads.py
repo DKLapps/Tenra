@@ -446,5 +446,39 @@ class AdsTest(unittest.TestCase):
         self.assertIn("HTTP 429, retrying", text)
 
 
+class CreateBodiesTest(unittest.TestCase):
+    SOURCE = {"id": 1, "name": "KZ-Competitor", "adAccountId": 22, "billingEvent": "TAPS",
+              "promotedObjectType": "APPSTORE_APP", "promotedObjectId": 6761530361,
+              "targeting": {"countryOrRegion": {"include": ["KZ"]},
+                            "supplyPlacement": {"include": ["APPSTORE_SEARCH_RESULTS"]}},
+              "bidStrategy": {"bidStrategyType": "MANUAL_CPT", "bidStrategyGoal": "TAP"},
+              "dailyBudget": {"value": {"amount": "6.00", "currency": "USD"}}}
+
+    def test_new_campaign_body(self):
+        body = ads.new_campaign_body(self.SOURCE, "US-Test", ["US"], {"amount": "5.00", "currency": "USD"}, False)
+        self.assertEqual(body["name"], "US-Test")
+        self.assertEqual(body["status"], "ENABLED")
+        self.assertEqual(body["promotedObjectId"], "6761530361")
+        self.assertEqual(body["targeting"], {"countryOrRegion": {"include": ["US"]},
+                                             "supplyPlacement": {"include": ["APPSTORE_SEARCH_RESULTS"]}})
+        self.assertEqual(body["bidStrategy"], {"bidStrategyType": "MANUAL_CPT", "bidStrategyGoal": "TAP"})
+        self.assertEqual(body["dailyBudget"], {"value": {"amount": "5.00", "currency": "USD"}})
+        self.assertNotIn("id", body)
+        self.assertEqual(ads.new_campaign_body(self.SOURCE, "X", ["US"], {}, True)["status"], "PAUSED")
+
+    def test_new_adgroup_body(self):
+        like = {"targeting": {"deviceClass": {"include": ["IPHONE", "IPAD"]}}}
+        body = ads.new_adgroup_body(self.SOURCE, "Long-tail", {"amount": "1.50", "currency": "USD"}, like)
+        self.assertEqual(body["campaignId"], 1)
+        self.assertFalse(body["automatedKeywordsOptIn"])
+        self.assertEqual(body["pricingModel"], "CPT")
+        self.assertEqual(body["bidStrategy"]["bid"], {"amount": "1.50", "currency": "USD"})
+        self.assertEqual(body["targeting"], like["targeting"])
+        self.assertTrue(body["startTime"])
+        self.assertEqual(ads.new_adgroup_body({**self.SOURCE, "startTime": "2026-12-14T08:15:00.000"}, "G",
+                                              {"amount": "1", "currency": "USD"}, None)["startTime"], "2026-12-14T08:15:00.000")
+        self.assertNotIn("targeting", ads.new_adgroup_body(self.SOURCE, "G", {"amount": "1", "currency": "USD"}, None))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -392,8 +392,12 @@ Vendor number для отчётов о продажах — 94171379 (`ASC_VENDO
    **Invite Users**: имя, фамилия, Apple Account (почта) и роль:
    - **API Account Read Only**: только чтение (`campaigns`, `report`, `search-terms`, `keywords`,
      `negatives` без `--apply`);
-   - **API Account Manager**: ещё и запись (`negatives --apply`, `add-keywords --apply`).
-     Для еженедельной гигиены нужна она.
+   - **API Account Manager** или **API Campaign Manager**: ещё и запись (`negatives`,
+     `add-keywords`, `set-budget`, `new-campaign`, `new-adgroup` с `--apply`).
+     Для еженедельной гигиены нужна она. С 14.12.2026 ключ у API-пользователя общий с
+     Warehouse, а секреты `ADS_*` лежат в секретах организации DKLapps (Tenra и Warehouse):
+     у API-пользователя один открытый ключ, новый ключ ломал старые секреты. Секрет
+     репозитория с тем же именем перекрыл бы секрет организации, поэтому в репозиториях их нет.
 
    Удобнее отдельный Apple Account (вторая почта), чтобы у основного осталась роль Account Admin.
    Приглашение приходит письмом с кодом: открыть ссылку из письма, войти этим Apple Account (из
@@ -408,8 +412,8 @@ Vendor number для отчётов о продажах — 94171379 (`ASC_VENDO
 3. **Публичный ключ в Apple Ads.** Войти API-пользователем → **Account Settings** → **API** →
    вставить весь текст `public-key.pem` (со строками BEGIN и END) в поле **Public Key** → **Save**.
    Над полем появятся `clientId`, `teamId` и `keyId`. Поменять ключ потом: там же, **Edit**.
-4. **Секреты в GitHub:** github.com/DKLapps/Tenra → **Settings** → **Secrets and variables** →
-   **Actions** → **New repository secret**:
+4. **Секреты в GitHub, на уровне организации:** github.com/organizations/DKLapps/settings/secrets/actions →
+   **New organization secret**, доступ Selected repositories (Tenra, Warehouse):
 
    | Имя | Значение |
    |---|---|
@@ -449,6 +453,15 @@ python3 appstore/ads.py negatives --campaign KZ-Discovery [--add "слово, е
                                                 # добавит (в кампанию, с --adgroup в группу), --apply добавляет
 python3 appstore/ads.py add-keywords --campaign KZ-Category --adgroup Общие --add "учет денег" [--bid 0.40] [--apply]
                                                 # ключи в группу, так же: без --apply только показывает
+python3 appstore/ads.py set-budget --campaign KZ-Category --budget 1.00 [--apply]
+                                                # дневной бюджет кампании, так же: без --apply только показывает
+python3 appstore/ads.py new-campaign --campaign KZ-Competitor --name US-Test --country US --budget 5.00 [--paused] [--apply]
+                                                # новая кампания как KZ-Competitor (приложение, место, стратегия),
+                                                # со своим именем, странами и бюджетом; ключей и групп нет
+python3 appstore/ads.py new-adgroup --campaign US-Test --name Long-tail --bid 1.50 [--like "KZ-Competitor/Competitors"] [--apply]
+                                                # группа со своей ставкой, без поискового соответствия;
+                                                # --like берёт таргетинг (устройства, аудиторию) другой группы;
+                                                # ключи потом add-keywords, реклама на спецстранице в веб-интерфейсе
 python3 -I appstore/test_ads.py                 # тесты без сети: подпись, запросы, разбор ответов
 ```
 
@@ -456,7 +469,7 @@ python3 -I appstore/test_ads.py                 # тесты без сети: п
 поясу рекламного аккаунта. `--match` по умолчанию `EXACT` (в плане все минус-слова точные); слово,
 которое уже есть с тем же соответствием, второй раз не добавляется. Ставка `--bid` в валюте
 аккаунта, без неё ключ берёт ставку группы. После `add-keywords` с точным ключом скрипт печатает
-команду, которая добавит то же слово минус-словом в KZ-Discovery (правило §5 B
+команду, которая добавит то же слово минус-словом в KZ-Discovery (только для кампаний в KZ; правило §5 B
 [promotion-plan.md](promotion-plan.md)). Паузу ключа скрипт не ставит: она в веб-интерфейсе.
 
 В Actions поля `command`, `campaign`, `adgroup` и `days`, остальное в `args`, например
