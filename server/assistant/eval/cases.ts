@@ -172,7 +172,8 @@ export const CASES: EvalCase[] = [
     checks: [
       { kind: "called", anyOf: ["get_spending_summary", "compare_periods"] },
       { kind: "metric", expected: spend(OCT), label: "October expenses total" },
-      { kind: "block", type: "chart|breakdown" },
+      // A comparison card shows the categories that moved, which reviews the month too.
+      { kind: "block", type: "chart|breakdown|compare" },
     ],
   },
   {
