@@ -131,6 +131,40 @@ struct AgentProtocolTests {
         #expect(AgentReplyData.series(source: "r1", path: "groups", results: ["r1": byCategory]) == nil)
     }
 
+    // plans/2026-12-11-ten-reply-ui.md stage 3: the payments ahead, the goals and the heatmap.
+    @Test func replyDecodesTheThirdStageBlocks() throws {
+        let raw = """
+        {"blocks":[
+          {"type":"timeline","title":null,"source":"r1"},
+          {"type":"goals","source":"r2","goal_ids":["goal_car"]},
+          {"type":"heatmap","title":"Октябрь по дням","source":"r3","path":"groups"},
+          {"type":"goals","source":"r2","goal_ids":null}
+        ],"mood":"idle","suggestions":[]}
+        """
+        let reply = try JSONDecoder().decode(AgentReply.self, from: Data(raw.utf8))
+        #expect(reply.blocks[0] == .timeline(title: nil, source: "r1"))
+        #expect(reply.blocks[1] == .goals(source: "r2", goalIds: ["goal_car"]))
+        #expect(reply.blocks[2] == .heatmap(title: "Октябрь по дням", source: "r3", path: "groups"))
+        #expect(reply.blocks[2].source == "r3")
+        #expect(reply.blocks[3] == .goals(source: "r2", goalIds: nil))
+    }
+
+    @Test func aHeatmapNeedsDays() {
+        let result: JSONValue = [
+            "currency": "KZT", "type": "expense", "from": "2026-10-01", "to": "2026-10-28",
+            "groups": [["key": "2026-10-02", "total": 100], ["key": "2026-10-05", "total": 40]],
+        ]
+        let days = AgentReplyData.dayMap(source: "r1", path: "groups", results: ["r1": result])
+        #expect(days?.values.count == 2)
+        #expect(days?.isExpense == true)
+        #expect(days?.weeks == 5)
+        let byMonth: JSONValue = ["currency": "KZT", "groups": [["key": "2026-10", "total": 1]]]
+        #expect(AgentReplyData.dayMap(source: "r1", path: "groups", results: ["r1": byMonth]) == nil)
+        let goals: JSONValue = ["goals": [["id": "goal_car"], ["id": "goal_trip"]]]
+        #expect(AgentReplyData.goalIds(source: "r1", only: nil, results: ["r1": goals]) == ["goal_car", "goal_trip"])
+        #expect(AgentReplyData.goalIds(source: "r1", only: ["goal_trip"], results: ["r1": goals]) == ["goal_trip"])
+    }
+
     // plan-ten-agent 4.2: Ten's buttons to the lists, to a goal or a debt, to Settings, and
     // to the form for a new one with what the person already said.
     @Test func anOpenBlockReachesTheNewScreensAndTheForms() throws {

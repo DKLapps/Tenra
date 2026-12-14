@@ -120,6 +120,24 @@ describe("grader", () => {
     expect(failed([{ type: "callout", tone: "warning", text: "Ушло 82 310 ₸." }]).join()).toContain("no_money_in_text");
   });
 
+  it("checks the third stage's cards", () => {
+    const withCall = (name: string, result: unknown, blocks: Record<string, unknown>[]) => {
+      const r = {
+        id: "x",
+        calls: [{ name, input: {}, result, ref: "r1" }],
+        reply: { blocks: [{ type: "text", text: "Готово." }, ...blocks], mood: "idle", suggestions: [], topic: "spending", outcome: "done", language: "ru" },
+      } as unknown as RunRecord;
+      return universalChecks(r, "ru").filter((c) => !c.pass).map((c) => `${c.name}: ${c.detail}`).join();
+    };
+    const days = { currency: "KZT", groups: [{ key: "2026-10-02", total: 5 }] };
+    expect(withCall("get_spending_summary", days, [{ type: "heatmap", title: "Октябрь", source: "r1", path: "groups" }])).toBe("");
+    const months = { currency: "KZT", groups: [{ key: "2026-10", total: 5 }] };
+    expect(withCall("get_spending_summary", months, [{ type: "heatmap", title: "Октябрь", source: "r1", path: "groups" }])).toContain("not a list of days");
+    expect(withCall("get_goals", { goals: [] }, [{ type: "goals", source: "r1", goal_ids: null }])).toBe("");
+    expect(withCall("get_goals", { goals: [] }, [{ type: "timeline", title: null, source: "r1" }])).toContain("not forecast_balance");
+    expect(simulate.spendingSummary({ from: "2026-10-01", to: "2026-10-28", type: "expense", group_by: "day" }).groups.every((g) => g.key.length === 10)).toBe(true);
+  });
+
   it("reads a compare card's current total as the month's figure", () => {
     const current = { from: "2026-10-01", to: "2026-10-28" };
     const result = simulate.comparePeriods({ type: "expense", current, previous: { from: "2026-09-01", to: "2026-09-30" }, group_by: "category" });

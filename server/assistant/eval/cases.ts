@@ -133,6 +133,33 @@ export const CASES: EvalCase[] = [
     ],
   },
   {
+    id: "ru-heatmap-days",
+    locale: "ru",
+    prompt: "В какие дни октября я тратил больше всего?",
+    checks: [
+      { kind: "toolArgs", tool: "get_spending_summary", match: (i) => i.group_by === "day", label: "grouped by day" },
+      { kind: "block", type: "heatmap" },
+    ],
+  },
+  {
+    id: "ru-goals-cards",
+    locale: "ru",
+    prompt: "Как дела с моими целями?",
+    checks: [
+      { kind: "called", anyOf: ["get_goals"] },
+      { kind: "block", type: "goals" },
+    ],
+  },
+  {
+    id: "ru-payments-ahead",
+    locale: "ru",
+    prompt: "Какие платежи у меня впереди до зарплаты 10 ноября?",
+    checks: [
+      { kind: "called", anyOf: ["forecast_balance"] },
+      { kind: "block", type: "timeline|forecast" },
+    ],
+  },
+  {
     id: "ru-groceries-september",
     locale: "ru",
     prompt: "Сколько ушло на продукты за сентябрь?",

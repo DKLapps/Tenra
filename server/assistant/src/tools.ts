@@ -32,7 +32,7 @@ const readTools: Tool[] = [
   {
     name: "get_spending_summary",
     description:
-      "Totals of expenses or income for a date range, computed on the phone with the app's rules (base currency, future-dated operations excluded). Optionally filtered by categories or accounts and grouped by category, merchant, week or month. Use for 'how much did I spend', top categories, month reviews.",
+      "Totals of expenses or income for a date range, computed on the phone with the app's rules (base currency, future-dated operations excluded). Optionally filtered by categories or accounts and grouped by category, merchant, day, week or month (day only when the blocks line of <app_context> names heatmap, for a heatmap block). Use for 'how much did I spend', top categories, month reviews.",
     input_schema: object(
       {
         from: date,
@@ -40,7 +40,7 @@ const readTools: Tool[] = [
         type: { type: "string", enum: ["expense", "income"] },
         category_ids: ids("Category"),
         account_ids: ids("Account"),
-        group_by: { type: "string", enum: ["none", "category", "merchant", "week", "month"] },
+        group_by: { type: "string", enum: ["none", "category", "merchant", "day", "week", "month"] },
       },
       ["from", "to", "type", "group_by"],
     ),
@@ -777,6 +777,19 @@ const renderReply: Tool = {
           block("callout", {
             tone: { type: "string", enum: ["ok", "tip", "warning"] },
             text: { type: "string", description: "One short sentence: the conclusion or the tip, no digits" },
+          }),
+          block("timeline", {
+            title: nullable({ type: "string" }),
+            source: { ...source, description: "result_id of forecast_balance: its payments ahead, each with its date and amount" },
+          }),
+          block("goals", {
+            source: { ...source, description: "result_id of get_goals: each goal as its card with saved of target and the deadline" },
+            goal_ids: nullable({ type: "array", items: { type: "string" } }),
+          }),
+          block("heatmap", {
+            title: { type: "string" },
+            source: { ...source, description: "result_id of get_spending_summary grouped by day" },
+            path: { type: "string", description: "The list of days, usually groups" },
           }),
           block("transactions", { title: nullable({ type: "string" }), source }),
           block("budgets", {

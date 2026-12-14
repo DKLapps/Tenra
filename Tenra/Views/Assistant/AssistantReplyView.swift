@@ -81,6 +81,16 @@ private struct AssistantBlockView: View {
             }
         case .callout(let tone, let text):
             AssistantCallout(tone: tone, text: text)
+        case .timeline(let title, let source):
+            if let forecast = AgentReplyData.forecast(source: source, results: results), !forecast.obligations.isEmpty {
+                AssistantTimelineCard(title: title, forecast: forecast)
+            }
+        case .goals(let source, let goalIds):
+            AssistantGoalsList(ids: AgentReplyData.goalIds(source: source, only: goalIds, results: results))
+        case .heatmap(let title, let source, let path):
+            if let days = AgentReplyData.dayMap(source: source, path: path, results: results) {
+                AssistantHeatmapCard(title: title, days: days)
+            }
         case .chart(let kind, let title, let source, let path):
             if let chart = AgentReplyData.chart(source: source, path: path, results: results) {
                 AssistantChartCard(kind: kind, title: title, chart: chart)
@@ -323,6 +333,84 @@ private struct AssistantCallout: View {
             options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
         ) else { return markdown }
         return String(attributed.characters)
+    }
+}
+
+/// Payments ahead from a forecast, one schedule row each, by date.
+private struct AssistantTimelineCard: View {
+    let title: String?
+    let forecast: AgentReplyData.Forecast
+
+    private static let limit = 8
+
+    var body: some View {
+        AssistantCard(title ?? String(format: String(localized: "assistant.forecast.obligations"), untilText)) {
+            ForEach(Array(forecast.obligations.prefix(Self.limit).enumerated()), id: \.offset) { _, obligation in
+                ScheduleRow(
+                    title: obligation.label,
+                    subtitle: day(obligation.date),
+                    amount: obligation.amount,
+                    currency: forecast.currency,
+                    isDone: false
+                )
+            }
+        }
+    }
+
+    private var untilText: String {
+        FastDateParser.date(from: forecast.until).map { DateFormatters.day($0, includeYear: false) } ?? forecast.until
+    }
+
+    private func day(_ date: String) -> String {
+        FastDateParser.date(from: date).map { DateFormatters.day($0, includeYear: false, abbreviated: true) } ?? date
+    }
+}
+
+/// Goals as their cards, as on the Goals screen; a tap opens the goal.
+private struct AssistantGoalsList: View {
+    @Environment(AppCoordinator.self) private var coordinator
+
+    let ids: [String]
+
+    var body: some View {
+        let store = coordinator.goalStore
+        let today = Date()
+        VStack(spacing: AppSpacing.md) {
+            ForEach(ids, id: \.self) { id in
+                if let goal = store.goals.first(where: { $0.id == id }) {
+                    NavigationLink(value: AssistantRoute.goal(goal.id)) {
+                        GoalCard(
+                            goal: goal,
+                            status: store.status(for: goal, today: today),
+                            accountName: store.followsAccount(goal)
+                                ? coordinator.transactionStore.accounts.first { $0.id == goal.linkedAccountId }?.name
+                                : nil
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
+
+/// Days of a period tinted by their totals.
+private struct AssistantHeatmapCard: View {
+    let title: String
+    let days: AgentReplyData.DayMap
+
+    var body: some View {
+        AssistantCard(title) {
+            CalendarHeatmap(
+                values: days.values,
+                weeks: days.weeks,
+                color: days.isExpense ? AppColors.Status.negative : Color.income,
+                valueFormat: .currency(days.currency),
+                today: days.lastDay,
+                calendar: AppCalendar.current
+            )
+            .padding(.vertical, AppSpacing.md)
+        }
     }
 }
 

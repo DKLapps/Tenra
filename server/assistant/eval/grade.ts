@@ -123,6 +123,9 @@ const BLOCK_FIELDS: Record<string, Record<string, (v: unknown) => boolean>> = {
   breakdown: { title: STRING, source: STRING, path: STRING },
   compare: { title: OPTIONAL_STRING, source: STRING },
   callout: { tone: oneOf(["ok", "tip", "warning"]), text: STRING },
+  timeline: { title: OPTIONAL_STRING, source: STRING },
+  goals: { source: STRING, goal_ids: OPTIONAL_STRINGS },
+  heatmap: { title: STRING, source: STRING, path: STRING },
   chart: { kind: oneOf(["bar", "line", "donut"]), title: STRING, source: STRING, path: STRING },
   transactions: { title: OPTIONAL_STRING, source: STRING },
   budgets: { source: STRING, category_ids: OPTIONAL_STRINGS },
@@ -205,6 +208,10 @@ export function universalChecks(record: RunRecord, locale: "ru" | "en", prompt =
       else if (value === undefined) broken.push(`${block.type}: path ${String(block.path)} missing in ${call.name}`);
       else if (block.type === "metric" && typeof value !== "number") broken.push(`metric: ${String(block.path)} is not a number`);
       else if (block.type === "breakdown" && !Array.isArray(value)) broken.push(`breakdown: ${String(block.path)} is not a list`);
+      else if (block.type === "heatmap" && !(Array.isArray(value) && value.length > 0 && value.every((g) => /^\d{4}-\d{2}-\d{2}$/.test(String((g as { key?: unknown }).key)))))
+        broken.push(`heatmap: ${String(block.path)} is not a list of days`);
+      const needs: Record<string, string> = { timeline: "forecast_balance", goals: "get_goals" };
+      if (call && needs[block.type] && call.name !== needs[block.type]) broken.push(`${block.type}: ${call.name} is not ${needs[block.type]}`);
       if (block.type === "metric" && typeof block.series_path === "string" && call) {
         const series = resolveBlock(record, { ...block, path: block.series_path } as Block).value;
         if (!Array.isArray(series)) broken.push(`metric: series ${block.series_path} is not a list`);

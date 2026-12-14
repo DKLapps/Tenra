@@ -71,7 +71,7 @@ function weekStart(date: string): string {
 
 function group(txs: Transaction[], by: string) {
   const key = (t: Transaction) =>
-    by === "category" ? t.categoryId : by === "merchant" ? t.merchant : by === "week" ? weekStart(t.date) : by === "month" ? t.date.slice(0, 7) : "all";
+    by === "category" ? t.categoryId : by === "merchant" ? t.merchant : by === "day" ? t.date : by === "week" ? weekStart(t.date) : by === "month" ? t.date.slice(0, 7) : "all";
   const label = (k: string) => (by === "category" ? categoryName(k) : k);
   const map = new Map<string, { total: number; count: number }>();
   for (const t of txs) {
@@ -82,7 +82,7 @@ function group(txs: Transaction[], by: string) {
   }
   const total = txs.reduce((n, t) => n + toBase(t.amount, t.currency), 0);
   const groups = [...map.entries()].map(([k, v]) => ({ key: k, label: label(k), total: round(v.total), count: v.count, share: total ? round(v.total / total) : 0 }));
-  groups.sort((a, b) => (by === "week" || by === "month" ? a.key.localeCompare(b.key) : b.total - a.total));
+  groups.sort((a, b) => (by === "day" || by === "week" || by === "month" ? a.key.localeCompare(b.key) : b.total - a.total));
   return { total: round(total), groups };
 }
 
