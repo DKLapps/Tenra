@@ -75,14 +75,14 @@ struct OnboardingFirstEntryStep: View {
             }
         }
         // The trial offer once the button saved everything (OnboardingViewModel.finish); closing
-        // it, or a purchase, ends onboarding.
-        .paywallSheet(isPresented: $vm.showingTrialOffer, source: .onboarding)
+        // it, or a purchase, ends onboarding. Ended once the sheet is fully gone (`onDismiss`):
+        // ending it as the binding turned false swapped onboarding for Home under a sheet still
+        // closing, and the paywall showed again for a moment.
+        .paywallSheet(isPresented: $vm.showingTrialOffer, source: .onboarding, onDismiss: {
+            vm.trialOfferClosed()
+        })
         .onChange(of: vm.showingTrialOffer) { _, showing in
-            if showing {
-                PremiumManager.shared.markOnboardingOfferShown()
-            } else {
-                vm.trialOfferClosed()
-            }
+            if showing { PremiumManager.shared.markOnboardingOfferShown() }
         }
     }
 
