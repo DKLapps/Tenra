@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from app_stats import drop_off, funnel, retention, weekly_active  # noqa: E402
+from app_stats import by_tenure, drop_off, funnel, retention, weekly_active  # noqa: E402
 
 
 def m(cohort, name, value, count):
@@ -113,6 +113,27 @@ class WeeklyActiveTests(unittest.TestCase):
 
     def test_nothing_counted_is_no_week(self):
         self.assertEqual(weekly_active([]), [])
+
+
+class TenureTests(unittest.TestCase):
+    def test_counts_go_to_the_bucket_of_their_day(self):
+        def c(counter, since, count, value=""):
+            return {"counter": counter, "value": value, "since": since, "count": count}
+
+        rows = [
+            c("open", 0, 10), c("open", 6, 2), c("open", 7, 3), c("open", 150, 4),
+            c("entry", 45, 5), c("ten", 3, 7, "asked"), c("ten", 3, 9, "notice_hidden"),
+            c("active_week", 30, 1),
+        ]
+        self.assertEqual(by_tenure(rows), [
+            {"installed": "0-6", "open": 12, "entry": 0, "ten": 7, "active_week": 0},
+            {"installed": "7-29", "open": 3, "entry": 0, "ten": 0, "active_week": 0},
+            {"installed": "30-89", "open": 0, "entry": 5, "ten": 0, "active_week": 1},
+            {"installed": "90+", "open": 4, "entry": 0, "ten": 0, "active_week": 0},
+        ])
+
+    def test_nothing_counted_is_no_bucket(self):
+        self.assertEqual(by_tenure([]), [])
 
 
 if __name__ == "__main__":
