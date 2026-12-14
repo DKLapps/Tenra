@@ -7,7 +7,8 @@ who comes back on days 1, 2, 3, 7, 14 and 30 (and in the second week) by how far
 day 0, by the evening reminder and auto-capture, how soon the first entry comes, the paywall by
 step, gate and plan, trials, features, opens, the rating, the installs active more than once
 in each calendar week, and opens, entries and Ten's questions by how long the app has been
-installed. The app sends milestones once per install and no identifier, so each milestone's count in a week is the number of installs that reached it.
+installed. The app sends milestones once per install and no identifier, so each milestone's
+count in a week is the number of installs that reached it.
 Every value is a label from a fixed list, so the output may go to a public log.
 
     CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... python3 scripts/app_stats.py --days 28
