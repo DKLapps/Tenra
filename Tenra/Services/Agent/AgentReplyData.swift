@@ -206,7 +206,53 @@ nonisolated enum AgentReplyData {
         )
     }
 
+    // MARK: - Heatmap
+
+    /// Days of a result grouped by day, as `CalendarHeatmap` takes them.
+    struct DayMap: Equatable {
+        let values: [Date: Double]
+        let currency: String
+        let isExpense: Bool
+        /// The last day of the period: the heatmap opens on it.
+        let lastDay: Date
+        /// Weeks from the first day to the last, whole.
+        let weeks: Int
+    }
+
+    /// Needs day keys (`yyyy-MM-dd`), at least one; weeks or months do not make a heatmap.
+    static func dayMap(source: String, path: String, results: [String: JSONValue]) -> DayMap? {
+        guard let result = results[source],
+              let rows = result.value(atPath: path)?.arrayValue,
+              let currency = result["currency"]?.stringValue else { return nil }
+        var values: [Date: Double] = [:]
+        for row in rows {
+            guard let key = row["key"]?.stringValue, key.count == 10,
+                  let day = FastDateParser.date(from: key),
+                  let total = row["total"]?.numberValue else { return nil }
+            values[day] = total
+        }
+        let from = result["from"]?.stringValue.flatMap(FastDateParser.date(from:)) ?? values.keys.min()
+        let to = result["to"]?.stringValue.flatMap(FastDateParser.date(from:)) ?? values.keys.max()
+        guard !values.isEmpty, let from, let to, from <= to else { return nil }
+        let days = Calendar(identifier: .gregorian).dateComponents([.day], from: from, to: to).day ?? 0
+        return DayMap(
+            values: values,
+            currency: currency,
+            isExpense: result["type"]?.stringValue != "income",
+            lastDay: to,
+            weeks: min(max(days / 7 + 2, 4), 26)
+        )
+    }
+
     // MARK: - Lists
+
+    /// The goal ids of a `get_goals` result, narrowed to `only` when the block names some.
+    static func goalIds(source: String, only: [String]?, results: [String: JSONValue]) -> [String] {
+        let all = ids(in: results[source]?["goals"], key: "id")
+        guard let only, !only.isEmpty else { return all }
+        let wanted = Set(only)
+        return all.filter(wanted.contains)
+    }
 
     /// The transaction ids of a `search_transactions` result, in its order.
     static func transactionIds(source: String, results: [String: JSONValue]) -> [String] {

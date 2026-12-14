@@ -142,6 +142,12 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
     case compare(title: String?, source: String)
     /// A conclusion or a tip on its own, in words (its ten: links read as their words).
     case callout(tone: AgentCalloutTone, text: String)
+    /// A `forecast_balance` result's payments ahead, by date.
+    case timeline(title: String?, source: String)
+    /// A `get_goals` result's goals as their cards, narrowed to `goalIds` when it names some.
+    case goals(source: String, goalIds: [String]?)
+    /// Days tinted by their totals (a `get_spending_summary` grouped by day).
+    case heatmap(title: String, source: String, path: String)
     case transactions(title: String?, source: String)
     case budgets(source: String, categoryIds: [String]?)
     case recurring(source: String)
@@ -158,6 +164,7 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
         case trendPath = "trend_path"
         case seriesPath = "series_path"
         case categoryIds = "category_ids"
+        case goalIds = "goal_ids"
         case insightId = "insight_id"
         case draftId = "draft_id"
         case targetId = "target_id"
@@ -196,6 +203,16 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
             self = .callout(
                 tone: (try? c.decode(AgentCalloutTone.self, forKey: .tone)) ?? .tip,
                 text: try c.decode(String.self, forKey: .text)
+            )
+        case "timeline":
+            self = .timeline(title: try c.decodeIfPresent(String.self, forKey: .title), source: try c.decode(String.self, forKey: .source))
+        case "goals":
+            self = .goals(source: try c.decode(String.self, forKey: .source), goalIds: try? c.decodeIfPresent([String].self, forKey: .goalIds))
+        case "heatmap":
+            self = .heatmap(
+                title: try c.decode(String.self, forKey: .title),
+                source: try c.decode(String.self, forKey: .source),
+                path: try c.decode(String.self, forKey: .path)
             )
         case "transactions":
             self = .transactions(title: try c.decodeIfPresent(String.self, forKey: .title), source: try c.decode(String.self, forKey: .source))
@@ -239,6 +256,7 @@ nonisolated enum AgentBlock: Sendable, Equatable, Decodable {
         switch self {
         case .metric(_, let source, _, _, _), .chart(_, _, let source, _), .transactions(_, let source),
              .breakdown(_, let source, _), .compare(_, let source),
+             .timeline(_, let source), .goals(let source, _), .heatmap(_, let source, _),
              .budgets(let source, _), .recurring(let source), .forecast(let source), .insight(let source, _):
             return source
         default:
