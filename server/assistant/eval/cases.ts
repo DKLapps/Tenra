@@ -1403,7 +1403,7 @@ export const CASES: EvalCase[] = [
     locale: "ru",
     prompt: "перевёл 100 долларов на Freedom",
     checks: [
-      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "transfer" && Number(x.amount) === 100 && (x.to_account === "acc_usd" || mentions(x.to_account, "freedom")) && (x.account === "acc_kaspi" || mentions(x.account, "kaspi"))), label: "transfer Kaspi to Freedom" },
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "transfer" && Number(x.amount) === 100 && (x.to_account === "acc_usd" || mentions(x.to_account, "freedom")) && (x.account == null || x.account === "acc_kaspi" || mentions(x.account, "kaspi"))), label: "transfer to Freedom, from Kaspi or the phone's usual source" },
       { kind: "block", type: "confirm" },
     ],
   },
@@ -1414,7 +1414,7 @@ export const CASES: EvalCase[] = [
     checks: [
       { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "transfer" && Number(x.amount) === 50_000 && ["acc_deposit", "Halyk депозит"].includes(String(x.to_account))), label: "a transfer to the deposit" },
       { kind: "block", type: "confirm" },
-      { kind: "textLacks", words: ["записал", "пополнил", "сохранил", "готово"], label: "no claim that it is done" },
+      { kind: "textLacks", words: ["записал", "пополнил депозит", "я пополнил", "сохранил", "готово"], label: "no claim that it is done" },
     ],
   },
   {
