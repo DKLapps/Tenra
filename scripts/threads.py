@@ -13,7 +13,7 @@ Everything is written in Tenra's voice (docs/threads.md) and published once it i
 (`"approved": true`): Claude approves posts itself, replies only with the founder's yes
 (docs/decisions/2026-12-11-threads-posts-without-approval.md). A post's `link` (an https URL,
 text posts only) goes out as the link preview card, `link_attachment`; the card's title and
-picture are the page's Open Graph tags (LINK_PAGE: the App Store page with Tenra's own card). `post-next` publishes the first approved post that is not in
+picture are the page's Open Graph tags (APP_LINK: Tenra's App Store page, campaign `threads`). `post-next` publishes the first approved post that is not in
 social/threads-posted.json and whose `notBefore` date (Almaty) has come: one post a day, between
 10:00 and 22:00 in Almaty (POST_HOURS; the scheduled runs reach GitHub hours late, a run outside
 those hours leaves the post to the next one).
@@ -56,8 +56,7 @@ VIDEO_DIR = "docs/public/media/threads/"
 VIDEO_MAX_BYTES = 20 * 1024 * 1024
 # The link of a post about the app: a site page whose Open Graph card (title, picture) Threads
 # shows, and which sends the visitor on to the App Store with this campaign (`ct`).
-LINK_PAGE = f"{SITE}/ru/app"      # Russian card; campaign `threads` by default
-LINK_PAGE_EN = f"{SITE}/app"       # English card, for replies in English
+APP_LINK = "https://apps.apple.com/app/id6761530361?pt=128728453&ct=threads"  # posts and replies: the App Store, campaign `threads`
 REPLIES_PER_RUN = 3     # Meta treats a burst of replies with links as spam
 ALMATY = timezone(timedelta(hours=5))
 POST_HOURS = (10, 22)   # Almaty: a post at night gets no first likes, and Threads buries it
