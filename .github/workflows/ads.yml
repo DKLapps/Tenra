@@ -3,12 +3,13 @@ name: Apple Ads
 # Reads Tenra's Apple Ads campaigns with appstore/ads.py (Apple Ads Platform API): campaigns and
 # ad groups, a report per campaign and ad group, a campaign's search terms, its keywords and its
 # negative keywords. Writes: negatives adds negative keywords to a campaign (or to the ad group
-# in `adgroup`), add-keywords adds keywords to an ad group; both only show what they would add
-# unless args has --apply. Run: Actions → Apple Ads → Run workflow, or Claude through the GitHub
+# in `adgroup`), add-keywords adds keywords to an ad group, set-budget changes a campaign's daily
+# budget, new-campaign and new-adgroup create one; all only show what they would do unless args
+# has --apply. Run: Actions → Apple Ads → Run workflow, or Claude through the GitHub
 # API. The result is in the run's summary. Credentials: the Apple Ads API user's ADS_CLIENT_ID,
-# ADS_TEAM_ID, ADS_KEY_ID and ADS_PRIVATE_KEY repository secrets, optional ADS_ACCOUNT_ID
+# ADS_TEAM_ID, ADS_KEY_ID and ADS_PRIVATE_KEY organization secrets, optional ADS_ACCOUNT_ID
 # (docs/asc.md, «Apple Ads API»). Reports need the role API Account Read Only, writes API
-# Account Manager.
+# Account Manager or API Campaign Manager.
 #
 # The repository is public, so its Actions logs are too: ads.py never prints spend, CPT, CPI,
 # bids or budgets in Actions. A Claude session that needs them passes its public key in seal_to
@@ -21,7 +22,7 @@ on:
       command:
         description: "What to do"
         type: choice
-        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords]
+        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-budget, new-campaign, new-adgroup]
         default: report
       campaign:
         description: "Campaign: name, a unique part of it or its id (needed by all but report and campaigns)"
@@ -40,7 +41,7 @@ on:
         required: false
         default: "7"
       args:
-        description: 'Extra arguments, e.g. --add "учет расходов, бюджет" --match EXACT --apply (negatives, add-keywords; --bid 0.40)'
+        description: 'Extra arguments, e.g. --add "учет расходов, бюджет" --match EXACT --apply (negatives, add-keywords; --bid 0.40); --budget 5.00 (set-budget, new-campaign); --name US-Test --country US (new-campaign); --name G --bid 1.50 --like "KZ-Competitor/Competitors" (new-adgroup)'
         required: false
         default: ""
       seal_to:
@@ -80,7 +81,7 @@ jobs:
           SEAL_TO: ${{ inputs.seal_to }}
         run: |
           if [ -z "$ADS_CLIENT_ID" ] || [ -z "$ADS_TEAM_ID" ] || [ -z "$ADS_KEY_ID" ] || [ -z "$ADS_PRIVATE_KEY" ]; then
-            echo "::error::Add the ADS_CLIENT_ID, ADS_TEAM_ID, ADS_KEY_ID and ADS_PRIVATE_KEY repository secrets (docs/asc.md, Apple Ads API)."
+            echo "::error::Add the ADS_CLIENT_ID, ADS_TEAM_ID, ADS_KEY_ID and ADS_PRIVATE_KEY organization secrets (DKLapps, shared with Warehouse; docs/asc.md, Apple Ads API)."
             exit 1
           fi
           python3 -m venv "$RUNNER_TEMP/adsenv"
