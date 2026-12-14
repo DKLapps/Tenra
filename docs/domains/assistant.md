@@ -855,7 +855,10 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 - **Pro for a person on the server**: the server sees only RevenueCat, so a Founding User (kept on
   the phone) needs `pro` granted there (Actions → RevenueCat → `grant`).
 - **Eval** (`server/assistant/eval/`): a synthetic user (`fixture.ts`; never real statements), a
-  tool simulator, 122 cases in Russian and English (`cases.ts`; the reply's mood, a `mood` check
+  tool simulator that refuses what the phone refuses (a transfer needs two different everyday
+  accounts, both named), 147 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
+  amounts, several at once, dates in words, a transfer with one account named, money to a
+  deposit, a loan payment next to an expense, a correction of an unsaved draft; the reply's mood, a `mood` check
   with the moods it may take: `ru-mood-thanks` love, `en-mood-joke` playful, `ru-mood-goal-reached`
   celebrate (the fixture's `goal_phone` is reached), `ru-mood-nothing-found` and
   `en-mood-empty-period` empty, `ru-mood-budget-kept` proud, `ru-mood-unusual-expense` surprised
