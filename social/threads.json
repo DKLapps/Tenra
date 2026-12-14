@@ -38,21 +38,21 @@
     {
       "id": "p-20261212-capital",
       "notBefore": "2026-12-12",
-      "link": "https://dklapps.github.io/Tenra/ru/app",
+      "link": "https://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
       "approved": true,
       "text": "Траты ведутся в одном приложении, депозит виден только в банковском, а квартиру и машину никто не считает. Так и непонятно, сколько у вас на самом деле.\n\nВ Tenra это складывается в одно число: деньги на счетах, депозиты с процентами по дням, квартира и машина с оценкой по объявлениям, минус остаток по кредитам. Без входа в банк."
     },
     {
       "id": "p-20261215-year",
       "notBefore": "2026-12-15",
-      "link": "https://dklapps.github.io/Tenra/ru/app",
+      "link": "https://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
       "approved": true,
       "text": "С сегодняшнего дня в Tenra готовы итоги года. Тэн соберёт ваш 2026 по страницам: куда ушли деньги, самый дорогой и самый спокойный месяц, любимые места, подписки, самая длинная серия записей.\n\nИтоги можно отправить в сторис картинкой, суммы на ней видны, только если вы их включите. Бесплатно."
     },
     {
       "id": "p-20261219-ten",
       "notBefore": "2026-12-19",
-      "link": "https://dklapps.github.io/Tenra/ru/app",
+      "link": "https://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
       "approved": true,
       "text": "Не хочется разбираться в графиках? Спросите Тэна словами, например: на что больше всего ушло в ноябре. Он ответит и покажет.\n\nА если написать «вчера обед в кафе», Тэн подготовит черновик записи. Ничего не сохранится, пока вы не нажмёте «Сохранить»."
     }
@@ -118,7 +118,7 @@
       "id": "r-20261212-1",
       "replyTo": "https://www.threads.com/@jeffbullas/post/DgzdtUnG1Gi",
       "byHand": true,
-      "text": "Tenra puts spending, deposits with daily interest, loans and even your home and car into one net worth number. From Tuesday it also shows your year in money, page by page, as a picture you can share without the amounts.\nhttps://dklapps.github.io/Tenra/app",
+      "text": "Tenra puts spending, deposits with daily interest, loans and even your home and car into one net worth number. From Tuesday it also shows your year in money, page by page, as a picture you can share without the amounts.\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
       "approved": true
     },
     {
@@ -126,14 +126,14 @@
       "replyTo": "https://www.threads.com/@jeyanth_k/post/Dg5SHAfGDyp",
       "byHand": true,
       "approved": false,
-      "text": "Building Tenra, a money app where deposits grow day by day like at the bank, loans show how much of each payment goes to interest, and your home and car count toward your net worth. Happy to connect.\nhttps://dklapps.github.io/Tenra/app"
+      "text": "Building Tenra, a money app where deposits grow day by day like at the bank, loans show how much of each payment goes to interest, and your home and car count toward your net worth. Happy to connect.\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads"
     },
     {
       "id": "r-20261214-2",
       "replyTo": "https://www.threads.com/@appsdeveloperblog/post/Dg5FAhjpd3B",
       "byHand": true,
       "approved": false,
-      "text": "We're working on Tenra, a money tracker with an assistant you can simply ask: where did my money go last month? Or write \"lunch yesterday\" and it drafts the entry for you to save.\nhttps://dklapps.github.io/Tenra/app"
+      "text": "We're working on Tenra, a money tracker with an assistant you can simply ask: where did my money go last month? Or write \"lunch yesterday\" and it drafts the entry for you to save.\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads"
     }
   ]
 }
