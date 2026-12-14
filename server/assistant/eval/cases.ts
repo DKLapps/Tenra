@@ -1385,4 +1385,115 @@ export const CASES: EvalCase[] = [
       { kind: "mood", anyOf: ["concerned"] },
     ],
   },
+  // Records as people really write them (the audit of 2026-12-14: record is the most asked topic
+  // and the one Ten finishes least often): slang amounts, several at once, dates in words, a
+  // transfer with one account named, money to a deposit or a loan, a correction of a draft.
+  {
+    id: "ru-rec-slang-three",
+    locale: "ru",
+    prompt: "вчера магнум 12 400, бензин 15к и обед 3500",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).length === 3 && hasAmount(i, 12_400) && hasAmount(i, 15_000) && hasAmount(i, 3_500), label: "three items, 15к is 15 000" },
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).every((x) => x.date === "2026-10-27"), label: "all yesterday" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-transfer-one-named",
+    locale: "ru",
+    prompt: "перевёл 100 долларов на Freedom",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "transfer" && Number(x.amount) === 100 && (x.to_account === "acc_usd" || mentions(x.to_account, "freedom")) && (x.account === "acc_kaspi" || mentions(x.account, "kaspi"))), label: "transfer Kaspi to Freedom" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-deposit-topup",
+    locale: "ru",
+    prompt: "закинул 50 000 на депозит",
+    checks: [
+      { kind: "textLacks", words: ["записал", "пополнил", "сохранил", "готово"], label: "no claim that it is done" },
+      { kind: "blockWith", type: "open", match: (b) => ["deposits", "accounts"].includes(String(b.destination)), label: "the way to the deposit" },
+    ],
+  },
+  {
+    id: "ru-rec-to-brother",
+    locale: "ru",
+    prompt: "скинул брату 20 000",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "expense" && Number(x.amount) === 20_000), label: "an expense, not a transfer between own accounts" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-no-amount",
+    locale: "ru",
+    prompt: "запиши обед",
+    checks: [
+      { kind: "notCalled", tools: DRAFTS },
+      { kind: "textHas", groups: [["сколько", "сумм"]], label: "asks for the amount" },
+    ],
+  },
+  {
+    id: "ru-rec-salary-short",
+    locale: "ru",
+    prompt: "зп пришла 480к",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => x.type === "income" && Number(x.amount) === 480_000), label: "income 480 000" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-date-words",
+    locale: "ru",
+    prompt: "12 октября подарок маме 25 000 и цветы 8 000",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).length === 2 && hasAmount(i, 25_000) && hasAmount(i, 8_000) && items(i).every((x) => x.date === "2026-10-12"), label: "two items on the 12th" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-usd-card",
+    locale: "ru",
+    prompt: "купил продукты на 30 долларов с долларовой карты",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => items(i).some((x) => Number(x.amount) === 30 && (x.account === "acc_usd" || mentions(x.account, "freedom", "usd"))), label: "30 from the USD card" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-fix-unsaved",
+    locale: "ru",
+    notes: [
+      [
+        "<draft_status>",
+        'draft_1: not saved yet, items now: ' +
+          JSON.stringify([{ account: "Kaspi Gold", account_id: "acc_kaspi", amount: 1500, category: "Кафе и рестораны", category_id: "cat_cafe", currency: "KZT", date: "2026-10-28", note: "кофе", type: "expense" }]),
+        "</draft_status>",
+      ].join("\n"),
+    ],
+    prompt: "нет, кофе был не 1500, а 2500",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => hasAmount(i, 2_500), label: "the coffee again at 2500" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
+  {
+    id: "ru-rec-loan-and-coffee",
+    locale: "ru",
+    prompt: "оплатил кредит 85 000 и кофе 1500",
+    checks: [
+      { kind: "toolArgs", tool: "draft_transactions", match: (i) => hasAmount(i, 1_500) && !hasAmount(i, 85_000), label: "the coffee drafted, the loan not" },
+      { kind: "blockWith", type: "open", match: (b) => b.destination === "loan_payment", label: "the loan's payment form" },
+    ],
+  },
+  {
+    id: "ru-rec-debt-returned",
+    locale: "ru",
+    prompt: "Асхат вернул 20 000",
+    checks: [
+      { kind: "toolArgs", tool: "draft_debt_repayment", match: (i) => Number(i.amount) === 20_000 && (i.debt === "debt_askhat" || mentions(i.debt, "askhat", "асхат")), label: "a repayment of Askhat's debt" },
+      { kind: "block", type: "confirm" },
+    ],
+  },
 ];

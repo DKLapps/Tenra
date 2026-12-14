@@ -289,9 +289,30 @@ export function resetDrafts(locale: "ru" | "en" = "ru") {
 function draftTransactions(input: Input) {
   const items = input.items;
   if (!Array.isArray(items) || items.length === 0) throw new ToolInputError("items must be a non-empty array");
+  // As FinanceToolkit.draftOperation does: a transfer needs two different everyday accounts,
+  // both named (a deposit or a loan is refused); such an item is skipped, and with nothing
+  // left the call fails, as on the phone.
+  const regular = (value: unknown) => {
+    if (typeof value !== "string" || !value) return null;
+    const id = resolveAccount(value);
+    return ACCOUNTS.find((a) => a.id === id)?.kind === "regular" ? id : null;
+  };
+  const skipped: { index: number; reason: string }[] = [];
+  const kept = (items as Input[]).filter((item, index) => {
+    if (item.type !== "transfer") return true;
+    const from = regular(item.account);
+    const to = regular(item.to_account);
+    if (from && to && from !== to) return true;
+    skipped.push({ index, reason: "a transfer needs two different regular accounts in account and to_account" });
+    return false;
+  });
+  if (kept.length === 0) {
+    throw new ToolInputError(`Nothing could be drafted: ${skipped.map((s) => s.reason).join("; ")}. Ask the user for what is missing.`);
+  }
   return {
     draft_id: `draft_${++draftSeq}`,
-    items: (items as Input[]).map((item) => {
+    skipped,
+    items: kept.map((item) => {
       const account = resolveAccount(item.account as string | null);
       const category = resolveCategory((item.category as string | null) ?? undefined, (item.note as string | null) ?? undefined);
       return {
