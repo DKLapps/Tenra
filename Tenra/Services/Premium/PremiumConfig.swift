@@ -89,6 +89,9 @@ enum PaywallSource: String, Sendable, CaseIterable {
     case settings
     /// The trial offer at the end of onboarding (OnboardingViewModel).
     case onboarding
+    /// Ten's card on Home offering the trial to someone who kept using the app
+    /// (`PremiumManager.trialOfferDue`, TrialOfferCard).
+    case trialOffer = "trial_offer"
 
     /// The RevenueCat placement identifier of this gate: the same as `paywall_source`.
     var placementID: String { rawValue }

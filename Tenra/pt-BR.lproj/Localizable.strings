@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Quer um lembrete à noite?";
 "spendingReminder.offer.message" = "Se um dia passar sem registros, Ten vai lembrar você às %@. Sem spam.";
 "spendingReminder.offer.action" = "Lembrar";
+"trialOffer.title" = "Experimente o Tenra Pro grátis";
+"trialOffer.message" = "Você já registra suas finanças. O Pro adiciona entrada por voz, extratos bancários, depósitos e empréstimos, e o Ten sem limites.";
+"trialOffer.action" = "Experimentar grátis";
 "settings.spendingReminder.title" = "Lembrete de gastos";
 "settings.spendingReminder.toggle" = "Lembrar à noite";
 "settings.spendingReminder.time" = "Horário";

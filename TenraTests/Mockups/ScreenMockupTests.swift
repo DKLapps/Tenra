@@ -28,7 +28,8 @@ struct ScreenMockupTests {
     // garage whose valuation is out of date; a merchant merged from two points of a brand, with a
     // payment linked by hand, and the sheet that combines points (docs/plan-charts-by-day.md,
     // after the device check); the year in review's pages, Ten's message about it and its
-    // picture to share (docs/archive/plans/plan-release-1.9.md §3). A new screen in review gets a `@Test` here
+    // picture to share (docs/archive/plans/plan-release-1.9.md §3); Ten's trial offer on Home
+    // (docs/plan-sales.md §5 D5). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
     // MARK: - Assets
@@ -460,6 +461,16 @@ struct ScreenMockupTests {
         let notice = AssistantNotices.yearReview(year: 2026, now: Date())
         try await render("year-review-notice", height: 300) {
             AssistantNoticeCard(notice: notice, onAsk: {}, onHide: {})
+                .screenPadding()
+                .frame(maxHeight: .infinity)
+                .background(AppColors.Background.page)
+        }
+    }
+
+    /// Ten's trial offer on Home, once the app is in use (TrialOfferCard).
+    @Test func trialOfferCard() async throws {
+        try await render("trial-offer-card", height: 300) {
+            TrialOfferCard(onTry: {}, onHide: {})
                 .screenPadding()
                 .frame(maxHeight: .infinity)
                 .background(AppColors.Background.page)

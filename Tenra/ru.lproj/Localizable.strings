@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Напомнить вечером?";
 "spendingReminder.offer.message" = "Если день пройдёт без записей, Тэн напомнит в %@. Без спама.";
 "spendingReminder.offer.action" = "Напоминать";
+"trialOffer.title" = "Попробуйте Tenra Pro бесплатно";
+"trialOffer.message" = "Вы уже ведёте учёт. Pro добавит голосовой ввод, выписки банков, вклады и кредиты и Тэна без лимита.";
+"trialOffer.action" = "Попробовать бесплатно";
 "settings.spendingReminder.title" = "Напоминание о тратах";
 "settings.spendingReminder.toggle" = "Напоминать вечером";
 "settings.spendingReminder.time" = "Время";

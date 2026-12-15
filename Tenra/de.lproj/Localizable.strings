@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Abends erinnern?";
 "spendingReminder.offer.message" = "Wenn ein Tag ohne Einträge vergeht, erinnert Ten Sie um %@. Kein Spam.";
 "spendingReminder.offer.action" = "Erinnern";
+"trialOffer.title" = "Tenra Pro kostenlos testen";
+"trialOffer.message" = "Du führst schon Buch. Pro bringt Spracheingabe, Kontoauszüge, Festgeld und Kredite und Ten ohne Limit.";
+"trialOffer.action" = "Kostenlos testen";
 "settings.spendingReminder.title" = "Ausgaben-Erinnerung";
 "settings.spendingReminder.toggle" = "Abends erinnern";
 "settings.spendingReminder.time" = "Uhrzeit";

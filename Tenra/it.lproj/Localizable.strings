@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Te lo ricordo la sera?";
 "spendingReminder.offer.message" = "Se passa una giornata senza voci, Ten te lo ricorderà alle %@. Niente spam.";
 "spendingReminder.offer.action" = "Ricordamelo";
+"trialOffer.title" = "Prova Tenra Pro gratis";
+"trialOffer.message" = "Tieni già i tuoi conti. Pro aggiunge l'inserimento vocale, gli estratti conto, depositi e prestiti, e Ten senza limiti.";
+"trialOffer.action" = "Prova gratis";
 "settings.spendingReminder.title" = "Promemoria delle spese";
 "settings.spendingReminder.toggle" = "Ricordamelo la sera";
 "settings.spendingReminder.time" = "Orario";

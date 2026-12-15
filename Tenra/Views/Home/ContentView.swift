@@ -47,6 +47,11 @@ struct ContentView: View {
     /// The iCloud ask answered now: CloudSyncViewModel keeps the answer in UserDefaults, which
     /// a view does not observe.
     @State private var iCloudAskAnswered = false
+    /// Ten's trial offer, tapped or hidden (TrialOfferCard).
+    @AppStorage(TrialOfferCard.doneKey) private var trialOfferDone = false
+    @State private var showingTrialPaywall = false
+    /// The shared manager, not `@Environment`: Home's previews would need it injected.
+    private var premium: PremiumManager { .shared }
 
     // MARK: - Summary Trigger
     // Equatable snapshot of every input that drives the summary card.
@@ -145,6 +150,7 @@ struct ContentView: View {
             .sheet(isPresented: $showingWalletGuide) {
                 NavigationStack { WalletSetupGuideView() }
             }
+            .paywallSheet(isPresented: $showingTrialPaywall, source: .trialOffer)
             .task {
                 // initializeFastPath() ran in TenraApp before the coordinator was
                 // published, so accounts + categories are already in place. Only the
@@ -332,8 +338,20 @@ struct ContentView: View {
         )
         let showsICloudAsk = !iCloudAskAnswered && coordinator.cloudSyncViewModel.shouldAskForICloud
         let showsAutoCapture = !autoCaptureCardHidden && !WalletCaptureStore.shared.hasEverCaptured
-        if coordinator.isFullyInitialized, showsReminderOffer || showsICloudAsk || showsAutoCapture {
+        let showsTrialOffer = premium.trialOfferDue(
+            transactionCount: coordinator.transactionStore.transactionsCount, done: trialOfferDone
+        )
+        if coordinator.isFullyInitialized, showsReminderOffer || showsICloudAsk || showsAutoCapture || showsTrialOffer {
             VStack(spacing: AppSpacing.lg) {
+                if showsTrialOffer {
+                    TrialOfferCard(
+                        onTry: {
+                            showingTrialPaywall = true
+                            withAnimation(AppAnimation.smooth) { trialOfferDone = true }
+                        },
+                        onHide: { withAnimation(AppAnimation.smooth) { trialOfferDone = true } }
+                    )
+                }
                 if showsReminderOffer {
                     SpendingReminderOfferCard(
                         onAccept: {

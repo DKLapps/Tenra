@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Un rappel le soir ?";
 "spendingReminder.offer.message" = "Si une journée passe sans saisie, Ten vous le rappellera à %@. Sans spam.";
 "spendingReminder.offer.action" = "Me le rappeler";
+"trialOffer.title" = "Essayez Tenra Pro gratuitement";
+"trialOffer.message" = "Vous tenez déjà vos comptes. Pro ajoute la saisie vocale, les relevés bancaires, les dépôts et les prêts, et Ten sans limite.";
+"trialOffer.action" = "Essayer gratuitement";
 "settings.spendingReminder.title" = "Rappel des dépenses";
 "settings.spendingReminder.toggle" = "Me le rappeler le soir";
 "settings.spendingReminder.time" = "Heure";

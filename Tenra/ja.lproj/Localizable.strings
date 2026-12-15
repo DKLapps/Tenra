@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "夜にお知らせしましょうか？";
 "spendingReminder.offer.message" = "記録のない日は、%@にテンがお知らせします。しつこい通知はしません。";
 "spendingReminder.offer.action" = "お知らせする";
+"trialOffer.title" = "Tenra Proを無料で試す";
+"trialOffer.message" = "記録はもう習慣になっています。Proなら音声入力、銀行明細の読み込み、預金とローン、回数制限のないテンが使えます。";
+"trialOffer.action" = "無料で試す";
 "settings.spendingReminder.title" = "支出のリマインダー";
 "settings.spendingReminder.toggle" = "夜にお知らせする";
 "settings.spendingReminder.time" = "時刻";

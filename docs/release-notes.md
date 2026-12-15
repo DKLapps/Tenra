@@ -232,6 +232,13 @@ Tenra의 새로운 기능:
   ahead by date, savings goals as their own cards, and a calendar of the days tinted by what
   was spent.
 
+- **After 1.11, for the next version: Ten's trial offer on Home** ([plan-sales.md](plan-sales.md)
+  §5 D5): a card «Попробуйте Tenra Pro бесплатно» under the history card once the app is in use
+  (10 records, or a week since install with 3), for free people who never had Pro, once. Its
+  paywall source `trial_offer` needs the Assistant server deployed first (the server refuses a
+  batch with an unknown gate). Phone check: the card shows, «Попробовать бесплатно» opens the
+  paywall, ✕ and the button remove it for good.
+
 ## Phone checks
 
 - **Ten's capsules**: ask «На что ушли деньги в октябре?» and «Сколько я потратил в кафе?».

@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Remind you in the evening?";
 "spendingReminder.offer.message" = "If a day goes by with nothing logged, Ten will remind you at %@. No spam.";
 "spendingReminder.offer.action" = "Remind me";
+"trialOffer.title" = "Try Tenra Pro free";
+"trialOffer.message" = "You already keep a record. Pro adds voice input, bank statements, deposits and loans, and Ten without limits.";
+"trialOffer.action" = "Try free";
 "settings.spendingReminder.title" = "Spending reminder";
 "settings.spendingReminder.toggle" = "Remind me in the evening";
 "settings.spendingReminder.time" = "Time";
