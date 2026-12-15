@@ -1,16 +1,16 @@
 ---
-status: in-progress
+status: done
 kind: design
 created: 2026-12-11
-updated: 2026-12-14
+updated: 2026-12-15
 approved: 2026-12-11
 tasks: [2026-12-11-ten-reply-ui]
 ---
 # Тэн: живые ответы вместо сплошного текста
 
-Как ответы устроены сейчас: [domains/assistant.md](../domains/assistant.md) §4. Оболочка диалога
+Как ответы устроены сейчас: [domains/assistant.md](../../domains/assistant.md) §4. Оболочка диалога
 (Тэн в центре панели, серый пузырь, шаги, карточки изменений) делается по
-[2026-12-10-ten-full-agent.md](2026-12-10-ten-full-agent.md) §3; этот план её не трогает и
+[2026-12-10-ten-full-agent.md](../../plans/2026-12-10-ten-full-agent.md) §3; этот план её не трогает и
 работает только внутри пузыря и между пузырём и карточками.
 
 ## 1. Зачем
@@ -146,7 +146,7 @@ Mockups), ru и en.
    Этап 2 готов (PR 204), проверен на телефоне 14.12.
    `callout` пока показывает ссылки словами: `StatusBanner` не рисует вставки.
 3. **Остальные:** `timeline`, `progress` с целями, `heatmap` (новый инструмент).
-   В работе: `timeline` поверх `forecast_balance`, блок целей называется `goals` (карточки
+   Готово (PR 211, проверено на телефоне 15.12): `timeline` поверх `forecast_balance`, блок целей называется `goals` (карточки
    `GoalCard`, бюджеты уже показывает `budgets`), `heatmap` поверх `get_spending_summary` с
    `group_by: day` вместо отдельного инструмента; промпт 2026-12-14.1.
 

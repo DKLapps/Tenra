@@ -210,7 +210,7 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   (`source` = the result's `result_id`, `path` = a dotted path inside it; `AgentReplyData`). A
   made-up amount is impossible by construction, and amounts go through `FormattedAmountText`
   (red flag 7). Lists turn back into the app's own models by id.
-- **Cards of the second stage** ([plans/2026-12-11-ten-reply-ui.md](../plans/2026-12-11-ten-reply-ui.md) §6),
+- **Cards of the second stage** ([plans/2026-12-11-ten-reply-ui.md](../archive/plans/2026-12-11-ten-reply-ui.md) §6),
   only when `<app_context>` has the line `blocks: breakdown, compare, callout, metric_series, …`
   (an older app reads them as unsupported and shows nothing): `breakdown` is DesignKit's
   `HeroProportionBar` over groups by category or merchant (the five largest, the rest as
@@ -234,7 +234,7 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   each is Ten's grey reply bubble, DesignKit's `MessageBubble(markdown:role: .incoming)` (8.9.0),
   with the cards under it, never inside (the chat's look since 2026-12-11: the person's questions
   on the right, Ten's on the left, as in the owner's references).
-- **Links inside text** (`ten:`, [plans/2026-12-11-ten-reply-ui.md](../plans/2026-12-11-ten-reply-ui.md)):
+- **Links inside text** (`ten:`, [plans/2026-12-11-ten-reply-ui.md](../archive/plans/2026-12-11-ten-reply-ui.md)):
   when `<app_context>` has the `inline` line, the model marks things in text with Markdown links,
   `[Кафе](ten:cat/<id>)`, `ten:sub`, `ten:acc`, `ten:merchant/<name>`, `ten:date/<day>`,
   `ten:amt/<result_id>/<path>`, `ten:delta/<result_id>/<path>[?good=down]` and

@@ -1,11 +1,12 @@
 ---
-status: in-progress
+status: done
 type: feature
 priority: 2
 size: l
 created: 2026-12-11
-updated: 2026-12-14
-plan: plans/2026-12-11-ten-reply-ui.md
+updated: 2026-12-15
+pr: 211
+plan: archive/plans/2026-12-11-ten-reply-ui.md
 branch: claude/project-thread-uetdx3
 ---
 # Тэн: живые ответы вместо сплошного текста
