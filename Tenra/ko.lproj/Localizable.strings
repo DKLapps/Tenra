@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "저녁에 알려 드릴까요?";
 "spendingReminder.offer.message" = "기록 없이 하루가 지나면 %@에 텐이 알려 드려요. 스팸은 없어요.";
 "spendingReminder.offer.action" = "알림 받기";
+"trialOffer.title" = "Tenra Pro 무료 체험";
+"trialOffer.message" = "이미 기록을 잘 하고 계세요. Pro는 음성 입력, 은행 명세서, 예금과 대출, 제한 없는 텐을 더해 줍니다.";
+"trialOffer.action" = "무료로 체험하기";
 "settings.spendingReminder.title" = "지출 알림";
 "settings.spendingReminder.toggle" = "저녁에 알려 주기";
 "settings.spendingReminder.time" = "시간";

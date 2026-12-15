@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Akşam hatırlatayım mı?";
 "spendingReminder.offer.message" = "Bir gün kayıtsız geçerse Ten sana %@ saatinde hatırlatır. Spam yok.";
 "spendingReminder.offer.action" = "Hatırlat";
+"trialOffer.title" = "Tenra Pro'yu ücretsiz deneyin";
+"trialOffer.message" = "Kayıt tutmaya başladınız. Pro; sesli giriş, banka ekstreleri, mevduat ve krediler ile sınırsız Ten ekler.";
+"trialOffer.action" = "Ücretsiz dene";
 "settings.spendingReminder.title" = "Harcama hatırlatıcısı";
 "settings.spendingReminder.toggle" = "Akşam hatırlat";
 "settings.spendingReminder.time" = "Saat";

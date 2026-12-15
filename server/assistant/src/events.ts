@@ -29,7 +29,7 @@ export interface UsageEventWire {
 /** The paywall's gates, PaywallSource's raw values in the app. */
 const GATES = [
   "account_add", "deposit_add", "loan_add", "debt_add", "asset_add", "asset_estimate", "voice", "import",
-  "assistant", "assistant_attachment", "insights", "settings", "onboarding",
+  "assistant", "assistant_attachment", "insights", "settings", "onboarding", "trial_offer",
 ] as const;
 const SCREENS = ["home", "history", "analytics", "finances", "assistant", "add", "import", "settings", "paywall", "wardrobe"];
 const PAYWALL_STEPS = ["shown", "closed", "purchase_started", "purchased", "cancelled", "failed", "restored"];

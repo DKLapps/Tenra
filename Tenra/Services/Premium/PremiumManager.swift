@@ -80,6 +80,11 @@ final class PremiumManager {
     /// Only ever set to true.
     private(set) var isFounder: Bool
 
+    /// RevenueCat knows a `pro` entitlement for this customer, active or not: a trial or a
+    /// purchase happened before, so the App Store would not give the free trial again. Kept on
+    /// the phone (only ever set to true), so it holds before RevenueCat answers.
+    private(set) var hadPro: Bool
+
     /// THE gate every feature checks.
     var isPro: Bool { isFounder || isSubscriber }
 
@@ -116,6 +121,7 @@ final class PremiumManager {
         static let softPaywallLastShown = "tenra.premium.softPaywallLastShown.v1"
         static let onboardingOfferShown = "tenra.premium.onboardingOfferShown.v1"
         static let lastKnownSubscriber  = "tenra.premium.lastKnownSubscriber.v1"
+        static let hadPro               = "tenra.premium.hadPro.v1"
         /// A production App Store record was read: the first-download date never changes,
         /// so the founder check against it is final.
         static let appStoreFounderChecked = "tenra.premium.appStoreFounderChecked.v1"
@@ -166,6 +172,54 @@ final class PremiumManager {
             return false
         }
         return true
+    }
+
+    // MARK: - Trial offer on Home
+
+    /// Ten's card on Home offering the trial once the app is in use (TrialOfferCard): ten
+    /// records, or a week since install with three. The onboarding offer comes in the first
+    /// minute, before the person has seen what Tenra does; this one comes when they have.
+    nonisolated static let trialOfferMinTransactions = 10
+    nonisolated static let trialOfferWeekTransactions = 3
+    nonisolated static let trialOfferWeek: TimeInterval = 7 * 86_400
+
+    /// The trial card's rule, pure (TrialOfferRuleTests): a free person who never had Pro (the
+    /// trial is free only once), when the App Store has something to sell, ten records or a week
+    /// with three, once (`done`: the card was tapped or hidden), and not within a day of
+    /// the onboarding offer.
+    nonisolated static func trialOfferDue(
+        isPro: Bool,
+        hadPro: Bool,
+        canSell: Bool,
+        done: Bool,
+        transactionCount: Int,
+        installedAt: Date?,
+        onboardingOfferShown: Date?,
+        now: Date
+    ) -> Bool {
+        guard !isPro, !hadPro, canSell, !done else { return false }
+        if let onboardingOfferShown,
+           now.timeIntervalSince(onboardingOfferShown) < softPaywallGapAfterOnboardingOffer {
+            return false
+        }
+        if transactionCount >= trialOfferMinTransactions { return true }
+        guard let installedAt, transactionCount >= trialOfferWeekTransactions else { return false }
+        return now.timeIntervalSince(installedAt) >= trialOfferWeek
+    }
+
+    /// Whether Home shows the trial card now. `done` is the card's own flag
+    /// (`TrialOfferCard.doneKey`), kept by the view.
+    func trialOfferDue(transactionCount: Int, done: Bool) -> Bool {
+        Self.trialOfferDue(
+            isPro: isPro,
+            hadPro: hadPro,
+            canSell: offeringsAvailability?.canSell == true,
+            done: done,
+            transactionCount: transactionCount,
+            installedAt: RatingPromptService.installDate(defaults: defaults),
+            onboardingOfferShown: defaults.object(forKey: Key.onboardingOfferShown) as? Date,
+            now: Date()
+        )
     }
 
     /// The trial offer at the end of onboarding (promotion-plan §2, 2026-11-06): to a free
@@ -225,6 +279,7 @@ final class PremiumManager {
         // The live CustomerInfo stream corrects it either way within moments.
         isSubscriber = UserDefaults.standard.bool(forKey: Key.lastKnownSubscriber)
         isFounder = UserDefaults.standard.bool(forKey: Key.isFounder)
+        hadPro = UserDefaults.standard.bool(forKey: Key.hadPro)
     }
 
     // MARK: - Configuration
@@ -324,6 +379,10 @@ final class PremiumManager {
         // Compare the full snapshot, not just `active` — plan switches and
         // renewal-date changes must reach the Settings status block too.
         defaults.set(active, forKey: Key.lastKnownSubscriber)
+        if entitlement != nil, !hadPro {
+            hadPro = true
+            defaults.set(true, forKey: Key.hadPro)
+        }
         // A trial started, its renewal turned off, a trial paid (UsageEvents, once each),
         // against the phase kept on the phone, so a conversion while the app was closed counts.
         UsageEvents.shared.notePro(status)

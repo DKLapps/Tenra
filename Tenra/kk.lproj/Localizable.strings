@@ -2380,6 +2380,9 @@
 "spendingReminder.offer.title" = "Кешке еске салайын ба?";
 "spendingReminder.offer.message" = "Күн жазбасыз өтсе, Тэн %@ уақытында еске салады. Спамсыз.";
 "spendingReminder.offer.action" = "Еске салу";
+"trialOffer.title" = "Tenra Pro-ны тегін көріңіз";
+"trialOffer.message" = "Сіз есепті жүргізіп жүрсіз. Pro дауыспен енгізуді, банк үзінділерін, салымдар мен несиелерді және шектеусіз Тэнді қосады.";
+"trialOffer.action" = "Тегін көру";
 "settings.spendingReminder.title" = "Шығындар туралы еске салу";
 "settings.spendingReminder.toggle" = "Кешке еске салу";
 "settings.spendingReminder.time" = "Уақыт";
