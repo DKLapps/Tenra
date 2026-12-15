@@ -5,16 +5,15 @@
 that Ten's new reply cards reach people while the US ads test runs
 ([decisions/2026-12-14-ads-us-test.md](decisions/2026-12-14-ads-us-test.md)).
 
-Builds of 1.12 so far: 103 (`8537117`, no crash symbols), 104 (`c7758af`, no crash symbols),
-**105** (`5ed50c3`, internal TestFlight since 2026-12-15 03:18 UTC, symbols in PostHog). `main`
-has moved on since 105 with PR 216 (Ten's outcome counters, deposit transfers and subcategories in
-Ten's records) and PR 217 (Ten's trial offer on Home), so the build to send is **106 from `main`**
-unless the founder picks 105. The lines and checks marked *(106)* below go only with that build.
+Builds of 1.12: 103 (`8537117`, no crash symbols), 104 (`c7758af`, no crash symbols), 105
+(`5ed50c3`, symbols in PostHog) and **106** (`cf9f684`, built 2026-12-15 14:02 UTC on the founder's
+pick, symbols in PostHog, internal TestFlight). 106 adds PR 216 (Ten's outcome counters, deposit
+transfers and subcategories in Ten's records) and PR 217 (Ten's trial offer on Home) to 105, so
+**106 is the build to send**. The lines and checks marked *(106)* below are what 106 adds.
 
 What's New goes in 14 blocks (en-US, ru, en-GB with ru's text, de-DE, es-ES, es-MX, fr-FR, fr-CA,
 tr, pt-BR, it, uk, ja, ko), as for 1.11. `prepare-version` (Actions → App Store Connect,
-[asc.md](asc.md)) pastes them into App Store Connect. No em dashes (user rule). With build 105,
-drop the second bullet of every block.
+[asc.md](asc.md)) pastes them into App Store Connect. No em dashes (user rule).
 
 ## en-US
 
@@ -187,8 +186,7 @@ Tenra의 새로운 기능:
 
 1. **Ten's server is deployed** with prompt 2026-12-14.2, the `trial_offer` gate and the new
    counters: done on 2026-12-15 from `main` `0d67dd4`.
-2. **CI is green** on the commit of the build, then the TestFlight build (105 is there; 106 from
-   `main` if picked).
+2. **CI is green** on the commit of the build, then the TestFlight build: 106 is there.
 3. **The phone checks above**, on that build.
 4. **What's New** in the 14 blocks, then `prepare-version --version 1.12 --build <n>`.
 5. **App Review notes**, in English, set from this block by
