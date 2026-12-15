@@ -113,6 +113,28 @@ struct UsageEventsTests {
         #expect(UsageCounter.activeWeek.wire == ("active_week", ""))
     }
 
+    @Test("Ten's turns, cards and \"Не то\" go by kind and outcome only")
+    func tenCounters() {
+        #expect(UsageCounter.tenTurn(.phone).wire == ("ten_turn", "phone"))
+        #expect(UsageCounter.tenTurn(UsageTenTurn(.tooLong)).wire == ("ten_turn", "too_long"))
+        #expect(UsageCounter.tenTurn(UsageTenTurn(.freeLimit)).wire == ("ten_turn", "limit"))
+        #expect(UsageCounter.tenTurn(UsageTenTurn(.limitReached)).wire == ("ten_turn", "quota"))
+        #expect(UsageCounter.tenNotThat(.notDone).wire == ("ten_not_that", "not_done"))
+        #expect(UsageCounter.tenDraft(.goalContribution, .saved).wire == ("ten_draft", "goal_contribution:saved"))
+
+        let expense = TransactionDraft(
+            type: .expense, amount: 1500, currency: "KZT", convertedAmount: nil, categoryName: "Кафе",
+            subcategoryIds: [], accountId: "a1", date: at(14), note: "", warnings: []
+        )
+        var income = expense
+        income.type = .income
+        #expect(UsageTenDraftKind.of([.single(expense)], isPlan: false, madeOnPhone: false) == .expense)
+        #expect(UsageTenDraftKind.of([.single(income)], isPlan: false, madeOnPhone: false) == .income)
+        #expect(UsageTenDraftKind.of([.single(expense)], isPlan: false, madeOnPhone: true) == .phone)
+        #expect(UsageTenDraftKind.of([.single(expense)], isPlan: true, madeOnPhone: false) == .plan)
+        #expect(UsageTenDraftKind.of([.feedback(text: "x", mood: nil)], isPlan: false, madeOnPhone: true) == .feedback)
+    }
+
     @Test("furthest0 follows the first day only")
     func furthest0FollowsDayZeroOnly() {
         let usage = make(defaults())

@@ -1264,6 +1264,7 @@ private struct AssistantDraftCard: View {
         }
         let recurringGuessed = draft.operations.contains { operation in
             if case .recurring(let recurring) = operation { return recurring.accountGuessed }
+            if case .transfer(let transfer) = operation { return transfer.sourceGuessed }
             return false
         }
         var lines: [String] = []

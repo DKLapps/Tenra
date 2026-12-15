@@ -30,7 +30,14 @@ nonisolated struct AgentContextSnapshot: Sendable, Equatable {
         let id: String
         let name: String
         let isIncome: Bool
+        /// Its subcategories' names, for records drafted into one.
+        var subcategories: [String] = []
     }
+
+    /// Subcategories named in the context at most, per category and in all: enough for the
+    /// ones people record into, without a long tail of rarely used ones filling the turn.
+    static let subcategoriesPerCategory = 12
+    static let subcategoriesInAll = 120
 
     struct Fact: Sendable, Equatable {
         let id: String
@@ -108,6 +115,13 @@ nonisolated enum AgentContextBuilder {
             .joined(separator: "; ")
         let expense = snapshot.categories.filter { !$0.isIncome }.map { "\($0.id) \"\(clean($0.name))\"" }.joined(separator: "; ")
         let income = snapshot.categories.filter(\.isIncome).map { "\($0.id) \"\(clean($0.name))\"" }.joined(separator: "; ")
+        var subcategoriesLeft = AgentContextSnapshot.subcategoriesInAll
+        let subcategories = snapshot.categories.compactMap { category -> String? in
+            let names = Array(category.subcategories.prefix(min(AgentContextSnapshot.subcategoriesPerCategory, subcategoriesLeft)))
+            guard !names.isEmpty else { return nil }
+            subcategoriesLeft -= names.count
+            return "\(category.id): " + names.map { "\"\(clean($0))\"" }.joined(separator: ", ")
+        }.joined(separator: "; ")
         let facts = snapshot.facts.map { "\($0.id) \"\(clean($0.text))\"" }.joined(separator: "; ")
         let goals = snapshot.goals.map { "\($0.id) \"\(clean($0.name))\" (\($0.currency))" }.joined(separator: "; ")
         let debts = snapshot.debts.map { "\($0.id) \"\(clean($0.person))\" (\($0.direction), \($0.currency))" }.joined(separator: "; ")
@@ -132,6 +146,8 @@ nonisolated enum AgentContextBuilder {
             "accounts: \(accounts)",
             "expense categories: \(expense)",
             "income categories: \(income)",
+            // Always there: "none" tells the model this version records into a subcategory.
+            "subcategories: \(subcategories.isEmpty ? "none" : subcategories)",
             // Always there: "none" tells the model this version of the app has assets.
             "assets: \(assets.isEmpty ? "none" : assets)",
             // This version runs estimate_asset_value (the server offers it while it is on).
@@ -167,7 +183,7 @@ nonisolated enum AgentContextBuilder {
         // terms it reads: the prompt uses draft_transaction_edit, draft_transaction_delete,
         // draft_recategorize, draft_goal_change, draft_debt_change, get_loans and get_deposits
         // only when these lines name them.
-        lines.append("changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total)")
+        lines.append("changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)")
         lines.append("reads: loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview")
         // Without facts the line is left out, as before there was a memory.
         if !facts.isEmpty { lines.append("facts you remember about the user: \(facts)") }

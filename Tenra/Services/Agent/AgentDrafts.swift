@@ -102,6 +102,9 @@ struct AgentTransferDraft: Equatable {
     var conversion: TransactionConversion
     var date: Date
     var note: String
+    /// The person named only the target: the source is the one their transfers into it
+    /// usually come from, marked on the card.
+    var sourceGuessed = false
 }
 
 /// A new or changed budget of an expense category (amounts in the base currency, as budgets
@@ -262,7 +265,15 @@ final class AgentDraftBook {
         drafts[id] = AgentDraft(id: id, operations: operations, plan: plan)
         states[id] = .pending
         if let message { madeOnPhone[id] = message }
+        count(id, .prepared)
         return id
+    }
+
+    /// The usage count of a card and what became of it (`ten_draft`): its kind, never its content.
+    private func count(_ id: String, _ status: UsageTenDraftStatus) {
+        guard let draft = drafts[id] else { return }
+        let kind = UsageTenDraftKind.of(draft.operations, isPlan: draft.plan != nil, madeOnPhone: madeOnPhone[id] != nil)
+        UsageEvents.shared.count(.tenDraft(kind, status))
     }
 
     /// Saves every operation of the draft, or none: a failure part-way deletes what was saved.
@@ -278,11 +289,13 @@ final class AgentDraftBook {
                 saved.append(try await writer.save(operation))
             }
             states[id] = .saved(saved)
+            count(id, .saved)
         } catch {
             for record in saved.reversed() {
                 try? await writer.undo(record)
             }
             states[id] = .failed
+            count(id, .failed)
         }
     }
 
@@ -295,7 +308,7 @@ final class AgentDraftBook {
         draft.operations[index] = operation
         drafts[id] = draft
         states[id] = .pending
-        edited.insert(id)
+        if edited.insert(id).inserted { count(id, .edited) }
         return true
     }
 
@@ -317,6 +330,7 @@ final class AgentDraftBook {
                 try await writer.undo(record)
             }
             states[id] = .undone
+            count(id, .undone)
         } catch {
             states[id] = .saved(saved)
         }

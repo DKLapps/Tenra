@@ -194,6 +194,28 @@ TENURE = [("0-6", 0, 6), ("7-29", 7, 29), ("30-89", 30, 89), ("90+", 90, 10_000)
 TENURE_COUNTERS = ["open", "entry", "ten", "active_week"]
 
 
+TEN_DRAFT_STATUSES = ["prepared", "saved", "undone", "failed", "edited"]
+
+
+def ten_drafts(rows: list[dict]) -> list[dict]:
+    """Ten's cards by kind (`ten_draft`, value `kind:status`), a column per status, and the share
+    of prepared cards that stayed saved (saved minus undone), most prepared first."""
+    kinds: dict[str, dict] = {}
+    for row in rows:
+        kind, _, status = str(row.get("value", "")).partition(":")
+        if status not in TEN_DRAFT_STATUSES:
+            continue
+        entry = kinds.setdefault(kind, {"kind": kind, **{s: 0 for s in TEN_DRAFT_STATUSES}})
+        entry[status] += int(float(row.get("count") or 0))
+    out = []
+    for entry in kinds.values():
+        prepared = entry["prepared"]
+        kept = max(entry["saved"] - entry["undone"], 0)
+        entry["kept"] = f"{round(100 * kept / prepared)}%" if prepared else ""
+        out.append(entry)
+    return sorted(out, key=lambda e: (-e["prepared"], e["kind"]))
+
+
 def by_tenure(rows: list[dict]) -> list[dict]:
     """Opens, own entries, Ten's questions and `active_week` (an install opening the app twice or
     more in a calendar week) by how long the app has been installed. Rows: counter, value, since,
@@ -289,6 +311,23 @@ def main() -> None:
             "AND blob2 IN ('open', 'entry', 'ten', 'moment', 'rating') GROUP BY counter, value ORDER BY counter, times DESC"
         ),
         ["counter", "value", "times"],
+    )
+
+
+    table(
+        "How messages to Ten ended (phone: drafted without the model; answered; or why not)",
+        query(f"SELECT blob3 AS outcome, {count} AS times {counters} AND blob2 = 'ten_turn' GROUP BY outcome ORDER BY times DESC"),
+        ["outcome", "times"],
+    )
+    table(
+        "Ten's cards by kind (kept: saved and not undone, of prepared)",
+        ten_drafts(query(f"SELECT blob3 AS value, {count} AS count {counters} AND blob2 = 'ten_draft' GROUP BY value")),
+        ["kind"] + TEN_DRAFT_STATUSES + ["kept"],
+    )
+    table(
+        "\"Не то\" under Ten's replies, by reason",
+        query(f"SELECT blob3 AS reason, {count} AS times {counters} AND blob2 = 'ten_not_that' GROUP BY reason ORDER BY times DESC"),
+        ["reason", "times"],
     )
 
 

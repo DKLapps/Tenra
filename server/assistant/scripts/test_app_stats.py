@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from app_stats import by_tenure, drop_off, funnel, retention, weekly_active  # noqa: E402
+from app_stats import by_tenure, drop_off, funnel, retention, ten_drafts, weekly_active  # noqa: E402
 
 
 def m(cohort, name, value, count):
@@ -134,6 +134,26 @@ class TenureTests(unittest.TestCase):
 
     def test_nothing_counted_is_no_bucket(self):
         self.assertEqual(by_tenure([]), [])
+
+class TenDraftsTests(unittest.TestCase):
+    def test_columns_and_kept_share(self):
+        rows = [
+            {"value": "expense:prepared", "count": "10"},
+            {"value": "expense:saved", "count": "7"},
+            {"value": "expense:undone", "count": "1"},
+            {"value": "budget:prepared", "count": "2"},
+            {"value": "budget:failed", "count": "1"},
+            {"value": "bogus", "count": "5"},
+        ]
+        out = ten_drafts(rows)
+        self.assertEqual([e["kind"] for e in out], ["expense", "budget"])
+        self.assertEqual(out[0]["saved"], 7)
+        self.assertEqual(out[0]["kept"], "60%")
+        self.assertEqual(out[1]["kept"], "0%")
+
+    def test_no_prepared_leaves_share_empty(self):
+        out = ten_drafts([{"value": "plan:saved", "count": "1"}])
+        self.assertEqual(out[0]["kept"], "")
 
 
 if __name__ == "__main__":
