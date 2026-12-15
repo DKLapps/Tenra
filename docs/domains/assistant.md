@@ -560,23 +560,22 @@ The app runs the agent loop, because the tools run on the phone: one server call
   `result_id` (`r1`, `r2`… per thread) into every successful result, and a block's `source` is it.
 - The first message of a thread carries `<app_context>`: today's date, locale, base currency,
   `date_format` (2026-11-03 in the person's date style) and `week_starts` (their first weekday; the
-  prompt follows both when present, older apps send neither),
+  prompt follows both),
   accounts and categories with ids, `subcategories` (per category the names of its first 12
-  subcategories, 120 in all, or "none": a record may take one in `subcategory`), the held assets with ids (always a line, "none" when empty: it
-  tells the prompt this app version has assets, and an older one, with no line, gets no asset
-  tools), `valuation: listings` (this version runs `estimate_asset_value`), `screens` (the `open`
-  destinations this version adds to the first eight, and the form kinds of `create`; an app
-  without the line gets none of them), `changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause,
+  subcategories, 120 in all, or "none": a record may take one in `subcategory`), the held assets with ids (always a line, "none" when empty), `valuation: listings` (this version runs `estimate_asset_value`), `screens` (the `open`
+  destinations this version adds to the first eight, and the form kinds of `create`), `changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause,
   resume), review (confirm), categories (rename, merge, delete, subcategory, plan), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)` (what this version changes in what is
-  saved; `records` lets a record carry a subcategory and a transfer go to or from a deposit; an app without the line, or without the word, is told to do it in History), `reads:
+  saved; `records` lets a record carry a subcategory and a transfer go to or from a deposit; an app without a word that came after 1.8.3 (`plan`, `expand`, `feedback`, `reminders`, `accounts (rename, in_total)`, `records`) is told the way it is done in the app), `reads:
   loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview` (it runs `get_loans`, `get_deposits`,
   `find_recurring_candidates`, `get_review_queue`, `get_category_audit`, `find_duplicates`, `suggest_budgets`, `get_subscription_audit`, `get_merchants` and `get_cleanup_overview`), `state` (how the app is set up for this person:
   `plan free|pro; regular accounts N of M free; auto_capture on|off; backups automatic on|off,
   icloud on|off, last <date>|none; spending_reminder on|off; budgets N; on_review N`, flags and counts only,
   from `AgentContextSnapshot.AppState`; the prompt's "How the app is set up for this person"
-  uses it so help is about them, and an app without the line gets general help), the facts, the goals
+  uses it so help is about them), the facts, the goals
   and open debts (format: `eval/fixture.ts`, `appContext`). A new one
-  is sent when the date or the lists change.
+  is sent when the date or the lists change. The prompt takes the lines 1.8.3 sends as given (no
+  turn came from an older build in the 60 days before 2026-12-15); a newer word, and the `inline`
+  and `blocks` lines, keep their fallback, and the eval's `older` cases run 1.8.3's context.
 - Errors before the stream: 400 `invalid`, 401 `user`, 401 `attest` (with `reason`), 429 `quota`
   or `busy` (the global stop, or for a free caller the free share of the day, §11), 451 `region_unavailable` (the app shows `assistant.error.region`), 502
   `entitlement_unavailable`, 503 `disabled`.
