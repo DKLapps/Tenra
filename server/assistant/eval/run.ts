@@ -19,6 +19,8 @@ import { executeTool, resetDrafts, ToolInputError } from "./simulator";
 
 /** Tools 1.8.3 does not have (an "older" case answers them as the app does). */
 const NEWER_TOOLS = new Set(["draft_feedback", "draft_reminder", "draft_spending_reminder", "draft_account_change", "propose_changes"]);
+/** The changes line 1.8.3 sends (AgentContextBuilder at its build, main fa3bf62). */
+const OLDER_CHANGES = "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory), accounts (balance), merchants (rule, brand)";
 
 type MessageParam = Anthropic.Beta.BetaMessageParam;
 
@@ -57,10 +59,13 @@ async function runCase(client: Anthropic, model: string, effort: Effort, testCas
       content: [
         {
           type: "text",
-          // An older build: no changes line, so none of the change tools, and no inline line, so
-          // no ten: links in text.
+          // An older build (1.8.3, the oldest that still talks to Ten): its own changes line, and no
+          // inline or blocks line, so no ten: links in text.
           text: testCase.context === "older"
-            ? appContext(testCase.locale).split("\n").filter((line) => !line.startsWith("changes:") && !line.startsWith("inline:") && !line.startsWith("blocks:")).join("\n")
+            ? appContext(testCase.locale).split("\n")
+                .filter((line) => !line.startsWith("inline:") && !line.startsWith("blocks:") && !line.startsWith("subcategories:"))
+                .map((line) => (line.startsWith("changes:") ? OLDER_CHANGES : line))
+                .join("\n")
             : appContext(testCase.locale),
         },
         // Blocks the app sends before the question: a draft made on the phone, an attachment.

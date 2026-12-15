@@ -5,7 +5,7 @@ export interface EvalCase {
   id: string;
   locale: "ru" | "en";
   prompt: string;
-  /** "older": the app context of a build without the changes line, as 1.8.2 sends it. */
+  /** "older": the app context of 1.8.3, the oldest build that still talks to Ten. */
   context?: "older";
   /** Text blocks before the question, as the app sends them (<draft_status>, <attachment_result>). */
   notes?: string[];
