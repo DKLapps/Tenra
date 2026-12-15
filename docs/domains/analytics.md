@@ -138,7 +138,7 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   Release builds with hog (PostHog's CLI) through posthog-ios's `upload-symbols.sh`; it never
   fails the build (no hog, no login or a failed upload is a warning), which is also why the
   target has `ENABLE_USER_SCRIPT_SANDBOXING = NO`. In `testflight.yml` the job installs hog
-  (`PostHog/setup-hog`) and logs in with its GitHub OIDC token; that needs a trusted workload in
+  (`PostHog/setup-hog`, at a pinned version: an unpinned install broke on 2026-12-14) and logs in with its GitHub OIDC token; that needs a trusted workload in
   PostHog (project settings › Trusted workloads, added by an organization admin): provider GitHub
   Actions, repository `DKLapps/Tenra`, one claim `event_name` = `workflow_dispatch` (TestFlight
   runs only on demand, so the default "Pushes to a branch" preset, which `hog ci setup` also
