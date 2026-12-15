@@ -222,7 +222,7 @@ Tenra의 새로운 기능:
   none), each with its reason and a tick; «Применить N» applies the ticked ones, one Undo takes
   them all back.
 
-- **Ten's replies name things as capsules** ([plans/2026-12-11-ten-reply-ui.md](plans/2026-12-11-ten-reply-ui.md),
+- **Ten's replies name things as capsules** ([plans/2026-12-11-ten-reply-ui.md](archive/plans/2026-12-11-ten-reply-ui.md),
   stage 1, DesignKit 9.2.0 `InlineToken`): a category, an account, a merchant or a subcategory in
   Ten's text is a small capsule with its icon and colour, a tap opens it; amounts and changes from
   Ten's results sit in the line, a change on a green or red capsule; a day is in the app's format.
