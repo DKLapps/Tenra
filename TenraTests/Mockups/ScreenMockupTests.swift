@@ -581,39 +581,54 @@ struct ScreenMockupTests {
         }
     }
 
-    @Test func emptyReplicaFull() async throws {
-        try await render("empty-replica-full") {
-            NavigationStack { EmptyStateReplica(animates: true, transitions: true, loadsFirst: true, grouped: true) }
+    @Test func emptyRBare() async throws {
+        try await render("empty-r-bare") {
+            NavigationStack { EmptyStateReplica() }
         }
     }
 
-    @Test func emptyReplicaNoAnim() async throws {
-        try await render("empty-replica-no-anim") {
-            NavigationStack { EmptyStateReplica(animates: false, transitions: true, loadsFirst: true, grouped: true) }
+    @Test func emptyRScrollEmpty() async throws {
+        try await render("empty-r-scroll-empty") {
+            NavigationStack { EmptyStateReplica(scrollEmpty: true) }
         }
     }
 
-    @Test func emptyReplicaNoTransition() async throws {
-        try await render("empty-replica-no-transition") {
-            NavigationStack { EmptyStateReplica(animates: true, transitions: false, loadsFirst: true, grouped: true) }
+    @Test func emptyRNoDismiss() async throws {
+        try await render("empty-r-no-dismiss") {
+            NavigationStack { EmptyStateReplica(dismisses: false) }
         }
     }
 
-    @Test func emptyReplicaNoLoading() async throws {
-        try await render("empty-replica-no-loading") {
-            NavigationStack { EmptyStateReplica(animates: true, transitions: true, loadsFirst: false, grouped: true) }
+    @Test func emptyRNoToolbar() async throws {
+        try await render("empty-r-no-toolbar") {
+            NavigationStack { EmptyStateReplica(toolbar: false) }
         }
     }
 
-    @Test func emptyReplicaNoGroup() async throws {
-        try await render("empty-replica-no-group") {
-            NavigationStack { EmptyStateReplica(animates: true, transitions: true, loadsFirst: true, grouped: false) }
+    @Test func emptyRNoSkeleton() async throws {
+        try await render("empty-r-no-skeleton") {
+            NavigationStack { EmptyStateReplica(skeletonBranch: false) }
         }
     }
 
-    @Test func emptyReplicaBare() async throws {
-        try await render("empty-replica-bare") {
-            NavigationStack { EmptyStateReplica(animates: false, transitions: false, loadsFirst: false, grouped: false) }
+    @Test func emptyRFixZstack() async throws {
+        try await render("empty-r-fix-zstack") {
+            NavigationStack { EmptyStateReplica(mode: 1) }
+        }
+    }
+
+    @Test func emptyRFixInScroll() async throws {
+        try await render("empty-r-fix-in-scroll") {
+            NavigationStack { EmptyStateReplica(mode: 2) }
+        }
+    }
+
+    @Test func emptySubscriptionPicker() async throws {
+        let coordinator = AppCoordinator()
+        let charge = Transaction(id: "c", date: "2026-12-01", description: "Netflix", amount: 5000, currency: "KZT", type: .expense, category: "Subscriptions")
+        try await render("empty-subscription-picker") {
+            SubscriptionChargePickerView(charge: charge, transactionStore: coordinator.transactionStore, baseCurrency: "KZT", onLinked: {})
+                .environment(coordinator)
         }
     }
 
@@ -769,37 +784,34 @@ private enum TenAgentMockMetrics {
 
 /// LinkPaymentsView's list, overlay and bars, with switches to find what squeezes the text.
 private struct EmptyStateReplica: View {
-    let animates: Bool
-    let transitions: Bool
-    let loadsFirst: Bool
-    let grouped: Bool
+    var scrollEmpty = false
+    var dismisses = true
+    var toolbar = true
+    var skeletonBranch = true
+    /// 0 overlay (as the screen), 1 ZStack sibling, 2 inside the scroll view.
+    var mode = 0
     @State private var text = ""
     @State private var isLoading = false
     @State private var items: [Int] = []
 
     var body: some View {
-        list
+        content
             .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
             .safeAreaBar(edge: .top) { Text("filters").padding() }
             .safeAreaBar(edge: .bottom) { Text("actions").padding() }
             .navigationTitle("Кредиты")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .principal) {
-                    VStack(spacing: 0) {
-                        Text("Кредиты").font(AppTypography.body.weight(.semibold))
-                        Text("0 selected").font(AppTypography.caption)
+                if toolbar {
+                    ToolbarItem(placement: .principal) {
+                        VStack(spacing: 0) {
+                            Text("Кредиты").font(AppTypography.body.weight(.semibold))
+                            Text("0 selected").font(AppTypography.caption)
+                        }
                     }
                 }
             }
-            .toolbar(.hidden, for: .tabBar)
             .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
-            .task {
-                guard loadsFirst else { return }
-                isLoading = true
-                try? await Task.sleep(for: .milliseconds(300))
-                isLoading = false
-            }
     }
 
     private var empty: some View {
@@ -807,42 +819,44 @@ private struct EmptyStateReplica: View {
             icon: "doc.text.magnifyingglass",
             title: String(localized: "subscription.linkPayments.empty", defaultValue: "No matching transactions")
         )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    @ViewBuilder private var shown: some View {
-        if grouped {
-            Group { if text.isEmpty { empty } else { empty } }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            empty.frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-    }
-
-    private var list: some View {
-        ScrollView {
-            if !items.isEmpty { Text("rows") }
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .overlay {
-            if isLoading && items.isEmpty {
-                VStack(alignment: .leading, spacing: AppSpacing.sm) {
-                    SectionHeaderSkeleton().padding(.top, AppSpacing.sm)
-                    ForEach(0..<5, id: \.self) { _ in
-                        UniversalRowSkeleton(config: .info, showsSubtitle: true, trailing: .value)
-                    }
+    @ViewBuilder private var scroll: some View {
+        if scrollEmpty {
+            ScrollView {}
+        } else if dismisses {
+            ScrollView {
+                if !items.isEmpty { Text("rows") }
+                if mode == 2 && items.isEmpty {
+                    empty.containerRelativeFrame([.horizontal, .vertical])
                 }
-                .screenPadding()
-                .frame(maxHeight: .infinity, alignment: .top)
-                .skeletonLoadingLabel()
-                .transition(.opacity)
-            } else if items.isEmpty {
-                if transitions {
-                    shown.transition(.skeletonReveal)
-                } else {
-                    shown
+            }
+            .scrollDismissesKeyboard(.interactively)
+        } else {
+            ScrollView {
+                if !items.isEmpty { Text("rows") }
+            }
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch mode {
+        case 1:
+            ZStack {
+                scroll
+                if items.isEmpty { empty }
+            }
+        case 2:
+            scroll
+        default:
+            scroll.overlay {
+                if skeletonBranch && isLoading {
+                    SectionHeaderSkeleton()
+                } else if items.isEmpty {
+                    empty
                 }
             }
         }
-        .animation(animates ? AppAnimation.smooth : nil, value: isLoading)
     }
 }
