@@ -459,9 +459,15 @@ python3 appstore/ads.py new-campaign --campaign KZ-Competitor --name US-Test --c
                                                 # новая кампания как KZ-Competitor (приложение, место, стратегия),
                                                 # со своим именем, странами и бюджетом; ключей и групп нет
 python3 appstore/ads.py new-adgroup --campaign US-Test --name Long-tail --bid 1.50 [--like "KZ-Competitor/Competitors"] [--apply]
-                                                # группа со своей ставкой, без поискового соответствия;
+                                                # группа со своей ставкой, без поискового соответствия и без
+                                                # объявления (кабинет делает его сам, API нет);
                                                 # --like берёт таргетинг (устройства, аудиторию) другой группы;
-                                                # ключи потом add-keywords, реклама на спецстранице в веб-интерфейсе
+                                                # ключи потом add-keywords, объявление потом new-ad
+python3 appstore/ads.py ads [--campaign US-Test]  # объявления групп: статус, показывается ли, страница;
+                                                # группа без объявления не показывается вовсе
+python3 appstore/ads.py new-ad --campaign US-Test --adgroup Long-tail [--like "KZ-Category/Подписки"] [--apply]
+                                                # объявление группы: основная страница или страница
+                                                # объявления другой группы (спецстраница)
 python3 -I appstore/test_ads.py                 # тесты без сети: подпись, запросы, разбор ответов
 ```
 
