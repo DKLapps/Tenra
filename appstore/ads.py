@@ -989,7 +989,7 @@ def popularity(args) -> None:
             "timeRange": {"start": start.isoformat(), "end": end.isoformat(), "granularity": "WEEKLY_SUN_SAT"},
             "fields": ["rankInGenre", "searchPopularity1to100", "searchPopularity1to5"],
             "sorting": [{"field": "rankInGenre", "order": "ASC"}],
-            "pagination": {"offset": 0, "pageSize": 10000}}
+            "pagination": {"offset": 0, "pageSize": 5000}}
     rows = ((call("POST", "/insights/apps/search-term-popularity/query", body, retry=True).get("result") or {}).get("rows")) or []
     by_term = {r.get("searchTerm", "").casefold(): r for r in rows}
     cells = lambda r: [r.get("searchTerm", ""), r.get("rankInGenre", ""), r.get("searchPopularity1to100", ""), r.get("searchPopularity1to5", "")]
