@@ -461,7 +461,15 @@ python3 appstore/ads.py new-campaign --campaign KZ-Competitor --name US-Test --c
 python3 appstore/ads.py new-adgroup --campaign US-Test --name Long-tail --bid 1.50 [--like "KZ-Competitor/Competitors"] [--apply]
                                                 # группа со своей ставкой, без поискового соответствия;
                                                 # --like берёт таргетинг (устройства, аудиторию) другой группы;
-                                                # ключи потом add-keywords, реклама на спецстранице в веб-интерфейсе
+                                                # ключи потом add-keywords
+python3 appstore/ads.py ads [--campaign US-Test]  # объявления групп: статус, показывается ли, страница;
+                                                # группа без своего объявления показывает основную страницу
+python3 appstore/ads.py eligibility [--country US] # где Apple разрешает рекламировать приложение
+python3 appstore/ads.py popularity --country US [--genre FINANCE] [--add "budget app, expense tracker"]
+                                                # популярность запросов за прошлую неделю (1-100) и ваших ключей
+python3 appstore/ads.py new-ad --campaign US-Test --adgroup Long-tail [--like "KZ-Category/Подписки"] [--apply]
+                                                # объявление группы: основная страница или страница
+                                                # объявления другой группы (спецстраница)
 python3 -I appstore/test_ads.py                 # тесты без сети: подпись, запросы, разбор ответов
 ```
 

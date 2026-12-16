@@ -36,6 +36,18 @@
                                     an ad group of C with its own default bid, no automated
                                     keywords; --like copies another ad group's targeting
                                     (devices, audience); keywords then come from add-keywords
+    python3 appstore/ads.py ads [--campaign C]
+                                    the ads of each ad group (what serves), their creative and
+                                    why one is not running; no ad = the default product page
+    python3 appstore/ads.py eligibility [--country US]
+                                    where Apple lets the app be advertised (country, placement,
+                                    device): an ineligible market never serves
+    python3 appstore/ads.py popularity --country US [--genre FINANCE] [--add "t1, t2"]
+                                    the most searched terms of the genre last week (1-100), and
+                                    how popular the --add terms are
+    python3 appstore/ads.py new-ad --campaign C --adgroup G [--like "C2/G2"] [--apply]
+                                    an ad for G: the creative of C2/G2's ad (a custom product
+                                    page), else the app's default product page
 
 C and G are an id, a name or a unique part of a name (KZ-Discovery, discovery). The days end
 yesterday, in the ad account's time zone. Nothing is written without --apply; --match is EXACT
@@ -84,7 +96,7 @@ except ImportError:
 API = "https://api.ads.apple.com/v1"
 TOKEN_URL = "https://appleid.apple.com/auth/oauth2/token"
 CREDENTIALS = ("ADS_CLIENT_ID", "ADS_TEAM_ID", "ADS_KEY_ID", "ADS_PRIVATE_KEY")
-CREATES = ("set-budget", "new-campaign", "new-adgroup")
+CREATES = ("set-budget", "new-campaign", "new-adgroup", "new-ad")
 DISCOVERY = "KZ-Discovery"     # docs/promotion-plan.md §5 B: every exact keyword elsewhere is a negative here
 HIDDEN = "hidden"
 QUERY_PAGE = 1000              # QueryPagination.pageSize maximum
@@ -866,6 +878,129 @@ def new_adgroup(args) -> None:
     say(f"Created ad group {result.get('name')} ({result['id']}) in {campaign.get('name')}, status {result.get('status')}.")
 
 
+def creatives_by_id() -> dict:
+    return {c["id"]: c for c in query("/creatives/query")}
+
+
+def creative_label(creative: dict | None) -> str:
+    if not creative:
+        return "?"
+    params = ((creative.get("destination") or {}).get("parameters") or {})
+    page = params.get("productPageId")
+    return f"{creative.get('creativeType', '')}" + (f" {page}" if page else "") + f" ({creative.get('systemStatus', '')})"
+
+
+def ads_list(args) -> None:
+    """POST /v1/ads/query per ad group. An ad group with no ad of its own serves the app's default
+    product page (KZ-Competitor does); an ad points it to a custom product page."""
+    account()
+    items = query("/campaigns/query")
+    if args.campaign:
+        items = [find(items, args.campaign, "campaign")]
+    creatives = creatives_by_id()
+    rows = []
+    for c in sorted(items, key=lambda c: c.get("name", "")):
+        for g in sorted(campaign_groups(c), key=lambda g: g.get("name", "")):
+            ads = query("/ads/query", [eq("adGroupId", g["id"])])
+            if not ads:
+                rows.append([c.get("name", ""), g.get("name", ""), "-", "no ad of its own", "default product page", ""])
+            for a in ads:
+                rows.append([c.get("name", ""), g.get("name", ""), a.get("name", ""), a.get("status", ""),
+                             f"{a.get('displayStatus', '')} {' '.join(a.get('systemStatusReasons') or [])}".strip(),
+                             creative_label(creatives.get(a.get("creativeId")))])
+    table("Ads", ["Campaign", "Ad group", "Ad", "Status", "Serving", "Creative"], rows)
+
+
+def default_creative(adam_id: str, creatives: dict, apply: bool) -> int | None:
+    """The ad account's DEFAULT_PRODUCT_PAGE creative for the app, made if there is none."""
+    for c in creatives.values():
+        if c.get("creativeType") == "DEFAULT_PRODUCT_PAGE" and str(((c.get("destination") or {}).get("parameters") or {}).get("adamId")) == adam_id:
+            return c["id"]
+    body = {"name": "Tenra default product page", "creativeType": "DEFAULT_PRODUCT_PAGE", "creativeSpec": {},
+            "destination": {"destinationType": "APP_STORE_PRODUCT_PAGE", "parameters": {"adamId": adam_id}}}
+    say("No default product page creative yet: one is made with --apply.")
+    if not apply:
+        return None
+    return created(call("POST", "/creatives", body), "POST /creatives")["id"]
+
+
+def new_ad(args) -> None:
+    campaign, group = target(args, need_group=True)
+    if query("/ads/query", [eq("adGroupId", group["id"]), eq("status", "ENABLED")]):
+        sys.exit(f"{campaign['name']} / {group['name']} already has an enabled ad (one serves at a time).")
+    creatives = creatives_by_id()
+    if args.like:
+        if "/" not in args.like:
+            sys.exit('--like is "campaign/ad group", e.g. "KZ-Category/Подписки".')
+        like_campaign, like_group = args.like.split("/", 1)
+        source = find(query("/campaigns/query"), like_campaign, "campaign")
+        source_group = find(campaign_groups(source), like_group, f"ad group of {source['name']}")
+        source_ads = query("/ads/query", [eq("adGroupId", source_group["id"]), eq("status", "ENABLED")])
+        if not source_ads:
+            sys.exit(f"{args.like} has no enabled ad to copy.")
+        creative_id = source_ads[0]["creativeId"]
+    else:
+        creative_id = default_creative(str(campaign["promotedObjectId"]), creatives, args.apply)
+    label = creative_label(creatives.get(creative_id)) if creative_id else "DEFAULT_PRODUCT_PAGE (new)"
+    name = f"{group.get('name', '')} ad"
+    table(f"New ad for {campaign.get('name', '')} / {group.get('name', '')}", ["Ad", "Creative"], [[name, label]])
+    if not args.apply:
+        say("Dry run: nothing written. With --apply the ad is created.")
+        return
+    result = created(call("POST", "/ads", {"name": name, "adGroupId": group["id"], "creativeId": creative_id,
+                                           "status": "ENABLED"}), "POST /ads")
+    say(f"Created ad {result.get('name')} ({result['id']}): {result.get('displayStatus', '')} "
+        f"{' '.join(result.get('systemStatusReasons') or [])}".strip())
+
+
+def app_id() -> str:
+    for c in query("/campaigns/query"):
+        if c.get("promotedObjectType") == "APPSTORE_APP" and c.get("promotedObjectId"):
+            return str(c["promotedObjectId"])
+    sys.exit("No App Store campaign to take the app's id from.")
+
+
+def eligibility(args) -> None:
+    """POST /v1/eligibilities/apps/query: per country, placement and device, ELIGIBLE or not."""
+    account()
+    filters = [eq("adamId", int(app_id()))]
+    if args.country:
+        filters.append({"field": "countryOrRegion", "operator": "IN",
+                        "value": [c.strip().upper() for c in args.country.split(",") if c.strip()]})
+    rows = [[e.get("countryOrRegion", ""), e.get("supplyPlacement", ""), e.get("deviceClass", ""), e.get("state", ""),
+             e.get("minAge", "")] for e in query("/eligibilities/apps/query", filters)]
+    table("App eligibility", ["Country", "Placement", "Device", "State", "Min age"], sorted(rows))
+
+
+def last_week(today: date | None = None) -> tuple[date, date]:
+    """The last whole Sunday-to-Saturday week (UTC), as WEEKLY_SUN_SAT needs."""
+    today = today or datetime.now(timezone.utc).date()
+    end = today - timedelta(days=(today.weekday() + 2) % 7 or 7)
+    return end - timedelta(days=6), end
+
+
+def popularity(args) -> None:
+    """POST /v1/insights/apps/search-term-popularity/query, last week, one country and genre."""
+    if not args.country:
+        sys.exit("popularity needs --country, e.g. US.")
+    account()
+    start, end = last_week()
+    body = {"filters": [eq("countryOrRegion", args.country.strip().upper()), eq("genre", args.genre)],
+            "timeRange": {"start": start.isoformat(), "end": end.isoformat(), "granularity": "WEEKLY_SUN_SAT"},
+            "fields": ["rankInGenre", "searchPopularity1to100", "searchPopularity1to5"],
+            "sorting": [{"field": "rankInGenre", "order": "ASC"}],
+            "pagination": {"offset": 0, "pageSize": 5000}}
+    rows = ((call("POST", "/insights/apps/search-term-popularity/query", body, retry=True).get("result") or {}).get("rows")) or []
+    by_term = {r.get("searchTerm", "").casefold(): r for r in rows}
+    cells = lambda r: [r.get("searchTerm", ""), r.get("rankInGenre", ""), r.get("searchPopularity1to100", ""), r.get("searchPopularity1to5", "")]
+    table(f"Top search terms, {args.genre}, {args.country.upper()}, week {start}..{end}",
+          ["Term", "Rank in genre", "Popularity 1-100", "1-5"], [cells(r) for r in rows[:40]])
+    wanted = split_terms(args.add)
+    if wanted:
+        table("Your terms", ["Term", "Rank in genre", "Popularity 1-100", "1-5"],
+              [cells(by_term[w.casefold()]) if w.casefold() in by_term else [w, "not in the genre's list", "", ""] for w in wanted])
+
+
 def days_arg(text: str) -> int:
     try:
         value = int(text)
@@ -900,6 +1035,10 @@ def main(argv: list[str]) -> None:
         "set-budget": (set_budget, "a campaign's daily budget; --budget, --apply"),
         "new-campaign": (new_campaign, "a campaign like --campaign for other countries; --apply"),
         "new-adgroup": (new_adgroup, "an ad group with its own bid; --apply"),
+        "ads": (ads_list, "the ads of each ad group and why one is not serving"),
+        "eligibility": (eligibility, "where Apple lets the app be advertised"),
+        "popularity": (popularity, "search term popularity in a country and genre"),
+        "new-ad": (new_ad, "an ad for an ad group (default or another group's product page); --apply"),
     }
     apply_only = argparse.ArgumentParser(add_help=False)
     apply_only.add_argument("--apply", action="store_true", help="write; without it only shows what would change")
@@ -910,13 +1049,18 @@ def main(argv: list[str]) -> None:
             sub.add_argument("--bid", help="bid in the ad account's currency" + (" (default: the ad group's)" if name == "add-keywords" else ""))
         if name in ("set-budget", "new-campaign"):
             sub.add_argument("--budget", help="daily budget in the ad account's currency, e.g. 5.00")
+        if name in ("eligibility", "popularity"):
+            sub.add_argument("--country", help="ISO codes, e.g. US (eligibility: several, US,CA)")
+        if name == "popularity":
+            sub.add_argument("--genre", default="FINANCE", help="App Store genre, default FINANCE")
+            sub.add_argument("--add", help="your terms to look up, comma-separated")
         if name in ("new-campaign", "new-adgroup"):
             sub.add_argument("--name", help="the new campaign's or ad group's name")
         if name == "new-campaign":
             sub.add_argument("--country", help="countries or regions, ISO codes: US, or US,CA")
             sub.add_argument("--paused", action="store_true", help="create it paused")
-        if name == "new-adgroup":
-            sub.add_argument("--like", help='copy the targeting of "campaign/ad group"')
+        if name in ("new-adgroup", "new-ad"):
+            sub.add_argument("--like", help='"campaign/ad group" to copy: its targeting (new-adgroup), its ad\'s creative (new-ad)')
     args = parser.parse_args(argv)
     if args.account:
         os.environ["ADS_ACCOUNT_ID"] = args.account.strip()
