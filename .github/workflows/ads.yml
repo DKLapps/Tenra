@@ -22,7 +22,7 @@ on:
       command:
         description: "What to do"
         type: choice
-        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-budget, new-campaign, new-adgroup, ads, new-ad]
+        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-budget, new-campaign, new-adgroup, ads, new-ad, eligibility, popularity]
         default: report
       campaign:
         description: "Campaign: name, a unique part of it or its id (needed by all but report and campaigns)"

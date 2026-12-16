@@ -446,6 +446,14 @@ class AdsTest(unittest.TestCase):
         self.assertIn("HTTP 429, retrying", text)
 
 
+class LastWeekTest(unittest.TestCase):
+    def test_last_week_is_sunday_to_saturday(self):
+        start, end = ads.last_week(date(2026, 12, 16))   # a Wednesday
+        self.assertEqual((start, end), (date(2026, 12, 6), date(2026, 12, 12)))
+        self.assertEqual(ads.last_week(date(2026, 12, 13)), (date(2026, 12, 6), date(2026, 12, 12)))  # Sunday
+        self.assertEqual(ads.last_week(date(2026, 12, 12)), (date(2026, 11, 29), date(2026, 12, 5)))  # Saturday
+
+
 class CreateBodiesTest(unittest.TestCase):
     SOURCE = {"id": 1, "name": "KZ-Competitor", "adAccountId": 22, "billingEvent": "TAPS",
               "promotedObjectType": "APPSTORE_APP", "promotedObjectId": 6761530361,
