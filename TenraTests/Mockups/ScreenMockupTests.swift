@@ -561,6 +561,50 @@ struct ScreenMockupTests {
         }
     }
 
+    // MARK: - Empty state squeezed narrow (1.12, link payments with a search that finds nothing)
+
+    @Test func emptyStateLinkPayments() async throws {
+        let coordinator = AppCoordinator()
+        try await render("empty-link-payments") {
+            NavigationStack {
+                LinkPaymentsView(
+                    title: "Кредиты",
+                    displayCurrency: "KZT",
+                    findCandidates: { _, _ in [] },
+                    performLink: { _ in },
+                    transactionStore: coordinator.transactionStore,
+                    accountsViewModel: coordinator.accountsViewModel,
+                    categoriesViewModel: coordinator.categoriesViewModel
+                )
+            }
+            .environment(coordinator)
+        }
+    }
+
+    @Test func emptyStatePlain() async throws {
+        try await render("empty-plain") {
+            NavigationStack { EmptyStateProbe(variant: 0) }
+        }
+    }
+
+    @Test func emptyStateOverlay() async throws {
+        try await render("empty-overlay") {
+            NavigationStack { EmptyStateProbe(variant: 1) }
+        }
+    }
+
+    @Test func emptyStateOverlayBars() async throws {
+        try await render("empty-overlay-bars") {
+            NavigationStack { EmptyStateProbe(variant: 2) }
+        }
+    }
+
+    @Test func emptyStateOverlaySearch() async throws {
+        try await render("empty-overlay-search") {
+            NavigationStack { EmptyStateProbe(variant: 3) }
+        }
+    }
+
     // MARK: - Rendering
 
     /// Draws `content` in an iPhone-sized window, in the light and the dark theme, into
@@ -707,4 +751,63 @@ private enum TenAgentMockMetrics {
     static let labelOverlap: CGFloat = 12
     /// How far the badge rises into the navigation bar: the circle's middle on the bar's.
     static let lift: CGFloat = 54
+}
+
+// MARK: - Probe for the squeezed empty state (in review; not app code)
+
+private struct EmptyStateProbe: View {
+    let variant: Int
+    @State private var text = "Кредиты"
+    @State private var shown = false
+
+    private var empty: some View {
+        EmptyState(
+            icon: "magnifyingglass",
+            title: String(localized: "emptyState.searchNoResults"),
+            description: String(localized: "emptyState.tryDifferentSearch")
+        )
+    }
+
+    var body: some View {
+        switch variant {
+        case 0:
+            empty
+        case 1:
+            ScrollView {}
+                .overlay {
+                    if shown {
+                        empty
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .transition(.skeletonReveal)
+                    }
+                }
+                .task { shown = true }
+        case 2:
+            ScrollView {}
+                .overlay {
+                    if shown {
+                        empty
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .transition(.skeletonReveal)
+                    }
+                }
+                .safeAreaBar(edge: .top) { Text("filters").padding() }
+                .safeAreaBar(edge: .bottom) { Text("actions").padding() }
+                .task { shown = true }
+        default:
+            ScrollView {}
+                .overlay {
+                    if shown {
+                        empty
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .transition(.skeletonReveal)
+                    }
+                }
+                .safeAreaBar(edge: .top) { Text("filters").padding() }
+                .safeAreaBar(edge: .bottom) { Text("actions").padding() }
+                .navigationBarTitleDisplayMode(.inline)
+                .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
+                .task { shown = true }
+        }
+    }
 }
