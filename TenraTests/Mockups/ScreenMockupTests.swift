@@ -581,27 +581,39 @@ struct ScreenMockupTests {
         }
     }
 
-    @Test func emptyStatePlain() async throws {
-        try await render("empty-plain") {
-            NavigationStack { EmptyStateProbe(variant: 0) }
+    @Test func emptyReplicaFull() async throws {
+        try await render("empty-replica-full") {
+            NavigationStack { EmptyStateReplica(animates: true, transitions: true, loadsFirst: true, grouped: true) }
         }
     }
 
-    @Test func emptyStateOverlay() async throws {
-        try await render("empty-overlay") {
-            NavigationStack { EmptyStateProbe(variant: 1) }
+    @Test func emptyReplicaNoAnim() async throws {
+        try await render("empty-replica-no-anim") {
+            NavigationStack { EmptyStateReplica(animates: false, transitions: true, loadsFirst: true, grouped: true) }
         }
     }
 
-    @Test func emptyStateOverlayBars() async throws {
-        try await render("empty-overlay-bars") {
-            NavigationStack { EmptyStateProbe(variant: 2) }
+    @Test func emptyReplicaNoTransition() async throws {
+        try await render("empty-replica-no-transition") {
+            NavigationStack { EmptyStateReplica(animates: true, transitions: false, loadsFirst: true, grouped: true) }
         }
     }
 
-    @Test func emptyStateOverlaySearch() async throws {
-        try await render("empty-overlay-search") {
-            NavigationStack { EmptyStateProbe(variant: 3) }
+    @Test func emptyReplicaNoLoading() async throws {
+        try await render("empty-replica-no-loading") {
+            NavigationStack { EmptyStateReplica(animates: true, transitions: true, loadsFirst: false, grouped: true) }
+        }
+    }
+
+    @Test func emptyReplicaNoGroup() async throws {
+        try await render("empty-replica-no-group") {
+            NavigationStack { EmptyStateReplica(animates: true, transitions: true, loadsFirst: true, grouped: false) }
+        }
+    }
+
+    @Test func emptyReplicaBare() async throws {
+        try await render("empty-replica-bare") {
+            NavigationStack { EmptyStateReplica(animates: false, transitions: false, loadsFirst: false, grouped: false) }
         }
     }
 
@@ -755,59 +767,82 @@ private enum TenAgentMockMetrics {
 
 // MARK: - Probe for the squeezed empty state (in review; not app code)
 
-private struct EmptyStateProbe: View {
-    let variant: Int
-    @State private var text = "Кредиты"
-    @State private var shown = false
+/// LinkPaymentsView's list, overlay and bars, with switches to find what squeezes the text.
+private struct EmptyStateReplica: View {
+    let animates: Bool
+    let transitions: Bool
+    let loadsFirst: Bool
+    let grouped: Bool
+    @State private var text = ""
+    @State private var isLoading = false
+    @State private var items: [Int] = []
+
+    var body: some View {
+        list
+            .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+            .safeAreaBar(edge: .top) { Text("filters").padding() }
+            .safeAreaBar(edge: .bottom) { Text("actions").padding() }
+            .navigationTitle("Кредиты")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    VStack(spacing: 0) {
+                        Text("Кредиты").font(AppTypography.body.weight(.semibold))
+                        Text("0 selected").font(AppTypography.caption)
+                    }
+                }
+            }
+            .toolbar(.hidden, for: .tabBar)
+            .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
+            .task {
+                guard loadsFirst else { return }
+                isLoading = true
+                try? await Task.sleep(for: .milliseconds(300))
+                isLoading = false
+            }
+    }
 
     private var empty: some View {
         EmptyState(
-            icon: "magnifyingglass",
-            title: String(localized: "emptyState.searchNoResults"),
-            description: String(localized: "emptyState.tryDifferentSearch")
+            icon: "doc.text.magnifyingglass",
+            title: String(localized: "subscription.linkPayments.empty", defaultValue: "No matching transactions")
         )
     }
 
-    var body: some View {
-        switch variant {
-        case 0:
-            empty
-        case 1:
-            ScrollView {}
-                .overlay {
-                    if shown {
-                        empty
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .transition(.skeletonReveal)
-                    }
-                }
-                .task { shown = true }
-        case 2:
-            ScrollView {}
-                .overlay {
-                    if shown {
-                        empty
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .transition(.skeletonReveal)
-                    }
-                }
-                .safeAreaBar(edge: .top) { Text("filters").padding() }
-                .safeAreaBar(edge: .bottom) { Text("actions").padding() }
-                .task { shown = true }
-        default:
-            ScrollView {}
-                .overlay {
-                    if shown {
-                        empty
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .transition(.skeletonReveal)
-                    }
-                }
-                .safeAreaBar(edge: .top) { Text("filters").padding() }
-                .safeAreaBar(edge: .bottom) { Text("actions").padding() }
-                .navigationBarTitleDisplayMode(.inline)
-                .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
-                .task { shown = true }
+    @ViewBuilder private var shown: some View {
+        if grouped {
+            Group { if text.isEmpty { empty } else { empty } }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            empty.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+    }
+
+    private var list: some View {
+        ScrollView {
+            if !items.isEmpty { Text("rows") }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .overlay {
+            if isLoading && items.isEmpty {
+                VStack(alignment: .leading, spacing: AppSpacing.sm) {
+                    SectionHeaderSkeleton().padding(.top, AppSpacing.sm)
+                    ForEach(0..<5, id: \.self) { _ in
+                        UniversalRowSkeleton(config: .info, showsSubtitle: true, trailing: .value)
+                    }
+                }
+                .screenPadding()
+                .frame(maxHeight: .infinity, alignment: .top)
+                .skeletonLoadingLabel()
+                .transition(.opacity)
+            } else if items.isEmpty {
+                if transitions {
+                    shown.transition(.skeletonReveal)
+                } else {
+                    shown
+                }
+            }
+        }
+        .animation(animates ? AppAnimation.smooth : nil, value: isLoading)
     }
 }
