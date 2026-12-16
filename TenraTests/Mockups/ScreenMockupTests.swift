@@ -561,7 +561,7 @@ struct ScreenMockupTests {
         }
     }
 
-    // MARK: - Empty state squeezed narrow (1.12, link payments with a search that finds nothing)
+    // MARK: - Link payments with nothing found (the squeezed empty state of 1.12)
 
     @Test func emptyStateLinkPayments() async throws {
         let coordinator = AppCoordinator()
@@ -578,57 +578,6 @@ struct ScreenMockupTests {
                 )
             }
             .environment(coordinator)
-        }
-    }
-
-    @Test func emptyRBare() async throws {
-        try await render("empty-r-bare") {
-            NavigationStack { EmptyStateReplica() }
-        }
-    }
-
-    @Test func emptyRScrollEmpty() async throws {
-        try await render("empty-r-scroll-empty") {
-            NavigationStack { EmptyStateReplica(scrollEmpty: true) }
-        }
-    }
-
-    @Test func emptyRNoDismiss() async throws {
-        try await render("empty-r-no-dismiss") {
-            NavigationStack { EmptyStateReplica(dismisses: false) }
-        }
-    }
-
-    @Test func emptyRNoToolbar() async throws {
-        try await render("empty-r-no-toolbar") {
-            NavigationStack { EmptyStateReplica(toolbar: false) }
-        }
-    }
-
-    @Test func emptyRNoSkeleton() async throws {
-        try await render("empty-r-no-skeleton") {
-            NavigationStack { EmptyStateReplica(skeletonBranch: false) }
-        }
-    }
-
-    @Test func emptyRFixZstack() async throws {
-        try await render("empty-r-fix-zstack") {
-            NavigationStack { EmptyStateReplica(mode: 1) }
-        }
-    }
-
-    @Test func emptyRFixInScroll() async throws {
-        try await render("empty-r-fix-in-scroll") {
-            NavigationStack { EmptyStateReplica(mode: 2) }
-        }
-    }
-
-    @Test func emptySubscriptionPicker() async throws {
-        let coordinator = AppCoordinator()
-        let charge = Transaction(id: "c", date: "2026-12-01", description: "Netflix", amount: 5000, currency: "KZT", type: .expense, category: "Subscriptions")
-        try await render("empty-subscription-picker") {
-            SubscriptionChargePickerView(charge: charge, transactionStore: coordinator.transactionStore, baseCurrency: "KZT", onLinked: {})
-                .environment(coordinator)
         }
     }
 
@@ -778,85 +727,4 @@ private enum TenAgentMockMetrics {
     static let labelOverlap: CGFloat = 12
     /// How far the badge rises into the navigation bar: the circle's middle on the bar's.
     static let lift: CGFloat = 54
-}
-
-// MARK: - Probe for the squeezed empty state (in review; not app code)
-
-/// LinkPaymentsView's list, overlay and bars, with switches to find what squeezes the text.
-private struct EmptyStateReplica: View {
-    var scrollEmpty = false
-    var dismisses = true
-    var toolbar = true
-    var skeletonBranch = true
-    /// 0 overlay (as the screen), 1 ZStack sibling, 2 inside the scroll view.
-    var mode = 0
-    @State private var text = ""
-    @State private var isLoading = false
-    @State private var items: [Int] = []
-
-    var body: some View {
-        content
-            .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
-            .safeAreaBar(edge: .top) { Text("filters").padding() }
-            .safeAreaBar(edge: .bottom) { Text("actions").padding() }
-            .navigationTitle("Кредиты")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                if toolbar {
-                    ToolbarItem(placement: .principal) {
-                        VStack(spacing: 0) {
-                            Text("Кредиты").font(AppTypography.body.weight(.semibold))
-                            Text("0 selected").font(AppTypography.caption)
-                        }
-                    }
-                }
-            }
-            .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always))
-    }
-
-    private var empty: some View {
-        EmptyState(
-            icon: "doc.text.magnifyingglass",
-            title: String(localized: "subscription.linkPayments.empty", defaultValue: "No matching transactions")
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    @ViewBuilder private var scroll: some View {
-        if scrollEmpty {
-            ScrollView {}
-        } else if dismisses {
-            ScrollView {
-                if !items.isEmpty { Text("rows") }
-                if mode == 2 && items.isEmpty {
-                    empty.containerRelativeFrame([.horizontal, .vertical])
-                }
-            }
-            .scrollDismissesKeyboard(.interactively)
-        } else {
-            ScrollView {
-                if !items.isEmpty { Text("rows") }
-            }
-        }
-    }
-
-    @ViewBuilder private var content: some View {
-        switch mode {
-        case 1:
-            ZStack {
-                scroll
-                if items.isEmpty { empty }
-            }
-        case 2:
-            scroll
-        default:
-            scroll.overlay {
-                if skeletonBranch && isLoading {
-                    SectionHeaderSkeleton()
-                } else if items.isEmpty {
-                    empty
-                }
-            }
-        }
-    }
 }
