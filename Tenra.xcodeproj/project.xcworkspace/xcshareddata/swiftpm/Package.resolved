@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/dkicekeeper/DesignKit",
       "state" : {
-        "revision" : "64cb15213ba3087488b12e29103269baeb96dfe7",
-        "version" : "9.2.1"
+        "revision" : "aef3ee8b91783b6e350034c3b31f954ed6e48abe",
+        "version" : "9.4.0"
       }
     },
     {
