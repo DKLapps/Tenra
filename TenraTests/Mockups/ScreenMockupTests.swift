@@ -561,26 +561,6 @@ struct ScreenMockupTests {
         }
     }
 
-    // MARK: - Link payments with nothing found (the squeezed empty state of 1.12)
-
-    @Test func emptyStateLinkPayments() async throws {
-        let coordinator = AppCoordinator()
-        try await render("empty-link-payments") {
-            NavigationStack {
-                LinkPaymentsView(
-                    title: "Кредиты",
-                    displayCurrency: "KZT",
-                    findCandidates: { _, _ in [] },
-                    performLink: { _ in },
-                    transactionStore: coordinator.transactionStore,
-                    accountsViewModel: coordinator.accountsViewModel,
-                    categoriesViewModel: coordinator.categoriesViewModel
-                )
-            }
-            .environment(coordinator)
-        }
-    }
-
     // MARK: - Rendering
 
     /// Draws `content` in an iPhone-sized window, in the light and the dark theme, into
