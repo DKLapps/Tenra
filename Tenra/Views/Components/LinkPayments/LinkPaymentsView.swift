@@ -331,53 +331,57 @@ struct LinkPaymentsView: View {
 
     private var transactionList: some View {
         let baseCurrency = transactionStore.baseCurrency
-        return ScrollView {
-            if !cachedFilteredCandidates.isEmpty {
-                GroupedTransactionList(
-                    transactions: cachedFilteredCandidates,
-                    displayCurrency: displayCurrency,
-                    accountsById: cachedAccountById,
-                    styleHelper: { tx in
-                        CategoryStyleHelper.cached(
-                            category: tx.category,
-                            type: tx.type,
-                            customCategories: categoriesViewModel.customCategories
-                        )
-                    },
-                    pageSize: 100,
-                    showCountBadge: true,
-                    categoriesViewModel: categoriesViewModel,
-                    accountsViewModel: accountsViewModel,
-                    balanceCoordinator: accountsViewModel.balanceCoordinator,
-                    tapAction: { tx in
-                        if selectedIds.contains(tx.id) {
-                            selectedIds.remove(tx.id)
-                        } else {
-                            selectedIds.insert(tx.id)
+        // The skeleton and the empty state stand beside the scroll view, not in its `.overlay`:
+        // with no rows the overlay got the empty content's width, and the empty state's text was
+        // squeezed to the width of its icon, a few letters a line (1.12).
+        return ZStack {
+            ScrollView {
+                if !cachedFilteredCandidates.isEmpty {
+                    GroupedTransactionList(
+                        transactions: cachedFilteredCandidates,
+                        displayCurrency: displayCurrency,
+                        accountsById: cachedAccountById,
+                        styleHelper: { tx in
+                            CategoryStyleHelper.cached(
+                                category: tx.category,
+                                type: tx.type,
+                                customCategories: categoriesViewModel.customCategories
+                            )
+                        },
+                        pageSize: 100,
+                        showCountBadge: true,
+                        categoriesViewModel: categoriesViewModel,
+                        accountsViewModel: accountsViewModel,
+                        balanceCoordinator: accountsViewModel.balanceCoordinator,
+                        tapAction: { tx in
+                            if selectedIds.contains(tx.id) {
+                                selectedIds.remove(tx.id)
+                            } else {
+                                selectedIds.insert(tx.id)
+                            }
+                            HapticManager.selection()
+                        },
+                        summaryCurrencyOverride: baseCurrency,
+                        summaryAmountFor: { tx in
+                            if tx.currency == baseCurrency { return tx.amount }
+                            if let converted = CurrencyConverter.convertSync(amount: tx.amount, from: tx.currency, to: baseCurrency) {
+                                return converted
+                            }
+                            return tx.convertedAmount ?? tx.amount
+                        },
+                        rowOverlay: { tx in
+                            Icon(selectedIds.contains(tx.id) ? "checkmark.circle.fill" : "circle", size: AppIconSize.md, scalesWithText: false)
+                                .foregroundStyle(selectedIds.contains(tx.id) ? AppColors.accent : .secondary)
+                                .padding(.leading, AppSpacing.md)
                         }
-                        HapticManager.selection()
-                    },
-                    summaryCurrencyOverride: baseCurrency,
-                    summaryAmountFor: { tx in
-                        if tx.currency == baseCurrency { return tx.amount }
-                        if let converted = CurrencyConverter.convertSync(amount: tx.amount, from: tx.currency, to: baseCurrency) {
-                            return converted
-                        }
-                        return tx.convertedAmount ?? tx.amount
-                    },
-                    rowOverlay: { tx in
-                        Icon(selectedIds.contains(tx.id) ? "checkmark.circle.fill" : "circle", size: AppIconSize.md, scalesWithText: false)
-                            .foregroundStyle(selectedIds.contains(tx.id) ? AppColors.accent : .secondary)
-                            .padding(.leading, AppSpacing.md)
-                    }
-                )
-                .screenPadding()
-                // Comes into focus where its skeleton was (DesignKit's skeleton → content).
-                .transition(.skeletonReveal)
+                    )
+                    .screenPadding()
+                    // Comes into focus where its skeleton was (DesignKit's skeleton → content).
+                    .transition(.skeletonReveal)
+                }
             }
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .overlay {
+            .scrollDismissesKeyboard(.interactively)
+
             if isBaselineLoading && cachedFilteredCandidates.isEmpty {
                 // A day of transaction rows in their shape while the candidates load.
                 VStack(alignment: .leading, spacing: AppSpacing.sm) {
