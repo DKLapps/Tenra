@@ -3,7 +3,8 @@ name: Apple Ads
 # Reads Tenra's Apple Ads campaigns with appstore/ads.py (Apple Ads Platform API): campaigns and
 # ad groups, a report per campaign and ad group, a campaign's search terms, its keywords and its
 # negative keywords. Writes: negatives adds negative keywords to a campaign (or to the ad group
-# in `adgroup`), add-keywords adds keywords to an ad group, set-budget changes a campaign's daily
+# in `adgroup`), add-keywords adds keywords to an ad group, set-bid changes
+# the bid of keywords it has, set-budget changes a campaign's daily
 # budget, new-campaign and new-adgroup create one; all only show what they would do unless args
 # has --apply. Run: Actions → Apple Ads → Run workflow, or Claude through the GitHub
 # API. The result is in the run's summary. Credentials: the Apple Ads API user's ADS_CLIENT_ID,
@@ -22,7 +23,7 @@ on:
       command:
         description: "What to do"
         type: choice
-        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-budget, new-campaign, new-adgroup, ads, new-ad, eligibility, popularity]
+        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-bid, set-budget, new-campaign, new-adgroup, ads, new-ad, eligibility, popularity]
         default: report
       campaign:
         description: "Campaign: name, a unique part of it or its id (needed by all but report and campaigns)"
@@ -41,7 +42,7 @@ on:
         required: false
         default: "7"
       args:
-        description: 'Extra arguments, e.g. --add "учет расходов, бюджет" --match EXACT --apply (negatives, add-keywords; --bid 0.40); --budget 5.00 (set-budget, new-campaign); --name US-Test --country US (new-campaign); --name G --bid 1.50 --like "KZ-Competitor/Competitors" (new-adgroup)'
+        description: 'Extra arguments, e.g. --add "учет расходов, бюджет" --match EXACT --apply (negatives, add-keywords; --bid 0.40); --add "budget app" --bid 3.50 (set-bid); --budget 5.00 (set-budget, new-campaign); --name US-Test --country US (new-campaign); --name G --bid 1.50 --like "KZ-Competitor/Competitors" (new-adgroup)'
         required: false
         default: ""
       seal_to:

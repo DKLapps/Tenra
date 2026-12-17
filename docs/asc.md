@@ -393,7 +393,7 @@ Vendor number для отчётов о продажах — 94171379 (`ASC_VENDO
    - **API Account Read Only**: только чтение (`campaigns`, `report`, `search-terms`, `keywords`,
      `negatives` без `--apply`);
    - **API Account Manager** или **API Campaign Manager**: ещё и запись (`negatives`,
-     `add-keywords`, `set-budget`, `new-campaign`, `new-adgroup` с `--apply`).
+     `add-keywords`, `set-bid`, `set-budget`, `new-campaign`, `new-adgroup` с `--apply`).
      Для еженедельной гигиены нужна она. С 14.12.2026 ключ у API-пользователя общий с
      Warehouse, а секреты `ADS_*` лежат в секретах организации DKLapps (Tenra и Warehouse):
      у API-пользователя один открытый ключ, новый ключ ломал старые секреты. Секрет
@@ -453,6 +453,8 @@ python3 appstore/ads.py negatives --campaign KZ-Discovery [--add "слово, е
                                                 # добавит (в кампанию, с --adgroup в группу), --apply добавляет
 python3 appstore/ads.py add-keywords --campaign KZ-Category --adgroup Общие --add "учет денег" [--bid 0.40] [--apply]
                                                 # ключи в группу, так же: без --apply только показывает
+python3 appstore/ads.py set-bid --campaign US-Test --adgroup Long-tail --add "budget app" --bid 3.50 [--apply]
+                                                # ставка ключей, которые уже есть в группе, так же: без --apply только показывает
 python3 appstore/ads.py set-budget --campaign KZ-Category --budget 1.00 [--apply]
                                                 # дневной бюджет кампании, так же: без --apply только показывает
 python3 appstore/ads.py new-campaign --campaign KZ-Competitor --name US-Test --country US --budget 5.00 [--paused] [--apply]
