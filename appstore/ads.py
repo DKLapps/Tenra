@@ -25,6 +25,9 @@
     python3 appstore/ads.py add-keywords --campaign C --adgroup G --add "t1, t2"
                                     [--match EXACT|BROAD] [--bid 0.40] [--apply]
                                     keywords for an ad group, the same dry run
+    python3 appstore/ads.py set-bid --campaign C --adgroup G --add "t1, t2" --bid 3.50 [--apply]
+                                    the bid of keywords G already has (--match picks the match
+                                    type), the same dry run
     python3 appstore/ads.py set-budget --campaign C --budget 4.00 [--apply]
                                     a campaign's daily budget, the same dry run
     python3 appstore/ads.py new-campaign --campaign C --name N --country US --budget 5.00
@@ -765,6 +768,32 @@ def add_keywords(args) -> None:
             f'negatives --campaign {DISCOVERY} --add "{", ".join(new)}" --apply')
 
 
+def set_bid(args) -> None:
+    """PUT /v1/keywords/{id} with only bid (KeywordUpdate takes bid and status), per keyword."""
+    terms = split_terms(args.add)
+    if not terms:
+        sys.exit('set-bid needs --add "term one, term two" (keywords the ad group already has).')
+    amount = amount_arg(args.bid, "--bid")
+    campaign, group = target(args, need_group=True)
+    currency = ((group.get("bidStrategy") or {}).get("bid") or {}).get("currency") or account_currency()
+    bid = {"amount": f"{amount:.2f}", "currency": currency}
+    have = {(k.get("text", "").casefold(), k.get("matchType")): k
+            for k in query("/keywords/query", [eq("adGroupId", group["id"])]) if not k.get("deleted")}
+    found = [(t, have.get((t.casefold(), args.match))) for t in terms]
+    table(f"Keyword bids, {campaign.get('name', '')} / {group.get('name', '')}", ["Term", "Match", "Now", "New"],
+          [[t, args.match, cash(k.get("bid")) if k else "not in the ad group", cash(bid) if k else "-"] for t, k in found])
+    found = [(t, k) for t, k in found if k]
+    if not args.apply:
+        say(f"Dry run: nothing written. With --apply {len(found)} bid(s) change.")
+        return
+    rows = []
+    for term, keyword in found:
+        result = call("PUT", f"/keywords/{keyword['id']}", {"bid": bid})
+        rows.append([term, args.match, cash((result.get("result") or {}).get("bid")) if not result.get("error")
+                     else "failed: " + error_text(result["error"])])
+    table("Result", ["Term", "Match", "Bid now"], rows)
+
+
 def amount_arg(text: str, flag: str) -> Decimal:
     try:
         value = Decimal(text or "")
@@ -1032,6 +1061,7 @@ def main(argv: list[str]) -> None:
         "keywords": (keywords, "a campaign's keywords"),
         "negatives": (negatives, "a campaign's negative keywords; --add, --apply"),
         "add-keywords": (add_keywords, "keywords for an ad group; --add, --apply"),
+        "set-bid": (set_bid, "the bid of an ad group's keywords; --add, --bid, --apply"),
         "set-budget": (set_budget, "a campaign's daily budget; --budget, --apply"),
         "new-campaign": (new_campaign, "a campaign like --campaign for other countries; --apply"),
         "new-adgroup": (new_adgroup, "an ad group with its own bid; --apply"),
@@ -1043,9 +1073,9 @@ def main(argv: list[str]) -> None:
     apply_only = argparse.ArgumentParser(add_help=False)
     apply_only.add_argument("--apply", action="store_true", help="write; without it only shows what would change")
     for name, (_, help_text) in handlers.items():
-        extra = [writes] if name in ("negatives", "add-keywords") else [apply_only] if name in CREATES else []
+        extra = [writes] if name in ("negatives", "add-keywords", "set-bid") else [apply_only] if name in CREATES else []
         sub = commands.add_parser(name, parents=[common] + extra, help=help_text)
-        if name in ("add-keywords", "new-adgroup"):
+        if name in ("add-keywords", "new-adgroup", "set-bid"):
             sub.add_argument("--bid", help="bid in the ad account's currency" + (" (default: the ad group's)" if name == "add-keywords" else ""))
         if name in ("set-budget", "new-campaign"):
             sub.add_argument("--budget", help="daily budget in the ad account's currency, e.g. 5.00")

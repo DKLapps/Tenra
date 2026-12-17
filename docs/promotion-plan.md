@@ -369,7 +369,7 @@ expense tracker, private budget app; CPT до $1,5; реклама на осно
 Subscriptions не подключена) и `Competitors` (exact: cashew, cashew budget, spendee, monefy, money manager,
 bluecoins, money lover; CPT до $1,2). Минус-слова кампании: tenra, тенра. Заведено через API 14.12 (`ads.py set-budget`, `new-campaign`,
 `new-adgroup`, `add-keywords`, `negatives`; US-Test ID 2145338856): идущие кампании вместе $10,5 в день. Стоп: пробный дороже $40 после
-~100 установок (3-4 недели). 16.12 (за 14-15.12 ноль показов: у длинных запросов нет объёма в США) добавлены exact по $2: budget app, subscription manager, budget tracker, expense tracker в `Long-tail`, ynab, monarch в `Competitors`; бюджет тот же $5. Правило «США после 10+ оценок» для теста снято
+~100 установок (3-4 недели). 16.12 (за 14-15.12 ноль показов: у длинных запросов нет объёма в США) добавлены exact по $2: budget app, subscription manager, budget tracker, expense tracker в `Long-tail`, ynab, monarch в `Competitors`; бюджет тот же $5. 17.12 (за 14-16.12 один показ) ставки этих шести подняты до $3,50 (`ads.py set-bid`), решение основателя. Правило «США после 10+ оценок» для теста снято
 (CPT там $1-3). Еженедельно: конвертящие запросы в exact, мусор в negative; пауза ключам со 100+
 тапов и 0 установок; impression share < 50% на важном ключе → ставка +20%.
 
