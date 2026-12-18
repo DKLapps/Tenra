@@ -4,7 +4,8 @@ name: Apple Ads
 # ad groups, a report per campaign and ad group, a campaign's search terms, its keywords and its
 # negative keywords. Writes: negatives adds negative keywords to a campaign (or to the ad group
 # in `adgroup`), add-keywords adds keywords to an ad group, set-bid changes
-# the bid of keywords it has, set-budget changes a campaign's daily
+# the bid of keywords it has, pause stops campaigns (all
+# without `campaign`; --resume in args turns them on), set-budget changes a campaign's daily
 # budget, new-campaign and new-adgroup create one; all only show what they would do unless args
 # has --apply. Run: Actions → Apple Ads → Run workflow, or Claude through the GitHub
 # API. The result is in the run's summary. Credentials: the Apple Ads API user's ADS_CLIENT_ID,
@@ -23,7 +24,7 @@ on:
       command:
         description: "What to do"
         type: choice
-        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-bid, set-budget, new-campaign, new-adgroup, ads, new-ad, eligibility, popularity]
+        options: [report, daily, campaigns, search-terms, keywords, negatives, add-keywords, set-bid, pause, set-budget, new-campaign, new-adgroup, ads, new-ad, eligibility, popularity]
         default: report
       campaign:
         description: "Campaign: name, a unique part of it or its id (needed by all but report and campaigns)"
