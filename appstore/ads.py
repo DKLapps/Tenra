@@ -28,6 +28,9 @@
     python3 appstore/ads.py set-bid --campaign C --adgroup G --add "t1, t2" --bid 3.50 [--apply]
                                     the bid of keywords G already has (--match picks the match
                                     type), the same dry run
+    python3 appstore/ads.py pause [--campaign C] [--resume] [--apply]
+                                    pauses campaign C, or every campaign of the ad account without
+                                    --campaign; --resume turns them back on; the same dry run
     python3 appstore/ads.py set-budget --campaign C --budget 4.00 [--apply]
                                     a campaign's daily budget, the same dry run
     python3 appstore/ads.py new-campaign --campaign C --name N --country US --budget 5.00
@@ -99,7 +102,7 @@ except ImportError:
 API = "https://api.ads.apple.com/v1"
 TOKEN_URL = "https://appleid.apple.com/auth/oauth2/token"
 CREDENTIALS = ("ADS_CLIENT_ID", "ADS_TEAM_ID", "ADS_KEY_ID", "ADS_PRIVATE_KEY")
-CREATES = ("set-budget", "new-campaign", "new-adgroup", "new-ad")
+CREATES = ("set-budget", "pause", "new-campaign", "new-adgroup", "new-ad")
 DISCOVERY = "KZ-Discovery"     # docs/promotion-plan.md §5 B: every exact keyword elsewhere is a negative here
 HIDDEN = "hidden"
 QUERY_PAGE = 1000              # QueryPagination.pageSize maximum
@@ -815,6 +818,28 @@ def created(response: dict, what: str) -> dict:
     return result
 
 
+def pause(args) -> None:
+    """PUT /v1/campaigns/{id} with only status (PAUSED or ENABLED), per campaign."""
+    items = query("/campaigns/query")
+    if args.campaign:
+        items = [find(items, args.campaign, "campaign")]
+    new = "ENABLED" if args.resume else "PAUSED"
+    change = [c for c in items if c.get("status") != new]
+    table("Campaign status", ["Campaign", "Now", "New"],
+          [[c.get("name", ""), c.get("displayStatus") or c.get("status", ""), new if c in change else "unchanged"]
+           for c in sorted(items, key=lambda c: c.get("name", ""))])
+    if not args.apply:
+        say(f"Dry run: nothing written. With --apply {len(change)} campaign(s) change.")
+        return
+    rows = []
+    for c in change:
+        result = call("PUT", f"/campaigns/{c['id']}", {"status": new})
+        done = result.get("result") or {}
+        rows.append([c.get("name", ""), done.get("status", "") if not result.get("error")
+                     else "failed: " + error_text(result["error"])])
+    table("Result", ["Campaign", "Status now"], rows)
+
+
 def set_budget(args) -> None:
     """PUT /v1/campaigns/{id} with only dailyBudget: every other field keeps its value."""
     new = money(amount_arg(args.budget, "--budget"))
@@ -1062,6 +1087,7 @@ def main(argv: list[str]) -> None:
         "negatives": (negatives, "a campaign's negative keywords; --add, --apply"),
         "add-keywords": (add_keywords, "keywords for an ad group; --add, --apply"),
         "set-bid": (set_bid, "the bid of an ad group's keywords; --add, --bid, --apply"),
+        "pause": (pause, "pause campaigns (all without --campaign); --resume, --apply"),
         "set-budget": (set_budget, "a campaign's daily budget; --budget, --apply"),
         "new-campaign": (new_campaign, "a campaign like --campaign for other countries; --apply"),
         "new-adgroup": (new_adgroup, "an ad group with its own bid; --apply"),
@@ -1081,6 +1107,8 @@ def main(argv: list[str]) -> None:
             sub.add_argument("--budget", help="daily budget in the ad account's currency, e.g. 5.00")
         if name in ("eligibility", "popularity"):
             sub.add_argument("--country", help="ISO codes, e.g. US (eligibility: several, US,CA)")
+        if name == "pause":
+            sub.add_argument("--resume", action="store_true", help="turn the campaigns back on")
         if name == "popularity":
             sub.add_argument("--genre", default="FINANCE", help="App Store genre, default FINANCE")
             sub.add_argument("--add", help="your terms to look up, comma-separated")
