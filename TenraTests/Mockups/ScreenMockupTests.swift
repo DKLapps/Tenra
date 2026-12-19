@@ -207,6 +207,46 @@ struct ScreenMockupTests {
         _ = store
     }
 
+    /// Settings → Wallet → Merchants: the brand's points folded into one row, with the search.
+    @Test func merchantList() async throws {
+        let store = try await demoMerchants()
+        let coordinator = AppCoordinator()
+        let clothes = CustomCategory(id: "mockup-clothes", name: "Clothes", iconSource: .sfSymbol("tshirt"), colorHex: "#8E7CF0", type: .expense)
+        let groceries = CustomCategory(id: "mockup-groceries", name: "Groceries", iconSource: .sfSymbol("cart"), colorHex: "#34C759", type: .expense)
+        coordinator.categoriesViewModel.addCategory(clothes)
+        coordinator.categoriesViewModel.addCategory(groceries)
+        let memory = MerchantCategoryMemory.shared
+        memory.reset()
+        memory.remember(categoryId: clothes.id, forMerchant: "ZARA MEGA ALMATY")
+        memory.remember(categoryId: clothes.id, forMerchant: "ZARA DOSTYK PLAZA")
+        memory.remember(categoryId: groceries.id, forMerchant: "GREENMART 12")
+        defer { memory.reset() }
+        let brandId = try #require(MerchantGroupStore.shared.groups.first?.id)
+        try await render("merchant-list") {
+            NavigationStack {
+                MerchantCategoriesView(
+                    transactionsViewModel: coordinator.transactionsViewModel,
+                    categoriesViewModel: coordinator.categoriesViewModel,
+                    accountsViewModel: coordinator.accountsViewModel
+                )
+            }
+            .environment(coordinator)
+            .environment(store)
+        }
+        try await render("merchant-brand-points") {
+            NavigationStack {
+                MerchantBrandView(
+                    groupId: brandId,
+                    transactionsViewModel: coordinator.transactionsViewModel,
+                    categoriesViewModel: coordinator.categoriesViewModel,
+                    accountsViewModel: coordinator.accountsViewModel
+                )
+            }
+            .environment(coordinator)
+            .environment(store)
+        }
+    }
+
     @Test func merchantMerge() async throws {
         let store = try await demoMerchants()
         MerchantGroupStore.shared.reset()

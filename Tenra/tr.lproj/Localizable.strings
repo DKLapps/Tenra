@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Logoyu göster";
 "settings.merchants.showLogo.footer" = "Kapalıyken bu işyerinin işlemlerinde kategori simgesi kalır.";
 "settings.merchants.categoryDeleted" = "Kategori silindi, Tenra yeniden soracak";
+"settings.merchants.noResults" = "Başka bir ad veya kategori deneyin.";
 "settings.merchants.editFooter" = "Buradaki sonraki ödemeler bu kategoriyle kaydedilir. Bir sonraki ödemesinde baştan başlamak için işyerini unut.";
 "merchant.detail.visits" = "Ziyaretler";
 "merchant.detail.averageCheck" = "Ortalama fiş";
 "merchant.detail.lastVisit" = "Son ziyaret";
-"merchant.detail.thisMonth" = "Bu ay";
-"merchant.detail.thisYear" = "Bu yıl";
 "merchant.detail.byMonth" = "Aylara göre";
+"merchant.detail.period" = "Dönem";
 "merchant.detail.open" = "İşyerindeki ödemeler";
 "merchant.merge.action" = "Şubeleri birleştir";
 "merchant.merge.title" = "Şubeleri birleştir";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "Başka işyeri yok";
 "merchant.merge.emptyMessage" = "İşyerleri, onlarda ödemeniz olduğunda burada görünür.";
 "merchant.points.all" = "Tüm şubeler";
+"merchant.points.count" = "Şube: %lld";
+"merchant.points.header" = "Şubeler";
 "merchant.points.remove" = "%@ şubesini ayır";
 "merchant.points.split" = "Şubeleri ayır";
 "merchant.points.splitTitle" = "Şubeler ayrılsın mı?";

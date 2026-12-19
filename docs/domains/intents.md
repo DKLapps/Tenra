@@ -347,14 +347,26 @@ merchant), so a transfer to a person gets none; Edit in its menu opens
 `MerchantCategoryEditView` (its category and subcategory carousels without headers; for a brand's
 point the name is the brand's), also for a merchant the memory does not hold yet, starting from its
 usual expense category, which the save remembers): `EntityDetailScaffold` with the merchant's logo and name, spent
-in the selected period, visits, average check, last visit, usual category, this month, this year,
-total, its months as DesignKit's `BarChart` by the category screen's rules (`ChartValuePoint`
+in the period picked under the hero (`MerchantPeriod`: Month, Year or All time, a `SegmentedPicker`
+remembered for every merchant in `@AppStorage("merchant.detail.period")`, Year by default; the
+app's time filter does not apply here), visits and average check in it, last visit, usual
+category, total (not when All time is picked), its months as DesignKit's `BarChart` by the category screen's rules (`ChartValuePoint`
 from `CategoryMonthHistory`: 24 months, so it opens on this month in the middle, this month as
 not over with its forecast and the same month a year ago from the chart's menu; shown once
 something was spent), and every transaction of the merchant whatever recorded it.
 `MerchantHistory.summary(of:)` sweeps the history off
 the main actor through `SummaryCalculator`, keyed on the points and links counted,
-`mutationVersion`, rates, base currency, the filter and the day. Pinned by `MerchantHistoryTests`.
+`mutationVersion`, rates, base currency, the period and the day. Pinned by `MerchantHistoryTests`
+and `MerchantPeriodTests`.
+
+**The Wallet merchants list** (`MerchantCategoriesView`, Settings → Wallet → Merchants): the
+remembered merchants by name, the points of a brand folded into one row (the brand's name, the
+category when every remembered point shares it, "Points: N"), with the system search over the
+bank's text, the name the person gave it, the brand's name and the category and subcategories.
+A brand opens `MerchantBrandView`: "All points" (the brand's screen) and every point of the brand,
+remembered or not, each opening the brand's screen with its chip picked
+(`MerchantDetailView(initialPoint:)`). Rows are `MerchantListRow` (`UniversalRow`, a long press
+forgets a remembered merchant), drawn by `MerchantRowStyle`.
 
 **Brands and linked payments** (`MerchantGroupStore`, `Services/Categories/`, `@Observable`, one
 `UserDefaults` blob under `merchant.groups.v1`, the owner's requests 2026-10-30):

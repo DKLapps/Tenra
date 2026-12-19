@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Logo anzeigen";
 "settings.merchants.showLogo.footer" = "Aus: Die Buchungen dieses Händlers behalten das Kategoriesymbol.";
 "settings.merchants.categoryDeleted" = "Kategorie gelöscht, Tenra fragt erneut";
+"settings.merchants.noResults" = "Versuche einen anderen Namen oder eine andere Kategorie.";
 "settings.merchants.editFooter" = "Die nächsten Zahlungen hier werden mit dieser Kategorie erfasst. Vergessen Sie den Händler, um bei seiner nächsten Zahlung neu zu beginnen.";
 "merchant.detail.visits" = "Besuche";
 "merchant.detail.averageCheck" = "Durchschnittlicher Bon";
 "merchant.detail.lastVisit" = "Letzter Besuch";
-"merchant.detail.thisMonth" = "Diesen Monat";
-"merchant.detail.thisYear" = "Dieses Jahr";
 "merchant.detail.byMonth" = "Nach Monaten";
+"merchant.detail.period" = "Zeitraum";
 "merchant.detail.open" = "Zahlungen beim Händler";
 "merchant.merge.action" = "Filialen zusammenführen";
 "merchant.merge.title" = "Filialen zusammenführen";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "Keine anderen Händler";
 "merchant.merge.emptyMessage" = "Händler erscheinen hier, sobald Sie Zahlungen bei ihnen haben.";
 "merchant.points.all" = "Alle Filialen";
+"merchant.points.count" = "Filialen: %lld";
+"merchant.points.header" = "Filialen";
 "merchant.points.remove" = "%@ abtrennen";
 "merchant.points.split" = "Filialen trennen";
 "merchant.points.splitTitle" = "Filialen trennen?";
