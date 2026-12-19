@@ -1,7 +1,7 @@
 # Tenra 1.13: What's New and the checklist
 
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
-**The next version is 1.13**; no build of it yet.
+**The next version is 1.13**: build 108 in TestFlight since 19.12 (main `8f4450b`), not submitted.
 
 What's New goes in 14 blocks (en-US, ru, en-GB with ru's text, de-DE, es-ES, es-MX, fr-FR, fr-CA,
 tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Store Connect,
