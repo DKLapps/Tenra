@@ -85,6 +85,33 @@ struct SubscriptionChargeLinkerTests {
         #expect(memory.seriesId(forMerchant: "YANDEX*PLUS") == "another")
     }
 
+    @Test("After a relaunch the planned charge has no occurrence id (CoreData does not store it): its occurrence record still makes it the one to merge into")
+    func mergesIntoAPlannedChargeLoadedFromStorage() async throws {
+        let store = Self.makeStore()
+        let (series, generated) = try await Self.subscription(store)
+        // The row as TransactionEntity.toTransaction() returns it.
+        try await store.update(Transaction(
+            id: generated.id, date: generated.date, description: generated.description, amount: generated.amount,
+            currency: generated.currency, type: generated.type, category: generated.category, accountId: generated.accountId,
+            recurringSeriesId: series.id, recurringOccurrenceId: nil, createdAt: generated.createdAt
+        ))
+        #expect(store.transactionById[generated.id]?.recurringOccurrenceId == nil)
+        #expect(store.recurringOccurrences.contains { $0.transactionId == generated.id })
+        let bank = try await store.add(Transaction(
+            id: "bank", date: Self.day(0), description: "YANDEX*PLUS", amount: 2_990, currency: "KZT",
+            type: .expense, category: "Other", accountId: "a2"
+        ))
+
+        let outcome = try await SubscriptionChargeLinker.link(
+            bank, to: series, store: store, captures: WalletCaptureStore(defaults: Self.defaults()),
+            memory: SubscriptionMerchantMemory(defaults: Self.defaults())
+        )
+
+        #expect(outcome == .merged(occurrenceId: generated.id))
+        #expect(store.transactionById["bank"] == nil)
+        #expect(store.transactions.filter { $0.recurringSeriesId == series.id }.count == 1)
+    }
+
     @Test("A captured charge keeps its capture under the planned charge: the other source's report stays a duplicate")
     func captureMovesToThePlannedCharge() async throws {
         let store = Self.makeStore()

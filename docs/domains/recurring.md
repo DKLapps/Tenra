@@ -97,6 +97,12 @@ or is deleted. ⚠️ `targetCurrency`/`targetAmount` come from the real charge 
 ones: the balance reads `targetAmount` first whenever the currency is not the account's. The
 series itself is never touched (red flag 10).
 
+⚠️ A planned charge is told from a payment linked by hand by its **occurrence record**
+(`RecurringOccurrence.transactionId`), never by `Transaction.recurringOccurrenceId`: CoreData does
+not store that field, so it is set only in the process that generated the row and every row loaded
+from storage has nil. `WalletPaymentRecorder.subscriptionOccurrences` fetches the records with the
+rows; `SubscriptionChargeLinker.link` passes `isPlanned` from `store.recurringOccurrences`.
+
 Which planned charge a real one is (`SubscriptionChargeMatcher.match`), within three days of the
 planned date, the closest first, never one already taken (`WalletCaptureStore.isMatched`):
 

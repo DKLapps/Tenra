@@ -178,13 +178,14 @@ nonisolated enum SubscriptionChargeMatcher {
     }
 
     /// The planned charge an expense picked by hand stands for: the series' nearest generated
-    /// occurrence (it has an occurrence id; a payment linked by hand has none) not yet taken for
-    /// a real charge, within half the series' period. nil links the expense to the series as it
-    /// is (an old charge, before the series started).
+    /// occurrence (`isPlanned`: it has an occurrence record; a payment linked by hand has none)
+    /// not yet taken for a real charge, within half the series' period. nil links the expense to
+    /// the series as it is (an old charge, before the series started).
     static func plannedOccurrence(
         for charge: Transaction,
         among seriesTransactions: [Transaction],
         frequency: RecurringFrequency,
+        isPlanned: (Transaction) -> Bool = { $0.recurringOccurrenceId != nil },
         isTaken: (String) -> Bool
     ) -> Transaction? {
         guard let chargeDay = ImportDuplicateDetector.dayNumber(charge.date) else { return nil }
@@ -192,7 +193,7 @@ nonisolated enum SubscriptionChargeMatcher {
         return seriesTransactions
             .compactMap { occurrence -> (Transaction, Int)? in
                 guard occurrence.id != charge.id,
-                      occurrence.recurringOccurrenceId != nil,
+                      isPlanned(occurrence),
                       !isTaken(occurrence.id),
                       let day = ImportDuplicateDetector.dayNumber(occurrence.date),
                       abs(day - chargeDay) <= window
