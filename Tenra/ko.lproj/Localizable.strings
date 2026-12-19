@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "로고 표시";
 "settings.merchants.showLogo.footer" = "끄면 이 가맹점의 거래에 카테고리 아이콘이 표시됩니다.";
 "settings.merchants.categoryDeleted" = "카테고리가 삭제되어 Tenra가 다시 물어봐요";
+"settings.merchants.noResults" = "다른 이름이나 카테고리로 검색해 보세요.";
 "settings.merchants.editFooter" = "이 가맹점의 다음 결제는 이 카테고리로 기록돼요. 다음 결제부터 새로 시작하려면 가맹점을 잊으세요.";
 "merchant.detail.visits" = "방문 횟수";
 "merchant.detail.averageCheck" = "평균 결제 금액";
 "merchant.detail.lastVisit" = "마지막 방문";
-"merchant.detail.thisMonth" = "이번 달";
-"merchant.detail.thisYear" = "올해";
 "merchant.detail.byMonth" = "월별";
+"merchant.detail.period" = "기간";
 "merchant.detail.open" = "가맹점 결제 내역";
 "merchant.merge.action" = "지점 합치기";
 "merchant.merge.title" = "지점 합치기";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "다른 가맹점이 없습니다";
 "merchant.merge.emptyMessage" = "결제한 가맹점이 여기에 표시됩니다.";
 "merchant.points.all" = "모든 지점";
+"merchant.points.count" = "지점: %lld개";
+"merchant.points.header" = "지점";
 "merchant.points.remove" = "%@ 분리";
 "merchant.points.split" = "지점 나누기";
 "merchant.points.splitTitle" = "지점을 나눌까요?";

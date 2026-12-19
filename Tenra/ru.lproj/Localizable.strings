@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Показывать логотип";
 "settings.merchants.showLogo.footer" = "Выключите, чтобы в операциях этого продавца оставалась иконка категории.";
 "settings.merchants.categoryDeleted" = "Категория удалена, Tenra спросит снова";
+"settings.merchants.noResults" = "Попробуйте другое название или категорию.";
 "settings.merchants.editFooter" = "Следующие оплаты здесь запишутся с этой категорией. Забудьте продавца, чтобы начать заново с его следующей оплаты.";
 "merchant.detail.visits" = "Визиты";
 "merchant.detail.averageCheck" = "Средний чек";
 "merchant.detail.lastVisit" = "Последний визит";
-"merchant.detail.thisMonth" = "В этом месяце";
-"merchant.detail.thisYear" = "В этом году";
 "merchant.detail.byMonth" = "По месяцам";
+"merchant.detail.period" = "Период";
 "merchant.detail.open" = "Платежи продавца";
 "merchant.merge.action" = "Объединить точки";
 "merchant.merge.title" = "Объединить точки";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "Других продавцов нет";
 "merchant.merge.emptyMessage" = "Продавцы появятся здесь, когда у вас будут платежи у них.";
 "merchant.points.all" = "Все точки";
+"merchant.points.count" = "Точек: %lld";
+"merchant.points.header" = "Точки продаж";
 "merchant.points.remove" = "Отделить %@";
 "merchant.points.split" = "Разделить точки";
 "merchant.points.splitTitle" = "Разделить точки?";

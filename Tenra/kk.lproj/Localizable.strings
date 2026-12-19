@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Логотипті көрсету";
 "settings.merchants.showLogo.footer" = "Өшірулі болса, осы сатушының операцияларында санат белгішесі қалады.";
 "settings.merchants.categoryDeleted" = "Санат жойылды, Tenra қайта сұрайды";
+"settings.merchants.noResults" = "Басқа атауды немесе санатты көріңіз.";
 "settings.merchants.editFooter" = "Мұндағы келесі төлемдер осы санатпен жазылады. Келесі төлемнен бастап қайта бастау үшін сатушыны ұмытыңыз.";
 "merchant.detail.visits" = "Келулер";
 "merchant.detail.averageCheck" = "Орташа чек";
 "merchant.detail.lastVisit" = "Соңғы келу";
-"merchant.detail.thisMonth" = "Осы ай";
-"merchant.detail.thisYear" = "Осы жыл";
 "merchant.detail.byMonth" = "Ай бойынша";
+"merchant.detail.period" = "Кезең";
 "merchant.detail.open" = "Сатушы төлемдері";
 "merchant.merge.action" = "Нүктелерді біріктіру";
 "merchant.merge.title" = "Нүктелерді біріктіру";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "Басқа сатушылар жоқ";
 "merchant.merge.emptyMessage" = "Сатушылар оларда төлемдеріңіз болғанда осында шығады.";
 "merchant.points.all" = "Барлық нүктелер";
+"merchant.points.count" = "Нүктелер: %lld";
+"merchant.points.header" = "Сату нүктелері";
 "merchant.points.remove" = "%@ бөлу";
 "merchant.points.split" = "Нүктелерді бөлу";
 "merchant.points.splitTitle" = "Нүктелерді бөлу керек пе?";

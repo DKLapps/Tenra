@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Mostra logo";
 "settings.merchants.showLogo.footer" = "Disattivalo per lasciare l'icona della categoria nelle operazioni di questo esercente.";
 "settings.merchants.categoryDeleted" = "Categoria eliminata, Tenra chiederà di nuovo";
+"settings.merchants.noResults" = "Prova un altro nome o un’altra categoria.";
 "settings.merchants.editFooter" = "I prossimi pagamenti qui verranno registrati con questa categoria. Dimentica l'esercente per ricominciare dal suo prossimo pagamento.";
 "merchant.detail.visits" = "Visite";
 "merchant.detail.averageCheck" = "Scontrino medio";
 "merchant.detail.lastVisit" = "Ultima visita";
-"merchant.detail.thisMonth" = "Questo mese";
-"merchant.detail.thisYear" = "Quest'anno";
 "merchant.detail.byMonth" = "Per mese";
+"merchant.detail.period" = "Periodo";
 "merchant.detail.open" = "Pagamenti dell'esercente";
 "merchant.merge.action" = "Unisci punti vendita";
 "merchant.merge.title" = "Unisci punti vendita";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "Nessun altro esercente";
 "merchant.merge.emptyMessage" = "Gli esercenti compaiono qui quando hai pagamenti presso di loro.";
 "merchant.points.all" = "Tutti";
+"merchant.points.count" = "Punti vendita: %lld";
+"merchant.points.header" = "Punti vendita";
 "merchant.points.remove" = "Separa %@";
 "merchant.points.split" = "Separa i punti vendita";
 "merchant.points.splitTitle" = "Separare i punti vendita?";

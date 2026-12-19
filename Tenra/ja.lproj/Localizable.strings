@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "ロゴを表示";
 "settings.merchants.showLogo.footer" = "オフにすると、この店舗の取引にはカテゴリのアイコンが表示されます。";
 "settings.merchants.categoryDeleted" = "カテゴリが削除されました。Tenra が再度尋ねます";
+"settings.merchants.noResults" = "別の名前やカテゴリで試してください。";
 "settings.merchants.editFooter" = "この店舗での次回以降の支払いは、このカテゴリで記録されます。次回の支払いからやり直すには、店舗を忘れてください。";
 "merchant.detail.visits" = "来店回数";
 "merchant.detail.averageCheck" = "平均単価";
 "merchant.detail.lastVisit" = "最終来店";
-"merchant.detail.thisMonth" = "今月";
-"merchant.detail.thisYear" = "今年";
 "merchant.detail.byMonth" = "月別";
+"merchant.detail.period" = "期間";
 "merchant.detail.open" = "店舗での支払い";
 "merchant.merge.action" = "店舗をまとめる";
 "merchant.merge.title" = "店舗をまとめる";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "ほかの店舗はありません";
 "merchant.merge.emptyMessage" = "支払いのある店舗がここに表示されます。";
 "merchant.points.all" = "すべての店舗";
+"merchant.points.count" = "店舗数: %lld";
+"merchant.points.header" = "店舗";
 "merchant.points.remove" = "%@を分ける";
 "merchant.points.split" = "店舗を分ける";
 "merchant.points.splitTitle" = "店舗を分けますか？";

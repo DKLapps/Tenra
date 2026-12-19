@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Show logo";
 "settings.merchants.showLogo.footer" = "Off: this merchant's transactions keep the category icon.";
 "settings.merchants.categoryDeleted" = "Category deleted, Tenra will ask again";
+"settings.merchants.noResults" = "Try another name or category.";
 "settings.merchants.editFooter" = "The next payments here are recorded with this category. Forget the merchant to start over on its next payment.";
 "merchant.detail.visits" = "Visits";
 "merchant.detail.averageCheck" = "Average check";
 "merchant.detail.lastVisit" = "Last visit";
-"merchant.detail.thisMonth" = "This month";
-"merchant.detail.thisYear" = "This year";
 "merchant.detail.byMonth" = "By month";
+"merchant.detail.period" = "Period";
 "merchant.detail.open" = "Merchant's payments";
 "merchant.merge.action" = "Combine points";
 "merchant.merge.title" = "Combine points";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "No other merchants";
 "merchant.merge.emptyMessage" = "Merchants show up here once you have payments with them.";
 "merchant.points.all" = "All points";
+"merchant.points.count" = "Points: %lld";
+"merchant.points.header" = "Points of sale";
 "merchant.points.remove" = "Separate %@";
 "merchant.points.split" = "Split the points";
 "merchant.points.splitTitle" = "Split the points?";

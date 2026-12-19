@@ -1558,13 +1558,13 @@
 "settings.merchants.showLogo" = "Mostrar logotipo";
 "settings.merchants.showLogo.footer" = "Desative para que as transações deste estabelecimento mantenham o ícone da categoria.";
 "settings.merchants.categoryDeleted" = "Categoria excluída, o Tenra vai perguntar de novo";
+"settings.merchants.noResults" = "Tente outro nome ou categoria.";
 "settings.merchants.editFooter" = "Os próximos pagamentos aqui serão registrados com esta categoria. Esqueça o estabelecimento para recomeçar no próximo pagamento.";
 "merchant.detail.visits" = "Visitas";
 "merchant.detail.averageCheck" = "Tíquete médio";
 "merchant.detail.lastVisit" = "Última visita";
-"merchant.detail.thisMonth" = "Este mês";
-"merchant.detail.thisYear" = "Este ano";
 "merchant.detail.byMonth" = "Por mês";
+"merchant.detail.period" = "Período";
 "merchant.detail.open" = "Pagamentos do estabelecimento";
 "merchant.merge.action" = "Juntar unidades";
 "merchant.merge.title" = "Juntar unidades";
@@ -1584,6 +1584,8 @@
 "merchant.merge.emptyTitle" = "Nenhum outro estabelecimento";
 "merchant.merge.emptyMessage" = "Os estabelecimentos aparecem aqui quando você tiver pagamentos neles.";
 "merchant.points.all" = "Todas";
+"merchant.points.count" = "Pontos de venda: %lld";
+"merchant.points.header" = "Pontos de venda";
 "merchant.points.remove" = "Separar %@";
 "merchant.points.split" = "Separar as unidades";
 "merchant.points.splitTitle" = "Separar as unidades?";

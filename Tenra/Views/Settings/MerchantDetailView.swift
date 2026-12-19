@@ -3,9 +3,10 @@
 //  Tenra
 //
 //  One merchant's screen (docs/domains/intents.md §6.1): its logo and name, what was
-//  spent there in the selected period, this month and this year, visits, the average
-//  check, the last visit, its months as a chart and every transaction, whatever recorded
-//  it (Apple Pay, a statement, by hand).
+//  spent there in the period picked under the hero (this month, this year or all time,
+//  remembered across merchants), visits and the average check in it, the last visit, its
+//  months as a chart and every transaction, whatever recorded it (Apple Pay, a statement,
+//  by hand).
 //  Opened from Settings → Wallet → Merchants and from the transaction of a remembered
 //  merchant, of one with a logo or a given name, of a brand's point or of an operation
 //  linked to a merchant (TransactionEditView); the menu edits the merchant
@@ -30,7 +31,6 @@ struct MerchantDetailView: View {
     let accountsViewModel: AccountsViewModel
 
     @Environment(TransactionStore.self) private var transactionStore
-    @Environment(TimeFilterManager.self) private var timeFilterManager
 
     @State private var summary = MerchantHistory.Summary.empty
     /// The figures arrived: until then the hero has no amount and the rows wait, rather than
@@ -49,6 +49,22 @@ struct MerchantDetailView: View {
     @State private var unlinking: String?
     /// Settings → "Merchant logos" (on by default), as on the merchant's transaction rows.
     @AppStorage(MerchantLogoStore.enabledKey) private var showsMerchantLogos = true
+    /// The period of the hero and the figures, the same for every merchant's screen.
+    @AppStorage(MerchantPeriod.storageKey) private var period: MerchantPeriod = .year
+
+    init(
+        merchant: String,
+        transactionsViewModel: TransactionsViewModel,
+        categoriesViewModel: CategoriesViewModel,
+        accountsViewModel: AccountsViewModel,
+        initialPoint: String? = nil
+    ) {
+        self.merchant = merchant
+        self.transactionsViewModel = transactionsViewModel
+        self.categoriesViewModel = categoriesViewModel
+        self.accountsViewModel = accountsViewModel
+        _point = State(initialValue: initialPoint)
+    }
 
     private var merchantKey: String { CategorySuggestionService.normalizedMerchant(merchant) }
 
@@ -107,7 +123,7 @@ struct MerchantDetailView: View {
             mutationVersion: transactionStore.mutationVersion,
             ratesVersion: transactionStore.currencyRatesVersion,
             baseCurrency: transactionsViewModel.appSettings.baseCurrency,
-            filterHash: timeFilterManager.currentFilter.hashValue,
+            period: period,
             day: DateFormatters.dateFormatter.string(from: Date())
         )
     }
@@ -118,7 +134,7 @@ struct MerchantDetailView: View {
         let mutationVersion: Int
         let ratesVersion: Int
         let baseCurrency: String
-        let filterHash: Int
+        let period: MerchantPeriod
         /// Visits and totals leave out future operations: a new day changes them.
         let day: String
     }
@@ -154,9 +170,15 @@ struct MerchantDetailView: View {
                         iconTint: icon.tint,
                         primaryAmount: hasLoaded ? summary.spentInPeriod : nil,
                         primaryCurrency: baseCurrency,
-                        subtitle: timeFilterManager.currentFilter.displayName
+                        subtitle: period.heroSubtitle()
                     )
                     pointPicker
+                    SegmentedPicker(
+                        title: String(localized: "merchant.detail.period"),
+                        selection: $period,
+                        options: MerchantPeriod.allCases.map { (label: $0.label, value: $0) }
+                    )
+                    .accessibilityIdentifier("merchant.period")
                 }
             },
             customSections: { monthlyChart(baseCurrency: baseCurrency) },
@@ -216,7 +238,7 @@ struct MerchantDetailView: View {
     private func refresh() async {
         let all = transactionStore.transactions
         let counted = selection
-        let range = timeFilterManager.currentFilter.dateRange()
+        let range = period.dateRange()
         let baseCurrency = transactionsViewModel.appSettings.baseCurrency
         let computed = await Task.detached(priority: .userInitiated) {
             MerchantHistory.summary(
@@ -343,24 +365,15 @@ struct MerchantDetailView: View {
                 value: category.name
             ))
         }
-        rows.append(InfoRowConfig(
-            icon: "calendar.circle",
-            label: String(localized: "merchant.detail.thisMonth"),
-            amount: summary.spentThisMonth,
-            currency: baseCurrency
-        ))
-        rows.append(InfoRowConfig(
-            icon: "calendar.badge.clock",
-            label: String(localized: "merchant.detail.thisYear"),
-            amount: summary.spentThisYear,
-            currency: baseCurrency
-        ))
-        rows.append(InfoRowConfig(
-            icon: "sum",
-            label: String(localized: "category.detail.totalSpent", defaultValue: "Total spent"),
-            amount: summary.spentAllTime,
-            currency: baseCurrency
-        ))
+        // The hero already shows all time when it is picked.
+        if period != .allTime {
+            rows.append(InfoRowConfig(
+                icon: "sum",
+                label: String(localized: "category.detail.totalSpent", defaultValue: "Total spent"),
+                amount: summary.spentAllTime,
+                currency: baseCurrency
+            ))
+        }
         return rows
     }
 
@@ -469,5 +482,44 @@ struct MerchantDetailView: View {
     }
     .environment(coordinator)
     .environment(coordinator.transactionStore)
-    .environment(TimeFilterManager())
+}
+
+/// The period of a merchant's screen, picked under its hero.
+nonisolated enum MerchantPeriod: String, CaseIterable, Hashable, Sendable {
+    case month
+    case year
+    case allTime
+
+    static let storageKey = "merchant.detail.period"
+
+    var label: String {
+        switch self {
+        case .month: String(localized: "insights.granularity.month.short")
+        case .year: String(localized: "insights.granularity.year.short")
+        case .allTime: String(localized: "timeFilter.allTime")
+        }
+    }
+
+    /// Start inclusive, end exclusive: the calendar month or year of `now`, or everything.
+    func dateRange(now: Date = Date(), calendar: Calendar = .current) -> (start: Date, end: Date) {
+        switch self {
+        case .month:
+            let interval = calendar.dateInterval(of: .month, for: now)
+            return (interval?.start ?? now, interval?.end ?? now)
+        case .year:
+            let interval = calendar.dateInterval(of: .year, for: now)
+            return (interval?.start ?? now, interval?.end ?? now)
+        case .allTime:
+            return (.distantPast, .distantFuture)
+        }
+    }
+
+    /// Under the hero's amount: "December 2026", "2026" or "All time".
+    func heroSubtitle(now: Date = Date()) -> String {
+        switch self {
+        case .month: now.formatted(.dateTime.month(.wide).year())
+        case .year: now.formatted(.dateTime.year())
+        case .allTime: label
+        }
+    }
 }
