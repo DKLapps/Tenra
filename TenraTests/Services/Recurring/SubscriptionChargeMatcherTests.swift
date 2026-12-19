@@ -291,4 +291,26 @@ struct SubscriptionChargeMatcherTests {
             for: picked, among: siblings, frequency: .weekly, isTaken: { $0 == "taken" }
         ) == nil)
     }
+
+    @Test("Loaded from CoreData a planned charge has no occurrence id: its occurrence record tells it from a payment linked by hand")
+    func plannedOccurrenceByItsRecord() {
+        let picked = Transaction(
+            id: "bank", date: "2026-10-26", description: "YANDEX*PLUS", amount: 2_990, currency: "KZT",
+            type: .expense, category: "Other", accountId: "a1"
+        )
+        func loaded(_ id: String, date: String) -> Transaction {
+            Transaction(
+                id: id, date: date, description: "Плюс", amount: 2_990, currency: "KZT",
+                type: .expense, category: "Subscriptions", accountId: "a1", recurringSeriesId: "series-1"
+            )
+        }
+        let siblings = [loaded("oct", date: "2026-10-18"), loaded("linked", date: "2026-10-25")]
+        #expect(SubscriptionChargeMatcher.plannedOccurrence(
+            for: picked, among: siblings, frequency: .monthly, isTaken: { _ in false }
+        ) == nil)
+        #expect(SubscriptionChargeMatcher.plannedOccurrence(
+            for: picked, among: siblings, frequency: .monthly,
+            isPlanned: { $0.id == "oct" }, isTaken: { _ in false }
+        )?.id == "oct")
+    }
 }

@@ -155,7 +155,7 @@ enum WalletPaymentRecorder {
             subscription = SubscriptionChargeMatcher.match(
                 SubscriptionChargeMatcher.Charge(amount: payment.amount, currency: currency, day: day, merchant: payment.merchant),
                 occurrences: subscriptionOccurrences(around: payment.date, context: context).filter {
-                    $0.recurringOccurrenceId != nil && !captures.isMatched(occurrenceId: $0.id)
+                    !captures.isMatched(occurrenceId: $0.id)
                 },
                 rememberedSeriesIds: memory.seriesIds(forMerchant: payment.merchant),
                 dismissedSeriesIds: memory.dismissedSeriesIds(forMerchant: payment.merchant),
@@ -457,6 +457,9 @@ enum WalletPaymentRecorder {
 
     /// Expenses of recurring series dated around a payment: a handful of rows, whatever
     /// the size of the history.
+    /// The series' generated charges around the date: expenses of a series that have an
+    /// occurrence record (a payment linked by hand has none). Told by the record, never by
+    /// `recurringOccurrenceId`: CoreData does not store it, so a fetched row never has one.
     static func subscriptionOccurrences(around date: Date, context: NSManagedObjectContext) -> [Transaction] {
         let window = TimeInterval(ImportDuplicateDetector.subscriptionDayWindow + 1) * 86_400
         let request = NSFetchRequest<TransactionEntity>(entityName: "TransactionEntity")
@@ -466,7 +469,14 @@ enum WalletPaymentRecorder {
             date.addingTimeInterval(-window) as NSDate,
             date.addingTimeInterval(window) as NSDate
         )
-        return ((try? context.fetch(request)) ?? []).map { $0.toTransaction() }
+        let rows = ((try? context.fetch(request)) ?? []).map { $0.toTransaction() }
+        guard !rows.isEmpty else { return [] }
+        let records = NSFetchRequest<NSDictionary>(entityName: "RecurringOccurrenceEntity")
+        records.resultType = .dictionaryResultType
+        records.propertiesToFetch = ["transactionId"]
+        records.predicate = NSPredicate(format: "transactionId IN %@", rows.map(\.id))
+        let planned = Set(((try? context.fetch(records)) ?? []).compactMap { $0["transactionId"] as? String })
+        return rows.filter { planned.contains($0.id) }
     }
 
     /// Recent expenses (or incomes) whose description contains the merchant's first word. Broad on

@@ -45,11 +45,15 @@ enum SubscriptionChargeLinker {
         // Which planned charges already hold a real one is known for `WalletCaptureStore.retention`
         // only: an older one may hold a real charge, so an older expense is linked, never merged.
         let horizon = DateFormatters.dateFormatter.string(from: Date().addingTimeInterval(-WalletCaptureStore.retention))
+        // A generated charge is told by its occurrence record: `recurringOccurrenceId` is set
+        // only in the process that generated it (CoreData does not store it).
+        let plannedIds = Set(store.recurringOccurrences.lazy.filter { $0.seriesId == series.id }.map(\.transactionId))
         let outcome: Outcome
         if let occurrence = SubscriptionChargeMatcher.plannedOccurrence(
             for: charge,
             among: (store.transactionsBySeriesId[series.id] ?? []).filter { $0.date >= horizon },
             frequency: series.frequency,
+            isPlanned: { $0.recurringOccurrenceId != nil || plannedIds.contains($0.id) },
             isTaken: captures.isMatched(occurrenceId:)
         ) {
             try await store.update(SubscriptionChargeMatcher.merged(
