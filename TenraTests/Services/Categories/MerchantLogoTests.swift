@@ -130,6 +130,22 @@ struct MerchantLogoTests {
         #expect(store.iconSource(forDescription: "Corner Bakery") == nil)
     }
 
+    @Test("A brand's point without a logo shows the brand's; its own and \"No logo\" win")
+    func brandLogo() {
+        let store = makeStore()
+        let zara = CategorySuggestionService.normalizedMerchant("ZARA MEGA")
+        let retail = CategorySuggestionService.normalizedMerchant("RITEYL GRUPP KAZAHS")
+        let hidden = CategorySuggestionService.normalizedMerchant("ZARA DOSTYK")
+        store.brandPoints = { key in [zara, retail, hidden].contains(key) ? [zara, retail, hidden] : [] }
+        store.record(.found("zara.com"), merchant: "ZARA MEGA")
+        store.record(.missing, merchant: "RITEYL GRUPP KAZAHS")
+        store.setHidden(true, forMerchant: "ZARA DOSTYK")
+
+        #expect(store.iconSource(forDescription: "RITEYL GRUPP KAZAHS 12") == .brandService("zara.com"))
+        #expect(store.iconSource(forDescription: "ZARA DOSTYK") == nil)
+        #expect(store.iconSource(forDescription: "Corner Bakery") == nil)
+    }
+
     @Test("A merchant without a logo keeps its category icon and is looked up again after 30 days")
     func missingLogo() {
         let store = makeStore()
