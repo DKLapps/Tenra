@@ -90,6 +90,7 @@ describe("events batch", () => {
       ["c", "ten", "notice_hidden"],
       ["c", "ten_turn", "phone"],
       ["c", "ten_turn", "too_long"],
+      ["c", "ten_turn", "dropped"],
       ["c", "ten_draft", "expense:prepared"],
       ["c", "ten_draft", "plan:undone"],
       ["c", "ten_not_that", "not_done"],

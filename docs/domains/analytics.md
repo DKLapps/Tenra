@@ -31,7 +31,7 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   tapped; since 1.11).
 - **Ten's outcomes** (no text, amount or name): `ten_turn` once per question, how it
   ended (`phone` for a record parsed on the phone, `answered`, or the failure: `consent`, `region`,
-  `limit`, `offline`, `busy`, `quota`, `pro_required`, `unavailable`, `refused`, `unsupported`,
+  `limit`, `offline` (no network), `dropped` (the connection lost or silent mid-turn), `busy`, `quota`, `pro_required`, `unavailable`, `refused`, `unsupported`,
   `too_long`, `failed`; `UsageTenTurn`); `ten_draft` `kind:status` for each card (`UsageTenDraftKind`:
   expense, income, transfer, budget, plan, … and `phone`; status `prepared`, `saved`, `undone`,
   `failed`, `edited` once per card; counted in `AgentDraftBook`); `ten_not_that` with the reason of

@@ -60,11 +60,23 @@ enum UsageTenTurn: String, Sendable, CaseIterable {
     case region
     /// The free answers are used up: the Pro card came instead.
     case limit
-    case offline, busy, quota
+    /// No network at all; `dropped`, the connection was lost or went quiet during the turn
+    /// (`networkConnectionLost`, `timedOut`), which `AssistantFailure` shows as offline too.
+    case offline, dropped, busy, quota
     case proRequired = "pro_required"
     case unavailable, refused, unsupported
     case tooLong = "too_long"
     case failed
+
+    /// The failure as counted: `dropped` apart from `offline`, by the URL error behind it.
+    init(_ failure: AssistantFailure, error: Error) {
+        if failure == .offline, let url = error as? URLError,
+           url.code == .networkConnectionLost || url.code == .timedOut {
+            self = .dropped
+        } else {
+            self.init(failure)
+        }
+    }
 
     init(_ failure: AssistantFailure) {
         switch failure {
