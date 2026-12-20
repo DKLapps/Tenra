@@ -1002,7 +1002,7 @@ final class AssistantViewModel {
         } catch {
             streamingReply = []
             let failure = AssistantFailure(error)
-            UsageEvents.shared.count(.tenTurn(UsageTenTurn(failure)))
+            UsageEvents.shared.count(.tenTurn(UsageTenTurn(failure, error: error)))
             ProductAnalytics.shared.error(.assistant, error, reason: String(describing: failure))
             if failure == .regionUnavailable, access.region.markOutOfRegion(now: access.now()) {
                 // Said once, as Ten's own message rather than an error: questions are not

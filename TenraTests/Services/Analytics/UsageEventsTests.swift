@@ -117,6 +117,9 @@ struct UsageEventsTests {
     func tenCounters() {
         #expect(UsageCounter.tenTurn(.phone).wire == ("ten_turn", "phone"))
         #expect(UsageCounter.tenTurn(UsageTenTurn(.tooLong)).wire == ("ten_turn", "too_long"))
+        #expect(UsageTenTurn(.offline, error: URLError(.networkConnectionLost)) == .dropped)
+        #expect(UsageTenTurn(.offline, error: URLError(.timedOut)) == .dropped)
+        #expect(UsageTenTurn(.offline, error: URLError(.notConnectedToInternet)) == .offline)
         #expect(UsageCounter.tenTurn(UsageTenTurn(.freeLimit)).wire == ("ten_turn", "limit"))
         #expect(UsageCounter.tenTurn(UsageTenTurn(.limitReached)).wire == ("ten_turn", "quota"))
         #expect(UsageCounter.tenNotThat(.notDone).wire == ("ten_not_that", "not_done"))

@@ -36,7 +36,7 @@ const PAYWALL_STEPS = ["shown", "closed", "purchase_started", "purchased", "canc
 const PAYWALL_PLANS = ["monthly", "annual", "lifetime", "none"];
 
 const TEN_TURNS = [
-  "phone", "answered", "consent", "region", "limit", "offline", "busy", "quota", "pro_required", "unavailable", "refused",
+  "phone", "answered", "consent", "region", "limit", "offline", "dropped", "busy", "quota", "pro_required", "unavailable", "refused",
   "unsupported", "too_long", "failed",
 ];
 const TEN_DRAFT_KINDS = [
