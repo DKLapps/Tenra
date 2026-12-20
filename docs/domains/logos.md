@@ -138,7 +138,10 @@ General → "Merchant logos" (`MerchantLogoStore.enabledKey`, on by default). Ar
 - `MerchantLogoStore`: normalized merchant → `.found(key)` or `.missing` with the date; "missing"
   is looked up again after 30 days, and both once more when the resolver's rules change
   (`MerchantLogoStore.lookupRules`, stored per entry). `iconSource(forDescription:)` memoizes per
-  description and reads `version`, so rows re-render when a logo is found.
+  description and reads `version`, so rows re-render when a logo is found. A point of a brand
+  (`MerchantGroupStore`) without a logo of its own gets the brand's (its first point with one,
+  through `brandPoints`), on transaction rows, the merchants lists and the merchant's screen;
+  "No logo" chosen for the point keeps its category icon (the owner's request, 2026-12-20).
 - Lookups run only in the app, when it comes to the front (`MainTabView`), never in an intent:
   - the merchants Apple Pay payments came from (`WalletCaptureStore`, `LogWalletPaymentIntent`):
     all four sources, at most 12 per pass. Apple Pay only pays shops; a bank notification's

@@ -125,6 +125,8 @@ Tenra의 새로운 기능:
   as one row of Settings › Wallet › Merchants, opening the brand's points (`MerchantBrandView`); the
   list has the system search. A merchant's screen has its own period picker (Month, Year, All time)
   instead of the app's time filter ([domains/intents.md](domains/intents.md) §6.1).
+- **A brand's logo on every point** (2026-12-20): a combined point without a logo of its own
+  (a legal name like «riteyl grupp kazahs» in Zara) shows the brand's logo ([domains/logos.md](domains/logos.md)).
 - **Link payments**: the empty state is no longer squeezed to its icon's width (PR 226).
 - DesignKit 9.9.1.
 

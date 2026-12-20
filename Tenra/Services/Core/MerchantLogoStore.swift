@@ -19,6 +19,10 @@
 //  an icon or logo of their own or no logo at all, which a lookup never replaces, and a
 //  name, which the merchant's transaction rows show instead of the bank's text.
 //
+//  A point of a brand (MerchantGroupStore: "RITEYL GRUPP KAZAHS" combined with the Zara
+//  points) without a logo of its own shows its brand's: the first point's logo, found or
+//  picked. "No logo" chosen for the point keeps its category icon.
+//
 //  Storage: two Codable blobs in `UserDefaults`, the logos and the names.
 //
 
@@ -72,6 +76,11 @@ final class MerchantLogoStore {
     @ObservationIgnored private var merchantByDescription: [String: String] = [:]
     /// Bumped on every change: reading it is what re-renders a row when a logo is found.
     private(set) var version = 0
+    /// The points of the brand a normalized merchant belongs to (itself included), for the
+    /// brand's logo. Reads the observable brands, so rows follow a merge or a split.
+    @ObservationIgnored var brandPoints: (String) -> [String] = { key in
+        MerchantGroupStore.shared.group(forKey: key)?.members ?? []
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -79,10 +88,21 @@ final class MerchantLogoStore {
         self.names = Self.load([String: String].self, key: Self.namesKey, from: defaults) ?? [:]
     }
 
-    /// The merchant's logo (found or picked) for a transaction's description, or nil.
+    /// The merchant's logo (found or picked) for a transaction's description, else its
+    /// brand's, or nil.
     func iconSource(forDescription description: String) -> IconSource? {
         _ = version
         guard let merchant = merchantKey(forDescription: description) else { return nil }
+        if let own = logo(of: merchant) { return own }
+        if entries[merchant]?.state == .hidden { return nil }
+        for point in brandPoints(merchant) where point != merchant {
+            if let logo = logo(of: point) { return logo }
+        }
+        return nil
+    }
+
+    /// A normalized merchant's own logo, found or picked.
+    private func logo(of merchant: String) -> IconSource? {
         switch entries[merchant]?.state {
         case .found(let key)?: return .brandService(key)
         case .custom(let icon)?: return icon
