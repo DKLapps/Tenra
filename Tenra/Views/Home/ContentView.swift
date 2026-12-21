@@ -27,6 +27,7 @@ struct ContentView: View {
     @Environment(TimeFilterManager.self) private var timeFilterManager
     /// Persistent UI state injected from MainTabView — survives tab-bar reconstruction.
     @Environment(HomePersistentState.self) private var homeState
+    @Environment(\.surfaceStyle) private var surfaceStyle
 
     // MARK: - State
     @State private var navigationPath = NavigationPath()
@@ -120,6 +121,9 @@ struct ContentView: View {
     var body: some View {
         NavigationStack(path: $navigationPath) {
             mainContent
+                // Over a gradient or a wallpaper the cards stay glass, so the picture shows
+                // through them; on the plain page they keep the app's surface (the grey fill).
+                .surfaceStyle(viewModel.appSettings.homeBackgroundMode == .none ? surfaceStyle : .glass)
             // A new date or amount format (Settings › Formats) rebuilds the root, not the
             // stack: the pages open over it (Settings, Formats) stay.
             .id(coordinator.formatSettings.version)
