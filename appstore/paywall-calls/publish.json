@@ -1,5 +1,13 @@
 [
  {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw145bf5181f1c4bc1",
+   "prompt": "Fix this publish error and change nothing else: text \"Жеке қарыздар\" (id 86fdba19dd), property text_lid: Add the missing translations. [Text_NoDefaultLocalization]. Set its localizations to exactly {\"en_US\": \"Жеке қарыздар\", \"ru\": \"Жеке қарыздар\", \"de_DE\": \"Жеке қарыздар\", \"es_ES\": \"Жеке қарыздар\", \"fr_FR\": \"Жеке қарыздар\", \"it\": \"Жеке қарыздар\", \"ja\": \"Жеке қарыздар\", \"ko\": \"Жеке қарыздар\", \"pt_BR\": \"Жеке қарыздар\", \"tr\": \"Жеке қарыздар\", \"uk\": \"Жеке қарыздар\", \"es_419\": \"Жеке қарыздар\", \"es_MX\": \"Жеке қарыздар\", \"fr_CA\": \"Жеке қарыздар\"}. Do not publish."
+  }
+ },
+ {
   "tool": "publish-paywall",
   "arguments": {
    "project_id": "proj3c40e272",
