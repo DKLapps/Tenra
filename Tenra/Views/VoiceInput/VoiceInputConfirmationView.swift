@@ -511,6 +511,7 @@ struct VoiceInputConfirmationView: View {
             draft.subcategoryIds = Array(selectedSubcategoryIds)
 
             do {
+                UsageEvents.shared.expectEntry(.voice)
                 _ = try await TransactionDraftService.commit(
                     draft,
                     store: transactionStore,

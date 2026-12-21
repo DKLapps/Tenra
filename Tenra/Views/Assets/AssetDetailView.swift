@@ -430,6 +430,7 @@ struct AssetDetailView: View {
                     transactionStore: coordinator.transactionStore,
                     // The link's subcategories: a rent it does not count would leave the banner.
                     subcategoryIds: Set(asset.incomeLink?.subcategoryIds ?? []),
+                    usageSource: .asset,
                     onDismiss: { showingRentEntry = false }
                 )
                 .environment(timeFilterManager)
@@ -461,6 +462,7 @@ struct AssetDetailView: View {
                 accountsViewModel: coordinator.accountsViewModel,
                 transactionStore: coordinator.transactionStore,
                 prefill: saleIncomePrefill(of: asset),
+                usageSource: .asset,
                 onDismiss: { saleIncomeCategory = nil }
             )
             .environment(timeFilterManager)

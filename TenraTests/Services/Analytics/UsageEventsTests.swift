@@ -404,4 +404,35 @@ struct UsageEventsTests {
         #expect(UsageScreen(tab: .plusAction) == .add)
         #expect(UsageScreen(tab: .voice) == nil)
     }
+
+    @Test("The funnel counters' wire names match the server's lists")
+    func funnelCountersWire() {
+        #expect(UsageCounter.openVia(.firstEntryNudge).wire.name == "open_via" && UsageCounter.openVia(.firstEntryNudge).wire.value == "first_entry_nudge")
+        #expect(UsageCounter.entryForm(.typed).wire.name == "entry_form" && UsageCounter.entryForm(.typed).wire.value == "typed")
+        #expect(UsageCounter.hint(.homeCategories, .lifted).wire.name == "hint" && UsageCounter.hint(.homeCategories, .lifted).wire.value == "home_categories:lifted")
+        #expect(UsageCounter.hint(.voiceStopOrb, .shown).wire.name == "hint" && UsageCounter.hint(.voiceStopOrb, .shown).wire.value == "voice_stop:shown")
+        #expect(UsageCounter.nudge.wire.name == "nudge" && UsageCounter.nudge.wire.value == "first_entry")
+        #expect(UsageHint(.addFormSave) == .addFormSave)
+    }
+
+    @Test("A link or a file says what opened the app")
+    func openViaURL() {
+        #expect(UsageOpenVia.url(URL(string: "\(AppCoordinator.urlScheme)://add?category=Food")!) == .linkAdd)
+        #expect(UsageOpenVia.url(URL(string: "\(AppCoordinator.urlScheme)://year-review")!) == .linkYearReview)
+        #expect(UsageOpenVia.url(URL(string: "\(AppCoordinator.urlScheme)://other")!) == .linkOther)
+        #expect(UsageOpenVia.url(URL(fileURLWithPath: "/tmp/statement.pdf")) == .file)
+        #expect(UsageOpenVia.notification(identifier: "something_else") == .notification)
+    }
+
+    @Test("The announced entry method holds for a minute and once; else other")
+    func expectedEntryMethod() {
+        let usage = make(defaults())
+        let now = at(1)
+        #expect(usage.takeExpectedEntry(now: now) == .other)
+        usage.expectEntry(.voice, now: now)
+        #expect(usage.takeExpectedEntry(now: now.addingTimeInterval(5)) == .voice)
+        #expect(usage.takeExpectedEntry(now: now.addingTimeInterval(6)) == .other)
+        usage.expectEntry(.ten, now: now)
+        #expect(usage.takeExpectedEntry(now: now.addingTimeInterval(61)) == .other)
+    }
 }

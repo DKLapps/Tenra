@@ -2364,6 +2364,8 @@
 
 /* Ten's evening spending reminder (SpendingReminder, docs/plan-spending-reminder.md) */
 "spendingReminder.notification.title" = "テン";
+"firstEntryNudge.title" = "テン";
+"firstEntryNudge.body" = "テンが最初の支出を待っています。カテゴリをタップして金額を入れるだけ、5秒で終わります。";
 "spendingReminder.phrase.1" = "テンはふと思いました。今日はまだ支出ゼロ？あやしいですね 🙂";
 "spendingReminder.phrase.2" = "お金のための1分。今日は何を買いましたか？";
 "spendingReminder.phrase.3" = "そろそろ一日の終わりです。お金の行き先をメモしましょうか？";

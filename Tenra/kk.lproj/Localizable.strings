@@ -2364,6 +2364,8 @@
 
 /* Ten's evening spending reminder (SpendingReminder, docs/plan-spending-reminder.md) */
 "spendingReminder.notification.title" = "Тэн";
+"firstEntryNudge.title" = "Тэн";
+"firstEntryNudge.body" = "Тэн алғашқы шығыныңызды күтіп отыр: санатты басып, соманы енгізіңіз. Бес секунд қана.";
 "spendingReminder.phrase.1" = "Тэн ойланып қалды: бүгін бірде-бір шығын жоқ па? Күдікті 🙂";
 "spendingReminder.phrase.2" = "Ақшаға бір минут: бүгін не сатып алдыңыз?";
 "spendingReminder.phrase.3" = "Күн бітуге жақын. Ақша қайда кеткенін жазып қоямыз ба?";
