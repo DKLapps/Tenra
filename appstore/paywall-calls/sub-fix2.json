@@ -1,0 +1,38 @@
+[
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwfeda4d8d2bca4342",
+   "prompt": "Precise layout edit. Change ONLY what is listed. 1. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). New text key 'featDebts1' with these exact localizations: {\"en_US\": \"Жеке қарыздар\", \"ru\": \"Жеке қарыздар\", \"de_DE\": \"Жеке қарыздар\", \"es_ES\": \"Жеке қарыздар\", \"fr_FR\": \"Жеке қарыздар\", \"it\": \"Жеке қарыздар\", \"ja\": \"Жеке қарыздар\", \"ko\": \"Жеке қарыздар\", \"pt_BR\": \"Жеке қарыздар\", \"tr\": \"Жеке қарыздар\", \"uk\": \"Жеке қарыздар\", \"es_419\": \"Жеке қарыздар\", \"es_MX\": \"Жеке қарыздар\", \"fr_CA\": \"Жеке қарыздар\"}; icon: two people.\n2. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw145bf5181f1c4bc1",
+   "prompt": "Precise layout edit. Change ONLY the feature rows in the 'Features' stack: feature text 17 pt, feature icons about 20% bigger, and 20 pt vertical spacing between rows, so the four rows fill the empty space above the plans. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwfeda4d8d2bca4342",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw145bf5181f1c4bc1",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ }
+]
