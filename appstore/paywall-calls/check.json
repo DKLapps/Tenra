@@ -1,0 +1,5 @@
+[
+ {"tool": "get-paywall-ai-task", "arguments": {"task_id": "7Ka2yAukK7d_ENCmc8h50Gi84a_K1S-r"}},
+ {"tool": "render-paywall-screenshot", "arguments": {"project_id": "proj3c40e272", "paywall_id": "pw32bb8818b3674c29", "version": "draft", "offer": "introductory", "color_scheme": "dark"}},
+ {"tool": "render-paywall-screenshot", "arguments": {"project_id": "proj3c40e272", "paywall_id": "pw32bb8818b3674c29", "version": "draft", "offer": "none", "color_scheme": "dark"}}
+]

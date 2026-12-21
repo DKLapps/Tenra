@@ -131,7 +131,7 @@ ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai"}
 def wait_for_task(client: Client, result: dict, out: pathlib.Path, label: str) -> bool:
     """Polls get-paywall-ai-task (counting polls, up to ~20 minutes) until the AI task ends."""
     text = json.dumps(result, ensure_ascii=False)
-    m = re.search(r'task_id\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_-]{6,64})', text)
+    m = re.search(r'(?:task_id\W{1,6}|Task: )([A-Za-z0-9_-]{6,64})', text)
     if not m:
         print("::warning::no task_id in the reply; not waiting.")
         return True
