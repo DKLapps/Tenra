@@ -1,0 +1,78 @@
+[
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3102c0174ec34227",
+   "prompt": "Feature row whose text uses localization key yKi8RtVI7d (currently PDF and CSV statement import): set these exact localizations {\"en_US\": \"Тэн шығынды дауыстан және чектен жазады\", \"ru\": \"Тэн шығынды дауыстан және чектен жазады\", \"de_DE\": \"Тэн шығынды дауыстан және чектен жазады\", \"es_ES\": \"Тэн шығынды дауыстан және чектен жазады\", \"fr_FR\": \"Тэн шығынды дауыстан және чектен жазады\", \"it\": \"Тэн шығынды дауыстан және чектен жазады\", \"ja\": \"Тэн шығынды дауыстан және чектен жазады\", \"ko\": \"Тэн шығынды дауыстан және чектен жазады\", \"pt_BR\": \"Тэн шығынды дауыстан және чектен жазады\", \"tr\": \"Тэн шығынды дауыстан және чектен жазады\", \"uk\": \"Тэн шығынды дауыстан және чектен жазады\", \"es_419\": \"Тэн шығынды дауыстан және чектен жазады\", \"es_MX\": \"Тэн шығынды дауыстан және чектен жазады\", \"fr_CA\": \"Тэн шығынды дауыстан және чектен жазады\"} and change its icon to a receipt (or receipt with a sparkle) in the same style, size and colour as the other feature icons. Keep the row's position and the row on one line if it fits. Also delete the whole free-trial timeline below the features (the three rows with keys tlStep1Tit/tlStep1Txt, tlStep2Tit/tlStep2Txt, tlStep3Tit/tlStep3Txt, their icons and connecting lines) and its localization keys, closing the gap it leaves. Change nothing else. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw58a287719fa44659",
+   "prompt": "Feature row whose text uses localization key yKi8RtVI7d (currently PDF and CSV statement import): set these exact localizations {\"en_US\": \"Тэн шығынды дауыстан және чектен жазады\", \"ru\": \"Тэн шығынды дауыстан және чектен жазады\", \"de_DE\": \"Тэн шығынды дауыстан және чектен жазады\", \"es_ES\": \"Тэн шығынды дауыстан және чектен жазады\", \"fr_FR\": \"Тэн шығынды дауыстан және чектен жазады\", \"it\": \"Тэн шығынды дауыстан және чектен жазады\", \"ja\": \"Тэн шығынды дауыстан және чектен жазады\", \"ko\": \"Тэн шығынды дауыстан және чектен жазады\", \"pt_BR\": \"Тэн шығынды дауыстан және чектен жазады\", \"tr\": \"Тэн шығынды дауыстан және чектен жазады\", \"uk\": \"Тэн шығынды дауыстан және чектен жазады\", \"es_419\": \"Тэн шығынды дауыстан және чектен жазады\", \"es_MX\": \"Тэн шығынды дауыстан және чектен жазады\", \"fr_CA\": \"Тэн шығынды дауыстан және чектен жазады\"} and change its icon to a receipt (or receipt with a sparkle) in the same style, size and colour as the other feature icons. Keep the row's position and the row on one line if it fits. Also delete the whole free-trial timeline below the features (the three rows with keys tlStep1Tit/tlStep1Txt, tlStep2Tit/tlStep2Txt, tlStep3Tit/tlStep3Txt, their icons and connecting lines) and its localization keys, closing the gap it leaves. Change nothing else. Do not publish."
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3102c0174ec34227",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw58a287719fa44659",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw295a705511ca4773",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw67aec98ab20d4674",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwa6584785d50547e8",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwc77f4cebbfd34fca",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ }
+]
