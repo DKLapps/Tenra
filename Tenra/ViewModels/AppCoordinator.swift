@@ -816,6 +816,8 @@ class AppCoordinator {
         // the activation milestones; a new recurring payment counts as recording today.
         transactionStore.onRecorded = { [weak store = transactionStore] transactions in
             SpendingReminder.noteRecorded(transactions)
+            // Something is recorded: the first-entry reminder has nothing to ask.
+            if UserDefaults.standard.bool(forKey: FirstEntryNudge.scheduledKey) { FirstEntryNudge.cancel() }
             ActivationAttributes.noteRecorded(transactions, total: store?.transactions.count ?? 0)
         }
         transactionStore.onSeriesCreated = { _ in SpendingReminder.noteSeriesCreated() }

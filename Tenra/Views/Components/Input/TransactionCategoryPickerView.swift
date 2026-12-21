@@ -26,6 +26,8 @@ struct TransactionCategoryPickerView: View {
     @Environment(TimeFilterManager.self) private var timeFilterManager
 
     @Namespace private var categoryNamespace
+    /// The open form's category came from outside (a widget), not a tap: `entry_source`.
+    @State private var selectionFromOutside = false
 
     // MARK: - Initialization
 
@@ -56,6 +58,7 @@ struct TransactionCategoryPickerView: View {
                 baseCurrency: coordinator.baseCurrency,
                 gridColumns: nil, // Adaptive
                 onCategoryTap: { category, type in
+                    selectionFromOutside = false
                     coordinator.handleCategorySelected(category, type: type)
                 },
                 emptyStateAction: coordinator.handleAddCategory,
@@ -74,6 +77,7 @@ struct TransactionCategoryPickerView: View {
         .onChange(of: externalSelection, initial: true) { _, name in
             guard let name else { return }
             externalSelection = nil
+            selectionFromOutside = true
             coordinator.handleCategorySelected(name, type: .expense)
         }
         // Recompute the display snapshot off-MainActor whenever an input changes
@@ -97,6 +101,7 @@ struct TransactionCategoryPickerView: View {
             categoriesViewModel: coordinator.categoriesViewModel,
             accountsViewModel: coordinator.accountsViewModel,
             transactionStore: coordinator.transactionStore,
+            usageSource: selectionFromOutside ? .quick : .grid,
             onDismiss: coordinator.dismissModal
         )
         .environment(timeFilterManager)

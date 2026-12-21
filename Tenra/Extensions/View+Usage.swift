@@ -14,6 +14,17 @@ extension View {
         onAppear { UsageEvents.shared.count(.feature(feature)) }
     }
 
+    /// Counts a one-time hint (a spotlight bound to `hint`) when it shows and when it lifts.
+    func usageHint(_ hint: FeatureTourState.Hint?) -> some View {
+        onChange(of: hint) { old, new in
+            if let new {
+                UsageEvents.shared.count(.hint(UsageHint(new), .shown))
+            } else if let old {
+                UsageEvents.shared.count(.hint(UsageHint(old), .lifted))
+            }
+        }
+    }
+
     /// Notes the screen's first visit.
     func usageFirstScreen(_ screen: UsageScreen) -> some View {
         onAppear { UsageEvents.shared.reach(.firstScreen(screen)) }

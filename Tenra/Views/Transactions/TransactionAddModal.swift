@@ -36,12 +36,18 @@ struct TransactionAddModal: View {
     @State private var showingCategoryHistory = false
     /// The one-time hint on the save buttons (`FeatureTourState.Hint.addFormSave`).
     @State private var saveHint: FeatureTourState.Hint?
+    /// The form's steps already counted (`entry_form`): each once per form.
+    @State private var usageOpened = false
+    @State private var usageTyped = false
+    @State private var usageSaved = false
 
     @Namespace private var historyNamespace
 
     // MARK: - Callbacks
 
     let onDismiss: () -> Void
+    /// Where the form was opened from, for PostHog's `entry_source`.
+    private let usageSource: UsageEntrySource
 
     // MARK: - Initialization
 
@@ -56,8 +62,10 @@ struct TransactionAddModal: View {
         transactionStore: TransactionStore,
         subcategoryIds: Set<String> = [],
         prefill: Prefill? = nil,
+        usageSource: UsageEntrySource = .grid,
         onDismiss: @escaping () -> Void
     ) {
+        self.usageSource = usageSource
         _coordinator = State(initialValue: TransactionAddCoordinator(
             category: category,
             type: type,
@@ -112,10 +120,18 @@ struct TransactionAddModal: View {
         // keypad occupies the bottom) AND drive the stable TabView-owned flag so
         // restoration on pop isn't tied to this view's safe-area teardown.
         .toolbar(.hidden, for: .tabBar)
-        .onAppear { tabBarVisibility?.isHidden = true }
+        .onAppear {
+            tabBarVisibility?.isHidden = true
+            if !usageOpened {
+                usageOpened = true
+                countForm(.opened)
+            }
+        }
         .onDisappear {
             tabBarVisibility?.isHidden = false
             saveHint = nil
+            // Left without saving; a pushed category history is not leaving.
+            if !usageSaved, !showingCategoryHistory { countForm(.closed) }
         }
         .toolbar {
             toolbarContent
@@ -143,10 +159,15 @@ struct TransactionAddModal: View {
             // Mirror the evaluated amount into the form so validation / save / currency
             // conversion keep working off the existing `formData.amountText`.
             coordinator.formData.amountText = newValue
+            if !usageTyped, !newValue.isEmpty {
+                usageTyped = true
+                countForm(.typed)
+            }
         }
         // The buttons lit, the rest dimmed, once; a tap on a button saves as usual, a tap
         // elsewhere lifts it. After the keypad's last change, so it never takes a digit's tap.
         .spotlight($saveHint, message: { _ in String(localized: "transaction.hint.save") })
+        .usageHint(saveHint)
         .task(id: calc.amountText) { await showSaveHintIfNeeded() }
         .overlay(overlayContent)
         .navigationDestination(isPresented: $showingCategoryHistory) {
@@ -395,15 +416,23 @@ struct TransactionAddModal: View {
         saveHint = .addFormSave
     }
 
+    private func countForm(_ step: UsageEntryFormStep) {
+        UsageEvents.shared.count(.entryForm(step), posthog: ["entry_source": usageSource.rawValue])
+    }
+
     private func saveTransaction() async {
         isSaving = true
         validationError = nil
 
+        // The record this save makes is the add form's (`entry_method`).
+        UsageEvents.shared.expectEntry(.form)
         let result = await coordinator.save()
 
         isSaving = false
 
         if result.isValid {
+            usageSaved = true
+            countForm(.saved)
             HapticManager.success()
             // The sheet closes: VoiceOver hears that it was saved (DesignKit's AccessibilityAnnouncer).
             AccessibilityAnnouncer.announce(String(localized: "common.saved"))
@@ -411,6 +440,7 @@ struct TransactionAddModal: View {
         } else {
             validationError = result.errors.first?.localizedDescription
             HapticManager.error()
+            countForm(.invalid)
         }
     }
 }
