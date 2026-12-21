@@ -1,0 +1,4 @@
+[
+ {"tool": "list-paywalls", "arguments": {"project_id": "proj3c40e272", "limit": 100, "expand": ["items.offering"]}},
+ {"tool": "list-targeting-rules", "arguments": {"project_id": "proj3c40e272"}}
+]
