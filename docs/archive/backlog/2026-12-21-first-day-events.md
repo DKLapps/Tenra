@@ -6,6 +6,7 @@ size: m
 created: 2026-12-21
 updated: 2026-12-21
 branch: claude/project-thread-rm1hxh
+pr: 244
 ---
 # События первого дня: откуда открыли, форма ввода, способ записи, подсказки
 
