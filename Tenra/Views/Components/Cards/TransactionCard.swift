@@ -56,8 +56,6 @@ struct TransactionCard: View, Equatable {
     @State private var showingResumeError = false
     @State private var resumeErrorMessage = ""
 
-    @Namespace private var editNamespace
-
     @Environment(TransactionStore.self) private var transactionStore
 
     /// Settings → "Merchant logos" (on by default).
@@ -149,9 +147,7 @@ struct TransactionCard: View, Equatable {
                 subscriptionIconSource: subscriptionIconSource,
                 showRecurringBadge: showRecurringBadge,
                 linkedSubcategories: linkedSubcategories,
-                note: merchantName,
-                transitionSourceID: transaction.id,
-                transitionNamespace: editNamespace
+                note: merchantName
             )
         }
         // `.bounce` gives the row a subtle press-scale — this card renders inside a
@@ -259,7 +255,9 @@ struct TransactionCard: View, Equatable {
                     customCategories: catVM.customCategories,
                     balanceCoordinator: balanceCoordinator
                 )
-                .navigationTransition(.zoom(sourceID: transaction.id, in: editNamespace))
+                // A plain sheet, not a zoom from the row's icon: a zoomed screen shrinks and
+                // follows the finger on any small drag, so the form rocked under taps on its
+                // categories and keypad (App Store review, 19 Dec 2026).
             }
         }
     }

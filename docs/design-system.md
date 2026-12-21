@@ -254,7 +254,8 @@ the source and category selectors under `SectionHeader`s and `FormSection`s for 
 `CalculatorKeypad` in `.safeAreaInset(edge: .bottom)`. The categories are chips with their icon in
 their colour in a row that scrolls sideways, as the subcategory chips under them
 (`CategorySelectorView`: `UniversalFilterButton`s in a `UniversalCarousel(config: .filter)`, the
-chosen one scrolled into view). Rules in §5. Money towards a goal or back
+chosen one scrolled into view when the form opens or picks another, never the chip just tapped:
+centring it moved the row under the finger). Rules in §5. Money towards a goal or back
 on a debt (only a note and a date) is `MoneyEntrySheet`, an adapter over DesignKit's
 `AmountEntrySheet` (4.14.0), the same layout ready-made.
 
@@ -369,7 +370,8 @@ one glass card with the day and its total (`SectionHeader(day) { day total }`) o
 `TransactionCard(…).equatable()` rows under it, a `RowDivider` under each row's text (past the
 44 pt icon). The card is padded at the sides; 12 pt above the day, then the rows' own 12 pt
 (`TransactionRow`, DesignKit 8.6.0) under it and at the bottom. Entity detail screens and link payments show their days the same way
-(`GroupedTransactionList`). `TransactionCard` adds the edit sheet and the context menu (Edit,
+(`GroupedTransactionList`). `TransactionCard` adds the edit sheet (a plain sheet, no zoom from the row: a zoomed form
+shrank and followed the finger on small drags, App Store review of 19 Dec 2026) and the context menu (Edit,
 the recurring series' Stop recurring or Resume, Delete; no swipe actions) to `TransactionCardView`, which
 maps the transaction onto DesignKit's `TransactionRow`. Sections are sliced with an
 infinite-scroll trigger (`LoadMoreFooter`), so a long history renders a bounded number of days
