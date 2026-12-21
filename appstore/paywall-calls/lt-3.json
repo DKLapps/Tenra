@@ -1,0 +1,50 @@
+[
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw2711844b004f4d42",
+   "prompt": "Remove the Lifetime plan from this paywall. In the footer's package list delete the whole package component for the lifetime package (the card that shows the lifetime product: title text key mvLUjPeYgw, subtitle sg7q2Tq6aa 'Pay once, yours forever', price u31NoN8STL; usually component id Dpx0RYduNq). Also delete the footer text lifetimeN1 ('One payment, no subscription.'), which only shows when the lifetime package is selected, and the now unused localization keys of these texts. Keep the yearly package selected by default and keep the monthly package. Do NOT change the offering or its packages, only this paywall's components. Change nothing else, keep all other texts, spacing and styles. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw32bb8818b3674c29",
+   "prompt": "Remove the Lifetime plan from this paywall. In the footer's package list delete the whole package component for the lifetime package (the card that shows the lifetime product: title text key mvLUjPeYgw, subtitle sg7q2Tq6aa 'Pay once, yours forever', price u31NoN8STL; usually component id Dpx0RYduNq). Also delete the footer text lifetimeN1 ('One payment, no subscription.'), which only shows when the lifetime package is selected, and the now unused localization keys of these texts. Keep the yearly package selected by default and keep the monthly package. Do NOT change the offering or its packages, only this paywall's components. Change nothing else, keep all other texts, spacing and styles. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw67aec98ab20d4674",
+   "prompt": "Remove the Lifetime plan from this paywall. In the footer's package list delete the whole package component for the lifetime package (the card that shows the lifetime product: title text key mvLUjPeYgw, subtitle sg7q2Tq6aa 'Pay once, yours forever', price u31NoN8STL; usually component id Dpx0RYduNq). Also delete the footer text lifetimeN1 ('One payment, no subscription.'), which only shows when the lifetime package is selected, and the now unused localization keys of these texts. Keep the yearly package selected by default and keep the monthly package. Do NOT change the offering or its packages, only this paywall's components. Change nothing else, keep all other texts, spacing and styles. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwa6584785d50547e8",
+   "prompt": "Remove the Lifetime plan from this paywall. In the footer's package list delete the whole package component for the lifetime package (the card that shows the lifetime product: title text key mvLUjPeYgw, subtitle sg7q2Tq6aa 'Pay once, yours forever', price u31NoN8STL; usually component id Dpx0RYduNq). Also delete the footer text lifetimeN1 ('One payment, no subscription.'), which only shows when the lifetime package is selected, and the now unused localization keys of these texts. Keep the yearly package selected by default and keep the monthly package. Do NOT change the offering or its packages, only this paywall's components. Change nothing else, keep all other texts, spacing and styles. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwc77f4cebbfd34fca",
+   "prompt": "Remove the Lifetime plan from this paywall. In the footer's package list delete the whole package component for the lifetime package (the card that shows the lifetime product: title text key mvLUjPeYgw, subtitle sg7q2Tq6aa 'Pay once, yours forever', price u31NoN8STL; usually component id Dpx0RYduNq). Also delete the footer text lifetimeN1 ('One payment, no subscription.'), which only shows when the lifetime package is selected, and the now unused localization keys of these texts. Keep the yearly package selected by default and keep the monthly package. Do NOT change the offering or its packages, only this paywall's components. Change nothing else, keep all other texts, spacing and styles. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwfeda4d8d2bca4342",
+   "prompt": "Remove the Lifetime plan from this paywall. In the footer's package list delete the whole package component for the lifetime package (the card that shows the lifetime product: title text key mvLUjPeYgw, subtitle sg7q2Tq6aa 'Pay once, yours forever', price u31NoN8STL; usually component id Dpx0RYduNq). Also delete the footer text lifetimeN1 ('One payment, no subscription.'), which only shows when the lifetime package is selected, and the now unused localization keys of these texts. Keep the yearly package selected by default and keep the monthly package. Do NOT change the offering or its packages, only this paywall's components. Change nothing else, keep all other texts, spacing and styles. Do not publish."
+  }
+ }
+]
