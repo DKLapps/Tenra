@@ -1676,12 +1676,8 @@
 "onboarding.preset.salary" = "給与";
 "onboarding.preset.otherIncome" = "その他の収入";
 "onboarding.restore" = "バックアップから復元";
-"onboarding.cta.nextWithCount" = "次へ • %d件選択中";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "最初の支出を記録しましょう";
-"onboarding.firstEntry.subtitle" = "今日は何を買いましたか？1件記録するだけで、テンがお金の行き先を見せ始めます。";
-"onboarding.firstEntry.save" = "記録する";
 "onboarding.restore.hint" = "バックアップをタップすると、このiPhoneにデータを戻せます。";
 "transactionForm.addIncomeCategory" = "収入カテゴリを追加";
 

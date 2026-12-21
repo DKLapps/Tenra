@@ -27,7 +27,7 @@ struct PaywallPlacementTests {
         #expect(ids == [
             "account_add", "deposit_add", "loan_add", "debt_add", "asset_add", "asset_estimate",
             "voice", "import", "assistant", "assistant_attachment", "insights", "settings",
-            "onboarding", "trial_offer",
+            "trial_offer",
         ])
         #expect(Set(ids).count == ids.count)
     }

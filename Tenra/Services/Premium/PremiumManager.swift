@@ -119,7 +119,6 @@ final class PremiumManager {
         static let isFounder            = "tenra.premium.isFounder.v1"
         static let softPaywallCount     = "tenra.premium.softPaywallCount.v1"
         static let softPaywallLastShown = "tenra.premium.softPaywallLastShown.v1"
-        static let onboardingOfferShown = "tenra.premium.onboardingOfferShown.v1"
         static let lastKnownSubscriber  = "tenra.premium.lastKnownSubscriber.v1"
         static let hadPro               = "tenra.premium.hadPro.v1"
         /// A production App Store record was read: the first-download date never changes,
@@ -135,9 +134,6 @@ final class PremiumManager {
     nonisolated private static let softPaywallMinTransactions = 3
     nonisolated private static let softPaywallMaxShows = 3
     nonisolated private static let softPaywallCooldown: TimeInterval = 14 * 86_400
-    /// One unprompted paywall a day at most: the trial offer at the end of onboarding holds
-    /// Analytics' back for this long.
-    nonisolated private static let softPaywallGapAfterOnboardingOffer: TimeInterval = 86_400
 
     /// True when the aha-moment paywall should be offered: non-Pro user who has
     /// logged enough transactions to have felt the product's value, capped at
@@ -149,7 +145,6 @@ final class PremiumManager {
             transactionCount: transactionCount,
             shows: defaults.integer(forKey: Key.softPaywallCount),
             lastShown: defaults.object(forKey: Key.softPaywallLastShown) as? Date,
-            onboardingOfferShown: defaults.object(forKey: Key.onboardingOfferShown) as? Date,
             now: Date()
         )
     }
@@ -160,51 +155,34 @@ final class PremiumManager {
         transactionCount: Int,
         shows: Int,
         lastShown: Date?,
-        onboardingOfferShown: Date?,
         now: Date
     ) -> Bool {
         guard !isPro, transactionCount >= softPaywallMinTransactions, shows < softPaywallMaxShows else {
             return false
         }
         if let lastShown, now.timeIntervalSince(lastShown) < softPaywallCooldown { return false }
-        if let onboardingOfferShown,
-           now.timeIntervalSince(onboardingOfferShown) < softPaywallGapAfterOnboardingOffer {
-            return false
-        }
         return true
     }
 
     // MARK: - Trial offer on Home
 
-    /// Ten's card on Home offering the trial once the app is in use (TrialOfferCard): ten
-    /// records, or a week since install with three. The onboarding offer comes in the first
-    /// minute, before the person has seen what Tenra does; this one comes when they have.
-    nonisolated static let trialOfferMinTransactions = 10
-    nonisolated static let trialOfferWeekTransactions = 3
-    nonisolated static let trialOfferWeek: TimeInterval = 7 * 86_400
+    /// Ten's card on Home offering the trial once the app is in use (TrialOfferCard): three
+    /// records. It is Tenra's only unprompted trial offer: onboarding shows no paywall (the
+    /// owner, 2026-12-21), so the offer comes once the person has seen what Tenra does.
+    nonisolated static let trialOfferMinTransactions = 3
 
     /// The trial card's rule, pure (TrialOfferRuleTests): a free person who never had Pro (the
-    /// trial is free only once), when the App Store has something to sell, ten records or a week
-    /// with three, once (`done`: the card was tapped or hidden), and not within a day of
-    /// the onboarding offer.
+    /// trial is free only once), when the App Store has something to sell, three records, once
+    /// (`done`: the card was tapped or hidden).
     nonisolated static func trialOfferDue(
         isPro: Bool,
         hadPro: Bool,
         canSell: Bool,
         done: Bool,
-        transactionCount: Int,
-        installedAt: Date?,
-        onboardingOfferShown: Date?,
-        now: Date
+        transactionCount: Int
     ) -> Bool {
         guard !isPro, !hadPro, canSell, !done else { return false }
-        if let onboardingOfferShown,
-           now.timeIntervalSince(onboardingOfferShown) < softPaywallGapAfterOnboardingOffer {
-            return false
-        }
-        if transactionCount >= trialOfferMinTransactions { return true }
-        guard let installedAt, transactionCount >= trialOfferWeekTransactions else { return false }
-        return now.timeIntervalSince(installedAt) >= trialOfferWeek
+        return transactionCount >= trialOfferMinTransactions
     }
 
     /// Whether Home shows the trial card now. `done` is the card's own flag
@@ -215,28 +193,8 @@ final class PremiumManager {
             hadPro: hadPro,
             canSell: offeringsAvailability?.canSell == true,
             done: done,
-            transactionCount: transactionCount,
-            installedAt: RatingPromptService.installDate(defaults: defaults),
-            onboardingOfferShown: defaults.object(forKey: Key.onboardingOfferShown) as? Date,
-            now: Date()
+            transactionCount: transactionCount
         )
-    }
-
-    /// The trial offer at the end of onboarding (promotion-plan §2, 2026-11-06): to a free
-    /// person, when the App Store has something to sell (else the sheet would show its
-    /// "unavailable" state to someone who never asked for it).
-    nonisolated static func onboardingOfferDue(isPro: Bool, canSell: Bool) -> Bool {
-        !isPro && canSell
-    }
-
-    /// Whether onboarding offers the trial now: from what the launch health check found.
-    var onboardingOfferDue: Bool {
-        Self.onboardingOfferDue(isPro: isPro, canSell: offeringsAvailability?.canSell == true)
-    }
-
-    /// Record the onboarding offer (when it is actually presented).
-    func markOnboardingOfferShown() {
-        defaults.set(Date(), forKey: Key.onboardingOfferShown)
     }
 
     /// The paywall was shown from `source`: RevenueCat keeps the latest as the subscriber

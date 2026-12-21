@@ -1676,12 +1676,8 @@
 "onboarding.preset.salary" = "Salario";
 "onboarding.preset.otherIncome" = "Otros ingresos";
 "onboarding.restore" = "Restaurar una copia";
-"onboarding.cta.nextWithCount" = "Siguiente • %d seleccionadas";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "Registra tu primer gasto";
-"onboarding.firstEntry.subtitle" = "¿Qué compraste hoy? Un registro y Ten empieza a mostrar adónde va el dinero.";
-"onboarding.firstEntry.save" = "Registrar";
 "onboarding.restore.hint" = "Toca una copia para recuperar tus datos en este iPhone.";
 "transactionForm.addIncomeCategory" = "Añadir categoría de ingresos";
 

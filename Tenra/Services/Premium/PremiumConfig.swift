@@ -87,8 +87,6 @@ enum PaywallSource: String, Sendable, CaseIterable {
     case assistantAttachment = "assistant_attachment"
     case insights
     case settings
-    /// The trial offer at the end of onboarding (OnboardingViewModel).
-    case onboarding
     /// Ten's card on Home offering the trial to someone who kept using the app
     /// (`PremiumManager.trialOfferDue`, TrialOfferCard).
     case trialOffer = "trial_offer"

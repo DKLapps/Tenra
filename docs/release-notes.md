@@ -129,8 +129,17 @@ Tenra의 새로운 기능:
   (a legal name like «riteyl grupp kazahs» in Zara) shows the brand's logo ([domains/logos.md](domains/logos.md)).
 - **Link payments**: the empty state is no longer squeezed to its icon's width (PR 226).
 - DesignKit 9.9.1.
+- **Shorter onboarding, no paywall in it** (the owner, 2026-12-21, [decisions/2026-12-21-onboarding-without-paywall.md](decisions/2026-12-21-onboarding-without-paywall.md)):
+  currency, account, categories, then Home with the spotlight on the category grid. The first
+  expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
+  records (was ten, or a week with three). New installs only, so not in What's New.
 
 ## Phone checks
+
+- **Onboarding** (delete the app, install the TestFlight build): welcome → currency → account →
+  categories; «Начать» opens Home at once, no paywall, the spotlight on the categories. ✕ on any
+  step also opens Home. After three records Ten's trial card shows under the history; «Попробовать
+  бесплатно» opens the paywall with prices.
 
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip

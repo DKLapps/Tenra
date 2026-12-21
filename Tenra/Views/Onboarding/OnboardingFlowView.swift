@@ -27,8 +27,6 @@ struct OnboardingFlowView: View {
                         OnboardingAccountStep(vm: vm)
                     case .categories:
                         OnboardingCategoriesStep(vm: vm)
-                    case .firstEntry:
-                        OnboardingFirstEntryStep(vm: vm)
                     }
                 }
         }
