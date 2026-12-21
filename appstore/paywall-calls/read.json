@@ -1,0 +1,182 @@
+[
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw145bf5181f1c4bc1",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw1a900711e13942d5",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw2711844b004f4d42",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw295a705511ca4773",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3102c0174ec34227",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw32bb8818b3674c29",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3a207dc38e49403f",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw58a287719fa44659",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw67aec98ab20d4674",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw85e32c1750164eff",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw8a61f08d636d4af8",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwa6584785d50547e8",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwaa70a5557f9d475c",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwb5e2dde570b44b17",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwc77f4cebbfd34fca",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwd5449ea1e4ed46df",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwd5f5a912a96247ab",
+   "expand": [
+    "components"
+   ]
+  }
+ },
+ {
+  "tool": "get-paywall",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwfeda4d8d2bca4342",
+   "expand": [
+    "components"
+   ]
+  }
+ }
+]
