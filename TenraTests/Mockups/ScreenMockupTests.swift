@@ -646,6 +646,22 @@ struct ScreenMockupTests {
     @Test func surfaces() async throws {
         let coordinator = try await demoCoordinator()
         let account = try #require(coordinator.transactionStore.accounts.first)
+        // Home over the spending gradient: glass, and frosted (what an app of grey cards draws there).
+        await coordinator.settingsViewModel.updateBackgroundMode(.gradient)
+        for style in [SurfaceStyle.glass, .frosted] {
+            let suffix = style == .glass ? "glass" : "frosted"
+            try await render("surface-home-gradient-\(suffix)", height: 1500) {
+                ContentView()
+                    .environment(TimeFilterManager())
+                    .environment(coordinator)
+                    .environment(coordinator.transactionStore)
+                    .environment(HomePersistentState())
+                    .environment(PremiumManager.shared)
+                    .environment(coordinator.formatSettings)
+                    .surfaceStyle(style)
+            }
+        }
+        await coordinator.settingsViewModel.updateBackgroundMode(.none)
         for style in [SurfaceStyle.glass, .fill] {
             let suffix = style == .glass ? "glass" : "fill"
             try await render("surface-home-\(suffix)", height: 1500) {

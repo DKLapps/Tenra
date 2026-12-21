@@ -121,9 +121,12 @@ struct ContentView: View {
     var body: some View {
         NavigationStack(path: $navigationPath) {
             mainContent
-                // Over a gradient or a wallpaper the cards stay glass, so the picture shows
-                // through them; on the plain page they keep the app's surface (the grey fill).
-                .surfaceStyle(viewModel.appSettings.homeBackgroundMode == .none ? surfaceStyle : .glass)
+                // Over a gradient or a wallpaper the cards let the picture through: frosted in
+                // an app of grey cards, glass in one of glass; on the plain page they keep the
+                // app's surface.
+                .surfaceStyle(viewModel.appSettings.homeBackgroundMode == .none
+                    ? surfaceStyle
+                    : (surfaceStyle == .glass ? .glass : .frosted))
             // A new date or amount format (Settings › Formats) rebuilds the root, not the
             // stack: the pages open over it (Settings, Formats) stay.
             .id(coordinator.formatSettings.version)
