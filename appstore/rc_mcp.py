@@ -125,7 +125,7 @@ def show(result: dict, out: pathlib.Path, label: str) -> bool:
     return not result.get("isError", False)
 
 
-ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai"}
+ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai", "get-paywall-ai-task"}
 
 
 def wait_for_task(client: Client, result: dict, out: pathlib.Path, label: str) -> bool:
