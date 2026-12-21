@@ -125,7 +125,7 @@ def show(result: dict, out: pathlib.Path, label: str) -> bool:
     return not result.get("isError", False)
 
 
-ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai", "get-paywall-ai-task"}
+ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai"}
 
 
 def wait_for_task(client: Client, result: dict, out: pathlib.Path, label: str) -> bool:
@@ -140,12 +140,11 @@ def wait_for_task(client: Client, result: dict, out: pathlib.Path, label: str) -
         time.sleep(15)
         reply = client.request("tools/call", {"name": "get-paywall-ai-task", "arguments": {"task_id": task}})
         body = json.dumps(reply, ensure_ascii=False).lower()
-        if n == 0:
-            print(f"(first poll: {body[:300]})")
-        if "succeeded" in body or "failed" in body:
-            print(f"----- task {task} after {n + 1} polls")
-            show(reply, out, f"{label}-task")
-            return "succeeded" in body
+        if "status: running" in body or "status: queued" in body:
+            continue
+        print(f"----- task {task} after {n + 1} polls")
+        show(reply, out, f"{label}-task")
+        return "status: failed" not in body
     print(f"::error::task {task} still running after 80 polls")
     return False
 
