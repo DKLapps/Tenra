@@ -4,15 +4,16 @@
 For work the REST API does not cover, chiefly paywalls: `get-paywall`,
 `render-paywall-screenshot`, `edit-paywall-ai` (a draft), `publish-paywall`. Cloud sessions of
 Claude cannot reach RevenueCat themselves, so they dispatch .github/workflows/revenuecat-mcp.yml
-and read its log (docs/asc.md, «RevenueCat MCP через Actions»).
+and read its log (docs/asc.md, the table of what is reached from where).
 
-The key is REVENUECAT_MCP_KEY: a RevenueCat v2 secret key with Project configuration read and
-write. It is never printed. What paywalls say is public (every user of the app sees it), so the
-log shows the tools' text; pictures go to --out and the workflow keeps them as an artifact.
+The key comes in REVENUECAT_MCP_KEY (the workflow fills it from REVENUECAT_METRICS_KEY by default, a
+v2 secret key that can edit paywalls). It is never printed. What paywalls say is public (every user of the app sees it), so the
+log shows the tools' text; pictures go to --out (an artifact) and, with RC_MCP_PRINT_IMAGES, to the
+log as base64 lines "B64 <file> <chunk>", since cloud sessions can't download artifacts.
 
     python3 appstore/rc_mcp.py tools
     python3 appstore/rc_mcp.py call get-paywall --args '{"project_id": "proj3c40e272"}'
-    python3 appstore/rc_mcp.py batch appstore/paywall-calls/<file>.json [--out DIR]
+    python3 appstore/rc_mcp.py batch <calls>.json [--out DIR]
 
 A batch file is a JSON list of {"tool": name, "arguments": {...}}; it stops at the first error.
 """
