@@ -2,12 +2,12 @@ name: RevenueCat MCP
 
 # Tools of RevenueCat's MCP server (mcp.revenuecat.ai), chiefly paywalls: read, render, edit a
 # draft, publish. Cloud sessions of Claude cannot reach RevenueCat, so they dispatch this and read
-# the log (appstore/rc_mcp.py, docs/asc.md «RevenueCat MCP через Actions»). The key is the
-# REVENUECAT_MCP_KEY secret (v2, Project configuration read and write) and never reaches the log;
-# paywall texts are public anyway. Pictures (render-paywall-screenshot) are kept as an artifact.
+# the log (appstore/rc_mcp.py, docs/asc.md). The key is the
+# REVENUECAT_METRICS_KEY secret by default (a v2 key; field key) and never reaches the log;
+# paywall texts are public anyway. Pictures (render-paywall-screenshot) go to the log as base64.
 #
 # batch runs a JSON list of calls from a file of the checked-out ref, so long instructions for
-# edit-paywall-ai live in a branch (appstore/paywall-calls/) and run with ref = that branch.
+# edit-paywall-ai live in a file of a claude/ branch and run with ref = that branch.
 
 on:
   workflow_dispatch:
@@ -29,6 +29,11 @@ on:
         description: "batch: path of a JSON list of {tool, arguments} in the ref"
         required: false
         default: ""
+      key:
+        description: "Which secret: metrics (REVENUECAT_METRICS_KEY, works for paywalls), mcp (REVENUECAT_MCP_KEY), secret (v1, no)"
+        type: choice
+        options: [metrics, mcp, secret]
+        default: metrics
 
 permissions:
   contents: read
@@ -42,13 +47,23 @@ jobs:
 
       - name: Call RevenueCat MCP
         env:
-          REVENUECAT_MCP_KEY: ${{ secrets.REVENUECAT_MCP_KEY }}
+          KEY_MCP: ${{ secrets.REVENUECAT_MCP_KEY }}
+          KEY_METRICS: ${{ secrets.REVENUECAT_METRICS_KEY }}
+          KEY_SECRET: ${{ secrets.REVENUECAT_SECRET_KEY }}
+          WHICH: ${{ inputs.key }}
+          RC_MCP_PRINT_IMAGES: "1"
           ACTION: ${{ inputs.action }}
           TOOL: ${{ inputs.tool }}
           ARGS: ${{ inputs.args }}
           FILE: ${{ inputs.file }}
         run: |
           set -uo pipefail
+          case "$WHICH" in
+            secret)  export REVENUECAT_MCP_KEY="$KEY_SECRET" ;;
+            mcp)     export REVENUECAT_MCP_KEY="$KEY_MCP" ;;
+            *)       export REVENUECAT_MCP_KEY="$KEY_METRICS" ;;
+          esac
+          unset KEY_MCP KEY_METRICS KEY_SECRET
           case "$ACTION" in
             tools) python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" tools ;;
             call)  python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" call "$TOOL" --args "$ARGS" ;;

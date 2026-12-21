@@ -4,15 +4,16 @@
 For work the REST API does not cover, chiefly paywalls: `get-paywall`,
 `render-paywall-screenshot`, `edit-paywall-ai` (a draft), `publish-paywall`. Cloud sessions of
 Claude cannot reach RevenueCat themselves, so they dispatch .github/workflows/revenuecat-mcp.yml
-and read its log (docs/asc.md, «RevenueCat MCP через Actions»).
+and read its log (docs/asc.md, the table of what is reached from where).
 
-The key is REVENUECAT_MCP_KEY: a RevenueCat v2 secret key with Project configuration read and
-write. It is never printed. What paywalls say is public (every user of the app sees it), so the
-log shows the tools' text; pictures go to --out and the workflow keeps them as an artifact.
+The key comes in REVENUECAT_MCP_KEY (the workflow fills it from REVENUECAT_METRICS_KEY by default, a
+v2 secret key that can edit paywalls). It is never printed. What paywalls say is public (every user of the app sees it), so the
+log shows the tools' text; pictures go to --out (an artifact) and, with RC_MCP_PRINT_IMAGES, to the
+log as base64 lines "B64 <file> <chunk>", since cloud sessions can't download artifacts.
 
     python3 appstore/rc_mcp.py tools
     python3 appstore/rc_mcp.py call get-paywall --args '{"project_id": "proj3c40e272"}'
-    python3 appstore/rc_mcp.py batch appstore/paywall-calls/<file>.json [--out DIR]
+    python3 appstore/rc_mcp.py batch <calls>.json [--out DIR]
 
 A batch file is a JSON list of {"tool": name, "arguments": {...}}; it stops at the first error.
 """
@@ -22,6 +23,8 @@ import argparse
 import base64
 import json
 import os
+import re
+import time
 import pathlib
 import sys
 import urllib.error
@@ -47,6 +50,7 @@ class Client:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
             "MCP-Protocol-Version": PROTOCOL,
+            "User-Agent": "tenra-actions/1 (+https://github.com/DKLapps/Tenra)",
         }
         if self.session:
             headers["Mcp-Session-Id"] = self.session
@@ -108,13 +112,42 @@ def show(result: dict, out: pathlib.Path, label: str) -> bool:
             n += 1
             ext = (part.get("mimeType") or "image/png").split("/")[-1]
             path = out / f"{label}-{n}.{ext}"
-            path.write_bytes(base64.b64decode(part.get("data", "")))
+            raw = part.get("data", "")
+            path.write_bytes(base64.b64decode(raw))
             print(f"[picture saved: {path.name}]")
+            if os.environ.get("RC_MCP_PRINT_IMAGES"):
+                # Artifacts can't be fetched from a cloud session; the picture goes to the log.
+                for k in range(0, len(raw), 8000):
+                    print(f"B64 {path.name} {raw[k:k + 8000]}")
         else:
             print(json.dumps(part, ensure_ascii=False)[:4000])
     if "structuredContent" in result and not result.get("content"):
         print(json.dumps(result["structuredContent"], ensure_ascii=False, indent=1))
     return not result.get("isError", False)
+
+
+ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai"}
+
+
+def wait_for_task(client: Client, result: dict, out: pathlib.Path, label: str) -> bool:
+    """Polls get-paywall-ai-task (counting polls, up to ~20 minutes) until the AI task ends."""
+    text = json.dumps(result, ensure_ascii=False)
+    m = re.search(r'(?:task_id\W{1,6}|Task: )([A-Za-z0-9_-]{6,64})', text)
+    if not m:
+        print("::warning::no task_id in the reply; not waiting.")
+        return True
+    task = m.group(1)
+    for n in range(80):
+        time.sleep(15)
+        reply = client.request("tools/call", {"name": "get-paywall-ai-task", "arguments": {"task_id": task}})
+        body = json.dumps(reply, ensure_ascii=False).lower()
+        if "status: running" in body or "status: queued" in body:
+            continue
+        print(f"----- task {task} after {n + 1} polls")
+        show(reply, out, f"{label}-task")
+        return "status: failed" not in body
+    print(f"::error::task {task} still running after 80 polls")
+    return False
 
 
 def main() -> int:
@@ -156,6 +189,8 @@ def main() -> int:
             result = client.request("tools/call", {"name": call["tool"], "arguments": call.get("arguments", {})})
             if not show(result, out, f"{i:02d}-{call['tool']}"):
                 print(f"::error::{call['tool']} reported an error; stopping.")
+                return 1
+            if call["tool"] in ASYNC_AI and not wait_for_task(client, result, out, f"{i:02d}"):
                 return 1
         return 0
     except McpError as e:
