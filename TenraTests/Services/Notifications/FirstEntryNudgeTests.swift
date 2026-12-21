@@ -15,7 +15,7 @@ import UserNotifications
 
 @MainActor
 @Suite(.serialized, .sharedProcessState)
-final class FirstEntryNudgeTests {
+struct FirstEntryNudgeTests {
 
     final class FakeCenter: SpendingReminderCenter {
         var status: UNAuthorizationStatus = .provisional
@@ -38,11 +38,9 @@ final class FirstEntryNudgeTests {
 
     init() {
         defaults = UserDefaults(suiteName: "FirstEntryNudgeTests.\(UUID().uuidString)")!
+        // Each test puts its own fake in; it stays after the suite (no deinit: a suite instance
+        // can be released off the main actor, and `assumeIsolated` there traps).
         FirstEntryNudge.center = center
-    }
-
-    deinit {
-        MainActor.assumeIsolated { FirstEntryNudge.center = SystemSpendingReminderCenter() }
     }
 
     private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
