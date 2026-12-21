@@ -1,0 +1,65 @@
+name: RevenueCat MCP
+
+# Tools of RevenueCat's MCP server (mcp.revenuecat.ai), chiefly paywalls: read, render, edit a
+# draft, publish. Cloud sessions of Claude cannot reach RevenueCat, so they dispatch this and read
+# the log (appstore/rc_mcp.py, docs/asc.md «RevenueCat MCP через Actions»). The key is the
+# REVENUECAT_MCP_KEY secret (v2, Project configuration read and write) and never reaches the log;
+# paywall texts are public anyway. Pictures (render-paywall-screenshot) are kept as an artifact.
+#
+# batch runs a JSON list of calls from a file of the checked-out ref, so long instructions for
+# edit-paywall-ai live in a branch (appstore/paywall-calls/) and run with ref = that branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "tools (list them), call (one tool), batch (calls from a file)"
+        type: choice
+        options: [tools, call, batch]
+        default: tools
+      tool:
+        description: "call: tool name, e.g. get-paywall"
+        required: false
+        default: ""
+      args:
+        description: "call: arguments as JSON"
+        required: false
+        default: "{}"
+      file:
+        description: "batch: path of a JSON list of {tool, arguments} in the ref"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Call RevenueCat MCP
+        env:
+          REVENUECAT_MCP_KEY: ${{ secrets.REVENUECAT_MCP_KEY }}
+          ACTION: ${{ inputs.action }}
+          TOOL: ${{ inputs.tool }}
+          ARGS: ${{ inputs.args }}
+          FILE: ${{ inputs.file }}
+        run: |
+          set -uo pipefail
+          case "$ACTION" in
+            tools) python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" tools ;;
+            call)  python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" call "$TOOL" --args "$ARGS" ;;
+            batch) python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" batch "$FILE" ;;
+          esac
+
+      - name: Keep pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc-mcp-out
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+          retention-days: 7
