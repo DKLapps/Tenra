@@ -148,6 +148,13 @@
       "byHand": true,
       "approved": true,
       "text": "We're working on Tenra, a money tracker with an assistant you can simply ask: where did my money go last month? Or write \"lunch yesterday\" and it drafts the entry for you to save.\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads"
+    },
+    {
+      "id": "r-20261221-1",
+      "replyTo": "https://www.threads.com/@luluaida.l/post/DhJUwkVigLH",
+      "byHand": true,
+      "text": "Мы делаем Tenra и стараемся её не перегружать. Трату можно просто сказать вслух, как другу, и приложение само разберёт сумму, категорию и дату: останется проверить и сохранить. Голосовой ввод в Tenra Pro, обычный учёт бесплатный до трёх счетов.\n\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
+      "approved": false
     }
   ]
 }
