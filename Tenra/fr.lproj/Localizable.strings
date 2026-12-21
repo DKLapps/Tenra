@@ -1682,6 +1682,21 @@
 "onboarding.firstEntry.title" = "Notez votre première dépense";
 "onboarding.firstEntry.subtitle" = "Qu’avez-vous acheté aujourd’hui ? Une entrée, et Ten commence à montrer où va l’argent.";
 "onboarding.firstEntry.save" = "Enregistrer";
+"onboarding.proIntro.title.logged" = "Première dépense enregistrée";
+"onboarding.proIntro.title.ready" = "Tout est prêt";
+"onboarding.proIntro.subtitle" = "Tenra Pro s’occupe de la routine. Essayez gratuitement, annulable à tout moment.";
+"onboarding.proIntro.try" = "Essayer gratuitement";
+"onboarding.proIntro.features.header" = "Ce qu’ajoute Pro";
+"onboarding.proIntro.ten.title" = "Ten sans limites";
+"onboarding.proIntro.ten.hint" = "Où part l’argent et s’il tiendra jusqu’à la paie, sur vos chiffres";
+"onboarding.proIntro.import.title" = "Un mois de dépenses depuis un relevé";
+"onboarding.proIntro.import.hint" = "Un PDF ou CSV de votre banque devient des opérations";
+"onboarding.proIntro.voice.title" = "Saisie vocale";
+"onboarding.proIntro.voice.hint" = "Dites ce que vous avez acheté, la dépense est enregistrée";
+"onboarding.proIntro.trial.header" = "Comment se passe l’essai";
+"onboarding.proIntro.trial.today" = "Aujourd’hui : tout est débloqué, rien à payer";
+"onboarding.proIntro.trial.reminder" = "Nous vous prévenons deux jours avant la fin de l’essai";
+"onboarding.proIntro.trial.end" = "Ensuite l’abonnement démarre, sauf si vous l’annulez dans l’App Store";
 "onboarding.restore.hint" = "Touchez une sauvegarde pour retrouver vos données sur cet iPhone.";
 "transactionForm.addIncomeCategory" = "Ajouter une catégorie de revenus";
 

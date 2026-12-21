@@ -1682,6 +1682,21 @@
 "onboarding.firstEntry.title" = "Алғашқы шығынды жазыңыз";
 "onboarding.firstEntry.subtitle" = "Бүгін не сатып алдыңыз? Бір жазба, және Тэн ақшаның қайда кететінін көрсете бастайды.";
 "onboarding.firstEntry.save" = "Жазу";
+"onboarding.proIntro.title.logged" = "Алғашқы шығын жазылды";
+"onboarding.proIntro.title.ready" = "Бәрі дайын";
+"onboarding.proIntro.subtitle" = "Tenra Pro күнделікті жұмысты өзіне алады. Тегін көріңіз, кез келген уақытта тоқтатуға болады.";
+"onboarding.proIntro.try" = "Тегін көру";
+"onboarding.proIntro.features.header" = "Pro не береді";
+"onboarding.proIntro.ten.title" = "Тэн шектеусіз";
+"onboarding.proIntro.ten.hint" = "Ақша қайда кетеді, жалақыға дейін жете ме: сіздің сандарыңызбен";
+"onboarding.proIntro.import.title" = "Бір үзінді көшірмеден бір айлық шығындар";
+"onboarding.proIntro.import.hint" = "Банктің PDF немесе CSV файлы бірден жазбаға айналады";
+"onboarding.proIntro.voice.title" = "Дауыспен жазу";
+"onboarding.proIntro.voice.hint" = "Не сатып алғаныңызды айтыңыз, шығын жазылады";
+"onboarding.proIntro.trial.header" = "Сынақ кезеңі қалай өтеді";
+"onboarding.proIntro.trial.today" = "Бүгін: бәрі ашық, төлеудің қажеті жоқ";
+"onboarding.proIntro.trial.reminder" = "Сынақ біткенге дейін екі күн қалғанда ескертеміз";
+"onboarding.proIntro.trial.end" = "Содан кейін, App Store-да тоқтатпасаңыз, жазылым басталады";
 "onboarding.restore.hint" = "Деректеріңізді осы iPhone-ға қайтару үшін сақтық көшірмені басыңыз.";
 "transactionForm.addIncomeCategory" = "Кіріс санатын қосу";
 

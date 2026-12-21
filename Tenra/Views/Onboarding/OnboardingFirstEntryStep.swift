@@ -9,8 +9,8 @@
 //  Without an amount and a category the button reads "Get started" and saves the rest, so it is
 //  never off. ✕ means later and keeps the reminder's choice. It took the auto-capture step's place
 //  (the founder, 2026-12-10): setting up auto-capture is on Home (AutoCaptureSetupCard). Then, to
-//  a free person when the App Store has something to sell, Tenra Pro's paywall with its trial;
-//  Home comes once it closes.
+//  a free person when the App Store has something to sell, the Pro page (OnboardingProIntroStep)
+//  and from it the paywall with its trial; Home comes once either closes.
 //
 
 import SwiftUI
@@ -73,16 +73,6 @@ struct OnboardingFirstEntryStep: View {
                 .screenPadding()
                 .padding(.top, AppSpacing.md)
             }
-        }
-        // The trial offer once the button saved everything (OnboardingViewModel.finish); closing
-        // it, or a purchase, ends onboarding. Ended once the sheet is fully gone (`onDismiss`):
-        // ending it as the binding turned false swapped onboarding for Home under a sheet still
-        // closing, and the paywall showed again for a moment.
-        .paywallSheet(isPresented: $vm.showingTrialOffer, source: .onboarding, onDismiss: {
-            vm.trialOfferClosed()
-        })
-        .onChange(of: vm.showingTrialOffer) { _, showing in
-            if showing { PremiumManager.shared.markOnboardingOfferShown() }
         }
     }
 

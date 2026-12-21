@@ -17,6 +17,8 @@ enum OnboardingStep: Hashable {
     case categories
     /// The first expense and the evening reminder (docs/plan-sales.md §5 A1, A2).
     case firstEntry
+    /// What Tenra Pro adds and how its trial runs, before the paywall (OnboardingProIntroStep).
+    case proIntro
 }
 
 /// Draft for the first account being created during onboarding.
@@ -72,8 +74,9 @@ final class OnboardingViewModel {
     /// The list of iCloud backups to restore from, over the welcome screen.
     var showingRestore = false
 
-    /// Tenra Pro's paywall over the last step, after "Log it" saved everything (the trial offer,
-    /// promotion-plan §2, 2026-11-06). Onboarding ends once it closes (`trialOfferClosed`).
+    /// Tenra Pro's paywall over the Pro page (OnboardingProIntroStep), after "Log it" saved
+    /// everything and the page's button was tapped (the trial offer, promotion-plan §2,
+    /// 2026-11-06). Onboarding ends once it closes (`trialOfferClosed`).
     var showingTrialOffer = false
 
     /// The first expense (OnboardingFirstEntryStep): its amount as typed.
@@ -268,7 +271,7 @@ final class OnboardingViewModel {
         guard let coordinator, !isFinishing else { return }
         // Saved already, the offer up (or just closed): nothing to save again.
         if hasCommitted {
-            if !showingTrialOffer { trialOfferClosed() }
+            if !showingTrialOffer && path.last != .proIntro { trialOfferClosed() }
             return
         }
         isFinishing = true
@@ -283,8 +286,10 @@ final class OnboardingViewModel {
         if remindInEvening { await turnOnReminder() }
 
         // Everything is saved first, so a person who leaves on the paywall keeps it all.
+        // The Pro page first, the paywall from its button (the UI audit of 2026-12-21: straight
+        // after the first expense nobody started a trial).
         if offersTrial() {
-            showingTrialOffer = true
+            path.append(.proIntro)
             logger.info("onboarding_trial_offer")
             return
         }
@@ -366,7 +371,14 @@ final class OnboardingViewModel {
         hasCommitted = true
     }
 
-    /// The trial offer closed (✕, a swipe, a purchase or a restore): onboarding ends. Once.
+    /// "Try for free" on the Pro page: the paywall comes up over it.
+    func openTrialOffer() {
+        guard hasCommitted, !hasCompleted else { return }
+        showingTrialOffer = true
+    }
+
+    /// The trial offer closed (✕, a swipe, a purchase or a restore), or the Pro page's ✕:
+    /// onboarding ends. Once.
     func trialOfferClosed() {
         showingTrialOffer = false
         guard let coordinator, hasCommitted else { return }

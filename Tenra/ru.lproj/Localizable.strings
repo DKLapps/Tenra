@@ -1682,6 +1682,21 @@
 "onboarding.firstEntry.title" = "Запишите первую трату";
 "onboarding.firstEntry.subtitle" = "Что купили сегодня? Одна запись, и Тэн начнёт показывать, куда уходят деньги.";
 "onboarding.firstEntry.save" = "Записать";
+"onboarding.proIntro.title.logged" = "Первая трата записана";
+"onboarding.proIntro.title.ready" = "Всё готово";
+"onboarding.proIntro.subtitle" = "Tenra Pro берёт рутину на себя. Попробуйте бесплатно, отменить можно в любой момент.";
+"onboarding.proIntro.try" = "Попробовать бесплатно";
+"onboarding.proIntro.features.header" = "Что добавляет Pro";
+"onboarding.proIntro.ten.title" = "Тэн без ограничений";
+"onboarding.proIntro.ten.hint" = "Куда уходят деньги и хватит ли до зарплаты, на ваших цифрах";
+"onboarding.proIntro.import.title" = "Месяц трат из одной выписки";
+"onboarding.proIntro.import.hint" = "PDF или CSV из банка сразу становятся записями";
+"onboarding.proIntro.voice.title" = "Запись голосом";
+"onboarding.proIntro.voice.hint" = "Скажите, что купили, и трата записана";
+"onboarding.proIntro.trial.header" = "Как идёт пробный период";
+"onboarding.proIntro.trial.today" = "Сегодня: всё открыто, платить не нужно";
+"onboarding.proIntro.trial.reminder" = "За два дня до конца пробного напомним";
+"onboarding.proIntro.trial.end" = "Потом начнётся подписка, если не отменить её в App Store";
 "onboarding.restore.hint" = "Нажмите на копию, чтобы вернуть данные на этот iPhone.";
 "transactionForm.addIncomeCategory" = "Добавить категорию дохода";
 

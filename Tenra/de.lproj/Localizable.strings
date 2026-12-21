@@ -1682,6 +1682,21 @@
 "onboarding.firstEntry.title" = "Erste Ausgabe erfassen";
 "onboarding.firstEntry.subtitle" = "Was hast du heute gekauft? Ein Eintrag, und Ten zeigt, wohin das Geld geht.";
 "onboarding.firstEntry.save" = "Erfassen";
+"onboarding.proIntro.title.logged" = "Erste Ausgabe erfasst";
+"onboarding.proIntro.title.ready" = "Alles bereit";
+"onboarding.proIntro.subtitle" = "Tenra Pro nimmt Ihnen die Routine ab. Testen Sie es kostenlos, kündbar jederzeit.";
+"onboarding.proIntro.try" = "Kostenlos testen";
+"onboarding.proIntro.features.header" = "Was Pro bietet";
+"onboarding.proIntro.ten.title" = "Ten ohne Limit";
+"onboarding.proIntro.ten.hint" = "Wohin das Geld geht und ob es bis zum Gehalt reicht, mit Ihren Zahlen";
+"onboarding.proIntro.import.title" = "Ein Monat Ausgaben aus einem Kontoauszug";
+"onboarding.proIntro.import.hint" = "Ein PDF oder CSV Ihrer Bank wird zu Einträgen";
+"onboarding.proIntro.voice.title" = "Per Sprache erfassen";
+"onboarding.proIntro.voice.hint" = "Sagen Sie, was Sie gekauft haben, und die Ausgabe ist erfasst";
+"onboarding.proIntro.trial.header" = "So läuft der Test";
+"onboarding.proIntro.trial.today" = "Heute: alles freigeschaltet, nichts zu zahlen";
+"onboarding.proIntro.trial.reminder" = "Zwei Tage vor Testende erinnern wir Sie";
+"onboarding.proIntro.trial.end" = "Danach beginnt das Abo, außer Sie kündigen es im App Store";
 "onboarding.restore.hint" = "Tippen Sie auf ein Backup, um Ihre Daten auf dieses iPhone zurückzuholen.";
 "transactionForm.addIncomeCategory" = "Einnahmekategorie hinzufügen";
 
