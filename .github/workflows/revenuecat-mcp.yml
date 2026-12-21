@@ -51,6 +51,7 @@ jobs:
           KEY_METRICS: ${{ secrets.REVENUECAT_METRICS_KEY }}
           KEY_SECRET: ${{ secrets.REVENUECAT_SECRET_KEY }}
           WHICH: ${{ inputs.key }}
+          RC_MCP_PRINT_IMAGES: "1"
           ACTION: ${{ inputs.action }}
           TOOL: ${{ inputs.tool }}
           ARGS: ${{ inputs.args }}

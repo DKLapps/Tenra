@@ -111,8 +111,13 @@ def show(result: dict, out: pathlib.Path, label: str) -> bool:
             n += 1
             ext = (part.get("mimeType") or "image/png").split("/")[-1]
             path = out / f"{label}-{n}.{ext}"
-            path.write_bytes(base64.b64decode(part.get("data", "")))
+            raw = part.get("data", "")
+            path.write_bytes(base64.b64decode(raw))
             print(f"[picture saved: {path.name}]")
+            if os.environ.get("RC_MCP_PRINT_IMAGES"):
+                # Artifacts can't be fetched from a cloud session; the picture goes to the log.
+                for k in range(0, len(raw), 8000):
+                    print(f"B64 {path.name} {raw[k:k + 8000]}")
         else:
             print(json.dumps(part, ensure_ascii=False)[:4000])
     if "structuredContent" in result and not result.get("content"):
