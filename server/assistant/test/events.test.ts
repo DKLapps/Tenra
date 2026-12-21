@@ -86,6 +86,7 @@ describe("events batch", () => {
       ["m", "renewal_off", ""],
       ["c", "paywall", "purchased:loan_add:annual"],
       ["c", "paywall", "closed:onboarding:none"],
+      ["c", "paywall", "ready:trial_offer:none"],
       ["c", "feature", "statement"],
       ["c", "ten", "notice_hidden"],
       ["c", "ten_turn", "phone"],

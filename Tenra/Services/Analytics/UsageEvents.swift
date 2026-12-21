@@ -176,7 +176,10 @@ enum UsageRatingAction: String, Sendable {
 }
 
 enum UsagePaywallStep: String, Sendable {
-    case shown, closed
+    /// `shown` when the sheet opens (also while it still checks the offerings), `ready` once
+    /// RevenueCat's paywall with its prices is on screen: a `shown` with no `ready` before
+    /// `closed` was closed during the check or its "temporarily unavailable" state.
+    case shown, ready, closed
     case purchaseStarted = "purchase_started"
     case purchased, cancelled, failed, restored
 }

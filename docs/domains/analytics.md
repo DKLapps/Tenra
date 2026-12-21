@@ -168,6 +168,10 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   churn (`rc_cancellation_event`, `rc_expiration_event` against new payments, by week). Errors:
   `app_error` by `area`, and people with `app_error` or `$exception` per day. A new onboarding
   step or paywall step is added to its funnel there.
+- **`ready`** (since 1.13): `PaywallSheet` logs it once per showing when RevenueCat's paywall,
+  with its prices, is on screen. `shown` comes when the sheet opens, while it may still check the
+  offerings; so `shown` → `closed` with no `ready` is a paywall closed before its prices showed
+  (the check, or the "temporarily unavailable" state), and `ready` → `closed` one closed after.
 
 ## Tests
 
