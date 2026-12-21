@@ -47,6 +47,7 @@ class Client:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
             "MCP-Protocol-Version": PROTOCOL,
+            "User-Agent": "tenra-actions/1 (+https://github.com/DKLapps/Tenra)",
         }
         if self.session:
             headers["Mcp-Session-Id"] = self.session
