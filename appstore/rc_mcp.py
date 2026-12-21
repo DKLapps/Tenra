@@ -22,6 +22,8 @@ import argparse
 import base64
 import json
 import os
+import re
+import time
 import pathlib
 import sys
 import urllib.error
@@ -118,6 +120,31 @@ def show(result: dict, out: pathlib.Path, label: str) -> bool:
     return not result.get("isError", False)
 
 
+ASYNC_AI = {"edit-paywall-ai", "create-paywall-ai"}
+
+
+def wait_for_task(client: Client, result: dict, out: pathlib.Path, label: str) -> bool:
+    """Polls get-paywall-ai-task (counting polls, up to ~20 minutes) until the AI task ends."""
+    text = json.dumps(result, ensure_ascii=False)
+    m = re.search(r'task_id\\?"?\s*[:=]\s*\\?"?([A-Za-z0-9_-]{6,64})', text)
+    if not m:
+        print("::warning::no task_id in the reply; not waiting.")
+        return True
+    task = m.group(1)
+    for n in range(80):
+        time.sleep(15)
+        reply = client.request("tools/call", {"name": "get-paywall-ai-task", "arguments": {"task_id": task}})
+        body = json.dumps(reply, ensure_ascii=False).lower()
+        if n == 0:
+            print(f"(first poll: {body[:300]})")
+        if "succeeded" in body or "failed" in body:
+            print(f"----- task {task} after {n + 1} polls")
+            show(reply, out, f"{label}-task")
+            return "succeeded" in body
+    print(f"::error::task {task} still running after 80 polls")
+    return False
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -157,6 +184,8 @@ def main() -> int:
             result = client.request("tools/call", {"name": call["tool"], "arguments": call.get("arguments", {})})
             if not show(result, out, f"{i:02d}-{call['tool']}"):
                 print(f"::error::{call['tool']} reported an error; stopping.")
+                return 1
+            if call["tool"] in ASYNC_AI and not wait_for_task(client, result, out, f"{i:02d}"):
                 return 1
         return 0
     except McpError as e:

@@ -1,4 +1,5 @@
 [
- {"tool": "list-paywalls", "arguments": {"project_id": "proj3c40e272", "limit": 100, "expand": ["items.offering"]}},
- {"tool": "list-targeting-rules", "arguments": {"project_id": "proj3c40e272"}}
+ {"tool": "get-paywall", "arguments": {"project_id": "proj3c40e272", "paywall_id": "pw32bb8818b3674c29", "expand": ["components"]}},
+ {"tool": "render-paywall-screenshot", "arguments": {"project_id": "proj3c40e272", "paywall_id": "pw32bb8818b3674c29", "version": "published", "offer": "introductory"}},
+ {"tool": "render-paywall-screenshot", "arguments": {"project_id": "proj3c40e272", "paywall_id": "pw32bb8818b3674c29", "version": "published", "offer": "none"}}
 ]
