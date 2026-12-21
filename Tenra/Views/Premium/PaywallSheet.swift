@@ -71,6 +71,9 @@ private struct PaywallSheetContent: View {
     /// the current offering.
     @State private var offer: PaywallOffer?
     @State private var showingNothingToRestore = false
+    /// Whether this showing has logged `ready` (RevenueCat's paywall on screen), so a view that
+    /// appears again under the same sheet does not count twice.
+    @State private var notedReady = false
 
     private enum Phase: Equatable {
         case checking
@@ -137,6 +140,13 @@ private struct PaywallSheetContent: View {
         // independently, so `isPro` flips even if a call site forgets to react to
         // `onUnlocked`.
         paywallView
+            // The prices are on screen: tells a paywall closed after the person saw them from one
+            // closed while it still checked the offerings (only `shown` and `closed` before 1.13).
+            .onAppear {
+                guard !notedReady else { return }
+                notedReady = true
+                UsageEvents.shared.count(.paywall(.ready, source: source, plan: nil))
+            }
             .onPurchaseStarted { _ in
                 UsageEvents.shared.count(.paywall(.purchaseStarted, source: source, plan: nil))
             }

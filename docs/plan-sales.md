@@ -135,7 +135,7 @@
 |---|---|
 | `open` | холодный или из фона |
 | `entry` | своя запись (без источника: запись не хранит, откуда пришла, и источник потребовал бы правки каждого пути записи; голос, Тэн и автозапись видны счётчиками `feature` и рубежом `capture_first`) |
-| `paywall` | shown, closed, purchase_started, purchased, cancelled, failed, restored; гейт; тариф: monthly, annual, lifetime |
+| `paywall` | shown, ready (пейвол RevenueCat с ценами на экране, с 1.13), closed, purchase_started, purchased, cancelled, failed, restored; гейт; тариф: monthly, annual, lifetime |
 | `feature` | первое использование за день: budget, goal, debt, loan, deposit, asset, csv_export, year_review, voice, statement |
 | `ten` | asked, notice_opened, notice_hidden |
 | `moment` | событие момента Тэна (`TenMomentEvent`) |

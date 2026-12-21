@@ -32,7 +32,7 @@ const GATES = [
   "assistant", "assistant_attachment", "insights", "settings", "onboarding", "trial_offer",
 ] as const;
 const SCREENS = ["home", "history", "analytics", "finances", "assistant", "add", "import", "settings", "paywall", "wardrobe"];
-const PAYWALL_STEPS = ["shown", "closed", "purchase_started", "purchased", "cancelled", "failed", "restored"];
+const PAYWALL_STEPS = ["shown", "ready", "closed", "purchase_started", "purchased", "cancelled", "failed", "restored"];
 const PAYWALL_PLANS = ["monthly", "annual", "lifetime", "none"];
 
 const TEN_TURNS = [
