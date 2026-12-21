@@ -508,6 +508,13 @@ KZ-Discovery`; удачные запросы `add-keywords --campaign KZ-Categor
 `mockups` (`<язык>/<экран>-light.png`). Те же картинки кладутся в ветку `mockups/<ветка>` (перезаписывается при каждом рендере): облачная сессия не может скачать артефакт, но читает файлы ветки через API (`gh api -H 'Accept: application/vnd.github.raw' 'repos/DKLapps/Tenra/contents/ru/<экран>-light.png?ref=mockups/<ветка>'`). В обычном CI набор пропускается: он включается
 переменной `MOCKUP_DIR`. Макет экрана живёт в наборе, пока его вид на утверждении, потом удаляется.
 
+Онбординг целиком, на настоящем приложении: Actions → **Onboarding shots** (`onboarding-shots.yml`,
+сам запускается при пуше в `claude/**`, меняющем `TenraUITests/OnboardingFlowShotsTests.swift` или
+workflow). Ставит приложение начисто на симулятор, проходит приветствие, валюту, счёт, категории и
+Главную со спотлайтом (без RevenueCat) и кладёт PNG в артефакт `onboarding-shots` и в ветку
+`onboarding-shots/<ветка>` (`<язык>/01-welcome.png` … `06-home.png`). Вне workflow тест пропускается:
+он включается переменной `SHOT_DIR`.
+
 ## Если что-то пошло не так
 
 - **«Add the ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 repository secrets»** — нет секретов

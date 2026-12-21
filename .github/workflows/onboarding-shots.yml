@@ -1,0 +1,112 @@
+name: Onboarding shots
+
+# A fresh install walked through onboarding on a simulator (TenraUITests/OnboardingFlowShotsTests),
+# a PNG per screen, so the owner sees the flow without a Mac. Pictures go to the artifact and to
+# the branch onboarding-shots/<branch> (a cloud session reads a branch, not an artifact).
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "TenraUITests/OnboardingFlowShotsTests.swift"
+      - ".github/workflows/onboarding-shots.yml"
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "Languages, space-separated (ru, en)"
+        default: "ru"
+        required: false
+
+concurrency:
+  group: onboarding-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: xcode-27
+    permissions:
+      contents: write
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "27.0"
+
+      - name: Resolve simulator destination
+        id: sim
+        run: |
+          xcrun simctl list devices available -j > simulators.json
+          SIM=$(python3 -c '
+          import json, re
+          best = None
+          for runtime, devices in json.load(open("simulators.json"))["devices"].items():
+              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              phones = [d for d in devices if d["name"].startswith("iPhone")]
+              if m and phones:
+                  version = (int(m.group(1)), int(m.group(2)))
+                  if best is None or version > best[0]:
+                      best = (version, phones[0])
+          if best:
+              print(best[1]["udid"], "%s, iOS %d.%d" % (best[1]["name"], *best[0]))
+          ')
+          if [ -z "$SIM" ]; then echo "::error::No iPhone simulator available"; exit 1; fi
+          echo "id=${SIM%% *}" >> "$GITHUB_OUTPUT"
+          echo "Using simulator: ${SIM#* }"
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -scheme Tenra \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD (SUCCEEDED|FAILED)" || true
+          grep -aq "TEST BUILD SUCCEEDED" build.log
+
+      - name: Walk through onboarding
+        env:
+          LANGUAGES: ${{ inputs.languages || 'ru' }}
+          SIM: ${{ steps.sim.outputs.id }}
+        run: |
+          set -o pipefail
+          for LANG_CODE in $LANGUAGES; do
+            mkdir -p "$RUNNER_TEMP/shots/$LANG_CODE"
+            # A fresh install each time: onboarding only shows on a new one.
+            xcrun simctl boot "$SIM" 2>/dev/null || true
+            xcrun simctl uninstall "$SIM" dakacom.Tenra 2>/dev/null || true
+            TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots/$LANG_CODE" TEST_RUNNER_SHOT_LANGUAGE="$LANG_CODE" \
+            xcodebuild test-without-building \
+              -scheme Tenra \
+              -destination "platform=iOS Simulator,id=$SIM" \
+              -derivedDataPath "$RUNNER_TEMP/dd" \
+              -only-testing:TenraUITests/OnboardingFlowShotsTests \
+              -parallel-testing-enabled NO \
+              2>&1 | tee "shots-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed|skipped)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
+          done
+          ls -R "$RUNNER_TEMP/shots"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onboarding-shots
+          path: ${{ runner.temp }}/shots
+
+      - name: Publish to the onboarding-shots branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          git init -q -b shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Onboarding shots of ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/onboarding-shots/${GITHUB_REF_NAME}"
+
+      - name: Upload logs on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onboarding-shots-logs
+          path: "*.log"
