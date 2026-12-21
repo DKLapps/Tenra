@@ -29,6 +29,11 @@ on:
         description: "batch: path of a JSON list of {tool, arguments} in the ref"
         required: false
         default: ""
+      key:
+        description: "Which secret to authenticate with (REVENUECAT_MCP_KEY by default)"
+        type: choice
+        options: [mcp, metrics, secret]
+        default: mcp
 
 permissions:
   contents: read
@@ -42,13 +47,22 @@ jobs:
 
       - name: Call RevenueCat MCP
         env:
-          REVENUECAT_MCP_KEY: ${{ secrets.REVENUECAT_MCP_KEY }}
+          KEY_MCP: ${{ secrets.REVENUECAT_MCP_KEY }}
+          KEY_METRICS: ${{ secrets.REVENUECAT_METRICS_KEY }}
+          KEY_SECRET: ${{ secrets.REVENUECAT_SECRET_KEY }}
+          WHICH: ${{ inputs.key }}
           ACTION: ${{ inputs.action }}
           TOOL: ${{ inputs.tool }}
           ARGS: ${{ inputs.args }}
           FILE: ${{ inputs.file }}
         run: |
           set -uo pipefail
+          case "$WHICH" in
+            metrics) export REVENUECAT_MCP_KEY="$KEY_METRICS" ;;
+            secret)  export REVENUECAT_MCP_KEY="$KEY_SECRET" ;;
+            *)       export REVENUECAT_MCP_KEY="$KEY_MCP" ;;
+          esac
+          unset KEY_MCP KEY_METRICS KEY_SECRET
           case "$ACTION" in
             tools) python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" tools ;;
             call)  python3 -I appstore/rc_mcp.py --out "$RUNNER_TEMP/out" call "$TOOL" --args "$ARGS" ;;
