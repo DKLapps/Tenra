@@ -1,0 +1,92 @@
+[
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3a207dc38e49403f",
+   "prompt": "Precise layout edit. Change ONLY what is listed; keep the aurora hero, crown, colours, title text, feature texts, packages, prices, button, footer and links as they are.\n1. Add a subtitle text directly below the hero title (text component iuFGR2yPjh), centred, same width, regular weight, secondary text colour, about the size of body text (noticeably smaller than the title, no bold). New localization key 'subTen1'. Exact localizations: {\"en_US\": \"Ten keeps track for you\", \"ru\": \"Тэн ведёт учёт за вас\", \"de_DE\": \"Ten führt dein Haushaltsbuch\", \"es_ES\": \"Ten lleva las cuentas por ti\", \"fr_FR\": \"Ten tient vos comptes pour vous\", \"it\": \"Ten tiene i conti per te\", \"ja\": \"テンが家計簿をつけます\", \"ko\": \"텐이 대신 가계부를 써요\", \"pt_BR\": \"Ten cuida das contas por você\", \"tr\": \"Ten hesabınızı sizin yerinize tutar\", \"uk\": \"Тен веде облік за вас\", \"es_419\": \"Ten lleva las cuentas por ti\", \"es_MX\": \"Ten lleva las cuentas por ti\", \"fr_CA\": \"Ten tient vos comptes pour vous\"}\n2. Make the feature rows in the 'Features' stack larger: feature text one size step bigger, feature icons about 20% bigger, and more vertical spacing between rows, so the block above the packages fills the empty space instead of leaving a gap.\n3. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). Its text uses the EXISTING localization key febd359b24 (personal debts) with its existing translations, unchanged; icon: two people or a handshake. \n4. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwb5e2dde570b44b17",
+   "prompt": "Precise layout edit. Change ONLY what is listed; keep the aurora hero, crown, colours, title text, feature texts, packages, prices, button, footer and links as they are.\n1. Add a subtitle text directly below the hero title (text component iuFGR2yPjh), centred, same width, regular weight, secondary text colour, about the size of body text (noticeably smaller than the title, no bold). New localization key 'subTen1'. Exact localizations: {\"en_US\": \"Ten keeps track for you\", \"ru\": \"Тэн ведёт учёт за вас\", \"de_DE\": \"Ten führt dein Haushaltsbuch\", \"es_ES\": \"Ten lleva las cuentas por ti\", \"fr_FR\": \"Ten tient vos comptes pour vous\", \"it\": \"Ten tiene i conti per te\", \"ja\": \"テンが家計簿をつけます\", \"ko\": \"텐이 대신 가계부를 써요\", \"pt_BR\": \"Ten cuida das contas por você\", \"tr\": \"Ten hesabınızı sizin yerinize tutar\", \"uk\": \"Тен веде облік за вас\", \"es_419\": \"Ten lleva las cuentas por ti\", \"es_MX\": \"Ten lleva las cuentas por ti\", \"fr_CA\": \"Ten tient vos comptes pour vous\"}\n2. Make the feature rows in the 'Features' stack larger: feature text one size step bigger, feature icons about 20% bigger, and more vertical spacing between rows, so the block above the packages fills the empty space instead of leaving a gap.\n3. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). New text key 'featAccts1' with these exact localizations: {\"en_US\": \"Accounts, deposits, loans and assets\", \"ru\": \"Счета, депозиты, кредиты и активы\", \"de_DE\": \"Konten, Einlagen, Kredite, Vermögen\", \"es_ES\": \"Cuentas, depósitos, préstamos y bienes\", \"fr_FR\": \"Comptes, dépôts, prêts et biens\", \"it\": \"Conti, depositi, prestiti e beni\", \"ja\": \"口座・預金・ローン・資産\", \"ko\": \"계좌, 예금, 대출, 자산\", \"pt_BR\": \"Contas, depósitos, empréstimos e bens\", \"tr\": \"Hesaplar, mevduat, kredi ve varlıklar\", \"uk\": \"Рахунки, депозити, кредити й активи\", \"es_419\": \"Cuentas, depósitos, préstamos y bienes\", \"es_MX\": \"Cuentas, depósitos, préstamos y bienes\", \"fr_CA\": \"Comptes, dépôts, prêts et biens\"}; icon: a bank building. \n4. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw8a61f08d636d4af8",
+   "prompt": "Precise layout edit. Change ONLY what is listed; keep the aurora hero, crown, colours, title text, feature texts, packages, prices, button, footer and links as they are.\n1. Add a subtitle text directly below the hero title (text component iuFGR2yPjh), centred, same width, regular weight, secondary text colour, about the size of body text (noticeably smaller than the title, no bold). New localization key 'subTen1'. Exact localizations: {\"en_US\": \"Тэн есепті сіз үшін жүргізеді\", \"ru\": \"Тэн есепті сіз үшін жүргізеді\", \"de_DE\": \"Тэн есепті сіз үшін жүргізеді\", \"es_ES\": \"Тэн есепті сіз үшін жүргізеді\", \"fr_FR\": \"Тэн есепті сіз үшін жүргізеді\", \"it\": \"Тэн есепті сіз үшін жүргізеді\", \"ja\": \"Тэн есепті сіз үшін жүргізеді\", \"ko\": \"Тэн есепті сіз үшін жүргізеді\", \"pt_BR\": \"Тэн есепті сіз үшін жүргізеді\", \"tr\": \"Тэн есепті сіз үшін жүргізеді\", \"uk\": \"Тэн есепті сіз үшін жүргізеді\", \"es_419\": \"Тэн есепті сіз үшін жүргізеді\", \"es_MX\": \"Тэн есепті сіз үшін жүргізеді\", \"fr_CA\": \"Тэн есепті сіз үшін жүргізеді\"}\n2. Make the feature rows in the 'Features' stack larger: feature text one size step bigger, feature icons about 20% bigger, and more vertical spacing between rows, so the block above the packages fills the empty space instead of leaving a gap.\n3. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). Its text uses the EXISTING localization key febd359b24 (personal debts) with its existing translations, unchanged; icon: two people or a handshake. \n4. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3102c0174ec34227",
+   "prompt": "Precise layout edit. Change ONLY what is listed; keep the aurora hero, crown, colours, title text, feature texts, packages, prices, button, footer and links as they are.\n1. Add a subtitle text directly below the hero title (text component iuFGR2yPjh), centred, same width, regular weight, secondary text colour, about the size of body text (noticeably smaller than the title, no bold). New localization key 'subTen1'. Exact localizations: {\"en_US\": \"Тэн есепті сіз үшін жүргізеді\", \"ru\": \"Тэн есепті сіз үшін жүргізеді\", \"de_DE\": \"Тэн есепті сіз үшін жүргізеді\", \"es_ES\": \"Тэн есепті сіз үшін жүргізеді\", \"fr_FR\": \"Тэн есепті сіз үшін жүргізеді\", \"it\": \"Тэн есепті сіз үшін жүргізеді\", \"ja\": \"Тэн есепті сіз үшін жүргізеді\", \"ko\": \"Тэн есепті сіз үшін жүргізеді\", \"pt_BR\": \"Тэн есепті сіз үшін жүргізеді\", \"tr\": \"Тэн есепті сіз үшін жүргізеді\", \"uk\": \"Тэн есепті сіз үшін жүргізеді\", \"es_419\": \"Тэн есепті сіз үшін жүргізеді\", \"es_MX\": \"Тэн есепті сіз үшін жүргізеді\", \"fr_CA\": \"Тэн есепті сіз үшін жүргізеді\"}\n2. Make the feature rows in the 'Features' stack larger: feature text one size step bigger, feature icons about 20% bigger, and more vertical spacing between rows, so the block above the packages fills the empty space instead of leaving a gap.\n3. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). Its text uses the EXISTING localization key febd359b24 (personal debts) with its existing translations, unchanged; icon: two people or a handshake. \n4. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw2711844b004f4d42",
+   "prompt": "Precise layout edit. Change ONLY what is listed; keep the aurora hero, crown, colours, title text, feature texts, packages, prices, button, footer and links as they are.\n1. Add a subtitle text directly below the hero title (text component iuFGR2yPjh), centred, same width, regular weight, secondary text colour, about the size of body text (noticeably smaller than the title, no bold). New localization key 'subTen1'. Exact localizations: {\"en_US\": \"Тэн есепті сіз үшін жүргізеді\", \"ru\": \"Тэн есепті сіз үшін жүргізеді\", \"de_DE\": \"Тэн есепті сіз үшін жүргізеді\", \"es_ES\": \"Тэн есепті сіз үшін жүргізеді\", \"fr_FR\": \"Тэн есепті сіз үшін жүргізеді\", \"it\": \"Тэн есепті сіз үшін жүргізеді\", \"ja\": \"Тэн есепті сіз үшін жүргізеді\", \"ko\": \"Тэн есепті сіз үшін жүргізеді\", \"pt_BR\": \"Тэн есепті сіз үшін жүргізеді\", \"tr\": \"Тэн есепті сіз үшін жүргізеді\", \"uk\": \"Тэн есепті сіз үшін жүргізеді\", \"es_419\": \"Тэн есепті сіз үшін жүргізеді\", \"es_MX\": \"Тэн есепті сіз үшін жүргізеді\", \"fr_CA\": \"Тэн есепті сіз үшін жүргізеді\"}\n2. Make the feature rows in the 'Features' stack larger: feature text one size step bigger, feature icons about 20% bigger, and more vertical spacing between rows, so the block above the packages fills the empty space instead of leaving a gap.\n3. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). Its text uses the EXISTING localization key febd359b24 (personal debts) with its existing translations, unchanged; icon: two people or a handshake. \n4. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3a207dc38e49403f",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwb5e2dde570b44b17",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw8a61f08d636d4af8",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw3102c0174ec34227",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw2711844b004f4d42",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ }
+]
