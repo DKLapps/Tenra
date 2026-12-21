@@ -4,7 +4,8 @@
 //
 //  Category picker of the money forms (edit a transaction, a voice entry, a receipt, a loan
 //  payment, a Wallet merchant): every category as a chip with its icon in its colour, in a row
-//  that scrolls sideways, the chosen one tinted and scrolled into view. The chips and the row are
+//  that scrolls sideways, the chosen one tinted and scrolled into view when the form opens or
+//  the form picks another; a chip tapped here stays where it is. The chips and the row are
 //  the subcategory chips' under it: DesignKit's `UniversalFilterButton` in a
 //  `UniversalCarousel(config: .filter)`.
 //
@@ -19,6 +20,13 @@ struct CategorySelectorView: View {
     let onSelectionChange: ((String?) -> Void)?
     let emptyStateMessage: String?
     let warningMessage: String?
+
+    /// The chip the row scrolls into view: the chosen one when the form opens, then one the
+    /// form picks (a voice entry, a receipt). Not one tapped here: centring it moved the whole
+    /// row under the finger, so the next tap landed on another category.
+    @State private var scrollTarget: AnyHashable?
+    /// The category tapped here last, so its change does not scroll the row.
+    @State private var tappedCategory: String?
 
     init(
         categories: [String],
@@ -36,6 +44,7 @@ struct CategorySelectorView: View {
         self.onSelectionChange = onSelectionChange
         self.emptyStateMessage = emptyStateMessage
         self.warningMessage = warningMessage
+        self._scrollTarget = State(initialValue: selectedCategory.wrappedValue)
     }
 
     var body: some View {
@@ -51,7 +60,7 @@ struct CategorySelectorView: View {
             } else {
                 UniversalCarousel(
                     config: .filter,
-                    scrollToId: .constant(selectedCategory)
+                    scrollToId: $scrollTarget
                 ) {
                     ForEach(categories, id: \.self) { category in
                         chip(category)
@@ -65,6 +74,9 @@ struct CategorySelectorView: View {
                     .padding(.horizontal, AppSpacing.sm)
             }
         }
+        .onChange(of: selectedCategory) { _, newValue in
+            if newValue != tappedCategory { scrollTarget = newValue }
+        }
     }
 
     private func chip(_ category: String) -> some View {
@@ -75,6 +87,7 @@ struct CategorySelectorView: View {
             showChevron: false,
             onTap: {
                 HapticManager.selection()
+                tappedCategory = category
                 selectedCategory = category
                 onSelectionChange?(category)
             }
