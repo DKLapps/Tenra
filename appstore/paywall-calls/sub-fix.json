@@ -1,0 +1,68 @@
+[
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwfeda4d8d2bca4342",
+   "prompt": "Precise layout edit. Change ONLY what is listed. 1. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). Its text uses the EXISTING localization key febd359b24 (personal debts) with its existing translations, unchanged; icon: two people or a handshake. \n2. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "edit-paywall-ai",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw145bf5181f1c4bc1",
+   "prompt": "Precise layout edit. Change ONLY what is listed. 1. Add a fourth feature row at the end of the 'Features' stack, built exactly like the existing rows (same icon circle, size, colour, font, spacing). Its text uses the EXISTING localization key febd359b24 (personal debts) with its existing translations, unchanged; icon: two people or a handshake. \n2. The first feature row (PDF and CSV import, key yKi8RtVI7d) shows an empty icon circle: give it a document icon in the same style, size and colour as the other feature icons.\n3. Everything above the package list must stay visible without scrolling on a 393x852 pt iPhone screen; if four rows do not fit, reduce the spacing between rows first, then the icon size, never below the original size. Keep each row on one line where it fits. Do not change packages, button, footer. Do not translate or change any other text. Do not publish."
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw85e32c1750164eff",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw2711844b004f4d42",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw295a705511ca4773",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pwfeda4d8d2bca4342",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ },
+ {
+  "tool": "render-paywall-screenshot",
+  "arguments": {
+   "project_id": "proj3c40e272",
+   "paywall_id": "pw145bf5181f1c4bc1",
+   "version": "draft",
+   "offer": "introductory",
+   "color_scheme": "dark"
+  }
+ }
+]
