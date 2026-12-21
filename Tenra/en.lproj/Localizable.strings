@@ -1676,27 +1676,8 @@
 "onboarding.preset.salary" = "Salary";
 "onboarding.preset.otherIncome" = "Other income";
 "onboarding.restore" = "Restore from a backup";
-"onboarding.cta.nextWithCount" = "Next • %d selected";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "Log your first expense";
-"onboarding.firstEntry.subtitle" = "What did you buy today? One entry, and Ten starts showing where the money goes.";
-"onboarding.firstEntry.save" = "Log it";
-"onboarding.proIntro.title.logged" = "First expense logged";
-"onboarding.proIntro.title.ready" = "All set";
-"onboarding.proIntro.subtitle" = "Tenra Pro takes the routine off your hands. Try it for free and cancel any time.";
-"onboarding.proIntro.try" = "Try for free";
-"onboarding.proIntro.features.header" = "What Pro adds";
-"onboarding.proIntro.ten.title" = "Ten without limits";
-"onboarding.proIntro.ten.hint" = "Where the money goes and whether it lasts till payday, on your numbers";
-"onboarding.proIntro.import.title" = "A month of spending from one statement";
-"onboarding.proIntro.import.hint" = "A PDF or CSV from your bank turns into entries";
-"onboarding.proIntro.voice.title" = "Log by voice";
-"onboarding.proIntro.voice.hint" = "Say what you bought, and the expense is logged";
-"onboarding.proIntro.trial.header" = "How the trial works";
-"onboarding.proIntro.trial.today" = "Today: everything unlocked, nothing to pay";
-"onboarding.proIntro.trial.reminder" = "Two days before the trial ends, we remind you";
-"onboarding.proIntro.trial.end" = "Then the subscription starts, unless you cancel it in the App Store";
 "onboarding.restore.hint" = "Tap a backup to bring your data back to this iPhone.";
 "transactionForm.addIncomeCategory" = "Add income category";
 

@@ -3,8 +3,7 @@
 //  TenraTests
 //
 //  Pins when Analytics offers Pro by itself (PremiumManager.softPaywallDue): a free person with
-//  3 entries, at most 3 times, 14 days apart, and not within a day of the trial offer at the end
-//  of onboarding (one unprompted paywall a day at most).
+//  3 entries, at most 3 times, 14 days apart.
 //
 
 import Testing
@@ -19,12 +18,11 @@ struct SoftPaywallRuleTests {
         isPro: Bool = false,
         entries: Int = 3,
         shows: Int = 0,
-        lastShown: Date? = nil,
-        onboardingOffer: Date? = nil
+        lastShown: Date? = nil
     ) -> Bool {
         PremiumManager.softPaywallDue(
             isPro: isPro, transactionCount: entries, shows: shows,
-            lastShown: lastShown, onboardingOfferShown: onboardingOffer, now: now
+            lastShown: lastShown, now: now
         )
     }
 
@@ -46,11 +44,5 @@ struct SoftPaywallRuleTests {
         #expect(!due(shows: 3))
         #expect(!due(shows: 1, lastShown: now.addingTimeInterval(-13 * 86_400)))
         #expect(due(shows: 1, lastShown: now.addingTimeInterval(-15 * 86_400)))
-    }
-
-    @Test("Waits a day after the trial offer at the end of onboarding")
-    func waitsAfterOnboardingOffer() {
-        #expect(!due(onboardingOffer: now.addingTimeInterval(-3_600)))
-        #expect(due(onboardingOffer: now.addingTimeInterval(-25 * 3_600)))
     }
 }

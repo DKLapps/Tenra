@@ -1676,27 +1676,8 @@
 "onboarding.preset.salary" = "Зарплата";
 "onboarding.preset.otherIncome" = "Інші доходи";
 "onboarding.restore" = "Відновити з копії";
-"onboarding.cta.nextWithCount" = "Далі • обрано %d";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "Запишіть першу витрату";
-"onboarding.firstEntry.subtitle" = "Що купили сьогодні? Один запис, і Тен почне показувати, куди йдуть гроші.";
-"onboarding.firstEntry.save" = "Записати";
-"onboarding.proIntro.title.logged" = "Першу витрату записано";
-"onboarding.proIntro.title.ready" = "Усе готово";
-"onboarding.proIntro.subtitle" = "Tenra Pro бере рутину на себе. Спробуйте безкоштовно, скасувати можна будь-коли.";
-"onboarding.proIntro.try" = "Спробувати безкоштовно";
-"onboarding.proIntro.features.header" = "Що додає Pro";
-"onboarding.proIntro.ten.title" = "Тен без обмежень";
-"onboarding.proIntro.ten.hint" = "Куди йдуть гроші й чи вистачить до зарплати, на ваших цифрах";
-"onboarding.proIntro.import.title" = "Місяць витрат з однієї виписки";
-"onboarding.proIntro.import.hint" = "PDF або CSV з банку одразу стають записами";
-"onboarding.proIntro.voice.title" = "Запис голосом";
-"onboarding.proIntro.voice.hint" = "Скажіть, що купили, і витрату записано";
-"onboarding.proIntro.trial.header" = "Як іде пробний період";
-"onboarding.proIntro.trial.today" = "Сьогодні: усе відкрито, платити не треба";
-"onboarding.proIntro.trial.reminder" = "За два дні до кінця пробного нагадаємо";
-"onboarding.proIntro.trial.end" = "Потім почнеться підписка, якщо не скасувати її в App Store";
 "onboarding.restore.hint" = "Торкніться копії, щоб повернути дані на цей iPhone.";
 "transactionForm.addIncomeCategory" = "Додати категорію доходу";
 

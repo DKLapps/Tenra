@@ -1676,27 +1676,8 @@
 "onboarding.preset.salary" = "Stipendio";
 "onboarding.preset.otherIncome" = "Altre entrate";
 "onboarding.restore" = "Ripristina da un backup";
-"onboarding.cta.nextWithCount" = "Avanti • %d selezionate";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "Registra la tua prima spesa";
-"onboarding.firstEntry.subtitle" = "Cosa hai comprato oggi? Una voce, e Ten inizia a mostrarti dove vanno i soldi.";
-"onboarding.firstEntry.save" = "Registra";
-"onboarding.proIntro.title.logged" = "Prima spesa registrata";
-"onboarding.proIntro.title.ready" = "Tutto pronto";
-"onboarding.proIntro.subtitle" = "Tenra Pro si occupa della routine. Provalo gratis e annulla quando vuoi.";
-"onboarding.proIntro.try" = "Prova gratis";
-"onboarding.proIntro.features.header" = "Cosa aggiunge Pro";
-"onboarding.proIntro.ten.title" = "Ten senza limiti";
-"onboarding.proIntro.ten.hint" = "Dove vanno i soldi e se bastano fino allo stipendio, sui tuoi numeri";
-"onboarding.proIntro.import.title" = "Un mese di spese da un estratto conto";
-"onboarding.proIntro.import.hint" = "Un PDF o CSV della tua banca diventa movimenti";
-"onboarding.proIntro.voice.title" = "Registra a voce";
-"onboarding.proIntro.voice.hint" = "Di’ cosa hai comprato e la spesa è registrata";
-"onboarding.proIntro.trial.header" = "Come funziona la prova";
-"onboarding.proIntro.trial.today" = "Oggi: tutto sbloccato, niente da pagare";
-"onboarding.proIntro.trial.reminder" = "Ti avvisiamo due giorni prima della fine della prova";
-"onboarding.proIntro.trial.end" = "Poi parte l’abbonamento, a meno che tu non lo annulli nell’App Store";
 "onboarding.restore.hint" = "Tocca un backup per riportare i tuoi dati su questo iPhone.";
 "transactionForm.addIncomeCategory" = "Aggiungi categoria di entrata";
 

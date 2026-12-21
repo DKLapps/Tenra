@@ -3,8 +3,8 @@
 //  Tenra
 //
 //  Step 3: pick which preset expense categories to seed. Uses the shared
-//  CategoryChip-based grid so visuals match the production category screen. "Next" goes to
-//  the first expense, which saves everything (OnboardingViewModel.finish).
+//  CategoryChip-based grid so visuals match the production category screen. The last step:
+//  "Start" saves everything and opens Home (OnboardingViewModel.finish).
 //
 
 import SwiftUI
@@ -12,20 +12,15 @@ import SwiftUI
 struct OnboardingCategoriesStep: View {
     @Bindable var vm: OnboardingViewModel
 
-    private var nextTitle: String {
-        let count = vm.selectedPresetCount
-        return String(format: String(localized: "onboarding.cta.nextWithCount"), count)
-    }
-
     var body: some View {
         OnboardingPageContainer(
             progressStep: 3,
             title: String(localized: "onboarding.categories.title"),
             subtitle: String(localized: "onboarding.categories.subtitle"),
-            primaryButtonTitle: nextTitle,
+            primaryButtonTitle: String(localized: "onboarding.cta.start"),
             primaryButtonEnabled: vm.canFinish,
             onPrimaryTap: {
-                vm.advanceToFirstEntryStep()
+                Task { await vm.finish() }
             },
             onSkip: {
                 Task { await vm.skip() }

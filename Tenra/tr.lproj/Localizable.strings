@@ -1676,27 +1676,8 @@
 "onboarding.preset.salary" = "Maaş";
 "onboarding.preset.otherIncome" = "Diğer gelirler";
 "onboarding.restore" = "Yedekten geri yükle";
-"onboarding.cta.nextWithCount" = "İleri • %d seçildi";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "İlk harcamanı kaydet";
-"onboarding.firstEntry.subtitle" = "Bugün ne aldın? Tek bir kayıt yeter, Ten paranın nereye gittiğini göstermeye başlar.";
-"onboarding.firstEntry.save" = "Kaydet";
-"onboarding.proIntro.title.logged" = "İlk harcama kaydedildi";
-"onboarding.proIntro.title.ready" = "Her şey hazır";
-"onboarding.proIntro.subtitle" = "Tenra Pro rutini üstlenir. Ücretsiz deneyin, istediğiniz zaman iptal edin.";
-"onboarding.proIntro.try" = "Ücretsiz dene";
-"onboarding.proIntro.features.header" = "Pro neler katar";
-"onboarding.proIntro.ten.title" = "Sınırsız Ten";
-"onboarding.proIntro.ten.hint" = "Para nereye gidiyor, maaşa kadar yeter mi: sizin rakamlarınızla";
-"onboarding.proIntro.import.title" = "Tek ekstreden bir aylık harcama";
-"onboarding.proIntro.import.hint" = "Bankanızın PDF veya CSV dosyası kayda dönüşür";
-"onboarding.proIntro.voice.title" = "Sesle kaydet";
-"onboarding.proIntro.voice.hint" = "Ne aldığınızı söyleyin, harcama kaydedilsin";
-"onboarding.proIntro.trial.header" = "Deneme nasıl işler";
-"onboarding.proIntro.trial.today" = "Bugün: her şey açık, ödeme yok";
-"onboarding.proIntro.trial.reminder" = "Deneme bitmeden iki gün önce hatırlatırız";
-"onboarding.proIntro.trial.end" = "Sonra, App Store'da iptal etmezseniz abonelik başlar";
 "onboarding.restore.hint" = "Verilerinizi bu iPhone’a geri getirmek için bir yedeğe dokunun.";
 "transactionForm.addIncomeCategory" = "Gelir kategorisi ekle";
 

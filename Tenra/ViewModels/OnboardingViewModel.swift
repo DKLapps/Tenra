@@ -15,10 +15,6 @@ enum OnboardingStep: Hashable {
     case currency
     case account
     case categories
-    /// The first expense and the evening reminder (docs/plan-sales.md §5 A1, A2).
-    case firstEntry
-    /// What Tenra Pro adds and how its trial runs, before the paywall (OnboardingProIntroStep).
-    case proIntro
 }
 
 /// Draft for the first account being created during onboarding.
@@ -35,14 +31,9 @@ final class OnboardingViewModel {
 
     @ObservationIgnored private weak var coordinator: AppCoordinator?
     @ObservationIgnored private let logger = Logger(subsystem: "Tenra", category: "Onboarding")
-    /// Whether "Start" offers the trial (PremiumManager.onboardingOfferDue); tests pass their own.
-    @ObservationIgnored private let offersTrial: @MainActor () -> Bool
-    /// Turns the evening reminder on and asks for notifications (SpendingReminder.acceptOffer);
-    /// tests pass their own.
-    @ObservationIgnored private let turnOnReminder: @MainActor () async -> Void
     /// The account and categories are saved: a second "Start" saves nothing again.
     @ObservationIgnored private var hasCommitted = false
-    /// Onboarding is over: closing the offer twice ends it once.
+    /// Onboarding is over: a second tap ends it once.
     @ObservationIgnored private var hasCompleted = false
 
     // MARK: - Step state
@@ -74,56 +65,15 @@ final class OnboardingViewModel {
     /// The list of iCloud backups to restore from, over the welcome screen.
     var showingRestore = false
 
-    /// Tenra Pro's paywall over the Pro page (OnboardingProIntroStep), after "Log it" saved
-    /// everything and the page's button was tapped (the trial offer, promotion-plan §2,
-    /// 2026-11-06). Onboarding ends once it closes (`trialOfferClosed`).
-    var showingTrialOffer = false
-
-    /// The first expense (OnboardingFirstEntryStep): its amount as typed.
-    var draftFirstEntryAmount: String = ""
-
-    /// The first expense's category: a preset picked on the categories step.
-    var draftFirstEntryCategoryId: String?
-
-    /// The evening reminder, offered to everyone on the first-expense step: on by default.
-    var remindInEvening = true
-
-    /// The categories the first expense offers: the first six picked a step earlier.
-    var firstEntryCategories: [SelectablePreset] {
-        Array(draftCategories.lazy.filter(\.isSelected).prefix(6))
-    }
-
-    /// The first expense's amount, when one above zero is typed.
-    var firstEntryAmount: Double? {
-        let cleaned = AmountInputFormatting.cleanAmountString(draftFirstEntryAmount)
-        guard let amount = Double(cleaned), amount > 0 else { return nil }
-        return amount
-    }
-
-    /// An amount and a category: the last step's button reads "Log it" and saves the expense.
-    /// Without them it reads "Get started" and saves the rest, so the button is never off.
-    var hasFirstEntry: Bool {
-        firstEntryAmount != nil && firstEntryCategoryPreset != nil
-    }
-
-    private var firstEntryCategoryPreset: CategoryPreset? {
-        guard let id = draftFirstEntryCategoryId else { return nil }
-        return draftCategories.first { $0.id == id && $0.isSelected }?.preset
-    }
-
-    /// The step indicator's symbols: Tenra's three data steps and the first expense.
-    static let stepSymbols = OnboardingStepIndicator.tenraSymbols + ["plus.circle.fill"]
+    /// The step indicator's symbols: Tenra's three data steps. Onboarding is the currency, the
+    /// account and the categories, then Home, whose spotlight shows how to add an expense (the
+    /// owner, 2026-12-21: no first expense and no paywall in onboarding).
+    static let stepSymbols = OnboardingStepIndicator.tenraSymbols
 
     // MARK: - Init
 
-    init(
-        coordinator: AppCoordinator,
-        offersTrial: @escaping @MainActor () -> Bool = { PremiumManager.shared.onboardingOfferDue },
-        turnOnReminder: @escaping @MainActor () async -> Void = { await SpendingReminder.acceptOffer() }
-    ) {
+    init(coordinator: AppCoordinator) {
         self.coordinator = coordinator
-        self.offersTrial = offersTrial
-        self.turnOnReminder = turnOnReminder
     }
 
     /// Test-only convenience: builds a VM with no coordinator. The commit pipeline
@@ -134,8 +84,6 @@ final class OnboardingViewModel {
 
     private init() {
         self.coordinator = nil
-        self.offersTrial = { false }
-        self.turnOnReminder = {}
     }
 
     // MARK: - Derived UI helpers
@@ -194,14 +142,6 @@ final class OnboardingViewModel {
         logger.info("onboarding_step_completed step=account")
     }
 
-    func advanceToFirstEntryStep() {
-        // The categories stay drafts too: `finish()` on the next step saves everything.
-        // The funnel keeps its `capture` slot for the last step (docs/domains/analytics.md).
-        path.append(.firstEntry)
-        ActivationAttributes.noteOnboardingStep(.capture)
-        logger.info("onboarding_step_completed step=categories selectedCount=\(self.selectedPresetCount, privacy: .public)")
-    }
-
     /// The backups' view model, for the restore sheet; nil in tests.
     var cloudSyncViewModel: CloudSyncViewModel? { coordinator?.cloudSyncViewModel }
 
@@ -234,15 +174,6 @@ final class OnboardingViewModel {
     /// docs/promotion-plan.md §6). A person who already has accounts (onboarding run again) gets
     /// no new one.
     func skip() async {
-        await skip(applyingReminder: false)
-    }
-
-    /// The ✕ on the first-expense step: "later" for the expense, the reminder as switched.
-    func skipFirstEntry() async {
-        await skip(applyingReminder: true)
-    }
-
-    private func skip(applyingReminder: Bool) async {
         guard let coordinator, !isFinishing else { return }
         isFinishing = true
         defer { isFinishing = false }
@@ -253,7 +184,6 @@ final class OnboardingViewModel {
             let starter = starterData(fallbackAccount: !hasAccounts, allCategoriesIfNone: true)
             await commit(account: hasAccounts ? nil : starter.account, categories: starter.categories, coordinator: coordinator)
         }
-        if applyingReminder, remindInEvening { await turnOnReminder() }
         coordinator.completeOnboarding(.skipped)
         adoptICloudBackups(coordinator)
         logger.info("onboarding_skipped")
@@ -269,62 +199,24 @@ final class OnboardingViewModel {
 
     func finish() async {
         guard let coordinator, !isFinishing else { return }
-        // Saved already, the offer up (or just closed): nothing to save again.
+        // Saved already: nothing to save again.
         if hasCommitted {
-            if !showingTrialOffer && path.last != .proIntro { trialOfferClosed() }
+            complete(coordinator)
             return
         }
         isFinishing = true
         defer { isFinishing = false }
 
-        // The account is deferred from Step 2: only the last step's button (or the ✕, `skip`)
-        // saves it.
+        // The account is deferred from Step 2: only the categories step's button (or the ✕,
+        // `skip`) saves it.
+        await coordinator.settingsViewModel.updateBaseCurrency(draftCurrency)
         let starter = starterData(fallbackAccount: false, allCategoriesIfNone: false)
         await commit(account: starter.account, categories: starter.categories, coordinator: coordinator)
-        await saveFirstEntry(account: starter.account, coordinator: coordinator)
-        // The system's permission question comes before the paywall, never over it.
-        if remindInEvening { await turnOnReminder() }
-
-        // Everything is saved first, so a person who leaves on the paywall keeps it all.
-        // The Pro page first, the paywall from its button (the UI audit of 2026-12-21: straight
-        // after the first expense nobody started a trial).
-        if offersTrial() {
-            path.append(.proIntro)
-            logger.info("onboarding_trial_offer")
-            return
-        }
+        logger.info("onboarding_step_completed step=categories selectedCount=\(self.selectedPresetCount, privacy: .public)")
+        // No paywall in onboarding (the owner, 2026-12-21): Pro is offered on Home once the app
+        // is in use (PremiumManager.trialOfferDue, TrialOfferCard), the evening reminder after
+        // the first record (SpendingReminderOfferCard).
         complete(coordinator)
-    }
-
-    /// The first expense, today, on the new account (or the first one there is), in the
-    /// category picked: saved as the add form saves one (TransactionAddCoordinator).
-    private func saveFirstEntry(account: Account?, coordinator: AppCoordinator) async {
-        guard let amount = firstEntryAmount, let preset = firstEntryCategoryPreset,
-              let accountId = account?.id ?? coordinator.transactionStore.accounts.first?.id else { return }
-        let transaction = Transaction(
-            id: "",
-            date: DateFormatters.dateFormatter.string(from: Date()),
-            description: "",
-            amount: amount,
-            currency: draftCurrency,
-            convertedAmount: nil,
-            type: .expense,
-            category: String(localized: String.LocalizationValue(preset.nameKey)),
-            subcategory: nil,
-            accountId: accountId,
-            targetAccountId: nil,
-            recurringSeriesId: nil,
-            recurringOccurrenceId: nil,
-            createdAt: Date().timeIntervalSince1970
-        )
-        do {
-            _ = try await coordinator.transactionStore.add(transaction)
-            RatingPromptService.shared.recordTransactionAdded()
-            logger.info("onboarding_first_entry")
-        } catch {
-            ProductAnalytics.shared.error(.transactionAdd, error)
-            logger.error("onboarding_first_entry_failed error=\(error.localizedDescription, privacy: .public)")
-        }
     }
 
     /// What onboarding saves: the drafted account (built as AccountsViewModel.addAccount does)
@@ -369,20 +261,6 @@ final class OnboardingViewModel {
             await coordinator.balanceCoordinator.setInitialBalance(account.initialBalance ?? 0, for: account.id)
         }
         hasCommitted = true
-    }
-
-    /// "Try for free" on the Pro page: the paywall comes up over it.
-    func openTrialOffer() {
-        guard hasCommitted, !hasCompleted else { return }
-        showingTrialOffer = true
-    }
-
-    /// The trial offer closed (✕, a swipe, a purchase or a restore), or the Pro page's ✕:
-    /// onboarding ends. Once.
-    func trialOfferClosed() {
-        showingTrialOffer = false
-        guard let coordinator, hasCommitted else { return }
-        complete(coordinator)
     }
 
     private func complete(_ coordinator: AppCoordinator) {

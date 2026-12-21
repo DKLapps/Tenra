@@ -29,24 +29,8 @@ struct ScreenMockupTests {
     // payment linked by hand, and the sheet that combines points (docs/plan-charts-by-day.md,
     // after the device check); the year in review's pages, Ten's message about it and its
     // picture to share (docs/archive/plans/plan-release-1.9.md §3); Ten's trial offer on Home
-    // (docs/plan-sales.md §5 D5); the Pro page before onboarding's paywall (the UI audit of
-    // 2026-12-21). A new screen in review gets a `@Test` here
+    // (docs/plan-sales.md §5 D5). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
-
-    // MARK: - Onboarding
-
-    /// The Pro page after the first expense, before the trial's paywall.
-    @Test func onboardingProIntro() async throws {
-        let vm = OnboardingViewModel.makeForTesting()
-        vm.draftFirstEntryAmount = "1500"
-        vm.draftFirstEntryCategoryId = vm.draftCategories.first?.id
-        try await render("onboarding-pro-intro") {
-            NavigationStack {
-                OnboardingProIntroStep(vm: vm)
-            }
-            .environment(PremiumManager.shared)
-        }
-    }
 
     // MARK: - Assets
 

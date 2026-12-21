@@ -1676,27 +1676,8 @@
 "onboarding.preset.salary" = "給与";
 "onboarding.preset.otherIncome" = "その他の収入";
 "onboarding.restore" = "バックアップから復元";
-"onboarding.cta.nextWithCount" = "次へ • %d件選択中";
 
 /* The first expense, the last step of onboarding (docs/plan-sales.md §5 A1) */
-"onboarding.firstEntry.title" = "最初の支出を記録しましょう";
-"onboarding.firstEntry.subtitle" = "今日は何を買いましたか？1件記録するだけで、テンがお金の行き先を見せ始めます。";
-"onboarding.firstEntry.save" = "記録する";
-"onboarding.proIntro.title.logged" = "最初の支出を記録しました";
-"onboarding.proIntro.title.ready" = "準備ができました";
-"onboarding.proIntro.subtitle" = "Tenra Pro が手間を引き受けます。無料で試せて、いつでも解約できます。";
-"onboarding.proIntro.try" = "無料で試す";
-"onboarding.proIntro.features.header" = "Pro でできること";
-"onboarding.proIntro.ten.title" = "テンを無制限に";
-"onboarding.proIntro.ten.hint" = "お金の行き先や給料日までもつかを、あなたの数字で";
-"onboarding.proIntro.import.title" = "明細書1枚から1か月分の支出";
-"onboarding.proIntro.import.hint" = "銀行のPDFやCSVがそのまま記録に";
-"onboarding.proIntro.voice.title" = "音声で記録";
-"onboarding.proIntro.voice.hint" = "買ったものを話すだけで支出を記録";
-"onboarding.proIntro.trial.header" = "無料トライアルの流れ";
-"onboarding.proIntro.trial.today" = "今日：すべて使えて、支払いは不要";
-"onboarding.proIntro.trial.reminder" = "終了の2日前にお知らせします";
-"onboarding.proIntro.trial.end" = "その後、App Storeで解約しない限りサブスクリプションが始まります";
 "onboarding.restore.hint" = "バックアップをタップすると、このiPhoneにデータを戻せます。";
 "transactionForm.addIncomeCategory" = "収入カテゴリを追加";
 

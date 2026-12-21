@@ -3,8 +3,7 @@
 //  Tenra
 //
 //  Ten's offer of the Pro trial on Home, once the app is in use (PremiumManager.trialOfferDue:
-//  ten records, or a week with three). The onboarding offer comes before the person has seen
-//  what Tenra does; this one comes when they have. An adapter over DesignKit's NoticeCard with
+//  three records), Tenra's only unprompted trial offer: onboarding shows no paywall. An adapter over DesignKit's NoticeCard with
 //  Ten on the left, as SpendingReminderOfferCard. "Try free" opens the paywall (source
 //  `trial_offer`); either button ends the offer for good.
 //

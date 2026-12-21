@@ -29,7 +29,7 @@ struct OnboardingSkipTests {
     }
 
     private func model(_ coordinator: AppCoordinator) -> OnboardingViewModel {
-        OnboardingViewModel(coordinator: coordinator, offersTrial: { true }, turnOnReminder: {})
+        OnboardingViewModel(coordinator: coordinator)
     }
 
     private var startingCategories: Int { CategoryPreset.defaultExpense.count + CategoryPreset.defaultIncome.count }
@@ -41,7 +41,6 @@ struct OnboardingSkipTests {
             vm.draftCurrency = "USD"
             await vm.skip()
             #expect(!coordinator.needsOnboarding)
-            #expect(!vm.showingTrialOffer)
             let accounts = coordinator.transactionStore.accounts
             #expect(accounts.count == 1)
             #expect(accounts.first?.name == String(localized: "onboarding.account.defaultName"))
