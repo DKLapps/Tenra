@@ -1450,6 +1450,8 @@
 "settings.pro.plan.lifetime" = "Ömür boyu erişim";
 "settings.pro.status.renews" = "%1$@ · %2$@ tarihinde yenilenir";
 "settings.pro.status.expires" = "%1$@ · %2$@ tarihinde sona erer";
+"settings.pro.status.billingIssue" = "Ödeme alınamadı";
+"settings.pro.status.until" = "%1$@ · Pro bitişi: %2$@";
 "settings.pro.founder" = "Sonsuza dek ücretsiz";
 "settings.pro.founder.subtitle" = "Kurucu kullanıcısınız. Tüm Pro özellikleri sizin için sonsuza dek ücretsiz. Teşekkürler!";
 "settings.pro.manage" = "Aboneliği yönet";
@@ -2383,6 +2385,9 @@
 "trialOffer.title" = "Tenra Pro'yu ücretsiz deneyin";
 "trialOffer.message" = "Kayıt tutmaya başladınız. Pro; sesli giriş, banka ekstreleri, mevduat ve krediler ile sınırsız Ten ekler.";
 "trialOffer.action" = "Ücretsiz dene";
+"billingIssue.title" = "Tenra Pro ödemesi alınamadı";
+"billingIssue.message" = "Pro şu tarihe kadar açık: %@. Apple Hesabınızdaki kartı kontrol edin; App Store kendiliğinden yeniden dener.";
+"billingIssue.action" = "Kartı kontrol et";
 "settings.spendingReminder.title" = "Harcama hatırlatıcısı";
 "settings.spendingReminder.toggle" = "Akşam hatırlat";
 "settings.spendingReminder.time" = "Saat";
@@ -2444,10 +2449,12 @@
 "feedback.chat.failed" = "Gönderilemedi. Bağlantını kontrol edip tekrar yaz.";
 "feedback.chat.placeholder" = "Yanıtını yaz…";
 "trialReminder.title" = "Tenra Pro denemen 2 gün sonra bitiyor";
+"trialReminder.title.billingIssue" = "Tenra Pro 2 gün sonra kapanıyor";
 "trialReminder.body.annual" = "Sonra, iptal etmezsen yıllık abonelik %@ ile başlar. İptal için Ayarlar’da adına, sonra Abonelikler’e dokun.";
 "trialReminder.body.monthly" = "Sonra, iptal etmezsen aylık abonelik %@ ile başlar. İptal için Ayarlar’da adına, sonra Abonelikler’e dokun.";
 "trialReminder.body.noPrice" = "Sonra, iptal etmezsen abonelik başlar. İptal için Ayarlar’da adına, sonra Abonelikler’e dokun.";
 "trialReminder.body.cancelled" = "Yenileme kapalı, ücret alınmayacak. Sonra Pro özellikleri kapanır, kayıtların kalır.";
+"trialReminder.body.billingIssue" = "Abonelik ödemesi alınamadı. Kartı kontrol edip Pro'yu korumak için Tenra'yı aç. Kayıtların her durumda kalır.";
 "feedback.trial.notice.title" = "Pro yenilemesi kapalı";
 "feedback.trial.notice.body" = "Neyin uymadığını anlatır mısın? Geliştiriciye iletirim.";
 "feedback.chat.askTrial" = "Tenra Pro yenilemesini kapattın. Ne uymadı? Geliştiriciye iletirim.";

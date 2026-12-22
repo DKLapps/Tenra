@@ -1450,6 +1450,8 @@
 "settings.pro.plan.lifetime" = "Lebenslanger Zugriff";
 "settings.pro.status.renews" = "%1$@ · Verlängert sich am %2$@";
 "settings.pro.status.expires" = "%1$@ · Läuft ab am %2$@";
+"settings.pro.status.billingIssue" = "Zahlung fehlgeschlagen";
+"settings.pro.status.until" = "%1$@ · Pro bis %2$@";
 "settings.pro.founder" = "Für immer gratis";
 "settings.pro.founder.subtitle" = "Sie sind ein Gründungsnutzer: Alle Pro-Funktionen sind für Sie für immer kostenlos. Danke!";
 "settings.pro.manage" = "Abo verwalten";
@@ -2383,6 +2385,9 @@
 "trialOffer.title" = "Tenra Pro kostenlos testen";
 "trialOffer.message" = "Du führst schon Buch. Pro bringt Spracheingabe, Kontoauszüge, Festgeld und Kredite und Ten ohne Limit.";
 "trialOffer.action" = "Kostenlos testen";
+"billingIssue.title" = "Die Zahlung für Tenra Pro hat nicht geklappt";
+"billingIssue.message" = "Pro bleibt bis %@ aktiv. Prüfe die Karte in deinem Apple Account: Der App Store versucht es von selbst noch einmal.";
+"billingIssue.action" = "Karte prüfen";
 "settings.spendingReminder.title" = "Ausgaben-Erinnerung";
 "settings.spendingReminder.toggle" = "Abends erinnern";
 "settings.spendingReminder.time" = "Uhrzeit";
@@ -2444,10 +2449,12 @@
 "feedback.chat.failed" = "Senden nicht möglich. Prüfen Sie die Verbindung und schreiben Sie noch einmal.";
 "feedback.chat.placeholder" = "Antwort schreiben…";
 "trialReminder.title" = "Ihr Tenra Pro-Test endet in 2 Tagen";
+"trialReminder.title.billingIssue" = "Tenra Pro endet in 2 Tagen";
 "trialReminder.body.annual" = "Danach beginnt das Jahresabo für %@, wenn Sie es nicht kündigen. Zum Kündigen: Einstellungen, Ihr Name, dann „Abonnements“.";
 "trialReminder.body.monthly" = "Danach beginnt das Monatsabo für %@, wenn Sie es nicht kündigen. Zum Kündigen: Einstellungen, Ihr Name, dann „Abonnements“.";
 "trialReminder.body.noPrice" = "Danach beginnt das Abo, wenn Sie es nicht kündigen. Zum Kündigen: Einstellungen, Ihr Name, dann „Abonnements“.";
 "trialReminder.body.cancelled" = "Die Verlängerung ist aus, es wird nichts abgebucht. Danach schließen sich die Pro-Funktionen, Ihre Einträge bleiben.";
+"trialReminder.body.billingIssue" = "Die Zahlung für das Abo hat nicht geklappt. Öffnen Sie Tenra, um die Karte zu prüfen und Pro zu behalten. Ihre Einträge bleiben in jedem Fall.";
 "feedback.trial.notice.title" = "Pro-Verlängerung ist aus";
 "feedback.trial.notice.body" = "Erzählen Sie mir, was nicht gepasst hat? Ich gebe es an den Entwickler weiter.";
 "feedback.chat.askTrial" = "Sie haben die Verlängerung von Tenra Pro ausgeschaltet. Was hat nicht gepasst? Ich gebe es an den Entwickler weiter.";

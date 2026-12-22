@@ -402,7 +402,10 @@ and redeem (free users), About.
   under the navigation bar and over a pull-down, and fades out by the hero's bottom, so no glass
   section sits on the drift), and one full-width `DSButton`: "Get Tenra Pro" with the shine
   sweeping across it once, opening the paywall (RevenueCat's: what Pro includes is listed there,
-  not here), or "Manage Subscription" for a subscriber; none for a Founding User. The paywall
+  not here), or "Manage Subscription" for a subscriber; none for a Founding User. While the App Store cannot
+  charge for the renewal (`ProStatus.billingIssue`) the badge says "Payment failed", the subtitle
+  until when Pro stays, and "Check the card" (the Apple Account's payment method) stands above
+  "Manage Subscription"; Home shows the same as `BillingIssueCard`. The paywall
   hangs on the hero, not on the button: buying removes it. Restore purchases and redeem a code
   (StoreKit's offer-code sheet) are `SettingsPurchaseSection`, above About, for free users.
 - **Wallet automation guide** (`WalletSetupGuideView`): a paged `TabView`, one step per page, the

@@ -517,6 +517,16 @@ struct ScreenMockupTests {
         }
     }
 
+    /// The payment for Tenra Pro did not go through, on Home (BillingIssueCard).
+    @Test func billingIssueCard() async throws {
+        try await render("billing-issue-card", height: 300) {
+            BillingIssueCard(proUntil: Self.day(2026, 12, 30), onCheck: {}, onHide: {})
+                .screenPadding()
+                .frame(maxHeight: .infinity)
+                .background(AppColors.Background.page)
+        }
+    }
+
     /// The picture to share, without amounts (the default) and with them.
     @Test func yearReviewShareCard() async throws {
         for showsAmounts in [false, true] {
