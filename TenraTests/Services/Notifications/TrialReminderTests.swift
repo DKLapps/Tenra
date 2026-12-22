@@ -58,6 +58,39 @@ struct TrialReminderTests {
         #expect(TrialReminder.body(.cancelled) == String(localized: "trialReminder.body.cancelled"))
     }
 
+    @Test("A failed payment gets its own words, on a trial and on a paid period")
+    func billingIssue() {
+        for trial in [true, false] {
+            let unpaid = ProStatus(plan: .annual, expirationDate: date(25), willRenew: false, managementURL: nil, isTrial: trial, billingIssue: true)
+            #expect(TrialReminder.message(for: unpaid, price: nil) == .billingIssue)
+        }
+        #expect(TrialReminder.body(.billingIssue) == String(localized: "trialReminder.body.billingIssue"))
+        #expect(TrialReminder.title(.billingIssue) == String(localized: "trialReminder.title.billingIssue"))
+        #expect(TrialReminder.title(.cancelled) == String(localized: "trialReminder.title"))
+    }
+
+    @Test("What each status calls for")
+    func messages() {
+        func status(trial: Bool, renews: Bool) -> ProStatus {
+            ProStatus(plan: .annual, expirationDate: date(25), willRenew: renews, managementURL: nil, isTrial: trial)
+        }
+        #expect(TrialReminder.message(for: nil, price: nil) == nil)
+        #expect(TrialReminder.message(for: status(trial: true, renews: true), price: "7 990 ₸") == .renews(.annual, price: "7 990 ₸"))
+        #expect(TrialReminder.message(for: status(trial: true, renews: false), price: nil) == .cancelled)
+        #expect(TrialReminder.message(for: status(trial: false, renews: true), price: nil) == nil)
+        #expect(TrialReminder.message(for: status(trial: false, renews: false), price: nil) == nil)
+    }
+
+    @Test("The card on Home shows for a failed payment until it is hidden, once per payment")
+    func homeCard() {
+        let unpaid = ProStatus(plan: .annual, expirationDate: date(25), willRenew: false, managementURL: nil, billingIssue: true)
+        #expect(BillingIssueCard.shownUntil(unpaid, hidden: 0) == date(25))
+        #expect(BillingIssueCard.shownUntil(unpaid, hidden: date(25).timeIntervalSince1970) == nil)
+        #expect(BillingIssueCard.shownUntil(unpaid, hidden: date(20).timeIntervalSince1970) == date(25))
+        #expect(BillingIssueCard.shownUntil(ProStatus(plan: .annual, expirationDate: date(25), willRenew: false, managementURL: nil), hidden: 0) == nil)
+        #expect(BillingIssueCard.shownUntil(nil, hidden: 0) == nil)
+    }
+
     @Test("A trial's status carries the flag; a paid one does not")
     func statusFlag() {
         let trial = ProStatus(plan: .annual, expirationDate: date(25), willRenew: true, managementURL: nil, isTrial: true)

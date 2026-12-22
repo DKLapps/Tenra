@@ -681,21 +681,26 @@ final class UsageEvents {
     /// Where the Pro entitlement stands, as the counts need it.
     enum ProPhase: String {
         case none, trialRenewing, trialOff, paid
+        /// The trial ended and the first payment did not go through; the App Store tries again.
+        case trialUnpaid
     }
 
     static func phase(of status: ProStatus?) -> ProPhase {
         guard let status else { return .none }
-        if status.isTrial { return status.willRenew ? .trialRenewing : .trialOff }
+        if status.isTrial {
+            if status.billingIssue { return .trialUnpaid }
+            return status.willRenew ? .trialRenewing : .trialOff
+        }
         return .paid
     }
 
     /// The milestones a move between phases reaches.
     static func proMilestones(from old: ProPhase, to new: ProPhase) -> [UsageMilestone] {
-        let wasTrial = old == .trialRenewing || old == .trialOff
+        let wasTrial = old == .trialRenewing || old == .trialOff || old == .trialUnpaid
         switch new {
-        case .trialRenewing: return wasTrial ? [] : [.trialStarted]
+        case .trialRenewing, .trialUnpaid: return wasTrial ? [] : [.trialStarted]
         case .trialOff:
-            if old == .trialRenewing { return [.renewalOff] }
+            if old == .trialRenewing || old == .trialUnpaid { return [.renewalOff] }
             return old == .trialOff ? [] : [.trialStarted, .renewalOff]
         case .paid: return wasTrial ? [.converted] : []
         case .none: return []

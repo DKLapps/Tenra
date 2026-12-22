@@ -118,7 +118,10 @@ struct IncomeRepairView: View {
     private var balanceSection: some View {
         let changes = transactionStore.balanceChange(savingAsIncome: rows.filter { picked.contains($0.id) })
         if !changes.isEmpty {
-            FormSection(header: String(localized: "incomeRepair.balance")) {
+            FormSection(
+                header: String(localized: "incomeRepair.balance"),
+                footer: String(localized: "incomeRepair.balance.note")
+            ) {
                 ForEach(changes) { change in
                     UniversalRow {
                         Text(change.account.name)

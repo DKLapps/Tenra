@@ -8,6 +8,8 @@
 //  days before the trial's last day at 10:00 and says what happens next: the subscription and its
 //  price, or, with renewal off, that Pro closes and the records stay. Its words hold even when
 //  renewal is turned off in iOS Settings after it was scheduled ("unless you cancel it").
+//  A renewal the App Store could not charge gets its own words two days before Pro closes, for a
+//  trial and a paid period alike: the payment did not go through, not "nothing will be charged".
 //
 //  PremiumManager reschedules it whenever the entitlement changes; after a trial starts on the
 //  paywall Tenra asks for banners first (`afterPurchase`), since the quiet delivery every
@@ -33,6 +35,23 @@ enum TrialReminder {
         case renews(ProStatus.Plan, price: String?)
         /// Renewal is off: no charge, Pro closes, the records stay.
         case cancelled
+        /// The renewal's payment did not go through and Pro closes when the grace period ends.
+        case billingIssue
+    }
+
+    /// What `status` calls for, its price aside; nil when it gets no reminder (no Pro, a paid
+    /// period in order, lifetime).
+    static func message(for status: ProStatus?, price: String?) -> Message? {
+        guard let status else { return nil }
+        if status.billingIssue { return .billingIssue }
+        guard status.isTrial else { return nil }
+        return status.willRenew ? .renews(status.plan, price: price) : .cancelled
+    }
+
+    static func title(_ message: Message) -> String {
+        message == .billingIssue
+            ? String(localized: "trialReminder.title.billingIssue")
+            : String(localized: "trialReminder.title")
     }
 
     /// When the reminder comes for a trial ending at `expiration`: `daysBefore` calendar days
@@ -49,6 +68,8 @@ enum TrialReminder {
         switch message {
         case .cancelled:
             return String(localized: "trialReminder.body.cancelled")
+        case .billingIssue:
+            return String(localized: "trialReminder.body.billingIssue")
         case .renews(.annual, let price?):
             return String(format: String(localized: "trialReminder.body.annual"), price)
         case .renews(.monthly, let price?):
@@ -58,23 +79,21 @@ enum TrialReminder {
         }
     }
 
-    /// Replaces the pending reminder with the one `status` calls for: a trial gets one, anything
-    /// else (no Pro, a paid period, lifetime) none.
+    /// Replaces the pending reminder with the one `status` calls for (`message(for:price:)`).
     static func reschedule(for status: ProStatus?, now: Date = Date()) async {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [identifier])
-        guard let status, status.isTrial, let expiration = status.expirationDate,
+        guard let status, message(for: status, price: nil) != nil, let expiration = status.expirationDate,
               let date = reminderDate(expiration: expiration, now: now) else { return }
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else {
             return
         }
 
-        let message: Message = status.willRenew
-            ? .renews(status.plan, price: await displayPrice(for: status.plan))
-            : .cancelled
+        let price = status.willRenew ? await displayPrice(for: status.plan) : nil
+        guard let message = message(for: status, price: price) else { return }
         let content = UNMutableNotificationContent()
-        content.title = String(localized: "trialReminder.title")
+        content.title = title(message)
         content.body = body(message)
         content.threadIdentifier = identifier
         let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)

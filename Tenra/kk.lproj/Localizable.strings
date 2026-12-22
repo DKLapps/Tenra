@@ -104,6 +104,7 @@
 "incomeRepair.message" = "Tenra бұл қайталанатын кірісті қателесіп шығыс деп жазған. Түйме белгіленген жазбаларды кіріске айналдырады. Балансты қолмен түзетіп қойсаңыз, сол жазбалардың белгісін алыңыз.";
 "incomeRepair.fix" = "Түзету: %d";
 "incomeRepair.balance" = "Баланс өзгереді";
+"incomeRepair.balance.note" = "Соманың екі еселенгені: шығыс алынып тасталады, кіріс қосылады.";
 "incomeRepair.failed" = "Жазбаларды түзету мүмкін болмады. Қайталап көріңіз.";
 "settings.voiceLanguage" = "Дауыс тілі";
 "settings.voiceLanguage.app" = "Қолданбадағыдай";
@@ -1462,6 +1463,8 @@
 "settings.pro.plan.lifetime" = "Өмір бойғы қолжетімділік";
 "settings.pro.status.renews" = "%1$@ · Ұзарту күні: %2$@";
 "settings.pro.status.expires" = "%1$@ · Аяқталу күні: %2$@";
+"settings.pro.status.billingIssue" = "Төлем өтпеді";
+"settings.pro.status.until" = "%1$@ · Pro соңғы күні: %2$@";
 "settings.pro.founder" = "Мәңгі тегін";
 "settings.pro.founder.subtitle" = "Сіз алғашқы пайдаланушылардың бірісіз. Барлық Pro мүмкіндіктері сіз үшін мәңгі тегін. Рақмет!";
 "settings.pro.manage" = "Жазылымды басқару";
@@ -2395,6 +2398,9 @@
 "trialOffer.title" = "Tenra Pro-ны тегін көріңіз";
 "trialOffer.message" = "Сіз есепті жүргізіп жүрсіз. Pro дауыспен енгізуді, банк үзінділерін, салымдар мен несиелерді және шектеусіз Тэнді қосады.";
 "trialOffer.action" = "Тегін көру";
+"billingIssue.title" = "Tenra Pro төлемі өтпеді";
+"billingIssue.message" = "Pro жұмыс істейтін соңғы күн: %@. Apple Account-тағы картаны тексеріңіз: App Store өзі қайта алып көреді.";
+"billingIssue.action" = "Картаны тексеру";
 "settings.spendingReminder.title" = "Шығындар туралы еске салу";
 "settings.spendingReminder.toggle" = "Кешке еске салу";
 "settings.spendingReminder.time" = "Уақыт";
@@ -2456,10 +2462,12 @@
 "feedback.chat.failed" = "Жіберу мүмкін болмады. Интернетті тексеріп, қайта жазыңыз.";
 "feedback.chat.placeholder" = "Жауабыңызды жазыңыз…";
 "trialReminder.title" = "Tenra Pro сынақ мерзімі 2 күннен кейін аяқталады";
+"trialReminder.title.billingIssue" = "Tenra Pro 2 күннен кейін жабылады";
 "trialReminder.body.annual" = "Бас тартпасаңыз, кейін %@ тұратын жылдық жазылым басталады. Бас тарту үшін Параметрлерде атыңызды, сосын «Жазылымдарды» басыңыз.";
 "trialReminder.body.monthly" = "Бас тартпасаңыз, кейін %@ тұратын айлық жазылым басталады. Бас тарту үшін Параметрлерде атыңызды, сосын «Жазылымдарды» басыңыз.";
 "trialReminder.body.noPrice" = "Бас тартпасаңыз, кейін жазылым басталады. Бас тарту үшін Параметрлерде атыңызды, сосын «Жазылымдарды» басыңыз.";
 "trialReminder.body.cancelled" = "Ұзарту өшірулі, ақша алынбайды. Кейін Pro мүмкіндіктері жабылады, жазбаларыңыз қалады.";
+"trialReminder.body.billingIssue" = "Жазылым төлемі өтпеді. Картаны тексеріп, Pro-ны сақтау үшін Tenra-ны ашыңыз. Жазбаларыңыз бәрібір қалады.";
 "feedback.trial.notice.title" = "Pro ұзартылуы өшірулі";
 "feedback.trial.notice.body" = "Не ұнамағанын айтып бересіз бе? Әзірлеушіге жеткіземін.";
 "feedback.chat.askTrial" = "Сіз Tenra Pro ұзартылуын өшірдіңіз. Не ұнамады? Әзірлеушіге жеткіземін.";

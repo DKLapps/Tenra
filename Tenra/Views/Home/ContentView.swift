@@ -50,6 +50,8 @@ struct ContentView: View {
     @State private var iCloudAskAnswered = false
     /// Ten's trial offer, tapped or hidden (TrialOfferCard).
     @AppStorage(TrialOfferCard.doneKey) private var trialOfferDone = false
+    @AppStorage(BillingIssueCard.hiddenKey) private var billingIssueHidden = 0.0
+    @Environment(\.openURL) private var openURL
     @State private var showingTrialPaywall = false
     /// Recurring income an earlier version saved as expenses (IncomeRepairCard).
     @State private var hasIncomeToRepair = false
@@ -355,7 +357,7 @@ struct ContentView: View {
         .screenPadding()
     }
 
-    /// Under the history card: Ten's offer of the evening reminder once there is a record, the
+    /// Under the history card: a payment for Pro that did not go through, Ten's offer of the evening reminder once there is a record, the
     /// one-time iCloud ask for an older install, and the auto-capture card until an automation
     /// records its first payment. "For today" is on Analytics (DailyAllowanceLink).
     @ViewBuilder
@@ -368,8 +370,18 @@ struct ContentView: View {
         let showsTrialOffer = premium.trialOfferDue(
             transactionCount: coordinator.transactionStore.transactionsCount, done: trialOfferDone
         )
-        if coordinator.isFullyInitialized, showsReminderOffer || showsICloudAsk || showsAutoCapture || showsTrialOffer {
+        let unpaidUntil = BillingIssueCard.shownUntil(premium.proStatus, hidden: billingIssueHidden)
+        if coordinator.isFullyInitialized, unpaidUntil != nil || showsReminderOffer || showsICloudAsk || showsAutoCapture || showsTrialOffer {
             VStack(spacing: AppSpacing.lg) {
+                if let unpaidUntil {
+                    BillingIssueCard(
+                        proUntil: unpaidUntil,
+                        onCheck: { openURL(ProStatus.paymentMethodURL) },
+                        onHide: {
+                            withAnimation(AppAnimation.smooth) { billingIssueHidden = unpaidUntil.timeIntervalSince1970 }
+                        }
+                    )
+                }
                 if showsTrialOffer {
                     TrialOfferCard(
                         onTry: {

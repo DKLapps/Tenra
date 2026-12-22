@@ -57,6 +57,14 @@ struct ProStatus: Equatable, Sendable {
     /// The free trial is running (RevenueCat's period type `trial`): `expirationDate` is its
     /// end, and TrialReminder warns two days before it.
     var isTrial = false
+    /// The App Store could not charge for the renewal (RevenueCat's `billingIssueDetectedAt`)
+    /// and tries again while Pro stays on: the billing grace period, whose end is
+    /// `expirationDate`. RevenueCat reports `willRenew` false then too, as after a cancellation,
+    /// so whatever reads `willRenew` asks this first.
+    var billingIssue = false
+
+    /// Apple's page with the payment method of the Apple Account.
+    static let paymentMethodURL = URL(string: "https://apps.apple.com/account/billing")!
 }
 
 @MainActor
@@ -330,7 +338,8 @@ final class PremiumManager {
                 expirationDate: entitlement.expirationDate,
                 willRenew: entitlement.willRenew,
                 managementURL: info.managementURL,
-                isTrial: entitlement.periodType == .trial
+                isTrial: entitlement.periodType == .trial,
+                billingIssue: entitlement.billingIssueDetectedAt != nil
             )
         }
 
@@ -349,7 +358,7 @@ final class PremiumManager {
         proStatus = status
         log.info("pro entitlement active=\(active, privacy: .public)")
         // The reminder two days before a trial ends follows the entitlement: a new trial, renewal
-        // turned off or on, a paid period or no Pro each replace or remove it.
+        // turned off or on, a failed payment, a paid period or no Pro each replace or remove it.
         Task { await TrialReminder.reschedule(for: status) }
     }
 

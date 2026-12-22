@@ -104,6 +104,7 @@
 "incomeRepair.message" = "この繰り返しの収入は、誤って支出として保存されていました。ボタンを押すと、選択した記録が収入に変わります。残高をすでに手動で直した場合は、その分の記録の選択を外してください。";
 "incomeRepair.fix" = "修正する: %d件";
 "incomeRepair.balance" = "残高が変わります";
+"incomeRepair.balance.note" = "金額の2倍です。支出が取り消され、収入が加わります。";
 "incomeRepair.failed" = "記録を修正できませんでした。もう一度お試しください。";
 "settings.voiceLanguage" = "音声の言語";
 "settings.voiceLanguage.app" = "アプリと同じ";
@@ -1462,6 +1463,8 @@
 "settings.pro.plan.lifetime" = "買い切り(無期限)";
 "settings.pro.status.renews" = "%1$@ · %2$@に更新";
 "settings.pro.status.expires" = "%1$@ · %2$@に終了";
+"settings.pro.status.billingIssue" = "お支払いエラー";
+"settings.pro.status.until" = "%1$@・Proは%2$@まで";
 "settings.pro.founder" = "永久無料";
 "settings.pro.founder.subtitle" = "あなたは創設ユーザーです。すべてのPro機能を永久に無料でご利用いただけます。ありがとうございます!";
 "settings.pro.manage" = "サブスクリプションを管理";
@@ -2395,6 +2398,9 @@
 "trialOffer.title" = "Tenra Proを無料で試す";
 "trialOffer.message" = "記録はもう習慣になっています。Proなら音声入力、銀行明細の読み込み、預金とローン、回数制限のないテンが使えます。";
 "trialOffer.action" = "無料で試す";
+"billingIssue.title" = "Tenra Proのお支払いが完了していません";
+"billingIssue.message" = "Proは%@まで使えます。Apple Accountのカードを確認してください。App Storeが自動でもう一度請求します。";
+"billingIssue.action" = "カードを確認";
 "settings.spendingReminder.title" = "支出のリマインダー";
 "settings.spendingReminder.toggle" = "夜にお知らせする";
 "settings.spendingReminder.time" = "時刻";
@@ -2456,10 +2462,12 @@
 "feedback.chat.failed" = "送信できませんでした。接続を確認して、もう一度書いてください。";
 "feedback.chat.placeholder" = "回答を入力…";
 "trialReminder.title" = "Tenra Proのお試しはあと2日で終わります";
+"trialReminder.title.billingIssue" = "Tenra Proはあと2日で終了します";
 "trialReminder.body.annual" = "キャンセルしない場合、その後%@の年間サブスクリプションが始まります。キャンセルは「設定」でお名前をタップし、「サブスクリプション」から行えます。";
 "trialReminder.body.monthly" = "キャンセルしない場合、その後%@の月間サブスクリプションが始まります。キャンセルは「設定」でお名前をタップし、「サブスクリプション」から行えます。";
 "trialReminder.body.noPrice" = "キャンセルしない場合、その後サブスクリプションが始まります。キャンセルは「設定」でお名前をタップし、「サブスクリプション」から行えます。";
 "trialReminder.body.cancelled" = "更新はオフなので、料金はかかりません。その後Proの機能は閉じますが、記録は残ります。";
+"trialReminder.body.billingIssue" = "サブスクリプションのお支払いが完了していません。Tenraを開いてカードを確認すると、Proを続けられます。記録はどちらの場合も残ります。";
 "feedback.trial.notice.title" = "Proの更新がオフになっています";
 "feedback.trial.notice.body" = "合わなかった点を教えていただけますか？開発者に伝えます。";
 "feedback.chat.askTrial" = "Tenra Proの更新をオフにされましたね。何が合いませんでしたか？開発者に伝えます。";
