@@ -1435,7 +1435,8 @@ final class TransactionStore {
             existingTransactionIds: existingTransactionIds,
             accounts: accounts,
             baseCurrency: baseCurrency,
-            horizonMonths: horizonMonths
+            horizonMonths: horizonMonths,
+            typeOf: { occurrenceType(of: $0) }
         )
 
         // Add generated transactions via bulkAdded event

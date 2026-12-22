@@ -224,7 +224,7 @@ final class TransactionAddCoordinator {
 
         // Await full series creation — generator runs synchronously inside createSeries,
         // so all transactions (backfill + 1 future) are in transactionStore.transactions after this.
-        try await transactionStore.createSeries(series)
+        try await transactionStore.createSeries(series, type: formData.type)
 
         // Link selected subcategories to every generated transaction
         guard !formData.subcategoryIds.isEmpty else { return series.id }

@@ -48,10 +48,13 @@ extension TransactionStore {
     /// Create a new recurring series.
     /// Generates all missing past occurrences (if startDate is historical) + exactly 1 future
     /// occurrence. This replaces the old 3-month horizon which failed for yearly frequency.
-    /// - Parameter series: The recurring series to create
+    /// - Parameters:
+    ///   - series: The recurring series to create
+    ///   - type: income or expense when the caller knows it (the add form does); nil reads it
+    ///     from the category (`occurrenceType(of:)`)
     /// - Throws: TransactionStoreError if validation fails
-    func createSeries(_ series: RecurringSeries) async throws {
-        try await createSeries(series, firstOccurrenceId: nil)
+    func createSeries(_ series: RecurringSeries, type: TransactionType? = nil) async throws {
+        try await createSeries(series, type: type, firstOccurrenceId: nil)
     }
 
     /// Create a new recurring series whose FIRST occurrence is a transaction that already
@@ -68,10 +71,10 @@ extension TransactionStore {
     /// - Throws: `transactionNotFound` if the transaction is not in the store, or the
     ///   `createSeries(_:)` validation errors.
     func createSeries(_ series: RecurringSeries, firstOccurrence transaction: Transaction) async throws {
-        try await createSeries(series, firstOccurrenceId: transaction.id)
+        try await createSeries(series, type: transaction.type == .income ? .income : .expense, firstOccurrenceId: transaction.id)
     }
 
-    private func createSeries(_ series: RecurringSeries, firstOccurrenceId: String?) async throws {
+    private func createSeries(_ series: RecurringSeries, type: TransactionType?, firstOccurrenceId: String?) async throws {
         // 1. Validate series (and that its first occurrence exists) before changing anything
         try validateSeries(series)
         if let firstOccurrenceId, transactionById[firstOccurrenceId] == nil {
@@ -129,6 +132,7 @@ extension TransactionStore {
             let existingTransactionIds = transactionIdSet
             let result = recurringGenerator.generateUpToNextFuture(
                 series: series,
+                type: type ?? occurrenceType(of: series),
                 existingOccurrences: recurringOccurrences,
                 existingTransactionIds: existingTransactionIds,
                 transactionDays: transactionDays(ofSeries: series.id),
@@ -193,6 +197,7 @@ extension TransactionStore {
             let existingTransactionIds = transactionIdSet
             let result = recurringGenerator.generateUpToNextFuture(
                 series: series,
+                type: occurrenceType(of: series),
                 existingOccurrences: recurringOccurrences,
                 existingTransactionIds: existingTransactionIds,
                 transactionDays: transactionDays(ofSeries: series.id),
@@ -382,7 +387,8 @@ extension TransactionStore {
             existingTransactionIds: existingTransactionIds,
             accounts: accounts,
             baseCurrency: baseCurrency,
-            horizonMonths: horizon
+            horizonMonths: horizon,
+            typeOf: { occurrenceType(of: $0) }
         )
 
 
@@ -463,6 +469,7 @@ extension TransactionStore {
             // Generate backfill (past gaps) + 1 future
             let result = recurringGenerator.generateUpToNextFuture(
                 series: series,
+                type: occurrenceType(of: series),
                 existingOccurrences: recurringOccurrences,
                 existingTransactionIds: existingTransactionIds,
                 transactionDays: transactionDays(ofSeries: series.id),
@@ -498,6 +505,17 @@ extension TransactionStore {
     func transactionDays(ofSeries seriesId: String) -> Set<String> {
         guard let linked = transactionsBySeriesId[seriesId] else { return [] }
         return Set(linked.map(\.date))
+    }
+
+    /// What the transactions of `series` are: income in an income category, an expense in any
+    /// other. A series keeps no type, so a name an income and an expense category share is
+    /// settled by the transactions it already has (`createSeries` gets the first one's type
+    /// from its caller).
+    func occurrenceType(of series: RecurringSeries) -> TransactionType {
+        let types = Set(categories.filter { $0.name == series.category }.map(\.type))
+        guard types.contains(.income) else { return .expense }
+        guard types.count > 1 else { return .income }
+        return transactionsBySeriesId[series.id]?.contains { $0.type == .income } == true ? .income : .expense
     }
 
     /// Whether `seriesId` already has a transaction dated after `today`.
@@ -605,6 +623,7 @@ extension TransactionStore {
         let existingTransactionIds = transactionIdSet
         let result = recurringGenerator.generateUpToNextFuture(
             series: updated,
+            type: occurrenceType(of: updated),
             existingOccurrences: recurringOccurrences,
             existingTransactionIds: existingTransactionIds,
             transactionDays: transactionDays(ofSeries: updated.id),
