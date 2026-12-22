@@ -97,6 +97,14 @@
 "home.iCloudAsk.title" = "Keep backups in iCloud";
 "home.iCloudAsk.message" = "Your weekly backup is only on this iPhone. In iCloud Drive it survives a new phone or a reinstall.";
 "home.iCloudAsk.action" = "Turn on";
+"incomeRepair.card.title" = "Check your repeating income";
+"incomeRepair.card.message" = "Earlier versions saved some of it as expenses, so a balance may be too low.";
+"incomeRepair.card.action" = "Show the list";
+"incomeRepair.title" = "Income saved as expenses";
+"incomeRepair.message" = "Tenra saved this repeating income as expenses by mistake. The button turns the ticked records into income. If you already corrected a balance by hand, untick what the correction covered.";
+"incomeRepair.fix" = "Fix: %d";
+"incomeRepair.balance" = "The balance will change";
+"incomeRepair.failed" = "Couldn't fix the records. Try again.";
 "settings.voiceLanguage" = "Voice language";
 "settings.voiceLanguage.app" = "As in the app";
 "settings.background.none" = "No background";

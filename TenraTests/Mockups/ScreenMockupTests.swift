@@ -518,6 +518,37 @@ struct ScreenMockupTests {
         }
     }
 
+    /// Recurring income saved as expenses by an earlier version: Home's card and its list
+    /// (IncomeRepairCard, IncomeRepairView).
+    @Test func incomeRepair() async throws {
+        try await render("income-repair-card", height: 300) {
+            IncomeRepairCard(onShow: {}, onHide: {})
+                .screenPadding()
+                .frame(maxHeight: .infinity)
+                .background(AppColors.Background.page)
+        }
+        let graph = await TransactionFlowTestGraph.make()
+        graph.store.addCategory(CustomCategory(name: "Зарплата", iconSource: .sfSymbol("banknote"), colorHex: "#22c55e", type: .income))
+        let formatter = DateFormatters.dateFormatter
+        func day(_ months: Int) -> String {
+            formatter.string(from: Calendar.current.date(byAdding: .month, value: months, to: Date().addingTimeInterval(-5 * 86_400))!)
+        }
+        try await graph.store.createSeries(RecurringSeries(
+            id: "pay", isActive: false, amount: 650_000, currency: "KZT", category: "Зарплата", description: "Зарплата",
+            accountId: "a1", frequency: .monthly, startDate: day(-2)
+        ))
+        for (index, months) in [-2, -1, 0, 1].enumerated() {
+            _ = try await graph.store.add(Transaction(
+                id: "pay-\(index)", date: day(months), description: "Зарплата", amount: 650_000, currency: "KZT",
+                type: .expense, category: "Зарплата", accountId: "a1", recurringSeriesId: "pay"
+            ))
+        }
+        try await render("income-repair-list") {
+            IncomeRepairView()
+                .environment(graph.store)
+        }
+    }
+
     /// The picture to share, without amounts (the default) and with them.
     @Test func yearReviewShareCard() async throws {
         for showsAmounts in [false, true] {

@@ -44,6 +44,16 @@ day of the resume or later clears the date: the series begins where the person p
 never when it is picked, and the transaction itself stays (also a planned one). Pinned by
 `TransactionEditCoordinatorTests`.
 
+## Income saved as an expense before 1.13
+
+Until 1.13 the generator wrote every occurrence as an expense, a salary included. The records are
+not changed silently ([decision](../decisions/2026-10-06-no-automatic-repairs-move-balances.md)):
+while `TransactionStore.incomeSavedAsExpense()` finds any, Home shows `IncomeRepairCard`, and
+`IncomeRepairView` lists them, all ticked, with what each account gains; "Fix" turns the ticked
+ones into income in one `updateBatch`. The planned occurrence is on the list too. Not found:
+records whose series was deleted, and series under a name both kinds share without any income
+yet. Pinned by `IncomeRepairTests`.
+
 ## Adding a `RecurringFrequency` Case
 
 ⚠️ The switches over `series.frequency` (the compiler flags each, they are exhaustive):
