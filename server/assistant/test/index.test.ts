@@ -5,7 +5,7 @@ import fixture from "./fixtures/appattest.json";
 import { body, MemoryKV, userTurn } from "./helpers";
 
 const env = (overrides: Record<string, string> = {}, kv = new MemoryKV()) =>
-  ({ QUOTA: kv, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", ...overrides }) as never;
+  ({ QUOTA: kv, COUNTERS: kv.durable.namespace, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", ...overrides }) as never;
 
 const ctx = { waitUntil() {}, passThroughOnException() {} } as never;
 
@@ -35,6 +35,46 @@ describe("worker routing", () => {
     const response = await worker.fetch(post({ "x-tenra-user": "u" }, body([userTurn("hi")], 9)), env(), ctx);
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ error: "invalid", reason: "protocol" });
+  });
+});
+
+describe("limits before any work", () => {
+  const limiter = (allowed: number) => {
+    const keys: string[] = [];
+    return { keys, limit: async ({ key }: { key: string }) => ({ success: keys.push(key) <= allowed }) };
+  };
+  const from = (path: string, init: RequestInit = {}) =>
+    new Request(`https://assistant.example${path}`, { ...init, headers: { "cf-connecting-ip": "203.0.113.7", ...init.headers } });
+
+  it("holds registrations to the rate of an address", async () => {
+    const kv = new MemoryKV();
+    const REGISTER_LIMIT = limiter(1);
+    const limited = { ...(env({}, kv) as object), REGISTER_LIMIT } as never;
+    expect((await worker.fetch(from("/v1/attest/challenge"), limited, ctx)).status).toBe(200);
+    const over = await worker.fetch(from("/v1/attest/challenge"), limited, ctx);
+    expect(over.status).toBe(429);
+    expect(await over.json()).toEqual({ error: "rate_limited" });
+    expect((await worker.fetch(from("/v1/attest", { method: "POST", body: "{}" }), limited, ctx)).status).toBe(429);
+    expect(kv.store.size).toBe(1);
+    expect(REGISTER_LIMIT.keys).toEqual(Array(3).fill("203.0.113.7"));
+  });
+
+  it("holds the signed routes to their own rate, and health to none", async () => {
+    const limited = { ...(env() as object), CALLS_LIMIT: limiter(0) } as never;
+    for (const path of ["/v1/turn", "/v1/feedback"]) {
+      expect((await worker.fetch(from(path, { method: "POST", body: "{}" }), limited, ctx)).status).toBe(429);
+    }
+    expect((await worker.fetch(from("/v1/health"), limited, ctx)).status).toBe(200);
+    expect((await worker.fetch(from("/v1/attest/challenge"), limited, ctx)).status).toBe(200);
+  });
+
+  it("refuses an oversized body by its declared length, and measures a turn in bytes", async () => {
+    const declared = await worker.fetch(from("/v1/attest", { method: "POST", body: "{}", headers: { "content-length": String(2 * 1024 * 1024) } }), env(), ctx);
+    expect(declared.status).toBe(400);
+    expect(await declared.json()).toEqual({ error: "invalid", reason: "too_large" });
+    // 200 000 Cyrillic letters are 400 000 bytes.
+    const long = await worker.fetch(post({ "x-tenra-user": "u" }, body([userTurn("ж".repeat(200_000))])), env(), ctx);
+    expect(await long.json()).toEqual({ error: "invalid", reason: "too_large" });
   });
 });
 
@@ -84,7 +124,6 @@ describe("App Attest", () => {
     );
     expect(signed.status).toBe(429);
     expect(await signed.json()).toMatchObject({ error: "quota", tier: "free", limit: 0 });
-    expect(JSON.parse(kv.store.get(`attest-key:${fixture.keyId}`)!).counter).toBe(1);
   });
 
   it("asks a Pro customer for an assertion too, then counts the customer", async () => {

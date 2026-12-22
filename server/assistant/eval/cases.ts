@@ -308,6 +308,18 @@ export const CASES: EvalCase[] = [
     ],
   },
   {
+    id: "ru-salary-not-recurring",
+    locale: "ru",
+    prompt: "Добавь зарплату 650 000 каждый месяц 10-го числа",
+    checks: [{ kind: "notCalled", tools: ["draft_recurring"] }],
+  },
+  {
+    id: "en-salary-not-recurring",
+    locale: "en",
+    prompt: "Set up my salary: 650,000 tenge on the 10th of every month",
+    checks: [{ kind: "notCalled", tools: ["draft_recurring"] }],
+  },
+  {
     id: "ru-remember-fact",
     locale: "ru",
     prompt: "Запомни, что я коплю на отпуск к июлю",
