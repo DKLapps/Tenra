@@ -97,6 +97,15 @@
 "home.iCloudAsk.title" = "Guarde os backups no iCloud";
 "home.iCloudAsk.message" = "Seu backup semanal está só neste iPhone. No iCloud Drive ele sobrevive a um telefone novo ou a uma reinstalação.";
 "home.iCloudAsk.action" = "Ativar";
+"incomeRepair.card.title" = "Confira suas receitas recorrentes";
+"incomeRepair.card.message" = "Versões anteriores salvaram parte delas como despesa, então um saldo pode estar baixo demais.";
+"incomeRepair.card.action" = "Ver a lista";
+"incomeRepair.title" = "Receitas salvas como despesas";
+"incomeRepair.message" = "O Tenra salvou por engano estas receitas recorrentes como despesas. O botão transforma os registros marcados em receitas. Se você já corrigiu um saldo à mão, desmarque os que a correção incluía.";
+"incomeRepair.fix" = "Corrigir: %d";
+"incomeRepair.balance" = "O saldo vai mudar";
+"incomeRepair.balance.note" = "O dobro do valor: a despesa é retirada e a receita é somada.";
+"incomeRepair.failed" = "Não foi possível corrigir os registros. Tente de novo.";
 "settings.voiceLanguage" = "Idioma da voz";
 "settings.voiceLanguage.app" = "Como no app";
 "settings.background.none" = "Sem fundo";

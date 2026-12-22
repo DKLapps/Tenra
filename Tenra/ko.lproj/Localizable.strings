@@ -97,6 +97,15 @@
 "home.iCloudAsk.title" = "백업을 iCloud에 보관하세요";
 "home.iCloudAsk.message" = "주간 백업이 지금은 이 iPhone에만 있습니다. iCloud Drive에 두면 새 휴대폰이나 재설치 후에도 남습니다.";
 "home.iCloudAsk.action" = "켜기";
+"incomeRepair.card.title" = "반복 수입을 확인해 주세요";
+"incomeRepair.card.message" = "이전 버전에서 일부가 지출로 저장되어 잔액이 실제보다 적을 수 있어요.";
+"incomeRepair.card.action" = "목록 보기";
+"incomeRepair.title" = "지출로 저장된 수입";
+"incomeRepair.message" = "Tenra가 이 반복 수입을 실수로 지출로 저장했어요. 버튼을 누르면 선택한 기록이 수입으로 바뀝니다. 잔액을 이미 직접 고쳤다면 그에 해당하는 기록은 선택을 해제하세요.";
+"incomeRepair.fix" = "수정: %d건";
+"incomeRepair.balance" = "잔액이 바뀝니다";
+"incomeRepair.balance.note" = "금액의 두 배입니다. 지출이 취소되고 수입이 더해집니다.";
+"incomeRepair.failed" = "기록을 수정하지 못했습니다. 다시 시도해 주세요.";
 "settings.voiceLanguage" = "음성 언어";
 "settings.voiceLanguage.app" = "앱과 동일";
 "settings.background.none" = "배경 없음";

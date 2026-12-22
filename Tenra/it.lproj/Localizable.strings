@@ -97,6 +97,15 @@
 "home.iCloudAsk.title" = "Conserva i backup in iCloud";
 "home.iCloudAsk.message" = "Il backup settimanale è solo su questo iPhone. In iCloud Drive sopravvive a un nuovo telefono o a una reinstallazione.";
 "home.iCloudAsk.action" = "Attiva";
+"incomeRepair.card.title" = "Controlla le entrate ricorrenti";
+"incomeRepair.card.message" = "Le versioni precedenti ne hanno salvata una parte come spese, quindi un saldo può essere troppo basso.";
+"incomeRepair.card.action" = "Mostra l'elenco";
+"incomeRepair.title" = "Entrate salvate come spese";
+"incomeRepair.message" = "Tenra ha salvato per errore queste entrate ricorrenti come spese. Il pulsante trasforma in entrate le registrazioni selezionate. Se hai già corretto un saldo a mano, deseleziona quelle comprese nella correzione.";
+"incomeRepair.fix" = "Correggi: %d";
+"incomeRepair.balance" = "Il saldo cambierà";
+"incomeRepair.balance.note" = "Il doppio dell'importo: la spesa viene tolta e l'entrata aggiunta.";
+"incomeRepair.failed" = "Impossibile correggere le registrazioni. Riprova.";
 "settings.voiceLanguage" = "Lingua della voce";
 "settings.voiceLanguage.app" = "Come nell’app";
 "settings.background.none" = "Nessuno sfondo";

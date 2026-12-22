@@ -53,6 +53,10 @@ struct ContentView: View {
     @AppStorage(BillingIssueCard.hiddenKey) private var billingIssueHidden = 0.0
     @Environment(\.openURL) private var openURL
     @State private var showingTrialPaywall = false
+    /// Recurring income an earlier version saved as expenses (IncomeRepairCard).
+    @State private var hasIncomeToRepair = false
+    @AppStorage(IncomeRepairCard.hiddenKey) private var incomeRepairHidden = false
+    @State private var showingIncomeRepair = false
     /// The shared manager, not `@Environment`: Home's previews would need it injected.
     private var premium: PremiumManager { .shared }
 
@@ -159,6 +163,7 @@ struct ContentView: View {
             .sheet(isPresented: $showingWalletGuide) {
                 NavigationStack { WalletSetupGuideView() }
             }
+            .sheet(isPresented: $showingIncomeRepair) { IncomeRepairView() }
             .paywallSheet(isPresented: $showingTrialPaywall, source: .trialOffer)
             .task {
                 // initializeFastPath() ran in TenraApp before the coordinator was
@@ -203,6 +208,12 @@ struct ContentView: View {
                 if !coordinator.isFullyInitialized {
                     try? await Task.sleep(for: .milliseconds(80))
                     guard !Task.isCancelled else { return }
+                }
+                if coordinator.isFullyInitialized, !incomeRepairHidden {
+                    let found = !transactionStore.incomeSavedAsExpense().isEmpty
+                    if found != hasIncomeToRepair {
+                        withAnimation(AppAnimation.smooth) { hasIncomeToRepair = found }
+                    }
                 }
                 // Capture Sendable value-type snapshots on @MainActor before leaving.
                 let snapshot     = Array(transactionStore.transactions)
@@ -287,6 +298,14 @@ struct ContentView: View {
                 if coordinator.isFullyInitialized {
                     historyNavigationLink
                         .transition(.opacity)
+                }
+                if hasIncomeToRepair, !incomeRepairHidden {
+                    IncomeRepairCard(
+                        onShow: { showingIncomeRepair = true },
+                        onHide: { withAnimation(AppAnimation.smooth) { incomeRepairHidden = true } }
+                    )
+                    .screenPadding()
+                    .transition(.opacity)
                 }
                 setupCards
                 categoriesSection

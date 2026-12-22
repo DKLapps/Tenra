@@ -97,6 +97,15 @@
 "home.iCloudAsk.title" = "Зберігайте копії в iCloud";
 "home.iCloudAsk.message" = "Щотижнева копія зараз лише на цьому iPhone. В iCloud Drive вона переживе новий телефон або перевстановлення.";
 "home.iCloudAsk.action" = "Увімкнути";
+"incomeRepair.card.title" = "Перевірте регулярний дохід";
+"incomeRepair.card.message" = "Попередні версії записали частину доходу витратою, тому баланс може бути заниженим.";
+"incomeRepair.card.action" = "Показати список";
+"incomeRepair.title" = "Дохід, записаний витратою";
+"incomeRepair.message" = "Tenra помилково записала цей регулярний дохід витратою. Кнопка зробить позначені записи доходом. Якщо ви вже виправили баланс вручну, зніміть позначки з урахованих записів.";
+"incomeRepair.fix" = "Виправити: %d";
+"incomeRepair.balance" = "Баланс зміниться";
+"incomeRepair.balance.note" = "Удвічі більше суми: витрата забирається, а дохід додається.";
+"incomeRepair.failed" = "Не вдалося виправити записи. Спробуйте ще раз.";
 "settings.voiceLanguage" = "Мова голосу";
 "settings.voiceLanguage.app" = "Як у застосунку";
 "settings.background.none" = "Без тла";
