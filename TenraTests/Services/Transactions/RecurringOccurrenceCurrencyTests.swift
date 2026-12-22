@@ -42,6 +42,7 @@ struct RecurringOccurrenceCurrencyTests {
         RecurringTransactionGenerator(dateFormatter: DateFormatters.dateFormatter)
             .generateUpToNextFuture(
                 series: series,
+                type: .expense,
                 existingOccurrences: [],
                 existingTransactionIds: [],
                 accounts: accounts,

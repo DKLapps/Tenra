@@ -68,7 +68,7 @@ struct RecurringDuplicateGuardTests {
         let series = Self.monthlySeries(startDate: Self.date(months: -2))
 
         let full = generator.generateUpToNextFuture(
-            series: series, existingOccurrences: [], existingTransactionIds: [],
+            series: series, type: .expense, existingOccurrences: [], existingTransactionIds: [],
             accounts: [Self.account], baseCurrency: "KZT"
         )
         let scheduled = full.transactions.map(\.date)
@@ -78,7 +78,7 @@ struct RecurringDuplicateGuardTests {
         // has transactions on its first two days.
         let alreadyThere = Set(scheduled.prefix(2))
         let resumed = generator.generateUpToNextFuture(
-            series: series, existingOccurrences: [], existingTransactionIds: [],
+            series: series, type: .expense, existingOccurrences: [], existingTransactionIds: [],
             transactionDays: alreadyThere,
             accounts: [Self.account], baseCurrency: "KZT"
         )
@@ -93,7 +93,7 @@ struct RecurringDuplicateGuardTests {
 
         let full = generator.generateTransactions(
             series: [series], existingOccurrences: [], existingTransactionIds: [],
-            accounts: [Self.account], baseCurrency: "KZT"
+            accounts: [Self.account], baseCurrency: "KZT", typeOf: { _ in .expense }
         )
         let all = Set(full.transactions.map(\.date))
         let alreadyThere = Set(full.transactions.map(\.date).sorted().prefix(2))
@@ -101,7 +101,7 @@ struct RecurringDuplicateGuardTests {
         let again = generator.generateTransactions(
             series: [series], existingOccurrences: [], existingTransactionIds: [],
             transactionDaysBySeries: [series.id: alreadyThere],
-            accounts: [Self.account], baseCurrency: "KZT"
+            accounts: [Self.account], baseCurrency: "KZT", typeOf: { _ in .expense }
         )
 
         #expect(Set(again.transactions.map(\.date)) == all.subtracting(alreadyThere))

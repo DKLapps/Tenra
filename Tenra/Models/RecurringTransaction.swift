@@ -30,7 +30,10 @@ struct RecurringSeries: Identifiable, Codable, Equatable, Hashable {
     var targetAccountId: String?
     var frequency: RecurringFrequency
     var startDate: String // YYYY-MM-DD
-    var lastGeneratedDate: String? // YYYY-MM-DD
+    /// The day (YYYY-MM-DD) the series was last stopped or paused, and after "Resume" the day
+    /// it was resumed: no occurrence on or before it is generated any more, so the months of a
+    /// pause are never charged afterwards. Nil for a series never stopped.
+    var lastGeneratedDate: String?
     
     // Subscription-specific fields
     var kind: RecurringSeriesKind

@@ -119,9 +119,28 @@ final class RecurringStore {
         if moved { saveSeries() }
     }
 
+    /// `lastGeneratedDate` as it was before a series was stopped or paused in this session, for
+    /// an undo the same day.
+    @ObservationIgnored private var datesBeforeStop: [String: String?] = [:]
+
+    func noteStopped(_ series: RecurringSeries) {
+        datesBeforeStop[series.id] = .some(series.lastGeneratedDate)
+    }
+
+    /// The date kept by `noteStopped`; `unknown` when the app was closed since.
+    func dateBeforeStop(_ seriesId: String, unknown: String) -> String? {
+        guard let kept = datesBeforeStop.removeValue(forKey: seriesId) else { return unknown }
+        return kept
+    }
+
     func handleSeriesStopped(seriesId: String) {
         if let index = recurringSeries.firstIndex(where: { $0.id == seriesId }) {
             var updatedSeries = recurringSeries[index]
+            // The day it stopped: "Resume" on a later day adds nothing for the days between.
+            if updatedSeries.isActive {
+                noteStopped(updatedSeries)
+                updatedSeries.lastGeneratedDate = DateFormatters.dateFormatter.string(from: Date())
+            }
             updatedSeries.isActive = false
             // For subscriptions: set status → .paused so that SubscriptionDetailView
             // shows "Resume" instead of "Pause" after stopping from history.

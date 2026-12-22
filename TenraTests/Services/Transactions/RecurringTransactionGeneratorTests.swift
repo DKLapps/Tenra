@@ -66,7 +66,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 3
+            horizonMonths: 3,
+            typeOf: { _ in .expense }
         )
 
         let dates = result.occurrences.map { $0.occurrenceDate }
@@ -90,7 +91,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 3
+            horizonMonths: 3,
+            typeOf: { _ in .expense }
         )
 
         let dates = result.occurrences.map { $0.occurrenceDate }
@@ -112,7 +114,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 3
+            horizonMonths: 3,
+            typeOf: { _ in .expense }
         )
 
         let dates = result.occurrences.map { $0.occurrenceDate }
@@ -133,6 +136,7 @@ struct RecurringTransactionGeneratorTests {
 
         let result = generator.generateUpToNextFuture(
             series: series,
+            type: .expense,
             existingOccurrences: existing,
             existingTransactionIds: [],
             accounts: [],
@@ -161,7 +165,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 3
+            horizonMonths: 3,
+            typeOf: { _ in .expense }
         )
 
         let dates = result.occurrences.map { $0.occurrenceDate }
@@ -192,7 +197,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 1
+            horizonMonths: 1,
+            typeOf: { _ in .expense }
         )
 
         // Compute today + 1 month for boundary verification
@@ -243,7 +249,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 3
+            horizonMonths: 3,
+            typeOf: { _ in .expense }
         )
 
         // The pre-seeded occurrence date must NOT appear in newly generated occurrences
@@ -289,7 +296,8 @@ struct RecurringTransactionGeneratorTests {
             existingTransactionIds: [],
             accounts: [],
             baseCurrency: "USD",
-            horizonMonths: 3
+            horizonMonths: 3,
+            typeOf: { _ in .expense }
         )
 
         let occurrenceDates = result.occurrences.map { $0.occurrenceDate }

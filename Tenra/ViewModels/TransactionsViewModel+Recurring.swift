@@ -46,13 +46,6 @@ extension TransactionsViewModel {
         }
     }
 
-    func stopRecurringSeries(_ seriesId: String) {
-        let today = DateFormatters.dateFormatter.string(from: Date())
-        Task { @MainActor [weak self] in
-            try? await self?.transactionStore?.stopSeries(id: seriesId, fromDate: today)
-        }
-    }
-
     func stopRecurringSeriesAndCleanup(seriesId: String, transactionDate: String) {
         Task { @MainActor [weak self] in
             try? await self?.transactionStore?.stopSeries(id: seriesId, fromDate: transactionDate)

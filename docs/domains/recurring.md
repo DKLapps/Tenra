@@ -7,6 +7,15 @@ Series + occurrence model for subscriptions and recurring payments.
 - `generateUpToNextFuture()`: backfills all past occurrences and creates exactly **1 future occurrence**
 - `extendAllActiveSeriesHorizons()`: runs after `loadData` and on return to the foreground (reentrancy-guarded). It loads the FX rates a series in another currency than its account needs; a series still without a rate waits for the next pass ([currency.md](currency.md)). It then collects EVERY due series' backfill and persists it with ONE `apply(.bulkAdded)`: a CoreData save and history rebuild per series would stall the main thread at startup.
 
+## Income or expense
+
+A `RecurringSeries` keeps no type. `TransactionStore.occurrenceType(of:)` gives the generator one:
+income when the series' category is an income one, an expense otherwise. When an income and an
+expense category share the name, the series' own transactions decide, and the first one's type
+comes from the caller: `createSeries(_:type:)` (the add form passes its type) or the transaction
+of `createSeries(_:firstOccurrence:)`. ⚠️ The generator takes the type as a required argument:
+never default it. Pinned by `RecurringIncomeTests`.
+
 ## Occurrence dates are anchored to the start
 
 `RecurringDateMath` computes occurrence k as `start + k × period`, used by both the generator (`generateTransactions`, `generateUpToNextFuture`) and `SubscriptionNotificationScheduler`, so a series started on Jan 31 lands on Feb 28, then Mar 31, and reminders target the same days. Resuming after the latest stored occurrence goes to the NEXT period (`periodIndex + 1`, day ignored), so a series whose stored occurrences drifted never gets a second occurrence in the same month. Pinned by `RecurringDateMathTests` and the month-end cases in `RecurringTransactionGeneratorTests`.
@@ -21,6 +30,20 @@ Two flags must be updated **in tandem**:
 | `status: SubscriptionStatus?` | Pause/Resume UI |
 
 Both are updated by `stopSeries` / `resumeSeries`.
+
+`lastGeneratedDate` is the day the series was stopped or paused, and after a resume the day it
+was resumed: `generateUpToNextFuture` adds nothing on or before it, so **a pause is never charged
+afterwards** (the first new charge is after the day of the resume, also when the schedule is
+edited later). A series paused by a version that kept no day resumes the same way. Resuming on the
+very day of the stop is an undo: "Stop recurring" on an older transaction deletes the later ones,
+and they come back, with the date the series had before the stop (`RecurringStore.dateBeforeStop`,
+kept until the app closes; without it the resume counts from today). Moving the start date to the
+day of the resume or later clears the date: the series begins where the person put it, and that first day is
+not skipped (`RecurringDateMath.index(afterPeriodOf:)`). Pinned by `RecurringPauseOccurrenceTests`.
+
+"Never" in the repeat menu of a transaction's edit screen stops the series when the edit is saved,
+never when it is picked, and the transaction itself stays (also a planned one). Pinned by
+`TransactionEditCoordinatorTests`.
 
 ## Adding a `RecurringFrequency` Case
 
