@@ -1,16 +1,12 @@
 # Renders screens in review to PNG (TenraTests/Mockups/ScreenMockupTests.swift) on an iPhone
 # simulator, in each requested language, light and dark, and uploads them as the "mockups"
 # artifact: how a layout looks before it ships, without a Mac. The suite runs only here (it is
-# skipped where MOCKUP_DIR is not set, so CI ignores it). docs/asc.md, "Mockups".
+# skipped where MOCKUP_DIR is not set, so CI ignores it). docs/asc.md, "Макеты экранов".
 name: Mockups
 
 on:
-  # A push that changes the mockups renders them (a workflow_dispatch needs the file on main).
-  push:
-    branches: ["claude/**"]
-    paths:
-      - "TenraTests/Mockups/**"
-      - ".github/workflows/mockups.yml"
+  # Only on request, on the branch in review: a render takes a shared Mac for about 40 minutes
+  # (docs/asc.md, "Макеты экранов").
   workflow_dispatch:
     inputs:
       languages:
@@ -18,7 +14,7 @@ on:
         default: "ru en"
         required: false
 
-# A newer push of the mockups to the same branch replaces a render that has not finished.
+# A newer request for the same branch replaces a render that has not finished.
 concurrency:
   group: mockups-${{ github.ref }}
   cancel-in-progress: true
