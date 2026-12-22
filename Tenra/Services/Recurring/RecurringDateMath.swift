@@ -59,16 +59,22 @@ nonisolated enum RecurringDateMath {
 
     /// First anchored occurrence strictly after `date` (day granularity).
     static func firstOccurrence(after date: Date, start: Date, frequency: RecurringFrequency, calendar: Calendar) -> Date? {
+        occurrence(firstIndex(after: date, start: start, frequency: frequency, calendar: calendar),
+                   start: start, frequency: frequency, calendar: calendar)
+    }
+
+    /// Index of `firstOccurrence(after:)`.
+    static func firstIndex(after date: Date, start: Date, frequency: RecurringFrequency, calendar: Calendar) -> Int {
         let day = calendar.startOfDay(for: date)
         var index = periodIndex(of: day, start: start, frequency: frequency, calendar: calendar)
         // The occurrence of the current period may still be ahead (e.g. the 31st when
         // `date` is the 10th); otherwise move on. Two steps always suffice.
         for _ in 0..<3 {
-            guard let candidate = occurrence(index, start: start, frequency: frequency, calendar: calendar) else { return nil }
-            if calendar.startOfDay(for: candidate) > day { return candidate }
+            guard let candidate = occurrence(index, start: start, frequency: frequency, calendar: calendar),
+                  calendar.startOfDay(for: candidate) <= day else { return index }
             index += 1
         }
-        return occurrence(index, start: start, frequency: frequency, calendar: calendar)
+        return index
     }
 
     // MARK: - Private

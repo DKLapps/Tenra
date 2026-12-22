@@ -31,6 +31,17 @@ Two flags must be updated **in tandem**:
 
 Both are updated by `stopSeries` / `resumeSeries`.
 
+`lastGeneratedDate` is the day the series was stopped or paused, and after a resume the day it
+was resumed: `generateUpToNextFuture` adds nothing on or before it, so **a pause is never charged
+afterwards** (the first new charge is after the day of the resume, also when the schedule is
+edited later). A series paused by a version that kept no day resumes the same way. Resuming on the
+very day of the stop is an undo: "Stop recurring" on an older transaction deletes the later ones,
+and they come back. Pinned by `RecurringPauseOccurrenceTests`.
+
+"Never" in the repeat menu of a transaction's edit screen stops the series when the edit is saved,
+never when it is picked, and the transaction itself stays (also a planned one). Pinned by
+`TransactionEditCoordinatorTests`.
+
 ## Adding a `RecurringFrequency` Case
 
 ⚠️ The switches over `series.frequency` (the compiler flags each, they are exhaustive):

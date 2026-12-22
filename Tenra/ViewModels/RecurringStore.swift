@@ -122,6 +122,10 @@ final class RecurringStore {
     func handleSeriesStopped(seriesId: String) {
         if let index = recurringSeries.firstIndex(where: { $0.id == seriesId }) {
             var updatedSeries = recurringSeries[index]
+            // The day it stopped: "Resume" on a later day adds nothing for the days between.
+            if updatedSeries.isActive {
+                updatedSeries.lastGeneratedDate = DateFormatters.dateFormatter.string(from: Date())
+            }
             updatedSeries.isActive = false
             // For subscriptions: set status → .paused so that SubscriptionDetailView
             // shows "Resume" instead of "Pause" after stopping from history.

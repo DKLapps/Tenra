@@ -561,6 +561,10 @@ extension TransactionStore {
         var updated = series
         updated.status = .paused
         updated.isActive = false
+        // The day of the pause, for `resumeSeries`.
+        if series.isActive {
+            updated.lastGeneratedDate = DateFormatters.dateFormatter.string(from: Date())
+        }
 
         try await updateSeries(updated)
 
@@ -598,6 +602,10 @@ extension TransactionStore {
     /// Resume any recurring series (subscriptions and generic recurring).
     /// Sets isActive = true (and status = .active for subscriptions), then generates
     /// the next future occurrence so the series is immediately visible again.
+    ///
+    /// Nothing is recorded for the time it stood still: the first new occurrence is after
+    /// today. Resuming on the day it was stopped is an undo ("Stop recurring" on an older
+    /// transaction deletes the ones after it): what that day's stop deleted comes back.
     /// - Parameter seriesId: The series ID to resume
     /// - Throws: TransactionStoreError if series not found
     func resumeSeries(id seriesId: String) async throws {
@@ -611,6 +619,10 @@ extension TransactionStore {
         updated.isActive = true
         if updated.kind == .subscription {
             updated.status = .active
+        }
+        let today = DateFormatters.dateFormatter.string(from: Date())
+        if !series.isActive {
+            updated.lastGeneratedDate = series.lastGeneratedDate == today ? nil : today
         }
 
         // 3. Persist the reactivation via updateSeries

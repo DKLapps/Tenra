@@ -280,6 +280,9 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
     ///   3. While candidateDate <= today AND occurrence doesn't exist → generate (backfill)
     ///   4. Generate 1 more future occurrence (candidateDate > today) → STOP
     ///
+    /// Nothing is generated on or before `series.lastGeneratedDate`: a series resumed after a
+    /// pause starts after the day it was resumed.
+    ///
     /// A day the series already has a transaction on (`transactionDays`) counts as an
     /// existing occurrence, and the latest of those days as a resume point, like the
     /// occurrence records. The records alone were not enough: they are saved 300 ms after a
@@ -338,6 +341,12 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
             ) + 1
         } else {
             candidateIndex = 0
+        }
+        // A series resumed after a pause starts after the day it was resumed.
+        if let settled = series.lastGeneratedDate.flatMap({ dateFormatter.date(from: $0) }) {
+            candidateIndex = max(candidateIndex, RecurringDateMath.firstIndex(
+                after: settled, start: startDate, frequency: series.frequency, calendar: calendar
+            ))
         }
         guard var candidateDate = RecurringDateMath.occurrence(
             candidateIndex, start: startDate, frequency: series.frequency, calendar: calendar
