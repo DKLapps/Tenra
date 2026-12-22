@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "ggü. Vormonat";
 "insights.granularity.prev.quarter" = "ggü. Vorquartal";
 "insights.granularity.prev.year" = "ggü. Vorjahr";
+"insights.granularity.toDate.week" = "ggü. denselben Tagen der Vorwoche";
+"insights.granularity.toDate.month" = "ggü. denselben Tagen im Vormonat";
+"insights.granularity.toDate.quarter" = "ggü. denselben Tagen im Vorquartal";
+"insights.granularity.toDate.year" = "ggü. denselben Tagen im Vorjahr";
 
 // Wealth card
 "insights.wealth" = "Kapital";

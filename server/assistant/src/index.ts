@@ -1,14 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { AttestError, checkAssertion, isValidKeyId, issueChallenge, registerKey } from "./appattest";
 import { buildParams, donePayload, errorPayload, replyMood } from "./claude";
-import { readConfig, type Config, type Env } from "./config";
+import { readConfig, type Config, type Env, type RateLimit } from "./config";
+import { durableCounters } from "./counters";
 import { resolveTier, UpstreamError } from "./entitlement";
 import { allowFeedback, notifyOwner, parseFeedbackRequest, storeFeedback, type FeedbackRecord } from "./feedback";
 import { PROMPT_VERSION } from "./prompt";
 import { parseEventsBatch, writeEvents, EVENT_LIMITS } from "./events";
 import { draftStats, turnCounted, turnStat, writeDrafts, writeTurn } from "./stats";
 import { RENDER_REPLY } from "./tools";
-import { consumeCall, consumeValuation, refund, type Tier } from "./quota";
+import { callUnits, consumeCall, consumeValuation, refund, reservedUnits, settle, type CallUsage, type Tier } from "./quota";
 import { isValidUserId, parseTurnRequest, PROTOCOL_VERSION, ValidationError } from "./validate";
 import { parseValuationRequest, valuate, VALUATION_PROMPT_VERSION, valuationConfig } from "./valuation";
 
@@ -51,6 +52,18 @@ const json = (body: unknown, status = 200) =>
 
 const fail = (status: number, code: string, extra: Record<string, unknown> = {}) => json({ error: code, ...extra }, status);
 
+/** Read into memory at most: above every route's own limit, below what would strain the Worker. */
+const MAX_BODY_BYTES = 1024 * 1024;
+
+/** True while the address is within `limit`. The address is the limit's key only, never stored. */
+async function withinRate(limit: RateLimit | undefined, request: Request): Promise<boolean> {
+  const address = request.headers.get("cf-connecting-ip");
+  if (!limit || !address) return true;
+  return (await limit.limit({ key: address })).success;
+}
+
+export { CounterObject } from "./counters";
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -60,6 +73,11 @@ export default {
     }
     const routes = ["/v1/turn", "/v1/valuation", "/v1/feedback", "/v1/events", "/v1/attest", "/v1/attest/challenge"];
     if (!routes.includes(url.pathname)) return fail(404, "not_found");
+    // Before the body is read. The app always sends a length; a body without one is measured by
+    // the route once read.
+    if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return fail(400, "invalid", { reason: "too_large" });
+    const registers = url.pathname.startsWith("/v1/attest");
+    if (url.pathname !== "/v1/events" && !(await withinRate(registers ? env.REGISTER_LIMIT : env.CALLS_LIMIT, request))) return fail(429, "rate_limited");
 
     const config = readConfig(env);
     // request.cf is set on every request; the cf-ipcountry header only with IP Geolocation on
@@ -107,7 +125,9 @@ export default {
     if (caller instanceof Response) return caller;
     const { tier, quotaId } = caller;
 
-    const quota = await consumeCall(env.QUOTA, quotaId, tier, config);
+    const counters = durableCounters(env.COUNTERS);
+    // The day is held for the conversation's size now and set to the call's cost at its end.
+    const quota = await consumeCall(counters, quotaId, tier, config, new Date(), reservedUnits(bytes.length, config));
     if (!quota.allowed) return fail(429, quota.reason === "global" ? "busy" : "quota", { tier, used: quota.used, limit: quota.limit });
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 });
@@ -126,6 +146,10 @@ export default {
     // end. The call keeps its count: the model may already have read the request.
     let disconnected = false;
     let current: ReturnType<typeof client.beta.messages.stream> | undefined;
+    // What the call has cost so far: the prompt's tokens come with the first event, the
+    // answer's with the last one; until then they are guessed from the answer's length.
+    let usage: CallUsage | undefined;
+    let streamedChars = 0;
     writer.closed.catch(() => {
       disconnected = true;
       current?.abort();
@@ -140,6 +164,8 @@ export default {
           let replyIndex: number | undefined;
           for await (const event of stream) {
             started = true;
+            if (event.type === "message_start") usage = event.message.usage;
+            if (event.type === "content_block_delta") streamedChars += deltaLength(event.delta);
             if (event.type === "content_block_start" && event.content_block.type === "tool_use") {
               if (event.content_block.name === RENDER_REPLY) replyIndex = event.index;
               await send("tool", { name: event.content_block.name });
@@ -150,6 +176,8 @@ export default {
             }
           }
           const message = await stream.finalMessage();
+          usage = message.usage;
+          streamedChars = 0;
           await send("done", { ...donePayload(message), tier, quota: { used: quota.used, limit: quota.limit } });
           // How often each of Ten's faces is picked: the mood's enum value only, once the turn
           // is over (a call that leaves tools for the app to run logs nothing).
@@ -170,9 +198,14 @@ export default {
           const refunded = !started && quota.charge !== undefined;
           console.log(`turn error ${payload.code}${error instanceof Anthropic.APIError ? ` ${error.status}` : ""}${refunded ? " refunded" : ""}`);
           await send("error", payload);
-          if (refunded && quota.charge) await refund(env.QUOTA, quota.charge);
+          if (refunded && quota.charge) await refund(counters, quota.charge);
         } finally {
           await writer.close().catch(() => undefined);
+          // A stream without usage keeps what was held.
+          if (usage?.input_tokens !== undefined && quota.charge) {
+            const answered = { ...usage, output_tokens: Math.max(usage.output_tokens, streamedChars / CHARS_PER_TOKEN) };
+            await settle(counters, quota.charge, callUnits(answered, config)).catch(() => console.log("quota settle failed"));
+          }
         }
       })(),
     );
@@ -182,6 +215,14 @@ export default {
     });
   },
 } satisfies ExportedHandler<Env>;
+
+/** A cautious guess for an answer cut off before its token count came. */
+const CHARS_PER_TOKEN = 3;
+
+/** How many characters a piece of the answer carries, whatever kind it is. */
+function deltaLength(delta: object): number {
+  return Object.entries(delta).reduce((n, [key, value]) => (key !== "type" && typeof value === "string" ? n + value.length : n), 0);
+}
 
 interface Caller {
   tier: Tier;
@@ -195,7 +236,7 @@ async function attestedKey(request: Request, env: Env, config: Config, bytes: Ui
   const assertion = request.headers.get("x-tenra-assertion");
   if (!isValidKeyId(keyId) || !assertion || assertion.length > 4096) return fail(401, "attest", { reason: "missing" });
   try {
-    await checkAssertion(env.QUOTA, keyId, assertion, bytes, config.appId);
+    await checkAssertion(env.QUOTA, durableCounters(env.COUNTERS), keyId, assertion, bytes, config.appId);
   } catch (error) {
     if (error instanceof AttestError) return fail(401, "attest", { reason: error.reason });
     throw error;
@@ -232,11 +273,7 @@ async function identify(request: Request, env: Env, config: Config, bytes: Uint8
 
 async function events(request: Request, env: Env, config: Config): Promise<Response> {
   if (!config.appEvents) return new Response(null, { status: 204 });
-  const address = request.headers.get("cf-connecting-ip") ?? "";
-  if (env.EVENTS_LIMIT && address) {
-    const { success } = await env.EVENTS_LIMIT.limit({ key: address });
-    if (!success) return fail(429, "rate_limited");
-  }
+  if (!(await withinRate(env.EVENTS_LIMIT, request))) return fail(429, "rate_limited");
   const raw = await request.text();
   if (raw.length > EVENT_LIMITS.bodyBytes) return fail(400, "events");
   let batch;
@@ -260,7 +297,7 @@ async function feedback(request: Request, env: Env, ctx: ExecutionContext, confi
   }
   const keyId = await attestedKey(request, env, config, bytes);
   if (keyId instanceof Response) return keyId;
-  if (!(await allowFeedback(env.QUOTA, keyId))) return fail(429, "quota");
+  if (!(await allowFeedback(durableCounters(env.COUNTERS), keyId))) return fail(429, "quota");
 
   // Pro or free is worth knowing, never worth losing the message for: RevenueCat down means
   // the record goes without it.
@@ -308,7 +345,7 @@ async function valuation(request: Request, env: Env, config: Config): Promise<Re
   if (caller instanceof Response) return caller;
   const { tier, quotaId } = caller;
 
-  const quota = await consumeValuation(env.QUOTA, quotaId, tier, config);
+  const quota = await consumeValuation(durableCounters(env.COUNTERS), quotaId, tier, config);
   if (!quota.allowed) return fail(429, quota.reason === "global" ? "busy" : "quota", { tier, used: quota.used, limit: quota.limit });
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 });

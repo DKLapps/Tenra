@@ -348,7 +348,7 @@ const draftTools: Tool[] = [
   {
     name: "draft_recurring",
     description:
-      "Prepares a subscription (a service like Netflix) or a regular payment (rent, a loan payment, a salary) for the user to confirm. Nothing is saved. next_date is the next charge, today or later; category is a category id or name (a subscription takes an expense category); account defaults to the one the history suggests.",
+      "Prepares a subscription (a service like Netflix) or a regular payment (rent, a loan payment) for the user to confirm: money that goes out. Not for regular income (a salary, a pension, rent received): say in one sentence that it is recorded when it arrives, and offer to remember the day and the amount with draft_fact. Nothing is saved. next_date is the next charge, today or later; category is a category id or name (a subscription takes an expense category); account defaults to the one the history suggests.",
     strict: true,
     input_schema: strictObject({
       kind: { type: "string", enum: ["subscription", "regular"] },

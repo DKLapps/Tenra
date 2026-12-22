@@ -135,27 +135,53 @@ describe("assertion", () => {
     return kv;
   }
 
-  it("accepts a signed body and records the counter", async () => {
+  it("accepts signed bodies whose counter grows", async () => {
     const kv = await registered();
-    await checkAssertion(kv, fixture.keyId, await assertion(body, 1), body, fixture.appId);
-    expect(JSON.parse(kv.store.get(`attest-key:${fixture.keyId}`)!).counter).toBe(1);
-    await checkAssertion(kv, fixture.keyId, await assertion(body, 2), body, fixture.appId);
+    await checkAssertion(kv, kv.durable.counters, fixture.keyId, await assertion(body, 1), body, fixture.appId);
+    await checkAssertion(kv, kv.durable.counters, fixture.keyId, await assertion(body, 2), body, fixture.appId);
   });
 
   it("refuses a replayed request", async () => {
     const kv = await registered();
     const signed = await assertion(body, 1);
-    await checkAssertion(kv, fixture.keyId, signed, body, fixture.appId);
-    expect(await reason(checkAssertion(kv, fixture.keyId, signed, body, fixture.appId))).toBe("replay");
+    await checkAssertion(kv, kv.durable.counters, fixture.keyId, signed, body, fixture.appId);
+    expect(await reason(checkAssertion(kv, kv.durable.counters, fixture.keyId, signed, body, fixture.appId))).toBe("replay");
+  });
+
+  it("takes one of two copies that arrive together", async () => {
+    const kv = await registered();
+    const signed = await assertion(body, 1);
+    const results = await Promise.all([1, 2, 3].map(() => reason(checkAssertion(kv, kv.durable.counters, fixture.keyId, signed, body, fixture.appId))));
+    expect(results.sort()).toEqual(["accepted", "replay", "replay"]);
+  });
+
+  it("takes requests that arrive in another order than they were signed, once each", async () => {
+    const kv = await registered();
+    const send = async (counter: number) => reason(checkAssertion(kv, kv.durable.counters, fixture.keyId, await assertion(body, counter), body, fixture.appId));
+    expect(await send(3)).toBe("accepted");
+    expect(await send(2)).toBe("accepted");
+    expect(await send(2)).toBe("replay");
+    expect(await send(100)).toBe("accepted");
+    // Too far behind the newest one to remember.
+    expect(await send(4)).toBe("replay");
+  });
+
+  it("goes on from the counter a key had in KV", async () => {
+    const kv = await registered();
+    const key = `attest-key:${fixture.keyId}`;
+    await kv.put(key, JSON.stringify({ ...JSON.parse(kv.store.get(key)!), counter: 5 }));
+    const send = async (counter: number) => reason(checkAssertion(kv, kv.durable.counters, fixture.keyId, await assertion(body, counter), body, fixture.appId));
+    expect(await send(5)).toBe("replay");
+    expect(await send(6)).toBe("accepted");
   });
 
   it("refuses another body, another app and an unknown key", async () => {
     const kv = await registered();
     const signed = await assertion(body, 1);
     const other = new TextEncoder().encode('{"protocol":1,"messages":[1]}');
-    expect(await reason(checkAssertion(kv, fixture.keyId, signed, other, fixture.appId))).toBe("signature");
-    expect(await reason(checkAssertion(kv, fixture.keyId, await assertion(body, 1, "OTHER.app"), body, fixture.appId))).toBe("app_id");
-    expect(await reason(checkAssertion(kv, toBase64(new Uint8Array(32)), signed, body, fixture.appId))).toBe("unknown_key");
+    expect(await reason(checkAssertion(kv, kv.durable.counters, fixture.keyId, signed, other, fixture.appId))).toBe("signature");
+    expect(await reason(checkAssertion(kv, kv.durable.counters, fixture.keyId, await assertion(body, 1, "OTHER.app"), body, fixture.appId))).toBe("app_id");
+    expect(await reason(checkAssertion(kv, kv.durable.counters, toBase64(new Uint8Array(32)), signed, body, fixture.appId))).toBe("unknown_key");
   });
 
   it("refuses a signature from another key", async () => {

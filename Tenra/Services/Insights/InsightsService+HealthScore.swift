@@ -45,7 +45,8 @@ extension InsightsService {
 
         // --- Component 1: Savings Rate (weight 0.30) ---
         let savingsRate = (totalIncome - totalExpenses) / totalIncome * 100
-        let savingsRateScore = Int(min(savingsRate / 20.0 * 100, 100).rounded())
+        // Bounded below too, as every component: spending above income is 0, not −250.
+        let savingsRateScore = Int(max(0, min(savingsRate / 20.0 * 100, 100)).rounded())
 
         // --- Component 2: Budget Adherence (weight 0.25) ---
         let monthStart = startOfMonth(calendar, for: now)
@@ -108,7 +109,7 @@ extension InsightsService {
             ? totalExpenses / 12
             : last3Months.reduce(0.0) { $0 + $1.totalExpenses } / Double(last3Months.count)
         let monthsCovered = avgMonthlyExpenses > 0 ? totalBalance / avgMonthlyExpenses : 0
-        let emergencyFundScore = Int(min(monthsCovered / 3.0 * 100, 100).rounded())
+        let emergencyFundScore = Int(max(0, min(monthsCovered / 3.0 * 100, 100)).rounded())
 
         // --- Component 5: Cash Flow (weight 0.10) ---
         // latest month's net flow vs average monthly income — same per-month vs
@@ -153,10 +154,10 @@ extension InsightsService {
             score: score,
             grade: grade,
             gradeColor: gradeColor,
-            savingsRateScore:     max(0, min(savingsRateScore, 100)),
-            budgetAdherenceScore: budgetAdherenceScore >= 0 ? max(0, min(budgetAdherenceScore, 100)) : 0,
-            recurringRatioScore:  max(0, min(recurringRatioScore, 100)),
-            emergencyFundScore:   max(0, min(emergencyFundScore, 100)),
+            savingsRateScore:     savingsRateScore,
+            budgetAdherenceScore: max(0, budgetAdherenceScore),
+            recurringRatioScore:  recurringRatioScore,
+            emergencyFundScore:   emergencyFundScore,
             cashflowScore:        cashflowScore,
             savingsRatePercent:      savingsRate,
             budgetsOnTrack:          onBudgetCount,

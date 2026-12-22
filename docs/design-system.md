@@ -82,6 +82,15 @@ exception carries `// section-rows-lint:ignore <reason>`.
   `DesignKitTheme.accent` keeps DesignKit's default, system indigo (= Tenra's `AccentColor`):
   Tenra's look is DesignKit's reference.
 
+  `DesignKitTheme.surface = .fill` (the owner's decision of 2026-12-22; translucent since DesignKit
+  9.16.0): cards, sections, chips, tiles, banners and icon plates are a grey layer, as in Dalada
+  and Platina, not Liquid Glass; a card on a card or on colour stays visible. Controls (`DSButton`, `ChartSwitcher`, the date buttons, the voice button)
+  and the chrome over content (`MessageComposer`, Ten's badge in a chat, the system's bars) stay
+  glass. Home's cards are `.frosted` (DesignKit's grey made translucent over a blur) while it has
+  a gradient or a wallpaper behind it (`ContentView`); the year in review keeps glass cards on its
+  auroras (`.surfaceStyle(.glass)`). The category circles (`CategoryGridView`, `CategoryChip`)
+  stay glass too; hero icons and the action circles under a hero are glass in DesignKit itself.
+
   `DesignKitTheme.symbols = .phosphor` (DesignKit 8.29.0, the owner's decision of 2026-12-09):
   every symbol DesignKit draws by name (`Icon`, its components, `Image(symbol:)`,
   `Label(_:symbol:)`, `symbol:` on `Button`, `Menu`, `Toggle`, `Tab`) is Phosphor's pair for it,

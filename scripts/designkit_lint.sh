@@ -13,10 +13,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION=$(grep -A3 -E 'repositoryURL = "https://github.com/(dkicekeeper|DKLapps)/DesignKit' Tenra.xcodeproj/project.pbxproj \
-  | sed -nE 's/.*version = "?([0-9]+\.[0-9]+\.[0-9]+)"?;.*/\1/p' | head -1)
+PIN=$(grep -A3 -E 'repositoryURL = "https://github.com/(dkicekeeper|DKLapps)/DesignKit' Tenra.xcodeproj/project.pbxproj)
+VERSION=$(printf '%s\n' "$PIN" | sed -nE 's/.*version = "?([0-9]+\.[0-9]+\.[0-9]+)"?;.*/\1/p' | head -1)
+# A branch under review may pin a DesignKit revision (a commit of an open DesignKit PR): lint at it.
+[ -z "$VERSION" ] && VERSION=$(printf '%s\n' "$PIN" | sed -nE 's/.*revision = "?([0-9a-f]{40})"?;.*/\1/p' | head -1)
 if [ -z "$VERSION" ]; then
-  echo "No exact DesignKit version in Tenra.xcodeproj/project.pbxproj" >&2
+  echo "No exact DesignKit version or revision in Tenra.xcodeproj/project.pbxproj" >&2
   exit 1
 fi
 SCRIPT="${TMPDIR:-/tmp}/designkit_lint-$VERSION.py"

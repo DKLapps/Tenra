@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "이전 달 대비";
 "insights.granularity.prev.quarter" = "이전 분기 대비";
 "insights.granularity.prev.year" = "이전 해 대비";
+"insights.granularity.toDate.week" = "지난주 같은 기간 대비";
+"insights.granularity.toDate.month" = "지난달 같은 기간 대비";
+"insights.granularity.toDate.quarter" = "지난 분기 같은 기간 대비";
+"insights.granularity.toDate.year" = "작년 같은 기간 대비";
 
 // Wealth card
 "insights.wealth" = "자본";
