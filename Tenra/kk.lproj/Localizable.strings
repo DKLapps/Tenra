@@ -97,6 +97,15 @@
 "home.iCloudAsk.title" = "Көшірмелерді iCloud-та сақтаңыз";
 "home.iCloudAsk.message" = "Апталық сақтық көшірме қазір тек осы iPhone-да. iCloud Drive-та ол жаңа телефонға ауысқанда немесе қайта орнатқанда да сақталады.";
 "home.iCloudAsk.action" = "Қосу";
+"incomeRepair.card.title" = "Қайталанатын кірісті тексеріңіз";
+"incomeRepair.card.message" = "Алдыңғы нұсқалар кірістің бір бөлігін шығыс деп жазған, сондықтан баланс төмен болуы мүмкін.";
+"incomeRepair.card.action" = "Тізімді көрсету";
+"incomeRepair.title" = "Шығыс деп жазылған кіріс";
+"incomeRepair.message" = "Tenra бұл қайталанатын кірісті қателесіп шығыс деп жазған. Түйме белгіленген жазбаларды кіріске айналдырады. Балансты қолмен түзетіп қойсаңыз, сол жазбалардың белгісін алыңыз.";
+"incomeRepair.fix" = "Түзету: %d";
+"incomeRepair.balance" = "Баланс өзгереді";
+"incomeRepair.balance.note" = "Соманың екі еселенгені: шығыс алынып тасталады, кіріс қосылады.";
+"incomeRepair.failed" = "Жазбаларды түзету мүмкін болмады. Қайталап көріңіз.";
 "settings.voiceLanguage" = "Дауыс тілі";
 "settings.voiceLanguage.app" = "Қолданбадағыдай";
 "settings.background.none" = "Фонсыз";
