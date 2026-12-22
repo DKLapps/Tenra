@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "алдыңғы аймен салыстырғанда";
 "insights.granularity.prev.quarter" = "алдыңғы тоқсанмен салыстырғанда";
 "insights.granularity.prev.year" = "алдыңғы жылмен салыстырғанда";
+"insights.granularity.toDate.week" = "өткен аптаның осы күндерімен салыстырғанда";
+"insights.granularity.toDate.month" = "өткен айдың осы күндерімен салыстырғанда";
+"insights.granularity.toDate.quarter" = "өткен тоқсанның осы күндерімен салыстырғанда";
+"insights.granularity.toDate.year" = "өткен жылдың осы күндерімен салыстырғанда";
 
 // Wealth card
 "insights.wealth" = "Капитал";

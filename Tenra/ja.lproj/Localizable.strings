@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "前月比";
 "insights.granularity.prev.quarter" = "前四半期比";
 "insights.granularity.prev.year" = "前年比";
+"insights.granularity.toDate.week" = "前週同日までとの比較";
+"insights.granularity.toDate.month" = "前月同日までとの比較";
+"insights.granularity.toDate.quarter" = "前四半期同日までとの比較";
+"insights.granularity.toDate.year" = "前年同日までとの比較";
 
 // Wealth card
 "insights.wealth" = "資産";

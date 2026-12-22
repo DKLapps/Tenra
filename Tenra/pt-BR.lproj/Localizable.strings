@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "vs mês anterior";
 "insights.granularity.prev.quarter" = "vs trimestre anterior";
 "insights.granularity.prev.year" = "vs ano anterior";
+"insights.granularity.toDate.week" = "vs mesmos dias da semana anterior";
+"insights.granularity.toDate.month" = "vs mesmos dias do mês anterior";
+"insights.granularity.toDate.quarter" = "vs mesmos dias do trimestre anterior";
+"insights.granularity.toDate.year" = "vs mesmos dias do ano anterior";
 
 // Wealth card
 "insights.wealth" = "Capital";

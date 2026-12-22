@@ -27,10 +27,8 @@ enum CategoryAggregatesCalculator {
     ///
     /// Complexity:
     /// • all-time / period-month / month-by-month: O(1) hashmap lookup each.
-    /// • period spanning multiple days: bounded ≤days_in_period daily-bucket lookups,
-    ///   capped naturally at 366. For the common cases (`thisMonth`, `lastMonth`,
-    ///   `thisWeek`, `thisYear`) we use a single bucket lookup at the matching
-    ///   granularity.
+    /// • any other period: its whole years and months from their buckets, the days at its ends
+    ///   from daily ones. A year for "all time" (1970 to a century ahead) is one lookup.
     /// • avg-monthly-last-6: 6 lookups.
     ///
     /// Returns zeroed aggregates when `store` has no rows for the category yet —
@@ -93,33 +91,39 @@ enum CategoryAggregatesCalculator {
             return readBucket(category: category, y: y, m: 0, d: 0, store: store)
         }
 
-        // Generic path: sum daily buckets.
-        return sumDailyBuckets(category: category, range: DateInterval(start: start, end: end), store: store)
+        // Generic path: the largest buckets that fit.
+        return sumBuckets(category: category, from: start, to: end, store: store)
     }
 
-    private static func sumDailyBuckets(
+    /// Walks the window in the largest steps that fit in it: a year from 1 January, a month
+    /// from its first day, else a day. At most a step per year plus some 80 at the ends.
+    private static func sumBuckets(
         category: String,
-        range: DateInterval,
+        from start: Date,
+        to end: Date,
         store: TransactionStore
     ) -> Double {
         let cal = Calendar.current
         var total = 0.0
-        var cursor = cal.startOfDay(for: range.start)
-        let limit = range.end
-        // Cap defensively to keep this strictly bounded regardless of the input range.
-        var safety = 400
-        while cursor < limit && safety > 0 {
+        var cursor = cal.startOfDay(for: start)
+        while cursor < end {
             let comps = cal.dateComponents([.year, .month, .day], from: cursor)
-            total += readBucket(
-                category: category,
-                y: Int16(comps.year ?? 0),
-                m: Int16(comps.month ?? 0),
-                d: Int16(comps.day ?? 0),
-                store: store
-            )
-            guard let next = cal.date(byAdding: .day, value: 1, to: cursor) else { break }
+            let year = Int16(comps.year ?? 0), month = Int16(comps.month ?? 0), day = Int16(comps.day ?? 0)
+            let next: Date
+            if month == 1, day == 1, let yearEnd = cal.date(byAdding: .year, value: 1, to: cursor), yearEnd <= end {
+                total += readBucket(category: category, y: year, m: 0, d: 0, store: store)
+                next = yearEnd
+            } else if day == 1, let monthEnd = cal.date(byAdding: .month, value: 1, to: cursor), monthEnd <= end {
+                total += readBucket(category: category, y: year, m: month, d: 0, store: store)
+                next = monthEnd
+            } else if let dayEnd = cal.date(byAdding: .day, value: 1, to: cursor) {
+                total += readBucket(category: category, y: year, m: month, d: day, store: store)
+                next = dayEnd
+            } else {
+                break
+            }
+            guard next > cursor else { break }
             cursor = next
-            safety -= 1
         }
         return total
     }
