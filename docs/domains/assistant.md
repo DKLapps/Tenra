@@ -404,8 +404,9 @@ same scripted talk, starting at `FeedbackStep.reason`: Ten asks, three chips sta
 ("Too expensive", "Free is enough", "No subscriptions", `AssistantViewModel.trialReasons`). A chip
 goes to the owner at once (it is the answer that matters, mood `bad`) and marks the Home message
 read; then Ten asks what that reason leads to (`trialFollowUp`: a fair price; what would make Pro
-worth it; with "No subscriptions", that lifetime is on the same purchase screen), and the words
-typed next go too. Words typed instead of a chip are the reason. Ten does not try to help with a
+worth it; with "No subscriptions", that Pro comes only as a subscription
+([decision](../decisions/2026-12-21-no-lifetime-on-the-paywall.md)) and what else would help), and
+the words typed next go too. Words typed instead of a chip are the reason. Ten does not try to help with a
 trial's answer (no model turn): it is for the owner. Comes from `refreshAssistantInbox`, so it
 shows from the next time Tenra comes to the front after the renewal was turned off.
 

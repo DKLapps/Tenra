@@ -2476,7 +2476,7 @@
 "feedback.chat.trialNoSubscription" = "구독은 싫어요";
 "feedback.chat.trialAskPrice" = "감사합니다. 개발자에게 전달됐어요. 어느 정도 가격이 적당할까요?";
 "feedback.chat.trialAskFreeEnough" = "감사합니다. 개발자에게 전달됐어요. Pro가 필요해지려면 무엇이 있어야 할까요?";
-"feedback.chat.trialAskNoSubscription" = "감사합니다. 개발자에게 전달됐어요. 참고로 Pro는 구독 없이 한 번 결제로 평생 이용할 수도 있어요. 같은 구매 화면에 있어요. 그 밖에 도움이 될 만한 게 있을까요?";
+"feedback.chat.trialAskNoSubscription" = "감사합니다. 개발자에게 전달됐어요. 지금 Pro는 구독으로만 이용할 수 있고, 구독하지 않아도 기록과 무료 기능은 그대로 남아요. 그 밖에 도움이 될 만한 게 있을까요?";
 
 /* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "아직 돌아볼 기록이 부족해요";

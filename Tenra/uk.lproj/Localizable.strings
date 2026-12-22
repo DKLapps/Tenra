@@ -2476,7 +2476,7 @@
 "feedback.chat.trialNoSubscription" = "Не хочу підписку";
 "feedback.chat.trialAskPrice" = "Дякую, це вже в розробника. Яка ціна здалася б чесною?";
 "feedback.chat.trialAskFreeEnough" = "Дякую, це вже в розробника. Що зробило б Pro потрібним для вас?";
-"feedback.chat.trialAskNoSubscription" = "Дякую, це вже в розробника. До речі, Pro можна купити й назавжди, одним платежем, без підписки: він у тому ж вікні оформлення. Що ще могло б допомогти?";
+"feedback.chat.trialAskNoSubscription" = "Дякую, це вже в розробника. Pro зараз є лише за підпискою, а записи й безкоштовні функції лишаються і без неї. Що ще могло б допомогти?";
 
 /* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Поки замало для підсумків";

@@ -2476,7 +2476,7 @@
 "feedback.chat.trialNoSubscription" = "Niente abbonamenti";
 "feedback.chat.trialAskPrice" = "Grazie, ce l’ha già lo sviluppatore. Quale prezzo ti sembrerebbe giusto?";
 "feedback.chat.trialAskFreeEnough" = "Grazie, ce l’ha già lo sviluppatore. Cosa renderebbe Pro utile per te?";
-"feedback.chat.trialAskNoSubscription" = "Grazie, ce l’ha già lo sviluppatore. A proposito, Pro si può comprare anche per sempre, con un solo pagamento, senza abbonamento: è nella stessa schermata di acquisto. Cos’altro aiuterebbe?";
+"feedback.chat.trialAskNoSubscription" = "Grazie, ce l’ha già lo sviluppatore. Per ora Pro c’è solo in abbonamento, e senza restano le tue operazioni e le funzioni gratuite. Cos’altro aiuterebbe?";
 
 /* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "Non c'è ancora abbastanza per un riepilogo";

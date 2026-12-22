@@ -2476,7 +2476,7 @@
 "feedback.chat.trialNoSubscription" = "サブスクは嫌";
 "feedback.chat.trialAskPrice" = "ありがとうございます。開発者に届きました。いくらなら妥当だと思いますか？";
 "feedback.chat.trialAskFreeEnough" = "ありがとうございます。開発者に届きました。どうすればProが必要だと思えますか？";
-"feedback.chat.trialAskNoSubscription" = "ありがとうございます。開発者に届きました。ちなみにProには、サブスクなしの一回払いでずっと使えるプランもあります。同じ購入画面にあります。ほかに役立ちそうなことはありますか？";
+"feedback.chat.trialAskNoSubscription" = "ありがとうございます。開発者に届きました。現在Proはサブスクのみですが、記録と無料の機能はサブスクなしでもそのまま使えます。ほかに役立ちそうなことはありますか？";
 
 /* The year in review (docs/archive/plans/plan-release-1.9.md §3) */
 "yearReview.empty.title" = "まだ振り返るには記録が足りません";
