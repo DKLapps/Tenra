@@ -844,7 +844,7 @@
 			repositoryURL = "https://github.com/dkicekeeper/DesignKit";
 			requirement = {
 				kind = revision;
-				revision = a03900e97ddcbac4bb972dc7e8f9b1d4ec5bcba0;
+				revision = 54eb69d9916bcde53a8002e1e679e2108f42ae98;
 			};
 		};
 		E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {

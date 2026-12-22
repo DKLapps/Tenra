@@ -47,6 +47,8 @@ struct CategoryGridView: View {
             guard let category = categories.first(where: { Self.tileID($0) == item.id }) else { return }
             onCategoryTap(category.name, category.type)
         }
+        // The category circles stay glass under the app's grey fill (the owner's review, 2026-12-22).
+        .surfaceStyle(.glass)
     }
 
     /// The zoom-transition source id the category detail matches.
