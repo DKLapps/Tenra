@@ -79,6 +79,10 @@ enum DesignKitBridge {
         // 2026-12-09); names stay Apple's in code and data. Needs the DesignKitPhosphor product,
         // linked in this target and in TenraWidgets, which sets the same in its entry point.
         DesignKitTheme.symbols = .phosphor
+        // Cards, sections, chips, tiles and icon plates are a grey fill, not Liquid Glass (the
+        // owner's review of 2026-12-21). Controls and the chrome over content stay glass;
+        // Home over a gradient or a wallpaper and the year in review keep glass cards.
+        DesignKitTheme.surface = .fill
         // Amounts in the reader's own number format (the owner's decision of 2026-11-05):
         // DesignKit's default is a fixed "." and " " for every language.
         apply(FormatSettings.snapshot)

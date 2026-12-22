@@ -77,7 +77,7 @@ async function startFreeTurn(kv: MemoryKV) {
   });
   const pending: Promise<unknown>[] = [];
   const ctx = { waitUntil: (p: Promise<unknown>) => pending.push(p), passThroughOnException() {} } as never;
-  const env = { QUOTA: kv, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", APP_ID: fixture.appId, FREE_MONTHLY_CALLS: "5" } as never;
+  const env = { QUOTA: kv, COUNTERS: kv.durable.namespace, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", APP_ID: fixture.appId, FREE_MONTHLY_CALLS: "5" } as never;
   const response = await worker.fetch(request, env, ctx);
   return { response, pending };
 }
@@ -136,6 +136,27 @@ describe("the log of a finished turn", () => {
   });
 });
 
+describe("what a turn takes from the day", () => {
+  const usage = { input_tokens: 4000, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
+
+  it("is its tokens, once the answer is there", async () => {
+    const kv = new MemoryKV();
+    scripted.stream = () => ({ ...answeringStream([]), finalMessage: async () => ({ content: [], stop_reason: "end_turn", model: "m", usage: { ...usage, output_tokens: 2000 } }) });
+    await freeTurn(kv);
+    expect(kv.durable.count(`calls:key:${fixture.keyId}:${month}`)).toBe(1);
+    expect(kv.durable.count(`calls:all:${day}`)).toBe(1); // (4 000 + 5 × 2 000) / 14 000
+    expect(kv.durable.count(`calls:free:${day}`)).toBe(1);
+  });
+
+  it("is guessed from the length of an answer that was cut off", async () => {
+    const kv = new MemoryKV();
+    const long = { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "x".repeat(30_000) } };
+    scripted.stream = () => failingStream([{ type: "message_start", message: { usage } }, long], down());
+    await freeTurn(kv);
+    expect(kv.durable.count(`calls:all:${day}`)).toBeCloseTo(3.857, 2); // (4 000 + 5 × 10 000) / 14 000
+  });
+});
+
 describe("a turn whose model call fails", () => {
   beforeEach(() => {
     scripted.stream = undefined;
@@ -147,9 +168,9 @@ describe("a turn whose model call fails", () => {
     const events = await freeTurn(kv);
     expect(events).toContain("event: error");
     expect(events).toContain('"code":"upstream_unavailable"');
-    expect(kv.store.get(`calls:key:${fixture.keyId}:${month}`)).toBe("0");
-    expect(kv.store.get(`calls:all:${day}`)).toBe("0");
-    expect(kv.store.get(`calls:free:${day}`)).toBe("0");
+    expect(kv.durable.count(`calls:key:${fixture.keyId}:${month}`)).toBe(0);
+    expect(kv.durable.count(`calls:all:${day}`)).toBe(0);
+    expect(kv.durable.count(`calls:free:${day}`)).toBe(0);
   });
 
   it("keeps the count when the model failed in the middle of its answer", async () => {
@@ -158,8 +179,8 @@ describe("a turn whose model call fails", () => {
     scripted.stream = () => failingStream([started], down());
     const events = await freeTurn(kv);
     expect(events).toContain("event: error");
-    expect(kv.store.get(`calls:key:${fixture.keyId}:${month}`)).toBe("1");
-    expect(kv.store.get(`calls:all:${day}`)).toBe("1");
+    expect(kv.durable.count(`calls:key:${fixture.keyId}:${month}`)).toBe(1);
+    expect(kv.durable.count(`calls:all:${day}`)).toBe(1);
   });
 
   it("stops the model when the app leaves, and keeps the count", async () => {
@@ -171,7 +192,7 @@ describe("a turn whose model call fails", () => {
     await response.body!.cancel();
     await Promise.all(pending);
     expect(stream.aborted).toBe(true);
-    expect(kv.store.get(`calls:key:${fixture.keyId}:${month}`)).toBe("1");
-    expect(kv.store.get(`calls:all:${day}`)).toBe("1");
+    expect(kv.durable.count(`calls:key:${fixture.keyId}:${month}`)).toBe(1);
+    expect(kv.durable.count(`calls:all:${day}`)).toBe(1);
   });
 });
