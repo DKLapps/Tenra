@@ -4,7 +4,8 @@
 //
 //  NavigationStack root for onboarding. Drives the icon-cycle via TimelineView
 //  and stacks the synced title/subtitle just above the primary CTA so the
-//  copy reads alongside the action, not floating under the hero.
+//  copy reads alongside the action, not floating under the hero. No accent glow under
+//  the text (owner, 2026-12-21: grey text on the accent reads poorly), as on the data steps.
 //
 //  The slides, in the order the store sells them: auto-capture, Ten (where the assistant runs;
 //  its hero is Ten itself), everything in one place, privacy. Each slide gets a fresh hero
@@ -77,7 +78,6 @@ struct OnboardingWelcomeStep: View {
             }
         }
         .toolbar(.hidden, for: .navigationBar)
-        .onboardingAccentGlow()
         // A new phone or a reinstall: the backups iCloud Drive kept (CloudBackupService).
         .task { await vm.checkForCloudBackups() }
         .sheet(isPresented: $vm.showingRestore) {

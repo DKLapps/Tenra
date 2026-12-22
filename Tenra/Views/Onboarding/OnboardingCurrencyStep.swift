@@ -4,7 +4,7 @@
 //
 //  Step 1: choose the base currency. Uses the shared CurrencyListContent (native
 //  `.searchable` drawer). Wrapping it in an outer ScrollView keeps the navigation
-//  bar transparent over the onboarding accent-glow (no scroll-edge plate); that
+//  bar transparent (no scroll-edge plate); that
 //  ScrollView carries the list's grey, so the page is one colour up to the bar.
 //
 
