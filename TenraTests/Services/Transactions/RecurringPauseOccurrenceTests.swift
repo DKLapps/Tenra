@@ -175,6 +175,40 @@ struct RecurringPauseOccurrenceTests {
         #expect(afterChange.allSatisfy { $0.date > today })
     }
 
+    @Test("Resume, Pause and Resume again on one day record nothing for the old pause", arguments: [true, false])
+    func resumePauseResume(stops: Bool) async throws {
+        let store = Self.makeStore()
+        try await Self.pausedSeries(store, id: "sub-5", pausedOn: Self.startDate(monthsAgo: 3))
+        let today = Self.df().string(from: Date())
+
+        try await store.resumeSubscription(id: "sub-5")
+        if stops {
+            try await store.stopSeries(id: "sub-5", fromDate: today)
+        } else {
+            try await store.pauseSubscription(id: "sub-5")
+        }
+        try await store.resumeSubscription(id: "sub-5")
+
+        let added = store.transactions.filter { $0.recurringSeriesId == "sub-5" && $0.id != "first-sub-5" }
+        #expect(added.count == 1, "one planned charge, none for the pause: \(added.map(\.date))")
+        #expect(added.allSatisfy { $0.date > today })
+    }
+
+    @Test("A resumed subscription moved to start today is charged today")
+    func resumeThenStartToday() async throws {
+        let store = Self.makeStore()
+        try await Self.pausedSeries(store, id: "sub-6", pausedOn: Self.startDate(monthsAgo: 3))
+        let today = Self.df().string(from: Date())
+
+        try await store.resumeSubscription(id: "sub-6")
+        var moved = try #require(store.seriesById["sub-6"])
+        moved.startDate = today
+        try await store.updateSeries(moved)
+
+        let added = store.transactions.filter { $0.recurringSeriesId == "sub-6" && $0.id != "first-sub-6" }.map(\.date).sorted()
+        #expect(added.count == 2 && added.first == today, "today's charge and the next one: \(added)")
+    }
+
     @Test("Resuming the same day brings back what the stop deleted")
     func resumeTheSameDayUndoesTheStop() async throws {
         let store = Self.makeStore()

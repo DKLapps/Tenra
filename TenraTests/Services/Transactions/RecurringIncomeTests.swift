@@ -106,6 +106,35 @@ struct RecurringIncomeTests {
         #expect(graph.store.transactions.allSatisfy { $0.type == .income })
     }
 
+    @Test("Deleting only the category leaves its series an income")
+    func deletedCategoryKeepsTheType() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        let salary = Self.category("Salary", .income)
+        graph.store.addCategory(salary)
+        try await graph.store.createSeries(Self.series(category: "Salary", startDate: Self.date(monthsAgo: 1)))
+
+        graph.store.deleteCategory(salary.id)
+
+        let series = try #require(graph.store.recurringSeries.first)
+        #expect(graph.store.occurrenceType(of: series) == .income)
+    }
+
+    @Test("Deleting a category with its transactions stops its series, not the other kind's")
+    func deletedTransactionsStopTheSeries() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        graph.store.addCategory(Self.category("Other", .income))
+        graph.store.addCategory(Self.category("Other", .expense))
+        let start = Self.date(monthsAgo: 1)
+        try await graph.store.createSeries(Self.series(category: "Other", startDate: start), type: .income)
+        try await graph.store.createSeries(Self.series(category: "Other", startDate: start), type: .expense)
+
+        await graph.store.deleteTransactions(forCategoryName: "Other", type: .income)
+
+        #expect(graph.store.recurringSeries.filter(\.isActive).count == 1)
+        #expect(!graph.store.transactions.isEmpty)
+        #expect(graph.store.transactions.allSatisfy { $0.type == .expense })
+    }
+
     @Test("An expense category still repeats as an expense")
     func expenseSeriesStaysExpense() async throws {
         let graph = await TransactionFlowTestGraph.make()

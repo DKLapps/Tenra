@@ -176,6 +176,12 @@ extension TransactionStore {
 
         // 3. If frequency or startDate changed → delete future occurrence so it gets regenerated
         let scheduleChanged = old.frequency != series.frequency || old.startDate != series.startDate
+        var series = series
+        // A new start date on or after the day of a resume is where the person wants it to begin:
+        // a subscription taken up again today is charged today.
+        if old.startDate != series.startDate, let settled = old.lastGeneratedDate, old.startDate < settled, series.startDate >= settled {
+            series.lastGeneratedDate = nil
+        }
         if scheduleChanged {
             let today = Calendar.current.startOfDay(for: Date())
             let futureTxs = transactions.filter { tx in
@@ -507,14 +513,13 @@ extension TransactionStore {
         return Set(linked.map(\.date))
     }
 
-    /// What the transactions of `series` are: income in an income category, an expense in any
-    /// other. A series keeps no type, so a name an income and an expense category share is
-    /// settled by the transactions it already has (`createSeries` gets the first one's type
-    /// from its caller).
+    /// What the transactions of `series` are: income in an income category, an expense in an
+    /// expense one. A series keeps no type, so a name both kinds share, or one whose category
+    /// was deleted, is settled by the transactions it already has (`createSeries` gets the
+    /// first one's type from its caller).
     func occurrenceType(of series: RecurringSeries) -> TransactionType {
         let types = Set(categories.filter { $0.name == series.category }.map(\.type))
-        guard types.contains(.income) else { return .expense }
-        guard types.count > 1 else { return .income }
+        if types.count == 1 { return types.contains(.income) ? .income : .expense }
         return transactionsBySeriesId[series.id]?.contains { $0.type == .income } == true ? .income : .expense
     }
 
@@ -563,6 +568,7 @@ extension TransactionStore {
         updated.isActive = false
         // The day of the pause, for `resumeSeries`.
         if series.isActive {
+            recurringStore.noteStopped(series)
             updated.lastGeneratedDate = DateFormatters.dateFormatter.string(from: Date())
         }
 
@@ -622,7 +628,10 @@ extension TransactionStore {
         }
         let today = DateFormatters.dateFormatter.string(from: Date())
         if !series.isActive {
-            updated.lastGeneratedDate = series.lastGeneratedDate == today ? nil : today
+            // The day of the stop: an undo, back to what the series had before it.
+            updated.lastGeneratedDate = series.lastGeneratedDate == today
+                ? recurringStore.dateBeforeStop(seriesId, unknown: today)
+                : today
         }
 
         // 3. Persist the reactivation via updateSeries

@@ -36,7 +36,9 @@ was resumed: `generateUpToNextFuture` adds nothing on or before it, so **a pause
 afterwards** (the first new charge is after the day of the resume, also when the schedule is
 edited later). A series paused by a version that kept no day resumes the same way. Resuming on the
 very day of the stop is an undo: "Stop recurring" on an older transaction deletes the later ones,
-and they come back. Pinned by `RecurringPauseOccurrenceTests`.
+and they come back, with the date the series had before the stop (`RecurringStore.dateBeforeStop`,
+kept until the app closes; without it the resume counts from today). Moving the start date to the
+day of the resume or later clears the date: the series begins where the person put it. Pinned by `RecurringPauseOccurrenceTests`.
 
 "Never" in the repeat menu of a transaction's edit screen stops the series when the edit is saved,
 never when it is picked, and the transaction itself stays (also a planned one). Pinned by
