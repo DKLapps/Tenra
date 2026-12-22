@@ -46,7 +46,7 @@ class SubscriptionNotificationScheduler {
         }
 
         // First, cancel existing notifications for this subscription
-        await cancelNotifications(for: series.id)
+        cancelNotifications(for: series.id)
         
         let calendar = Calendar.current
         let center = UNUserNotificationCenter.current()
@@ -105,19 +105,19 @@ class SubscriptionNotificationScheduler {
 
     }
     
-    /// Cancel all notifications for a subscription
-    func cancelNotifications(for seriesId: String) async {
-        let center = UNUserNotificationCenter.current()
-        let pendingRequests = await center.pendingNotificationRequests()
-        
-        // Find all notification IDs that match this subscription
-        let identifiersToRemove = pendingRequests
-            .filter { $0.identifier.hasPrefix("subscription_\(seriesId)_") }
-            .map { $0.identifier }
-        
-        if !identifiersToRemove.isEmpty {
-            center.removePendingNotificationRequests(withIdentifiers: identifiersToRemove)
-        }
+    /// Cancel all notifications for a subscription. By their ids, not by listing the pending
+    /// ones first: that waits for iOS's notification service, and "Never" in the edit form, which
+    /// stops the series before it closes, stayed open as long as the service was slow. The
+    /// removal is queued before any reminder added after it, so a resume keeps its own.
+    func cancelNotifications(for seriesId: String) {
+        UNUserNotificationCenter.current()
+            .removePendingNotificationRequests(withIdentifiers: notificationIds(for: seriesId))
+    }
+
+    /// Every id a reminder of the series can have. The offsets a series was scheduled with are not
+    /// known after a relaunch (they are not stored), so all of them up to a year ahead.
+    func notificationIds(for seriesId: String) -> [String] {
+        (1...366).map { notificationId(for: seriesId, offsetDays: $0) }
     }
     
     /// Cancel all subscription notifications (cleanup)
