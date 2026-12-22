@@ -62,6 +62,16 @@ struct RecurringDateMathTests {
         #expect(key(next) == "2025-04-30")
     }
 
+    @Test func aStartMovedPastTheLastOccurrenceIsNotSkipped() {
+        let start = d("2025-05-22")
+        let next = { (existing: String) in
+            RecurringDateMath.occurrence(afterPeriodOf: d(existing), start: start, frequency: .monthly, calendar: calendar)
+        }
+        #expect(key(next("2025-01-22")) == "2025-05-22")
+        // The month of the start already has its occurrence.
+        #expect(key(next("2025-05-10")) == "2025-06-22")
+    }
+
     @Test func periodIndexIgnoresDayForMonthBased() {
         #expect(RecurringDateMath.periodIndex(of: d("2025-03-28"), start: d("2025-01-31"), frequency: .monthly, calendar: calendar) == 2)
         #expect(RecurringDateMath.periodIndex(of: d("2024-12-01"), start: d("2025-01-31"), frequency: .monthly, calendar: calendar) == 0)
