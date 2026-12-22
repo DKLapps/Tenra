@@ -97,6 +97,14 @@
 "home.iCloudAsk.title" = "バックアップをiCloudに保存";
 "home.iCloudAsk.message" = "毎週のバックアップは今このiPhoneにしかありません。iCloud Driveに置けば、機種変更や再インストールでも残ります。";
 "home.iCloudAsk.action" = "オンにする";
+"incomeRepair.card.title" = "繰り返しの収入をご確認ください";
+"incomeRepair.card.message" = "以前のバージョンで一部が支出として保存されたため、残高が少なく表示されている場合があります。";
+"incomeRepair.card.action" = "リストを見る";
+"incomeRepair.title" = "支出として保存された収入";
+"incomeRepair.message" = "この繰り返しの収入は、誤って支出として保存されていました。ボタンを押すと、選択した記録が収入に変わります。残高をすでに手動で直した場合は、その分の記録の選択を外してください。";
+"incomeRepair.fix" = "修正する: %d件";
+"incomeRepair.balance" = "残高が変わります";
+"incomeRepair.failed" = "記録を修正できませんでした。もう一度お試しください。";
 "settings.voiceLanguage" = "音声の言語";
 "settings.voiceLanguage.app" = "アプリと同じ";
 "settings.background.none" = "背景なし";

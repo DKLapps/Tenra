@@ -97,6 +97,14 @@
 "home.iCloudAsk.title" = "Yedekleri iCloud’da saklayın";
 "home.iCloudAsk.message" = "Haftalık yedeğiniz yalnızca bu iPhone’da. iCloud Drive’da yeni bir telefona veya yeniden yüklemeye dayanır.";
 "home.iCloudAsk.action" = "Aç";
+"incomeRepair.card.title" = "Tekrarlanan gelirlerinizi kontrol edin";
+"incomeRepair.card.message" = "Önceki sürümler bir kısmını gider olarak kaydetti, bu yüzden bir bakiye olduğundan düşük olabilir.";
+"incomeRepair.card.action" = "Listeyi göster";
+"incomeRepair.title" = "Gider olarak kaydedilen gelirler";
+"incomeRepair.message" = "Tenra bu tekrarlanan gelirleri yanlışlıkla gider olarak kaydetti. Düğme, işaretli kayıtları gelire çevirir. Bir bakiyeyi elle düzelttiyseniz o düzeltmenin kapsadığı kayıtların işaretini kaldırın.";
+"incomeRepair.fix" = "Düzelt: %d";
+"incomeRepair.balance" = "Bakiye değişecek";
+"incomeRepair.failed" = "Kayıtlar düzeltilemedi. Yeniden deneyin.";
 "settings.voiceLanguage" = "Ses Dili";
 "settings.voiceLanguage.app" = "Uygulamadaki gibi";
 "settings.background.none" = "Arka plan yok";

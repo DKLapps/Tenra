@@ -97,6 +97,14 @@
 "home.iCloudAsk.title" = "Guarda las copias en iCloud";
 "home.iCloudAsk.message" = "Tu copia semanal solo está en este iPhone. En iCloud Drive sobrevive a un teléfono nuevo o a una reinstalación.";
 "home.iCloudAsk.action" = "Activar";
+"incomeRepair.card.title" = "Revisa tus ingresos periódicos";
+"incomeRepair.card.message" = "Las versiones anteriores guardaron una parte como gasto, así que un saldo puede ser demasiado bajo.";
+"incomeRepair.card.action" = "Ver la lista";
+"incomeRepair.title" = "Ingresos guardados como gastos";
+"incomeRepair.message" = "Tenra guardó por error estos ingresos periódicos como gastos. El botón convierte en ingresos los registros marcados. Si ya corregiste un saldo a mano, desmarca los que esa corrección incluía.";
+"incomeRepair.fix" = "Corregir: %d";
+"incomeRepair.balance" = "El saldo cambiará";
+"incomeRepair.failed" = "No se pudieron corregir los registros. Inténtalo de nuevo.";
 "settings.voiceLanguage" = "Idioma de voz";
 "settings.voiceLanguage.app" = "Como en la app";
 "settings.background.none" = "Sin fondo";
