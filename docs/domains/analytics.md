@@ -130,6 +130,9 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   (people who started a trial on 1.10, which had no PostHog) join the same person. Purchases
   in TestFlight and the sandbox never reach PostHog (the integration has no sandbox key), so the
   link shows only with App Store purchases.
+- **`renewal_off` means a person turned renewal off** since 1.13: a first payment that did not go
+  through is the phase `trialUnpaid` and counts nothing here (RevenueCat's
+  `rc_billing_issue_event` has it). Before 1.13 such payments are inside `renewal_off`.
 - **Events**: every event `UsageEvents` queues is mirrored (`UsageEvents.append` →
   `ProductAnalytics.mirror`) under its wire name (`installed`, `onboarding`, `path`,
   `onboarding_done`, `first_screen`, `entries`, `entry`, `paywall`, `paywall_first`,

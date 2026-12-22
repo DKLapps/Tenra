@@ -1454,6 +1454,8 @@
 "settings.pro.plan.lifetime" = "Accès à vie";
 "settings.pro.status.renews" = "%1$@ · Renouvellement le %2$@";
 "settings.pro.status.expires" = "%1$@ · Expire le %2$@";
+"settings.pro.status.billingIssue" = "Paiement refusé";
+"settings.pro.status.until" = "%1$@ · Pro jusqu'au %2$@";
 "settings.pro.founder" = "Gratuit à vie";
 "settings.pro.founder.subtitle" = "Vous êtes un utilisateur fondateur : toutes les fonctions Pro sont gratuites pour vous, à vie. Merci !";
 "settings.pro.manage" = "Gérer l'abonnement";
@@ -2387,6 +2389,9 @@
 "trialOffer.title" = "Essayez Tenra Pro gratuitement";
 "trialOffer.message" = "Vous tenez déjà vos comptes. Pro ajoute la saisie vocale, les relevés bancaires, les dépôts et les prêts, et Ten sans limite.";
 "trialOffer.action" = "Essayer gratuitement";
+"billingIssue.title" = "Le paiement de Tenra Pro n'a pas abouti";
+"billingIssue.message" = "Pro reste actif jusqu'au %@. Vérifiez la carte de votre compte Apple : l'App Store réessaiera tout seul.";
+"billingIssue.action" = "Vérifier la carte";
 "settings.spendingReminder.title" = "Rappel des dépenses";
 "settings.spendingReminder.toggle" = "Me le rappeler le soir";
 "settings.spendingReminder.time" = "Heure";
@@ -2448,10 +2453,12 @@
 "feedback.chat.failed" = "Envoi impossible. Vérifiez votre connexion et écrivez à nouveau.";
 "feedback.chat.placeholder" = "Écrivez votre réponse…";
 "trialReminder.title" = "Votre essai Tenra Pro se termine dans 2 jours";
+"trialReminder.title.billingIssue" = "Tenra Pro se ferme dans 2 jours";
 "trialReminder.body.annual" = "Ensuite, l’abonnement annuel commence à %@, sauf si vous l’annulez. Pour l’annuler : Réglages, votre nom, puis Abonnements.";
 "trialReminder.body.monthly" = "Ensuite, l’abonnement mensuel commence à %@, sauf si vous l’annulez. Pour l’annuler : Réglages, votre nom, puis Abonnements.";
 "trialReminder.body.noPrice" = "Ensuite, l’abonnement commence, sauf si vous l’annulez. Pour l’annuler : Réglages, votre nom, puis Abonnements.";
 "trialReminder.body.cancelled" = "Le renouvellement est désactivé, rien ne sera prélevé. Ensuite, les fonctions Pro se ferment et vos opérations restent.";
+"trialReminder.body.billingIssue" = "Le paiement de l'abonnement n'a pas abouti. Ouvrez Tenra pour vérifier la carte et garder Pro. Vos opérations restent dans tous les cas.";
 "feedback.trial.notice.title" = "Renouvellement de Pro désactivé";
 "feedback.trial.notice.body" = "Vous me dites ce qui ne vous a pas convenu ? Je le transmettrai au développeur.";
 "feedback.chat.askTrial" = "Vous avez désactivé le renouvellement de Tenra Pro. Qu’est-ce qui ne vous a pas convenu ? Je le transmettrai au développeur.";

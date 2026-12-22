@@ -78,6 +78,20 @@ struct FeedbackAskTests {
         #expect(AssistantNotices.trialRenewalOff(Self.status(endsOnDay: 9), now: now) == nil)
     }
 
+    @Test("A payment that did not go through is not a renewal turned off")
+    func billingIssue() throws {
+        let now = Self.day(10)
+        var unpaid = Self.status()
+        unpaid.billingIssue = true
+        #expect(AssistantNotices.trialRenewalOff(unpaid, now: now) == nil)
+
+        // The question an earlier version posted for it goes.
+        let posted = try #require(AssistantNotices.trialRenewalOff(Self.status(), now: now))
+        var subjects = AssistantNotices.Subjects(subscriptions: [], debts: [], goals: [])
+        subjects.billingIssue = true
+        #expect(!subjects.contains(posted))
+    }
+
     @Test("Each trial has its own question")
     func trialKeys() {
         #expect(FeedbackAsk.trialNoticeID(trialEnds: Self.day(14)) != FeedbackAsk.trialNoticeID(trialEnds: Self.day(30)))

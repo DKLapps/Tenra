@@ -1454,6 +1454,8 @@
 "settings.pro.plan.lifetime" = "Acesso vitalício";
 "settings.pro.status.renews" = "%1$@ · Renova em %2$@";
 "settings.pro.status.expires" = "%1$@ · Expira em %2$@";
+"settings.pro.status.billingIssue" = "Pagamento recusado";
+"settings.pro.status.until" = "%1$@ · Pro até %2$@";
 "settings.pro.founder" = "Grátis para sempre";
 "settings.pro.founder.subtitle" = "Você é um usuário fundador: todos os recursos Pro são gratuitos para você, para sempre. Obrigado!";
 "settings.pro.manage" = "Gerenciar assinatura";
@@ -2387,6 +2389,9 @@
 "trialOffer.title" = "Experimente o Tenra Pro grátis";
 "trialOffer.message" = "Você já registra suas finanças. O Pro adiciona entrada por voz, extratos bancários, depósitos e empréstimos, e o Ten sem limites.";
 "trialOffer.action" = "Experimentar grátis";
+"billingIssue.title" = "O pagamento do Tenra Pro não foi concluído";
+"billingIssue.message" = "O Pro continua ativo até %@. Verifique o cartão na sua Conta Apple: a App Store vai tentar de novo sozinha.";
+"billingIssue.action" = "Verificar o cartão";
 "settings.spendingReminder.title" = "Lembrete de gastos";
 "settings.spendingReminder.toggle" = "Lembrar à noite";
 "settings.spendingReminder.time" = "Horário";
@@ -2448,10 +2453,12 @@
 "feedback.chat.failed" = "Não foi possível enviar. Verifique a conexão e escreva de novo.";
 "feedback.chat.placeholder" = "Escreva sua resposta…";
 "trialReminder.title" = "Seu teste do Tenra Pro termina em 2 dias";
+"trialReminder.title.billingIssue" = "O Tenra Pro fecha em 2 dias";
 "trialReminder.body.annual" = "Depois começa a assinatura anual por %@, se você não cancelar. Para cancelar, abra Ajustes, toque no seu nome e depois em Assinaturas.";
 "trialReminder.body.monthly" = "Depois começa a assinatura mensal por %@, se você não cancelar. Para cancelar, abra Ajustes, toque no seu nome e depois em Assinaturas.";
 "trialReminder.body.noPrice" = "Depois começa a assinatura, se você não cancelar. Para cancelar, abra Ajustes, toque no seu nome e depois em Assinaturas.";
 "trialReminder.body.cancelled" = "A renovação está desativada, nada será cobrado. Depois os recursos Pro fecham, e seus registros ficam.";
+"trialReminder.body.billingIssue" = "O pagamento da assinatura não foi concluído. Abra o Tenra para verificar o cartão e manter o Pro. Seus registros ficam de qualquer forma.";
 "feedback.trial.notice.title" = "Renovação do Pro desativada";
 "feedback.trial.notice.body" = "Pode me contar o que não serviu? Vou passar para o desenvolvedor.";
 "feedback.chat.askTrial" = "Você desativou a renovação do Tenra Pro. O que não serviu? Vou passar para o desenvolvedor.";

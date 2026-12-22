@@ -1454,6 +1454,8 @@
 "settings.pro.plan.lifetime" = "Lifetime access";
 "settings.pro.status.renews" = "%1$@ · Renews %2$@";
 "settings.pro.status.expires" = "%1$@ · Expires %2$@";
+"settings.pro.status.billingIssue" = "Payment failed";
+"settings.pro.status.until" = "%1$@ · Pro until %2$@";
 "settings.pro.founder" = "Free forever";
 "settings.pro.founder.subtitle" = "You are a Founding User. Every Pro feature is free for you, forever. Thank you!";
 "settings.pro.manage" = "Manage subscription";
@@ -2387,6 +2389,9 @@
 "trialOffer.title" = "Try Tenra Pro free";
 "trialOffer.message" = "You already keep a record. Pro adds voice input, bank statements, deposits and loans, and Ten without limits.";
 "trialOffer.action" = "Try free";
+"billingIssue.title" = "The payment for Tenra Pro didn't go through";
+"billingIssue.message" = "Pro stays on until %@. Check the card in your Apple Account: the App Store tries again by itself.";
+"billingIssue.action" = "Check the card";
 "settings.spendingReminder.title" = "Spending reminder";
 "settings.spendingReminder.toggle" = "Remind me in the evening";
 "settings.spendingReminder.time" = "Time";
@@ -2448,10 +2453,12 @@
 "feedback.chat.failed" = "The message did not go. Check your connection and write again.";
 "feedback.chat.placeholder" = "Write your answer…";
 "trialReminder.title" = "Your Tenra Pro trial ends in 2 days";
+"trialReminder.title.billingIssue" = "Tenra Pro closes in 2 days";
 "trialReminder.body.annual" = "Then the yearly subscription starts at %@, unless you cancel it. To cancel, open Settings, tap your name, then Subscriptions.";
 "trialReminder.body.monthly" = "Then the monthly subscription starts at %@, unless you cancel it. To cancel, open Settings, tap your name, then Subscriptions.";
 "trialReminder.body.noPrice" = "Then the subscription starts, unless you cancel it. To cancel, open Settings, tap your name, then Subscriptions.";
 "trialReminder.body.cancelled" = "Renewal is off, so nothing will be charged. After that the Pro features close, and your records stay.";
+"trialReminder.body.billingIssue" = "The subscription payment didn't go through. Open Tenra to check the card and keep Pro. Your records stay either way.";
 "feedback.trial.notice.title" = "Pro renewal is off";
 "feedback.trial.notice.body" = "Will you tell me what did not suit you? I will pass it on to the developer.";
 "feedback.chat.askTrial" = "You turned off Tenra Pro renewal. What did not suit you? I will pass it on to the developer.";
