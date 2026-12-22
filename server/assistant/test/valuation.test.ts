@@ -22,7 +22,7 @@ import {
 } from "../src/valuation";
 import { assertion, storedKey } from "./attest-helpers";
 import fixture from "./fixtures/appattest.json";
-import { MemoryKV } from "./helpers";
+import { MemoryCounters, MemoryKV } from "./helpers";
 
 type Block = Anthropic.Beta.BetaContentBlock;
 type Message = Anthropic.Beta.BetaMessage;
@@ -461,7 +461,7 @@ describe("valuate", () => {
 
 describe("POST /v1/valuation", () => {
   const ctx = { waitUntil() {}, passThroughOnException() {} } as never;
-  const env = (overrides: Record<string, string>, kv = new MemoryKV()) => ({ QUOTA: kv, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", ...overrides }) as never;
+  const env = (overrides: Record<string, string>, kv = new MemoryKV()) => ({ QUOTA: kv, COUNTERS: kv.durable.namespace, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", ...overrides }) as never;
   const post = (headers: Record<string, string>, body: string) => new Request("https://assistant.example/v1/valuation", { method: "POST", headers, body });
   const body = JSON.stringify({ protocol: 1, asset: flat });
 
@@ -498,14 +498,14 @@ describe("POST /v1/valuation", () => {
 
 describe("consumeValuation", () => {
   it("has its own monthly count and weighs on the global daily stop", async () => {
-    const kv = new MemoryKV();
+    const memory = new MemoryCounters();
     const config = readConfig({ PRO_MONTHLY_VALUATIONS: "5", GLOBAL_DAILY_CALLS: "60", VALUATION_CALL_WEIGHT: "25" });
-    expect(await consumeValuation(kv, "p", "pro", config, now)).toMatchObject({ allowed: true, used: 1, limit: 5 });
-    expect(kv.store.get("valuations:p:2026-11")).toBe("1");
-    expect(kv.store.get("calls:all:2026-11-02")).toBe("25");
-    expect((await consumeValuation(kv, "p", "pro", config, now)).allowed).toBe(true);
+    expect(await consumeValuation(memory.counters, "p", "pro", config, now)).toMatchObject({ allowed: true, used: 1, limit: 5 });
+    expect(memory.count("valuations:p:2026-11")).toBe(1);
+    expect(memory.count("calls:all:2026-11-02")).toBe(25);
+    expect((await consumeValuation(memory.counters, "p", "pro", config, now)).allowed).toBe(true);
     // A third would take the day to 75 of 60.
-    expect(await consumeValuation(kv, "p", "pro", config, now)).toMatchObject({ allowed: false, reason: "global" });
+    expect(await consumeValuation(memory.counters, "p", "pro", config, now)).toMatchObject({ allowed: false, reason: "global" });
     expect(readConfig({})).toMatchObject({ valuationEnabled: false, freeMonthlyValuations: 0, proMonthlyValuations: 10, valuationMaxSearches: 3, valuationFallbackModel: "" });
   });
 });

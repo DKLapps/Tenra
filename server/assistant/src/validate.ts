@@ -71,7 +71,7 @@ function checkAssistantBlock(block: Json): void {
 }
 
 export function parseTurnRequest(raw: string): TurnRequest {
-  if (raw.length > LIMITS.bodyBytes) throw new ValidationError("too_large");
+  if (new TextEncoder().encode(raw).length > LIMITS.bodyBytes) throw new ValidationError("too_large");
   let body: unknown;
   try {
     body = JSON.parse(raw);

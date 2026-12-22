@@ -7,7 +7,7 @@ import fixture from "./fixtures/appattest.json";
 import { MemoryKV } from "./helpers";
 
 const env = (overrides: Record<string, string> = {}, kv = new MemoryKV()) =>
-  ({ QUOTA: kv, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", APP_ID: fixture.appId, ...overrides }) as never;
+  ({ QUOTA: kv, COUNTERS: kv.durable.namespace, ANTHROPIC_API_KEY: "test", REVENUECAT_SECRET_KEY: "test", APP_ID: fixture.appId, ...overrides }) as never;
 
 const waited: Promise<unknown>[] = [];
 const ctx = { waitUntil: (p: Promise<unknown>) => waited.push(p), passThroughOnException() {} } as never;
@@ -77,12 +77,12 @@ describe("feedback request", () => {
   });
 
   it("counts an install's messages by the day", async () => {
-    const kv = new MemoryKV();
+    const { counters } = new MemoryKV().durable;
     const today = new Date("2026-11-11T10:00:00Z");
-    for (let i = 0; i < FEEDBACK_LIMITS.perDay; i++) expect(await allowFeedback(kv, "k", today)).toBe(true);
-    expect(await allowFeedback(kv, "k", today)).toBe(false);
-    expect(await allowFeedback(kv, "other", today)).toBe(true);
-    expect(await allowFeedback(kv, "k", new Date("2026-11-12T00:00:01Z"))).toBe(true);
+    for (let i = 0; i < FEEDBACK_LIMITS.perDay; i++) expect(await allowFeedback(counters, "k", today)).toBe(true);
+    expect(await allowFeedback(counters, "k", today)).toBe(false);
+    expect(await allowFeedback(counters, "other", today)).toBe(true);
+    expect(await allowFeedback(counters, "k", new Date("2026-11-12T00:00:01Z"))).toBe(true);
   });
 });
 

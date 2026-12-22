@@ -1,6 +1,7 @@
 import { APPLE_APP_ATTESTATION_ROOT_PEM } from "./apple-root";
 import { CBORError, decodeCBOR, type CBORValue } from "./cbor";
 import { children, DERError, ecdsaRaw, equalBytes, OID, parseCertificate, pemToDER, readTLV, type Certificate } from "./der";
+import type { Counters } from "./counters";
 import type { KVLike } from "./quota";
 
 // App Attest (Apple's DeviceCheck): proof that a request comes from the real Tenra app on a
@@ -14,7 +15,7 @@ import type { KVLike } from "./quota";
 // The attestation is checked as Apple describes ("Validating apps that connect to your
 // server"): the certificate chain up to the App Attestation root, the nonce in the leaf
 // certificate, the key id, the app id, a zero counter, the environment and the credential id.
-// An assertion signs the request body; its counter must grow, so a copied request is refused.
+// An assertion signs the request body; each counter is taken once, so a copied request is refused.
 
 export class AttestError extends Error {
   constructor(readonly reason: string) {
@@ -189,7 +190,8 @@ export async function verifyAttestation(
 
 // MARK: - Assertion
 
-/** Checks that `clientData` (the request body) was signed by the attested key; returns the new counter. */
+/** Checks that `clientData` (the request body) was signed by the attested key; returns its
+ * counter, for the caller to check that it was not used before (`checkAssertion`). */
 export async function verifyAssertion(
   input: { assertion: string; clientData: Uint8Array },
   stored: StoredKey,
@@ -211,7 +213,6 @@ export async function verifyAssertion(
 
     const data = parseAuthenticatorData(authenticatorData, false);
     if (!equalBytes(data.rpIdHash, await sha256(encoder.encode(appId)))) throw new AttestError("app_id");
-    if (data.counter <= stored.counter) throw new AttestError("replay");
     return data.counter;
   } catch (error) {
     if (error instanceof CBORError || error instanceof DERError) throw new AttestError("malformed");
@@ -245,13 +246,15 @@ export async function registerKey(
   return stored;
 }
 
-/** Verifies an assertion over `body` from a registered key and records its counter. */
-export async function checkAssertion(kv: KVLike, keyId: string, assertion: string, body: Uint8Array, appId: string): Promise<StoredKey> {
+/** Verifies an assertion over `body` from a registered key, and that it is its first use. */
+export async function checkAssertion(kv: KVLike, counters: Counters, keyId: string, assertion: string, body: Uint8Array, appId: string): Promise<void> {
   const raw = await kv.get(`attest-key:${keyId}`);
   if (!raw) throw new AttestError("unknown_key");
   const stored = JSON.parse(raw) as StoredKey;
   const counter = await verifyAssertion({ assertion, clientData: body }, stored, appId);
-  const updated = { ...stored, counter };
-  await kv.put(`attest-key:${keyId}`, JSON.stringify(updated), { expirationTtl: KEY_TTL });
-  return updated;
+  // `stored.counter` is where the key stood when its signatures were still counted in KV.
+  if (!(await counters.useSignature(keyId, counter, stored.counter))) throw new AttestError("replay");
+  // Written back as it is: a key in use does not expire. KV takes one write a second per key; a
+  // refused one only leaves the older expiry.
+  await kv.put(`attest-key:${keyId}`, raw, { expirationTtl: KEY_TTL }).catch(() => undefined);
 }

@@ -29,10 +29,22 @@ export interface Env {
   /** Workers Analytics Engine dataset for the app's counts (wrangler.toml). */
   EVENTS?: AnalyticsEngineDataset;
   /** Workers Rate Limiting binding for POST /v1/events, keyed by the address (never stored). */
-  EVENTS_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  EVENTS_LIMIT?: RateLimit;
+  /** The same for the App Attest routes, which are open before a key exists. */
+  REGISTER_LIMIT?: RateLimit;
+  /** The same for the signed routes (turn, valuation, feedback). */
+  CALLS_LIMIT?: RateLimit;
+  /** Durable Object with the quota and signature counters (counters.ts). */
+  COUNTERS: DurableObjectNamespace;
+  /** Tokens of an average chat call in input-token prices: one unit of the daily stop. */
+  AVERAGE_CALL_TOKENS?: string;
   /** Optional secrets: with both set, each feedback message also goes to the owner's Telegram chat. */
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+}
+
+export interface RateLimit {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
@@ -50,6 +62,9 @@ export interface Config {
   /** Free callers' share of the day: free calls stop here, the rest of the global stop is Pro's.
    * Unset, it equals the global stop (no share kept for Pro). */
   freeDailyCalls: number;
+  /** What one unit of the daily stop is: the tokens of an average chat call in input-token
+   * prices (quota.ts, `callUnits`). */
+  averageCallTokens: number;
   blockedCountries: Set<string>;
   /** TEAMID.bundle-id, the app App Attest assertions must come from. */
   appId: string;
@@ -92,6 +107,7 @@ export function readConfig(env: Partial<Env>): Config {
     freeMonthlyCalls: int(env.FREE_MONTHLY_CALLS, 0),
     globalDailyCalls,
     freeDailyCalls: Math.min(int(env.FREE_DAILY_CALLS, globalDailyCalls), globalDailyCalls),
+    averageCallTokens: Math.max(1, int(env.AVERAGE_CALL_TOKENS, 14_000)),
     blockedCountries: new Set(
       (env.BLOCKED_COUNTRIES ?? "RU,BY")
         .split(",")
