@@ -13,6 +13,9 @@ tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Stor
 What's new in Tenra:
 • Points of one store you combined now show as one merchant in the Wallet merchants list, with each point inside. The list has a search.
 • A merchant's screen lets you pick the period: this month, this year or all time.
+• Repeating income, like a salary, is now saved as income.
+• Turning a repeat off or resuming a subscription no longer adds or drops payments.
+• More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one.
 ```
 
 ## ru
@@ -21,6 +24,9 @@ What's new in Tenra:
 Что нового в Tenra:
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
+• Повторяющийся доход, например зарплата, теперь сохраняется как доход.
+• Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
+• Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 ```
 
 ## en-GB
@@ -29,6 +35,9 @@ What's new in Tenra:
 Что нового в Tenra:
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
+• Повторяющийся доход, например зарплата, теперь сохраняется как доход.
+• Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
+• Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 ```
 
 ## de-DE
@@ -37,6 +46,9 @@ What's new in Tenra:
 Neu in Tenra:
 • Filialen eines Geschäfts, die du zusammengelegt hast, erscheinen in der Liste der Wallet-Händler jetzt als ein Händler, die Filialen darin. Die Liste hat eine Suche.
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
+• Wiederkehrende Einnahmen wie ein Gehalt werden jetzt als Einnahme gespeichert.
+• Wenn du eine Wiederholung ausschaltest oder ein Abo fortsetzt, kommen keine Zahlungen mehr dazu und es fehlen keine.
+• Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen und der Vergleich mit denselben Tagen des Vormonats.
 ```
 
 ## es-ES
@@ -45,6 +57,9 @@ Neu in Tenra:
 Novedades de Tenra:
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
+• Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos.
+• Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
+• Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 ```
 
 ## es-MX
@@ -53,6 +68,9 @@ Novedades de Tenra:
 Novedades de Tenra:
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
+• Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos.
+• Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
+• Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 ```
 
 ## fr-FR
@@ -61,6 +79,9 @@ Novedades de Tenra:
 Nouveautés de Tenra :
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
+• Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus.
+• Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
+• Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 ```
 
 ## fr-CA
@@ -69,6 +90,9 @@ Nouveautés de Tenra :
 Nouveautés de Tenra :
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
+• Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus.
+• Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
+• Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 ```
 
 ## tr
@@ -77,6 +101,9 @@ Nouveautés de Tenra :
 Tenra'da yenilikler:
 • Birleştirdiğiniz bir mağazanın şubeleri artık Wallet satıcıları listesinde tek satıcı olarak görünüyor, şubeler içinde. Listeye arama eklendi.
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
+• Maaş gibi tekrarlanan gelirler artık gelir olarak kaydediliyor.
+• Bir tekrarı kapatınca ya da aboneliği sürdürünce artık fazladan ödeme eklenmiyor, ödeme de kaybolmuyor.
+• Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı ve geçen ayın aynı günleriyle karşılaştırma.
 ```
 
 ## pt-BR
@@ -85,6 +112,9 @@ Tenra'da yenilikler:
 Novidades no Tenra:
 • Os pontos de venda de uma loja que você juntou agora aparecem como um só estabelecimento na lista de estabelecimentos do Wallet, com cada ponto dentro. A lista ganhou busca.
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
+• Receitas recorrentes, como o salário, agora são salvas como receita.
+• Desligar uma repetição ou retomar uma assinatura não cria nem apaga mais pagamentos.
+• Números mais exatos: o total anual de uma categoria, a saúde financeira e a comparação com os mesmos dias do mês anterior.
 ```
 
 ## it
@@ -93,6 +123,9 @@ Novidades no Tenra:
 Novità in Tenra:
 • I punti vendita di un negozio che hai unito ora appaiono come un solo esercente nell’elenco degli esercenti di Wallet, con ogni punto all’interno. L’elenco ha la ricerca.
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
+• Le entrate ricorrenti, come lo stipendio, ora vengono salvate come entrate.
+• Disattivare una ripetizione o riprendere un abbonamento non aggiunge né toglie più pagamenti.
+• Numeri più precisi: il totale annuale di una categoria, la salute finanziaria e il confronto con gli stessi giorni del mese scorso.
 ```
 
 ## uk
@@ -101,6 +134,9 @@ Novità in Tenra:
 Що нового в Tenra:
 • Точки одного магазину, які ви об’єднали, тепер видно одним продавцем у списку продавців Wallet, а точки всередині. У списку з’явився пошук.
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
+• Регулярний дохід, наприклад зарплата, тепер зберігається як дохід.
+• Коли ви вимикаєте повтор або поновлюєте підписку, зайві платежі більше не з’являються, а потрібні не зникають.
+• Точніші числа: сума категорії за рік, оцінка фінансового здоров’я та порівняння місяця з тими самими днями минулого.
 ```
 
 ## ja
@@ -109,6 +145,9 @@ Novità in Tenra:
 Tenraの新機能:
 • まとめた同じお店の店舗が、Walletの加盟店リストで1つの加盟店として表示され、各店舗はその中に並びます。リストで検索もできます。
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
+• 給与などの繰り返しの収入が、収入として保存されるようになりました。
+• 繰り返しをオフにしたり、サブスクリプションを再開したりしても、支払いが増えたり消えたりしなくなりました。
+• 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較。
 ```
 
 ## ko
@@ -117,6 +156,9 @@ Tenraの新機能:
 Tenra의 새로운 기능:
 • 하나로 합친 매장의 지점들이 이제 Wallet 가맹점 목록에 하나의 가맹점으로 표시되고, 지점은 그 안에 있습니다. 목록에서 검색할 수 있습니다.
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
+• 급여처럼 반복되는 수입이 이제 수입으로 저장됩니다.
+• 반복을 끄거나 구독을 다시 시작해도 결제가 더 생기거나 사라지지 않습니다.
+• 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교.
 ```
 
 ## In this version (since build 106)
@@ -129,6 +171,14 @@ Tenra의 새로운 기능:
   (a legal name like «riteyl grupp kazahs» in Zara) shows the brand's logo ([domains/logos.md](domains/logos.md)).
 - **Link payments**: the empty state is no longer squeezed to its icon's width (PR 226).
 - DesignKit 9.9.1.
+- **Fixes of the December audit**: a series in an income category generates income (records made
+  before stay as they are); "Never" in the edit screen and Resume neither add nor drop
+  occurrences ([domains/recurring.md](domains/recurring.md)); a category's yearly total, the
+  health score within 0 to 100, and a period in progress compared with the same days of the
+  previous one ([domains/insights.md](domains/insights.md)); a failed payment for Pro says so on
+  Home, in Settings and in the reminder, instead of "renewal is off"
+  ([design-system.md](design-system.md), Tenra Pro). The support page and the privacy policy were
+  rewritten on 2026-12-22.
 - **Shorter onboarding, no paywall in it** (the owner, 2026-12-21, [decisions/2026-12-21-onboarding-without-paywall.md](decisions/2026-12-21-onboarding-without-paywall.md)):
   currency, account, categories, then Home with the spotlight on the category grid. The first
   expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
@@ -138,8 +188,8 @@ Tenra의 새로운 기능:
   once, at the hour Tenra was used (10:00 to 20:00), on the permission already given; any record
   removes it. New installs only, so not in What's New.
 - **First-day analytics** ([domains/analytics.md](domains/analytics.md)): `open_via`,
-  `entry_form`, `hint`, `nudge`, and `entry_method` on `entry`. The Worker must be deployed
-  before the release, or the server refuses the new values.
+  `entry_form`, `hint`, `nudge`, and `entry_method` on `entry`. The Worker with the new
+  values is deployed (2026-12-22).
 
 ## Phone checks
 
@@ -156,6 +206,11 @@ Tenra의 새로운 기능:
   picked. The search finds a merchant by name, by a point's name and by category.
 - **Merchant period**: the picker under the hero switches the amount, visits and average check;
   the choice stays for the next merchant. Light and dark, a large text size, English and Russian.
+
+- **Repeating income**: add an income of 1 000 repeating every day in «Зарплата» with yesterday's
+  date: yesterday's and today's records are income, the balance grows. Then edit one, set
+  «Никогда», go back without saving: the series is still there; save: it stops.
+- **Resume a subscription** paused for a while: no payments appear for the days of the pause.
 
 ## Submission checklist
 
