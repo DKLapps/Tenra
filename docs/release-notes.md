@@ -16,6 +16,7 @@ What's new in Tenra:
 • Repeating income, like a salary, is now saved as income.
 • Turning a repeat off or resuming a subscription no longer adds or drops payments.
 • More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one.
+• Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
 ```
 
 ## ru
@@ -27,6 +28,7 @@ What's new in Tenra:
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход.
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
+• Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 ```
 
 ## en-GB
@@ -38,6 +40,7 @@ What's new in Tenra:
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход.
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
+• Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 ```
 
 ## de-DE
@@ -49,6 +52,7 @@ Neu in Tenra:
 • Wiederkehrende Einnahmen wie ein Gehalt werden jetzt als Einnahme gespeichert.
 • Wenn du eine Wiederholung ausschaltest oder ein Abo fortsetzt, kommen keine Zahlungen mehr dazu und es fehlen keine.
 • Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen und der Vergleich mit denselben Tagen des Vormonats.
+• Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
 ```
 
 ## es-ES
@@ -60,6 +64,7 @@ Novedades de Tenra:
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos.
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
+• Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 ```
 
 ## es-MX
@@ -71,6 +76,7 @@ Novedades de Tenra:
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos.
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
+• Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 ```
 
 ## fr-FR
@@ -82,6 +88,7 @@ Nouveautés de Tenra :
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus.
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
+• Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 ```
 
 ## fr-CA
@@ -93,6 +100,7 @@ Nouveautés de Tenra :
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus.
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
+• Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 ```
 
 ## tr
@@ -104,6 +112,7 @@ Tenra'da yenilikler:
 • Maaş gibi tekrarlanan gelirler artık gelir olarak kaydediliyor.
 • Bir tekrarı kapatınca ya da aboneliği sürdürünce artık fazladan ödeme eklenmiyor, ödeme de kaybolmuyor.
 • Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı ve geçen ayın aynı günleriyle karşılaştırma.
+• Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
 ```
 
 ## pt-BR
@@ -115,6 +124,7 @@ Novidades no Tenra:
 • Receitas recorrentes, como o salário, agora são salvas como receita.
 • Desligar uma repetição ou retomar uma assinatura não cria nem apaga mais pagamentos.
 • Números mais exatos: o total anual de uma categoria, a saúde financeira e a comparação com os mesmos dias do mês anterior.
+• Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
 ```
 
 ## it
@@ -126,6 +136,7 @@ Novità in Tenra:
 • Le entrate ricorrenti, come lo stipendio, ora vengono salvate come entrate.
 • Disattivare una ripetizione o riprendere un abbonamento non aggiunge né toglie più pagamenti.
 • Numeri più precisi: il totale annuale di una categoria, la salute finanziaria e il confronto con gli stessi giorni del mese scorso.
+• Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
 ```
 
 ## uk
@@ -137,6 +148,7 @@ Novità in Tenra:
 • Регулярний дохід, наприклад зарплата, тепер зберігається як дохід.
 • Коли ви вимикаєте повтор або поновлюєте підписку, зайві платежі більше не з’являються, а потрібні не зникають.
 • Точніші числа: сума категорії за рік, оцінка фінансового здоров’я та порівняння місяця з тими самими днями минулого.
+• Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
 ```
 
 ## ja
@@ -148,6 +160,7 @@ Tenraの新機能:
 • 給与などの繰り返しの収入が、収入として保存されるようになりました。
 • 繰り返しをオフにしたり、サブスクリプションを再開したりしても、支払いが増えたり消えたりしなくなりました。
 • 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較。
+• カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
 ```
 
 ## ko
@@ -159,6 +172,7 @@ Tenra의 새로운 기능:
 • 급여처럼 반복되는 수입이 이제 수입으로 저장됩니다.
 • 반복을 끄거나 구독을 다시 시작해도 결제가 더 생기거나 사라지지 않습니다.
 • 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교.
+• 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
 ```
 
 ## In this version (since build 106)
@@ -179,6 +193,10 @@ Tenra의 새로운 기능:
   Home, in Settings and in the reminder, instead of "renewal is off"
   ([design-system.md](design-system.md), Tenra Pro). The support page and the privacy policy were
   rewritten on 2026-12-22.
+- **A grey fill instead of glass** (the owner's choice, 2026-12-22; DesignKit 9.16.0,
+  [design-system.md](design-system.md) §2): cards, sections, chips and banners. The category
+  circles, hero icons, buttons and the year in review stay glass. Notice cards have small capsule
+  buttons and a smaller cross; the big icon buttons are glass circles with the title under them.
 - **Shorter onboarding, no paywall in it** (the owner, 2026-12-21, [decisions/2026-12-21-onboarding-without-paywall.md](decisions/2026-12-21-onboarding-without-paywall.md)):
   currency, account, categories, then Home with the spotlight on the category grid. The first
   expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
@@ -201,6 +219,8 @@ Tenra의 새로운 기능:
   the background; the next day at that hour (10:00 to 20:00) a notification from Ten comes; a tap
   opens Home with the category grid lit. With one record made before, nothing comes.
 
+- **The fill** (light and dark): Home with no background, with a gradient and with a wallpaper;
+  an account's screen; Settings; a card inside a sheet is visible against it.
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
   picked. The search finds a merchant by name, by a point's name and by category.

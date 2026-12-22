@@ -61,6 +61,8 @@ struct CategoryChip: View {
             transitionNamespace: transitionNamespace,
             action: onTap
         )
+        // The category circles stay glass under the app's grey fill (the owner's review, 2026-12-22).
+        .surfaceStyle(.glass)
         .accessibilityLabel(String(format: String(localized: "accessibility.category.label"), category))
         .accessibilityHint(budgetProgress.map {
             String(format: String(localized: "accessibility.category.budgetHint"), Int($0.percentage))
