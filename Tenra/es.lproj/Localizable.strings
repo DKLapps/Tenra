@@ -104,6 +104,7 @@
 "incomeRepair.message" = "Tenra guardó por error estos ingresos periódicos como gastos. El botón convierte en ingresos los registros marcados. Si ya corregiste un saldo a mano, desmarca los que esa corrección incluía.";
 "incomeRepair.fix" = "Corregir: %d";
 "incomeRepair.balance" = "El saldo cambiará";
+"incomeRepair.balance.note" = "El doble del importe: se quita el gasto y se suma el ingreso.";
 "incomeRepair.failed" = "No se pudieron corregir los registros. Inténtalo de nuevo.";
 "settings.voiceLanguage" = "Idioma de voz";
 "settings.voiceLanguage.app" = "Como en la app";

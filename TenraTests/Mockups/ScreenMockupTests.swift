@@ -518,16 +518,6 @@ struct ScreenMockupTests {
         }
     }
 
-    /// The payment for Tenra Pro did not go through, on Home (BillingIssueCard).
-    @Test func billingIssueCard() async throws {
-        try await render("billing-issue-card", height: 300) {
-            BillingIssueCard(proUntil: Self.day(2026, 12, 30), onCheck: {}, onHide: {})
-                .screenPadding()
-                .frame(maxHeight: .infinity)
-                .background(AppColors.Background.page)
-        }
-    }
-
     /// Recurring income saved as expenses by an earlier version: Home's card and its list
     /// (IncomeRepairCard, IncomeRepairView).
     @Test func incomeRepair() async throws {
@@ -556,6 +546,16 @@ struct ScreenMockupTests {
         try await render("income-repair-list") {
             IncomeRepairView()
                 .environment(graph.store)
+        }
+    }
+
+    /// The payment for Tenra Pro did not go through, on Home (BillingIssueCard).
+    @Test func billingIssueCard() async throws {
+        try await render("billing-issue-card", height: 300) {
+            BillingIssueCard(proUntil: Self.day(2026, 12, 30), onCheck: {}, onHide: {})
+                .screenPadding()
+                .frame(maxHeight: .infinity)
+                .background(AppColors.Background.page)
         }
     }
 

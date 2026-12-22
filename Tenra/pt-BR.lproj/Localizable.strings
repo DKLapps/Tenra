@@ -104,6 +104,7 @@
 "incomeRepair.message" = "O Tenra salvou por engano estas receitas recorrentes como despesas. O botão transforma os registros marcados em receitas. Se você já corrigiu um saldo à mão, desmarque os que a correção incluía.";
 "incomeRepair.fix" = "Corrigir: %d";
 "incomeRepair.balance" = "O saldo vai mudar";
+"incomeRepair.balance.note" = "O dobro do valor: a despesa é retirada e a receita é somada.";
 "incomeRepair.failed" = "Não foi possível corrigir os registros. Tente de novo.";
 "settings.voiceLanguage" = "Idioma da voz";
 "settings.voiceLanguage.app" = "Como no app";

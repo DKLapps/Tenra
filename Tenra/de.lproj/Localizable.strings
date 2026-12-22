@@ -104,6 +104,7 @@
 "incomeRepair.message" = "Tenra hat diese wiederkehrenden Einnahmen versehentlich als Ausgaben gespeichert. Die Taste macht die markierten Einträge zu Einnahmen. Hast du einen Saldo schon von Hand korrigiert, entferne die Markierung bei diesen Einträgen.";
 "incomeRepair.fix" = "Korrigieren: %d";
 "incomeRepair.balance" = "Der Saldo ändert sich";
+"incomeRepair.balance.note" = "Der doppelte Betrag: Die Ausgabe wird zurückgenommen und die Einnahme hinzugefügt.";
 "incomeRepair.failed" = "Die Einträge konnten nicht korrigiert werden. Versuche es noch einmal.";
 "settings.voiceLanguage" = "Sprache für Spracheingabe";
 "settings.voiceLanguage.app" = "Wie in der App";

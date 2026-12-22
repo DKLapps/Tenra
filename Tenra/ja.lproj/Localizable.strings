@@ -104,6 +104,7 @@
 "incomeRepair.message" = "この繰り返しの収入は、誤って支出として保存されていました。ボタンを押すと、選択した記録が収入に変わります。残高をすでに手動で直した場合は、その分の記録の選択を外してください。";
 "incomeRepair.fix" = "修正する: %d件";
 "incomeRepair.balance" = "残高が変わります";
+"incomeRepair.balance.note" = "金額の2倍です。支出が取り消され、収入が加わります。";
 "incomeRepair.failed" = "記録を修正できませんでした。もう一度お試しください。";
 "settings.voiceLanguage" = "音声の言語";
 "settings.voiceLanguage.app" = "アプリと同じ";

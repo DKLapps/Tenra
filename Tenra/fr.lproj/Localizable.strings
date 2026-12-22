@@ -104,6 +104,7 @@
 "incomeRepair.message" = "Tenra a enregistré par erreur ces revenus récurrents comme des dépenses. Le bouton transforme les opérations cochées en revenus. Si vous avez déjà corrigé un solde à la main, décochez celles que cette correction couvrait.";
 "incomeRepair.fix" = "Corriger : %d";
 "incomeRepair.balance" = "Le solde va changer";
+"incomeRepair.balance.note" = "Le double du montant : la dépense est retirée et le revenu ajouté.";
 "incomeRepair.failed" = "Impossible de corriger les opérations. Réessayez.";
 "settings.voiceLanguage" = "Langue de la voix";
 "settings.voiceLanguage.app" = "Comme dans l’app";

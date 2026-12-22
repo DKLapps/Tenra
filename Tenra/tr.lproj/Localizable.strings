@@ -104,6 +104,7 @@
 "incomeRepair.message" = "Tenra bu tekrarlanan gelirleri yanlışlıkla gider olarak kaydetti. Düğme, işaretli kayıtları gelire çevirir. Bir bakiyeyi elle düzelttiyseniz o düzeltmenin kapsadığı kayıtların işaretini kaldırın.";
 "incomeRepair.fix" = "Düzelt: %d";
 "incomeRepair.balance" = "Bakiye değişecek";
+"incomeRepair.balance.note" = "Tutarın iki katı: gider geri alınır, gelir eklenir.";
 "incomeRepair.failed" = "Kayıtlar düzeltilemedi. Yeniden deneyin.";
 "settings.voiceLanguage" = "Ses Dili";
 "settings.voiceLanguage.app" = "Uygulamadaki gibi";

@@ -104,6 +104,7 @@
 "incomeRepair.message" = "Tenra saved this repeating income as expenses by mistake. The button turns the ticked records into income. If you already corrected a balance by hand, untick what the correction covered.";
 "incomeRepair.fix" = "Fix: %d";
 "incomeRepair.balance" = "The balance will change";
+"incomeRepair.balance.note" = "Twice the amount: the expense is taken back and the income is added.";
 "incomeRepair.failed" = "Couldn't fix the records. Try again.";
 "settings.voiceLanguage" = "Voice language";
 "settings.voiceLanguage.app" = "As in the app";
