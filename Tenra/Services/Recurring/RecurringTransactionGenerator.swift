@@ -336,9 +336,9 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
         // to a period whose stored occurrence drifted under the old stepping.
         var candidateIndex: Int
         if let latest = latestOccurrenceDate {
-            candidateIndex = RecurringDateMath.periodIndex(
-                of: latest, start: startDate, frequency: series.frequency, calendar: calendar
-            ) + 1
+            candidateIndex = RecurringDateMath.index(
+                afterPeriodOf: latest, start: startDate, frequency: series.frequency, calendar: calendar
+            )
         } else {
             candidateIndex = 0
         }

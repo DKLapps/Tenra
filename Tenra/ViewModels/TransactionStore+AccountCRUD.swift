@@ -152,12 +152,13 @@ extension TransactionStore {
     /// nothing.
     func deleteTransactions(forCategoryName categoryName: String, type: TransactionType) async {
         let series = recurringSeries.filter { $0.isActive && $0.category == categoryName && occurrenceType(of: $0) == type }
-        let today = DateFormatters.dateFormatter.string(from: Date())
-        for item in series { try? await stopSeries(id: item.id, fromDate: today) }
         let toDelete = transactions.filter {
             $0.category == categoryName && $0.type == type
         }
         try? await deleteTransactionsInBulk(toDelete)
+        // After the rows: their planned ones went in the same bulk.
+        let today = DateFormatters.dateFormatter.string(from: Date())
+        for item in series { try? await stopSeries(id: item.id, fromDate: today) }
     }
 
     // MARK: - Account Reordering

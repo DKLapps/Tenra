@@ -551,7 +551,7 @@ final class InsightsViewModel {
                 var income: Double = 0; var expenses: Double = 0
                 for p in pts { income += p.income; expenses += p.expenses }
                 let curTotals = Self.bucketTotals(in: pts, forKey: gran.currentPeriodKey)
-                let prevTotals = Self.bucketTotals(in: pts, forKey: gran.previousPeriodKey)
+                let prevTotals = InsightsService.previousTotalsToDate(gran, transactions: allTransactions, baseCurrency: currency)
                 newInsights[gran] = result.insights
                 newPoints[gran]   = pts
                 newTotals[gran]   = PeriodTotals(
@@ -654,7 +654,7 @@ final class InsightsViewModel {
                 var income: Double = 0; var expenses: Double = 0
                 for p in pts { income += p.income; expenses += p.expenses }
                 let curTotals = Self.bucketTotals(in: pts, forKey: gran.currentPeriodKey)
-                let prevTotals = Self.bucketTotals(in: pts, forKey: gran.previousPeriodKey)
+                let prevTotals = InsightsService.previousTotalsToDate(gran, transactions: allTransactions, baseCurrency: currency)
                 newInsights[gran] = result.insights
                 newPoints[gran]   = pts
                 newTotals[gran]   = PeriodTotals(

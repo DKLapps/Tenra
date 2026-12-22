@@ -1362,6 +1362,31 @@ nonisolated final class InsightsService {
         return ResolvedAmount(amount: 0, usedStaleFallback: true)
     }
 
+    /// Income and expenses of the previous period up to the same day as today
+    /// (`InsightGranularity.previousPeriodToDate`), in the base currency: what the current
+    /// period's totals are compared with. Zeros for `.allTime`.
+    nonisolated static func previousTotalsToDate(
+        _ granularity: InsightGranularity,
+        transactions: [Transaction],
+        baseCurrency: String,
+        now: Date = Date()
+    ) -> (income: Double, expenses: Double) {
+        guard let window = granularity.previousPeriodToDate(now: now) else { return (0, 0) }
+        // Stored days sort as text, so the walk parses no dates.
+        let first = DateFormatters.dateFormatter.string(from: window.start)
+        let end = DateFormatters.dateFormatter.string(from: window.end)
+        var income = 0.0
+        var expenses = 0.0
+        for tx in transactions where tx.date >= first && tx.date < end {
+            switch moneyBucket(tx.type) {
+            case .income:  income += resolveAmountStatic(tx, baseCurrency: baseCurrency)
+            case .expense: expenses += resolveAmountStatic(tx, baseCurrency: baseCurrency)
+            case .none:    break
+            }
+        }
+        return (income, expenses)
+    }
+
     /// Amount resolver for static helper methods (no `self` needed).
     /// Returns the base-currency amount, or `0` for an unconvertible cross-currency
     /// tx on a cold cache (see `resolveAmountToBase` — never blends mismatched units).

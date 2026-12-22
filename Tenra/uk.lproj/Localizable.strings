@@ -824,6 +824,10 @@
 "insights.granularity.prev.month" = "порівняно з попереднім місяцем";
 "insights.granularity.prev.quarter" = "порівняно з попереднім кварталом";
 "insights.granularity.prev.year" = "порівняно з попереднім роком";
+"insights.granularity.toDate.week" = "порівняно з тими самими днями минулого тижня";
+"insights.granularity.toDate.month" = "порівняно з тими самими днями минулого місяця";
+"insights.granularity.toDate.quarter" = "порівняно з тими самими днями минулого кварталу";
+"insights.granularity.toDate.year" = "порівняно з тими самими днями минулого року";
 
 // Wealth card
 "insights.wealth" = "Капітал";
