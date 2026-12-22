@@ -219,7 +219,7 @@ extension TransactionStore {
 
         // 6. Update notifications if subscription
         if series.isSubscription {
-            await SubscriptionNotificationScheduler.shared.cancelNotifications(for: series.id)
+            SubscriptionNotificationScheduler.shared.cancelNotifications(for: series.id)
             if series.subscriptionStatus == .active {
                 if let nextChargeDate = calculateNextChargeDate(for: series) {
                     await SubscriptionNotificationScheduler.shared.scheduleNotifications(
@@ -265,7 +265,7 @@ extension TransactionStore {
         try await apply(event)
 
         // 5. Cancel notifications
-        await SubscriptionNotificationScheduler.shared.cancelNotifications(for: seriesId)
+        SubscriptionNotificationScheduler.shared.cancelNotifications(for: seriesId)
     }
 
     // MARK: - Delete Recurring Series
@@ -326,7 +326,7 @@ extension TransactionStore {
         try await apply(event)
 
         // 5. Cancel notifications
-        await SubscriptionNotificationScheduler.shared.cancelNotifications(for: seriesId)
+        SubscriptionNotificationScheduler.shared.cancelNotifications(for: seriesId)
     }
 
     // MARK: - Private Validation
