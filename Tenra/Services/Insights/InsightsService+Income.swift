@@ -43,7 +43,9 @@ extension InsightsService {
             let currentPoint = periodPoints.first(where: { $0.key == gran.currentPeriodKey })
             let prevPoint    = periodPoints.first(where: { $0.key == gran.previousPeriodKey })
             let thisTotal    = currentPoint?.income ?? 0
-            let prevTotal    = prevPoint?.income ?? 0
+            // Up to the same day of the previous period, not all of it (previousPeriodToDate).
+            let prevTotal    = Self.previousTotalsToDate(gran, transactions: allTransactions, baseCurrency: baseCurrency).income
+            let comparison   = gran.comparisonToDateName()
 
             Self.logger.debug("💵 [Insights] Income growth (granularity) — this=\(String(format: "%.0f", thisTotal), privacy: .public), prev=\(String(format: "%.0f", prevTotal), privacy: .public)")
 
@@ -56,7 +58,7 @@ extension InsightsService {
                     id: "income_growth",
                     type: .incomeGrowth,
                     title: String(localized: "insights.incomeGrowth"),
-                    subtitle: gran.comparisonPeriodName,
+                    subtitle: comparison,
                     metric: InsightMetric(
                         value: thisTotal,
                         formattedValue: Formatting.formatCurrencySmart(thisTotal, currency: baseCurrency),
@@ -67,7 +69,7 @@ extension InsightsService {
                         direction: direction,
                         changePercent: changePercent,
                         changeAbsolute: thisTotal - prevTotal,
-                        comparisonPeriod: gran.comparisonPeriodName
+                        comparisonPeriod: comparison
                     ),
                     severity: severity,
                     category: .income,

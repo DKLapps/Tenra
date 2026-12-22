@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "к предыдущему месяцу";
 "insights.granularity.prev.quarter" = "к предыдущему кварталу";
 "insights.granularity.prev.year" = "к предыдущему году";
+"insights.granularity.toDate.week" = "к тому же дню прошлой недели";
+"insights.granularity.toDate.month" = "к тому же дню прошлого месяца";
+"insights.granularity.toDate.quarter" = "к тому же дню прошлого квартала";
+"insights.granularity.toDate.year" = "к тому же дню прошлого года";
 
 // Wealth card
 "insights.wealth" = "Капитал";

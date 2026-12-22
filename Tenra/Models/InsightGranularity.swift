@@ -73,6 +73,19 @@ enum InsightGranularity: String, CaseIterable, Identifiable {
         }
     }
 
+    /// `comparisonPeriodName` for a comparison with `previousPeriodToDate`: "vs the same day of
+    /// last month" while the current period runs, the plain name on its last day.
+    nonisolated func comparisonToDateName(now: Date = Date()) -> String {
+        guard let previous = previousPeriodToDate(now: now), !previous.isWhole else { return comparisonPeriodName }
+        switch self {
+        case .week:    return String(localized: "insights.granularity.toDate.week")
+        case .month:   return String(localized: "insights.granularity.toDate.month")
+        case .quarter: return String(localized: "insights.granularity.toDate.quarter")
+        case .year:    return String(localized: "insights.granularity.toDate.year")
+        case .allTime: return ""
+        }
+    }
+
     // MARK: - Date Range
 
     /// Returns `(start, end)` covering the data window for this granularity.
@@ -368,6 +381,45 @@ enum InsightGranularity: String, CaseIterable, Identifiable {
         case .allTime: prev = now
         }
         return groupingKey(for: prev)
+    }
+
+    /// The days of the previous period to compare the running one with: from its start to the
+    /// same day, today counted ("1–11 November" on 11 December), the end exclusive. The whole
+    /// period on the last day of the current one. Nil for `.allTime`.
+    ///
+    /// A running period against a whole previous one always looks like a saving in its first
+    /// half: "Expenses ↓33%" on 11 December against all of November.
+    nonisolated func previousPeriodToDate(now: Date = Date()) -> (start: Date, end: Date, isWhole: Bool)? {
+        let calendar = AppCalendar.current
+        let (component, step): (Calendar.Component, Int)
+        switch self {
+        case .week:    (component, step) = (.day, -7)
+        case .month:   (component, step) = (.month, -1)
+        case .quarter: (component, step) = (.month, -3)
+        case .year:    (component, step) = (.year, -1)
+        case .allTime: return nil
+        }
+        let today = calendar.startOfDay(for: now)
+        let currentKey = groupingKey(for: today)
+        let previousKey = previousPeriodKey(before: currentKey)
+        let start = periodStart(for: previousKey)
+        let wholeEnd = periodEnd(for: previousKey)
+        guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: today),
+              tomorrow < periodEnd(for: currentKey),
+              let sameDay = calendar.date(byAdding: component, value: step, to: today),
+              let end = calendar.date(byAdding: .day, value: 1, to: sameDay),
+              end < wholeEnd
+        else { return (start, wholeEnd, true) }
+        return (start, end, false)
+    }
+
+    /// Heading of `previousPeriodToDate`: "1 ноября – 11 ноября 2026", or the period's own
+    /// heading when it is whole.
+    nonisolated func previousPeriodToDateLabel(now: Date = Date()) -> String {
+        guard let previous = previousPeriodToDate(now: now), !previous.isWhole,
+              let last = AppCalendar.current.date(byAdding: .day, value: -1, to: previous.end)
+        else { return headingLabel(for: previousPeriodKey(before: groupingKey(for: now))) }
+        return "\(DateFormatters.day(previous.start, includeYear: false)) – \(DateFormatters.day(last, includeYear: true))"
     }
 
     // MARK: - Current Bucket Range

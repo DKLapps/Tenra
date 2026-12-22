@@ -71,6 +71,15 @@ struct PreviousHealthScoreTests {
         ).score
     }
 
+    /// The components were bounded only for display, so spending above income took the score
+    /// below zero: "−65 out of 100".
+    @Test("Spending above income and a debt on the accounts keep the score within 0 to 100")
+    func scoreStaysInRange() {
+        #expect(currentScore(months([(200_000, 300_000)]), balance: 400_000) == 47)
+        #expect(currentScore(months([(50_000, 300_000)]), balance: 400_000) == 47)
+        #expect(currentScore(months([(200_000, 300_000)]), balance: -400_000) == 27)
+    }
+
     @Test("No previous score when the window does not end with the current month")
     func windowEndsEarlier() {
         let points = months([(500_000, 400_000), (500_000, 400_000)], endingMonthsAgo: 1)
