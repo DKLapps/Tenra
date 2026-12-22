@@ -178,6 +178,7 @@ struct CategoryDetailView: View {
                 categoriesViewModel: categoriesViewModel,
                 accountsViewModel: accountsViewModel,
                 transactionStore: transactionStore,
+                usageSource: .category,
                 onDismiss: { showingAddTransaction = false }
             )
             .environment(timeFilterManager)

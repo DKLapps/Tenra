@@ -36,6 +36,15 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   expense, income, transfer, budget, plan, … and `phone`; status `prepared`, `saved`, `undone`,
   `failed`, `edited` once per card; counted in `AgentDraftBook`); `ten_not_that` with the reason of
   a "Не то" report that reached the server (`wrong`, `misunderstood`, `not_done`, `other`).
+- **The first-day funnel** (since 1.13): `open_via` says what opened the app when it was not its
+  icon (`UsageOpenVia`, counted at the tap: `reminder`, `first_entry_nudge`, `digest`, `insight`,
+  `wallet_review`, `subscription`, `import_reminder`, `notification`, `link_add`,
+  `link_year_review`, `link_other`, `file`); an `open` with no `open_via` beside it came from the
+  icon. `entry_form` follows the add form (`TransactionAddModal`): `opened`, `typed` (the first
+  amount), `saved`, `invalid` (validation refused it), `closed` (left without saving), once each
+  per showing. `hint` `<hint>:shown|lifted` follows the one-time spotlights (`UsageHint`:
+  `home_categories`, `add_form_save`, `voice_stop`; `View.usageHint`). `nudge` `first_entry`:
+  the reminder the day after install was scheduled (`FirstEntryNudge`, once).
 - **`active_week`** (since 1.11): sent on the second open of an ISO week, so once a week per
   install that opens the app at least twice that week (`usage.weekOpens` keeps the week and its
   opens). Its count for a week is the number of such installs among those on 1.11 or later with
@@ -128,8 +137,11 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `moment`, `rating`, …) with `value`, `kind` (milestone or counter), `day_since_install`,
   `install_week`, `furthest_day0`; `paywall` also splits into `paywall_step`, `paywall_source`,
   `paywall_plan`, and `entry` carries `entry_type` (`expense`, `income` or `other`;
-  `UsageEntryType`: a batch with an expense is an expense), which only PostHog gets: the
-  server's `entry` keeps its empty value. Person properties on each: `plan`, `entries` (a range), `reminder`,
+  `UsageEntryType`: a batch with an expense is an expense) and `entry_method` (`form`, `ten`,
+  `voice`, `intent`, `wallet`, `other`; since 1.13: the saving path calls
+  `UsageEvents.expectEntry` just before the save, valid for a minute and once), which only
+  PostHog gets: the server's `entry` keeps its empty value. `entry_form` carries `entry_source`
+  (`grid`, `quick` for a widget's category, `category`, `asset`), PostHog only as well. Person properties on each: `plan`, `entries` (a range), `reminder`,
   `auto_capture`, `onboarding`, `app_language`; `install_week` set once. The SDK adds
   `Application Installed / Opened / Backgrounded` and the app version, OS and device model.
 - **Errors**: `app_error` with `area` (`AppErrorArea`: `transaction_add`, `transaction_edit`,
@@ -166,7 +178,10 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `rc_trial_converted_event`, and trial → paid. Retention: `installed` → `Application Opened` by
   week and by day (14 days), the lifecycle of `Application Opened` (dormant = stopped opening), and
   churn (`rc_cancellation_event`, `rc_expiration_event` against new payments, by week). Errors:
-  `app_error` by `area`, and people with `app_error` or `$exception` per day. A new onboarding
+  `app_error` by `area`, and people with `app_error` or `$exception` per day. «Первый день по
+  версиям» (insight `TYvYTl6d`): install → first entry → next-day open by app version, the
+  yardstick for 1.13 (1.11-1.12: first entry 38%, next-day open 7 of 25 with an entry, 0 of 37
+  without). A new onboarding
   step or paywall step is added to its funnel there.
 - **`ready`** (since 1.13): `PaywallSheet` logs it once per showing when RevenueCat's paywall,
   with its prices, is on screen. `shown` comes when the sheet opens, while it may still check the
@@ -178,6 +193,8 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
 `ProductAnalyticsTests` (what an error event may carry, person properties, off in tests);
 `UsageEventsTests` (once per install, return days, ISO weeks, `furthest0`, the day an event
 happened, caps, the switch, silence, Pro transitions, failed sends, the wire's fields, safe
-language and build, existing installs, own records, the turn's `stats`, tabs);
+language and build, existing installs, own records, the turn's `stats`, tabs, the first-day
+funnel's wire names, `UsageOpenVia`, `expectEntry`); `FirstEntryNudgeTests` (when the reminder
+is scheduled, its time, what cancels it);
 `server/assistant/test/events.test.ts` (the batch, unknown values, limits, off, rate limit, the
 turn's flag).

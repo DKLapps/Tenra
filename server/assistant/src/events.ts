@@ -87,6 +87,17 @@ const COUNTERS: Record<string, readonly string[]> = {
   rating: ["asked", "settings"],
   /** The second open of an ISO week, once per install and week: active more than once. */
   active_week: [""],
+  /** What opened the app when it was not its icon, counted at the tap (UsageOpenVia). */
+  open_via: [
+    "reminder", "first_entry_nudge", "digest", "insight", "wallet_review", "subscription", "import_reminder", "notification",
+    "link_add", "link_year_review", "link_other", "file",
+  ],
+  /** The add form: opened, an amount typed, saved, refused by validation, closed unsaved (UsageEntryFormStep). */
+  entry_form: ["opened", "typed", "saved", "invalid", "closed"],
+  /** A one-time hint shown or lifted, `hint:step` (UsageHint, UsageHintStep). */
+  hint: ["home_categories", "add_form_save", "voice_stop"].flatMap((hint) => ["shown", "lifted"].map((step) => `${hint}:${step}`)),
+  /** The one reminder for someone who recorded nothing yet, scheduled once (FirstEntryNudge). */
+  nudge: ["first_entry"],
 };
 
 /** Every name with its values, for the app's tests and the docs. */

@@ -167,6 +167,111 @@ enum UsageTenDraftStatus: String, Sendable, CaseIterable {
     case prepared, saved, undone, failed, edited
 }
 
+/// What opened Tenra when it was not its icon (`open_via`, counted at the tap): an open with
+/// no `open_via` a few seconds around it came from the icon or the app switcher.
+enum UsageOpenVia: String, Sendable, CaseIterable {
+    /// Ten's evening reminder (SpendingReminder).
+    case reminder
+    /// The one reminder the day after the install for someone who recorded nothing (FirstEntryNudge).
+    case firstEntryNudge = "first_entry_nudge"
+    /// The weekly digest.
+    case digest
+    /// An insight signal.
+    case insight
+    /// "Check a payment" after auto-capture (WalletReviewNotifier).
+    case walletReview = "wallet_review"
+    /// A subscription's payment reminder.
+    case subscription
+    /// "Time to import a statement" (StatementImportReminder).
+    case importReminder = "import_reminder"
+    /// Any other notification.
+    case notification
+    /// `tenra://add`: a widget, Control Center, a shortcut.
+    case linkAdd = "link_add"
+    /// `tenra://year-review`.
+    case linkYearReview = "link_year_review"
+    /// Another `tenra://` link.
+    case linkOther = "link_other"
+    /// A statement or a CSV opened in Tenra from another app.
+    case file
+
+    /// The notification a tap came from, by its identifier.
+    static func notification(identifier: String) -> UsageOpenVia {
+        if identifier == FirstEntryNudge.identifier { return .firstEntryNudge }
+        if identifier.hasPrefix(SpendingReminder.identifierPrefix) { return .reminder }
+        if identifier == WeeklyDigestScheduler.notificationId { return .digest }
+        if identifier.hasPrefix(InsightSignalService.notificationIdPrefix) { return .insight }
+        if identifier.hasPrefix(WalletReviewNotifier.identifierPrefix) { return .walletReview }
+        if identifier.hasPrefix(StatementImportReminder.identifierPrefix) { return .importReminder }
+        if identifier.hasPrefix("subscription_") { return .subscription }
+        return .notification
+    }
+
+    /// The link or file that opened Tenra.
+    static func url(_ url: URL) -> UsageOpenVia {
+        guard url.scheme == AppCoordinator.urlScheme else { return .file }
+        switch url.host() {
+        case "add": return .linkAdd
+        case "year-review": return .linkYearReview
+        default: return .linkOther
+        }
+    }
+}
+
+/// The add form's life (`entry_form`): opened, an amount typed, saved, refused by validation, or
+/// closed without saving. Opened minus saved is the form left unsaved.
+enum UsageEntryFormStep: String, Sendable, CaseIterable {
+    case opened, typed, saved, invalid, closed
+}
+
+/// Where the add form was opened from: PostHog's `entry_source` on `entry_form`.
+enum UsageEntrySource: String, Sendable {
+    /// A tap on a category in a grid (Home, an account).
+    case grid
+    /// A category handed in from outside: a widget's `tenra://add?category=`.
+    case quick
+    /// A category's own page.
+    case category
+    /// An asset's page (its upkeep or sale).
+    case asset
+}
+
+/// How an own entry was made: PostHog's `entry_method` on `entry`. Set just before the save
+/// (`UsageEvents.expectEntry`); a record nobody announced is `other`.
+enum UsageEntryMethod: String, Sendable, CaseIterable {
+    /// The add form (the category grid, a widget's category).
+    case form
+    /// A card of Ten's saved.
+    case ten
+    /// Voice input.
+    case voice
+    /// Siri, a shortcut or a widget's "Log an expense" (App Intents).
+    case intent
+    /// Apple Pay auto-capture (the Wallet automation).
+    case wallet
+    case other
+}
+
+/// The one-time hints in a spotlight (FeatureTourState).
+enum UsageHint: String, Sendable, CaseIterable {
+    case homeCategories = "home_categories"
+    case addFormSave = "add_form_save"
+    case voiceStopOrb = "voice_stop"
+
+    init(_ hint: FeatureTourState.Hint) {
+        switch hint {
+        case .homeCategories: self = .homeCategories
+        case .addFormSave: self = .addFormSave
+        case .voiceStopOrb: self = .voiceStopOrb
+        }
+    }
+}
+
+/// A hint shown, or lifted (a tap anywhere, a tap on what it points at, leaving the screen).
+enum UsageHintStep: String, Sendable, CaseIterable {
+    case shown, lifted
+}
+
 /// The App Store rating: Apple's prompt asked for, or the Settings row tapped.
 enum UsageRatingAction: String, Sendable {
     /// Apple's prompt was asked for (RatingPromptService); Apple decides whether it shows.
@@ -277,12 +382,24 @@ enum UsageCounter: Equatable, Sendable {
     /// The second open in an ISO week: this install was active that week more than once. Sent
     /// once per install and week (`UsageEvents.noteOpen`).
     case activeWeek
+    /// What opened the app, when it was not its icon.
+    case openVia(UsageOpenVia)
+    /// A step of the add form.
+    case entryForm(UsageEntryFormStep)
+    /// A one-time hint shown or lifted.
+    case hint(UsageHint, UsageHintStep)
+    /// A reminder scheduled for someone who recorded nothing yet (FirstEntryNudge), once.
+    case nudge
 
     var wire: (name: String, value: String) {
         switch self {
         case .open(let cold): ("open", cold ? "cold" : "warm")
         case .rating(let action): ("rating", action.rawValue)
         case .activeWeek: ("active_week", "")
+        case .openVia(let via): ("open_via", via.rawValue)
+        case .entryForm(let step): ("entry_form", step.rawValue)
+        case .hint(let hint, let step): ("hint", "\(hint.rawValue):\(step.rawValue)")
+        case .nudge: ("nudge", "first_entry")
         case .entry: ("entry", "")
         case .paywall(let step, let source, let plan):
             ("paywall", "\(step.rawValue):\(source.rawValue):\(Self.planName(plan))")
@@ -381,6 +498,8 @@ final class UsageEvents {
     private var nextID: Int
     private var failures = 0
     private var isFlushing = false
+    /// `expectEntry`: the method and when it was said.
+    private var expectedEntry: (method: UsageEntryMethod, at: Date)?
 
     private struct Queued: Codable, Equatable {
         let id: Int
@@ -492,6 +611,19 @@ final class UsageEvents {
         if opens == 2 { count(.activeWeek, now: now) }
     }
 
+    /// How the next own record is made (`entry_method` in PostHog), said just before it is
+    /// saved; it holds for a minute, so a save that fails does not tag a later record.
+    func expectEntry(_ method: UsageEntryMethod, now: Date = .now) {
+        expectedEntry = (method, now)
+    }
+
+    /// The method announced for a record made now, once (internal for the tests).
+    func takeExpectedEntry(now: Date) -> UsageEntryMethod {
+        defer { expectedEntry = nil }
+        guard let expectedEntry, now.timeIntervalSince(expectedEntry.at) <= 60, now >= expectedEntry.at else { return .other }
+        return expectedEntry.method
+    }
+
     /// Records were added without an import (TransactionStore.onOwnRecords): the person's own
     /// ones (SpendingReminderPlan.isUserRecord, as the record streak) count one entry and move
     /// the own-entry count to its milestones 1, 5, 10 and 50. A series' payments, deposit
@@ -502,7 +634,10 @@ final class UsageEvents {
         guard !own.isEmpty else { return }
         let total = defaults.integer(forKey: Key.ownEntries) + own.count
         defaults.set(total, forKey: Key.ownEntries)
-        count(.entry, now: now, posthog: ["entry_type": UsageEntryType.of(own).rawValue])
+        count(.entry, now: now, posthog: [
+            "entry_type": UsageEntryType.of(own).rawValue,
+            "entry_method": takeExpectedEntry(now: now).rawValue,
+        ])
         for milestone in UsageMilestone.entryMilestones where total >= milestone {
             reach(.entries(milestone), now: now)
         }

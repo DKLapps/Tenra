@@ -90,6 +90,7 @@ struct TenraApp: App {
             // "Open in Tenra" for a statement or a CSV: the assistant takes it. A widget's or
             // Control Center's tenra://add opens the add form or the assistant.
             .onOpenURL { url in
+                UsageEvents.shared.count(.openVia(.url(url)))
                 if let coordinator {
                     coordinator.open(url)
                 } else {
@@ -148,6 +149,13 @@ struct TenraApp: App {
                     // What the widgets show: today's figures as the app leaves them.
                     if let coordinator {
                         Task { await WidgetSnapshotBuilder.refresh(coordinator: coordinator) }
+                        // Left with nothing recorded: one reminder tomorrow (FirstEntryNudge).
+                        let store = coordinator.transactionStore
+                        if store.hasCompletedInitialLoad {
+                            let count = store.transactionsCount
+                            let onboarded = !coordinator.needsOnboarding
+                            Task { await FirstEntryNudge.scheduleIfNeeded(recordCount: count, onboarded: onboarded) }
+                        }
                     }
                 }
             }

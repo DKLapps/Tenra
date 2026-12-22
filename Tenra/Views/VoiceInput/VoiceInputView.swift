@@ -111,6 +111,7 @@ struct VoiceInputView: View {
             message: { _ in String(localized: "voice.tour.orb") },
             cornerRadius: VoiceStopOrb.spotlightRadius
         )
+        .usageHint(tourHint)
         .onChange(of: voiceService.isRecording) { _, isRecording in
             if isRecording {
                 showStopOrbHintIfNeeded()

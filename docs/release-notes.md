@@ -1,7 +1,7 @@
 # Tenra 1.13: What's New and the checklist
 
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
-**The next version is 1.13**: build 110 in TestFlight since 21.12 (main `4be9c5e`, adds PR 239, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
+**The next version is 1.13**: build 113 in TestFlight since 22.12 (main `f5b3616`, adds PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
 
 What's New goes in 14 blocks (en-US, ru, en-GB with ru's text, de-DE, es-ES, es-MX, fr-FR, fr-CA,
 tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Store Connect,
@@ -13,6 +13,7 @@ tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Stor
 What's new in Tenra:
 • Points of one store you combined now show as one merchant in the Wallet merchants list, with each point inside. The list has a search.
 • A merchant's screen lets you pick the period: this month, this year or all time.
+• Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
 ```
 
 ## ru
@@ -21,6 +22,7 @@ What's new in Tenra:
 Что нового в Tenra:
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
+• Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 ```
 
 ## en-GB
@@ -29,6 +31,7 @@ What's new in Tenra:
 Что нового в Tenra:
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
+• Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 ```
 
 ## de-DE
@@ -37,6 +40,7 @@ What's new in Tenra:
 Neu in Tenra:
 • Filialen eines Geschäfts, die du zusammengelegt hast, erscheinen in der Liste der Wallet-Händler jetzt als ein Händler, die Filialen darin. Die Liste hat eine Suche.
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
+• Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
 ```
 
 ## es-ES
@@ -45,6 +49,7 @@ Neu in Tenra:
 Novedades de Tenra:
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
+• Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 ```
 
 ## es-MX
@@ -53,6 +58,7 @@ Novedades de Tenra:
 Novedades de Tenra:
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
+• Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 ```
 
 ## fr-FR
@@ -61,6 +67,7 @@ Novedades de Tenra:
 Nouveautés de Tenra :
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
+• Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 ```
 
 ## fr-CA
@@ -69,6 +76,7 @@ Nouveautés de Tenra :
 Nouveautés de Tenra :
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
+• Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 ```
 
 ## tr
@@ -77,6 +85,7 @@ Nouveautés de Tenra :
 Tenra'da yenilikler:
 • Birleştirdiğiniz bir mağazanın şubeleri artık Wallet satıcıları listesinde tek satıcı olarak görünüyor, şubeler içinde. Listeye arama eklendi.
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
+• Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
 ```
 
 ## pt-BR
@@ -85,6 +94,7 @@ Tenra'da yenilikler:
 Novidades no Tenra:
 • Os pontos de venda de uma loja que você juntou agora aparecem como um só estabelecimento na lista de estabelecimentos do Wallet, com cada ponto dentro. A lista ganhou busca.
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
+• Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
 ```
 
 ## it
@@ -93,6 +103,7 @@ Novidades no Tenra:
 Novità in Tenra:
 • I punti vendita di un negozio che hai unito ora appaiono come un solo esercente nell’elenco degli esercenti di Wallet, con ogni punto all’interno. L’elenco ha la ricerca.
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
+• Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
 ```
 
 ## uk
@@ -101,6 +112,7 @@ Novità in Tenra:
 Що нового в Tenra:
 • Точки одного магазину, які ви об’єднали, тепер видно одним продавцем у списку продавців Wallet, а точки всередині. У списку з’явився пошук.
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
+• Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
 ```
 
 ## ja
@@ -109,6 +121,7 @@ Novità in Tenra:
 Tenraの新機能:
 • まとめた同じお店の店舗が、Walletの加盟店リストで1つの加盟店として表示され、各店舗はその中に並びます。リストで検索もできます。
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
+• カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
 ```
 
 ## ko
@@ -117,6 +130,7 @@ Tenraの新機能:
 Tenra의 새로운 기능:
 • 하나로 합친 매장의 지점들이 이제 Wallet 가맹점 목록에 하나의 가맹점으로 표시되고, 지점은 그 안에 있습니다. 목록에서 검색할 수 있습니다.
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
+• 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
 ```
 
 ## In this version (since build 106)
@@ -133,6 +147,13 @@ Tenra의 새로운 기능:
   currency, account, categories, then Home with the spotlight on the category grid. The first
   expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
   records (was ten, or a week with three). New installs only, so not in What's New.
+- **A reminder the day after install for someone who recorded nothing** (the owner's approval of
+  the funnel plan, 2026-12-21, [domains/insights.md](domains/insights.md) §Signal notifications):
+  once, at the hour Tenra was used (10:00 to 20:00), on the permission already given; any record
+  removes it. New installs only, so not in What's New.
+- **First-day analytics** ([domains/analytics.md](domains/analytics.md)): `open_via`,
+  `entry_form`, `hint`, `nudge`, and `entry_method` on `entry`. The Worker must be deployed
+  before the release, or the server refuses the new values.
 
 ## Phone checks
 
@@ -140,6 +161,9 @@ Tenra의 새로운 기능:
   categories; «Начать» opens Home at once, no paywall, the spotlight on the categories. ✕ on any
   step also opens Home. After three records Ten's trial card shows under the history; «Попробовать
   бесплатно» opens the paywall with prices.
+- **First-entry reminder**: on a fresh install finish onboarding, record nothing, send Tenra to
+  the background; the next day at that hour (10:00 to 20:00) a notification from Ten comes; a tap
+  opens Home with the category grid lit. With one record made before, nothing comes.
 
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip

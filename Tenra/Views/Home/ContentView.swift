@@ -268,6 +268,7 @@ struct ContentView: View {
         scrollContent
             .spotlight($categoryHint, message: { _ in String(localized: "home.hint.categories") })
             .onDisappear { categoryHint = nil }
+            .usageHint(categoryHint)
     }
 
     private var scrollContent: some View {

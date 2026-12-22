@@ -2364,6 +2364,8 @@
 
 /* Ten's evening spending reminder (SpendingReminder, docs/plan-spending-reminder.md) */
 "spendingReminder.notification.title" = "텐";
+"firstEntryNudge.title" = "텐";
+"firstEntryNudge.body" = "텐이 첫 지출을 기다리고 있어요. 카테고리를 누르고 금액을 입력하면 끝, 5초면 됩니다.";
 "spendingReminder.phrase.1" = "텐이 문득 궁금해졌어요. 오늘 지출이 하나도 없나요? 수상한데요 🙂";
 "spendingReminder.phrase.2" = "돈을 위한 1분: 오늘 무엇을 사셨나요?";
 "spendingReminder.phrase.3" = "하루가 거의 끝났어요. 돈이 어디로 갔는지 기록할까요?";
