@@ -522,7 +522,8 @@ point: failed answers to turn into eval cases. Pinned by `AgentReplyReportTests`
 ## 8. Server and protocol (`server/assistant/`)
 
 A Cloudflare Worker (Workers Paid). It hides the Anthropic key, checks Pro through RevenueCat,
-keeps quotas in KV (`tenra-assistant-quota`), **logs no content** (status and error codes, and
+counts quotas in a Durable Object (`src/counters.ts`, §11), keeps keys and tiers in KV
+(`tenra-assistant-quota`), **logs no content** (status and error codes, and
 one line per finished turn with the mood the reply was shown with, `turn mood celebrate`, `none`
 without a reply, `invalid` for a mood outside the enum: `replyMood` in `src/claude.ts`, so how
 often Ten's bright faces are picked can be read in the Worker's logs), and has a switch
@@ -540,7 +541,11 @@ The app runs the agent loop, because the tools run on the phone: one server call
   only for the `user` in a body signed by App Attest; a header without it counts as free, a
   mismatch is 401 `user`. The server adds its system prompt, tools, model and caching; a client
   `system` role and `cache_control` are refused.
-- Body limits (`src/validate.ts`): 256 KB, 80 messages, a text block up to 16 KB (it carries
+- Rate limits by address (Workers Rate Limiting, `wrangler.toml`; the address is the limit's key,
+  never stored): 20 a minute for the App Attest routes, 120 for the turn, valuation and feedback,
+  30 for the app's events; over it 429 `rate_limited`. A body declared over 1 MB is refused before
+  it is read.
+- Body limits (`src/validate.ts`): 256 KB in bytes, 80 messages, a text block up to 16 KB (it carries
   `<app_context>`), a tool result up to 64 KB.
 - Thinking blocks are bound to everything before them; a new prompt or a trimmed history makes
   them foreign, a 400 with no retry. The server sends
@@ -586,13 +591,15 @@ The app runs the agent loop, because the tools run on the phone: one server call
   (`unsupportedDevice`). A failure to sign (no network while registering the key) is thrown, not
   swallowed: it reads as offline, not as a permanent refusal.
 - **App Attest** (`src/appattest.ts`): a turn is accepted only from the real app on a real device,
-  Pro or not, and the signature is checked before RevenueCat and any KV write. Once per install:
+  Pro or not, and the signature is checked before RevenueCat and any write. Once per install:
   `GET /v1/attest/challenge` → `{challenge}` (single use, 5 minutes); the app makes a
   `DCAppAttestService` key and its attestation with `clientDataHash = SHA256(challenge)`;
   `POST /v1/attest {keyId, attestation, challenge}`. The server checks the chain to Apple's App
   Attestation root (`src/apple-root.ts`), the nonce, keyId, app id, a zero counter, the environment
   and the credential id, and keeps the public key in KV. Each turn carries `x-tenra-key` and
-  `x-tenra-assertion` (a signature of the body); the counter grows and a replay is refused. Tests
+  `x-tenra-assertion` (a signature of the body); each signature counter is taken once (`useSignature` in
+  `src/counters.ts`, one object per key, so two copies sent together are one request; requests that
+  arrive in another order than they were signed pass within the last 32). Tests
   use a synthetic chain (`test/fixtures/make-appattest.mjs`). In the app `AgentAttestation`
   registers the key on the first turn (key id in UserDefaults: an App Attest key does not survive a
   reinstall), `AgentServerClient` signs every body, and `unknown_key` gets a new key and one retry.
@@ -830,6 +837,14 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
   for everyone until the next month or until the limit is raised). `GLOBAL_DAILY_CALLS` (1 200)
   keeps one day under a 30th of that limit, about $0.0014 a call, so a busy day silences Ten until
   midnight UTC rather than the limit for the month; raise the two together (calls ≈ limit × 24).
+- **The day counts cost, not requests** (`callUnits` in `src/quota.ts`): a unit is an average call,
+  `AVERAGE_CALL_TOKENS` (14 000) tokens in input-token prices (an output token is five, a cached
+  one a tenth, one written to the cache 1.25). A turn holds at least one unit, more for a long
+  conversation, before the model is called (`reservedUnits`), and `settle` replaces it with the
+  call's real tokens at the end (for an answer cut off, a guess from its length). The month counts
+  calls. All counts live in one Durable Object (`src/counters.ts`, binding `COUNTERS`), which
+  checks and raises them in one step, so calls that arrive together cannot pass a limit; expired
+  counts are cleared by its daily alarm.
 - **Pro's part of the day**: free calls (and free valuations, by their weight) also count in
   `calls:free:<day>` and stop at `FREE_DAILY_CALLS` (900, about three quarters of the global
   stop; unset, it equals it), so the 300 calls above it stay for Pro customers and trials however
@@ -920,7 +935,7 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
   `AgentMemoryTests`, `AgentAttachmentTests`, and the tools over fixtures (`AgentCurrencyToolsTests`,
   `AgentForecastTests`, `AgentPlanningTests`, `PlanToolsTests`, `AssetToolsTests`).
 - Server: `npm test` in `server/assistant/` (`test/`: `index`, `turn` for a failed model call's
-  refund, `quota` with Pro's part of the day, `entitlement` with the RevenueCat timeout, `claude`,
+  refund and cost, `counters`, `quota` with Pro's part of the day, `entitlement` with the RevenueCat timeout, `claude`,
   `appattest` on a synthetic chain, `tools` for the schemas, `eval` for the grader, `valuation`
   for the valuation's checks, arithmetic, model loop, endpoint and its eval cases).
 - Not testable here: the real App Attest flow, streaming on a device, Ten's animation; checked on
