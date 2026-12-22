@@ -22,12 +22,16 @@ PRO_MONTHLY_CALLS = "900"
 # Without Pro, per App Attest key (one install) per month. The app's own allowance is 30
 # answers in the first week, then 10 a month; about 3 calls an answer, plus headroom.
 FREE_MONTHLY_CALLS = "150"
-# Circuit breaker on total spend: model calls per day across all users. Sized to the Anthropic
+# Circuit breaker on total spend per day across all users, in average model calls: each call
+# counts by its tokens (src/quota.ts, callUnits), one of AVERAGE_CALL_TOKENS is one. Sized to the Anthropic
 # workspace's monthly limit ($50 during the ads): a call costs about $0.0014 on Haiku (§11 of
 # docs/domains/assistant.md), so 1 200 calls is about $1.7, a 30th of the limit. A busy day
 # silences Ten until midnight UTC instead of the limit silencing it for the rest of the month.
 # Expected with ads at $10 a day: about 100 calls a day. Raise it with the limit (limit × 24).
 GLOBAL_DAILY_CALLS = "1200"
+# The average call in input-token prices: 14 000 × $0.10 per million (Haiku 5.5) is the $0.0014
+# above. Another model needs its own GLOBAL_DAILY_CALLS, not another number here.
+AVERAGE_CALL_TOKENS = "14000"
 # Free callers' share of that day (src/quota.ts): free calls stop at it, so the 300 calls above
 # it stay for Pro customers and trials (about 100 messages) however many free users the ads
 # bring. Keep it at about three quarters of GLOBAL_DAILY_CALLS when raising the two.
@@ -90,6 +94,28 @@ dataset = "tenra_app_events"
 name = "EVENTS_LIMIT"
 namespace_id = "1101"
 simple = { limit = 30, period = 60 }
+
+# The same for the App Attest routes (GET /v1/attest/challenge, POST /v1/attest): an install
+# registers once, so 20 a minute leaves room for many phones behind one address.
+[[ratelimits]]
+name = "REGISTER_LIMIT"
+namespace_id = "1102"
+simple = { limit = 20, period = 60 }
+
+# The same for the signed routes (turn, valuation, feedback): a message is 2-3 calls.
+[[ratelimits]]
+name = "CALLS_LIMIT"
+namespace_id = "1103"
+simple = { limit = 120, period = 60 }
+
+# The quota and signature counters (src/counters.ts): each object handles one request at a time.
+[[durable_objects.bindings]]
+name = "COUNTERS"
+class_name = "CounterObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CounterObject"]
 
 # Secrets (never in this file): `npx wrangler secret put ANTHROPIC_API_KEY`
 # and `npx wrangler secret put REVENUECAT_SECRET_KEY`. Optional: TELEGRAM_BOT_TOKEN and

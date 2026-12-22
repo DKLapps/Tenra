@@ -1,3 +1,4 @@
+import type { Counters } from "./counters";
 import type { KVLike } from "./quota";
 import { ValidationError } from "./validate";
 
@@ -123,12 +124,9 @@ function parseExchange(value: unknown): Exchange | undefined {
 const day = (now: Date) => now.toISOString().slice(0, 10);
 
 /** Counts a message against the install's day; false once the day is full. */
-export async function allowFeedback(kv: KVLike, keyId: string, now = new Date()): Promise<boolean> {
-  const key = `feedback-count:${day(now)}:${keyId}`;
-  const used = Number.parseInt((await kv.get(key)) ?? "0", 10) || 0;
-  if (used >= FEEDBACK_LIMITS.perDay) return false;
-  await kv.put(key, String(used + 1), { expirationTtl: 2 * 86_400 });
-  return true;
+export async function allowFeedback(counters: Counters, keyId: string, now = new Date()): Promise<boolean> {
+  const { ok } = await counters.raise([{ key: `feedback:${keyId}:${day(now)}`, by: 1, limit: FEEDBACK_LIMITS.perDay, ttlSeconds: 2 * 86_400 }]);
+  return ok;
 }
 
 export async function storeFeedback(kv: KVLike, record: FeedbackRecord): Promise<string> {

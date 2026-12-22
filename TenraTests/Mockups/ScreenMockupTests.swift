@@ -29,7 +29,8 @@ struct ScreenMockupTests {
     // payment linked by hand, and the sheet that combines points (docs/plan-charts-by-day.md,
     // after the device check); the year in review's pages, Ten's message about it and its
     // picture to share (docs/archive/plans/plan-release-1.9.md §3); Ten's trial offer on Home
-    // (docs/plan-sales.md §5 D5). A new screen in review gets a `@Test` here
+    // (docs/plan-sales.md §5 D5); Home, Settings and an account's screen on glass and on the grey
+    // fill (`surfaces`). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
     // MARK: - Assets
@@ -597,6 +598,115 @@ struct ScreenMockupTests {
                     DSButton("Привязать 14", systemImage: "link", size: .medium) {}
                     DSButton("Изменить", appearance: .secondary, size: .medium) {}
                 }
+            }
+        }
+    }
+
+    // MARK: - Surfaces: Liquid Glass or a grey fill (the owner's review, 2026-12-21)
+
+    /// A coordinator on its own store with three accounts, five categories and a month of
+    /// records, loaded (`initialize()` runs first, so Home's own call is a no-op).
+    private func demoCoordinator() async throws -> AppCoordinator {
+        let repo = UserDefaultsRepository(userDefaults: UserDefaults(suiteName: "mockups.surfaces.\(UUID().uuidString)")!)
+        let coordinator = AppCoordinator(repository: repo)
+        await coordinator.initialize()
+        FeatureTourState.markSeen(.homeCategories)
+        let currency = coordinator.settingsViewModel.settings.baseCurrency
+        let accounts = coordinator.accountsViewModel
+        await accounts.addAccount(name: "Kaspi Gold", initialBalance: 480_000, currency: currency, iconSource: .sfSymbol("creditcard"))
+        await accounts.addAccount(name: "Cash", initialBalance: 35_000, currency: currency, iconSource: .sfSymbol("banknote"))
+        await accounts.addAccount(name: "Savings", initialBalance: 1_250_000, currency: currency, iconSource: .sfSymbol("building.columns"))
+        let categories: [(String, String, String)] = [
+            ("Groceries", "cart", "#34C759"), ("Cafe", "cup.and.saucer", "#FF9500"),
+            ("Transport", "car", "#0A84FF"), ("Home", "house", "#8E7CF0"), ("Fun", "gamecontroller", "#FF2D55"),
+        ]
+        for (index, category) in categories.enumerated() {
+            coordinator.categoriesViewModel.addCategory(CustomCategory(
+                id: "surface-\(index)", name: category.0, iconSource: .sfSymbol(category.1),
+                colorHex: category.2, type: .expense
+            ))
+        }
+        let store = coordinator.transactionStore
+        let accountId = try #require(store.accounts.first?.id)
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        for offset in 0..<24 {
+            guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
+            let category = categories[offset % categories.count]
+            _ = try await store.add(Transaction(
+                id: "s\(offset)", date: DateFormatters.dateFormatter.string(from: day),
+                description: category.0, amount: Double(2_500 + (offset * 1_700) % 14_000),
+                currency: currency, type: .expense, category: category.0, accountId: accountId
+            ))
+        }
+        return coordinator
+    }
+
+    /// Home, Settings and an account's screen, each on glass and on the grey fill.
+    @Test func surfaces() async throws {
+        let coordinator = try await demoCoordinator()
+        let account = try #require(coordinator.transactionStore.accounts.first)
+        // Home over the spending gradient: glass, and frosted (what an app of grey cards draws there).
+        await coordinator.settingsViewModel.updateBackgroundMode(.gradient)
+        for style in [SurfaceStyle.glass, .frosted] {
+            let suffix = style == .glass ? "glass" : "frosted"
+            try await render("surface-home-gradient-\(suffix)", height: 1500) {
+                ContentView()
+                    .environment(TimeFilterManager())
+                    .environment(coordinator)
+                    .environment(coordinator.transactionStore)
+                    .environment(HomePersistentState())
+                    .environment(PremiumManager.shared)
+                    .environment(coordinator.formatSettings)
+                    .surfaceStyle(style)
+            }
+        }
+        await coordinator.settingsViewModel.updateBackgroundMode(.none)
+        for style in [SurfaceStyle.glass, .fill] {
+            let suffix = style == .glass ? "glass" : "fill"
+            try await render("surface-home-\(suffix)", height: 1500) {
+                ContentView()
+                    .environment(TimeFilterManager())
+                    .environment(coordinator)
+                    .environment(coordinator.transactionStore)
+                    .environment(HomePersistentState())
+                    .environment(PremiumManager.shared)
+                    .environment(coordinator.formatSettings)
+                    .surfaceStyle(style)
+            }
+            try await render("surface-settings-\(suffix)", height: 1500) {
+                NavigationStack {
+                    SettingsView(
+                        settingsViewModel: coordinator.settingsViewModel,
+                        transactionsViewModel: coordinator.transactionsViewModel,
+                        accountsViewModel: coordinator.accountsViewModel,
+                        categoriesViewModel: coordinator.categoriesViewModel,
+                        transactionStore: coordinator.transactionStore,
+                        depositsViewModel: coordinator.depositsViewModel,
+                        loansViewModel: coordinator.loansViewModel,
+                        cloudSyncViewModel: coordinator.cloudSyncViewModel
+                    )
+                }
+                .environment(coordinator)
+                .environment(PremiumManager.shared)
+                .environment(coordinator.formatSettings)
+                .surfaceStyle(style)
+            }
+            try await render("surface-account-\(suffix)", height: 1500) {
+                NavigationStack {
+                    AccountDetailView(
+                        transactionStore: coordinator.transactionStore,
+                        transactionsViewModel: coordinator.transactionsViewModel,
+                        accountsViewModel: coordinator.accountsViewModel,
+                        categoriesViewModel: coordinator.categoriesViewModel,
+                        account: account
+                    )
+                }
+                .environment(coordinator)
+                .environment(coordinator.transactionStore)
+                .environment(TimeFilterManager())
+                .environment(PremiumManager.shared)
+                .surfaceStyle(style)
             }
         }
     }
