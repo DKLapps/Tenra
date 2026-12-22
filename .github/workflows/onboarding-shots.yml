@@ -5,11 +5,7 @@ name: Onboarding shots
 # the branch onboarding-shots/<branch> (a cloud session reads a branch, not an artifact).
 
 on:
-  push:
-    branches: ["claude/**"]
-    paths:
-      - "TenraUITests/OnboardingFlowShotsTests.swift"
-      - ".github/workflows/onboarding-shots.yml"
+  # Only on request, as Mockups: it takes a shared Mac.
   workflow_dispatch:
     inputs:
       languages:
