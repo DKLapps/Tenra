@@ -816,10 +816,10 @@
 "insights.granularity.prev.month" = "önceki aya göre";
 "insights.granularity.prev.quarter" = "önceki çeyreğe göre";
 "insights.granularity.prev.year" = "önceki yıla göre";
-"insights.granularity.toDate.week" = "geçen haftanın aynı gününe göre";
-"insights.granularity.toDate.month" = "geçen ayın aynı gününe göre";
-"insights.granularity.toDate.quarter" = "geçen çeyreğin aynı gününe göre";
-"insights.granularity.toDate.year" = "geçen yılın aynı gününe göre";
+"insights.granularity.toDate.week" = "geçen haftanın aynı günlerine göre";
+"insights.granularity.toDate.month" = "geçen ayın aynı günlerine göre";
+"insights.granularity.toDate.quarter" = "geçen çeyreğin aynı günlerine göre";
+"insights.granularity.toDate.year" = "geçen yılın aynı günlerine göre";
 
 // Wealth card
 "insights.wealth" = "Varlık";

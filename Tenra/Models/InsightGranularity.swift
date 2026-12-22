@@ -419,6 +419,8 @@ enum InsightGranularity: String, CaseIterable, Identifiable {
         guard let previous = previousPeriodToDate(now: now), !previous.isWhole,
               let last = AppCalendar.current.date(byAdding: .day, value: -1, to: previous.end)
         else { return headingLabel(for: previousPeriodKey(before: groupingKey(for: now))) }
+        // The first day of a period: one day against one.
+        if last <= previous.start { return DateFormatters.day(last, includeYear: true) }
         return "\(DateFormatters.day(previous.start, includeYear: false)) – \(DateFormatters.day(last, includeYear: true))"
     }
 
