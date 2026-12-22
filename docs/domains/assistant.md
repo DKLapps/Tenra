@@ -882,7 +882,7 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
   the phone) needs `pro` granted there (Actions → RevenueCat → `grant`).
 - **Eval** (`server/assistant/eval/`): a synthetic user (`fixture.ts`; never real statements), a
   tool simulator that refuses what the phone refuses (a transfer needs `to_account`, never a loan,
-  a subcategory must be one of the category's), 148 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
+  a subcategory must be one of the category's), 150 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
   amounts, several at once, dates in words, a transfer with one account named, money to and from a
   deposit, a subcategory, a loan payment next to an expense, a correction of an unsaved draft; the reply's mood, a `mood` check
   with the moods it may take: `ru-mood-thanks` love, `en-mood-joke` playful, `ru-mood-goal-reached`
