@@ -1,7 +1,7 @@
 # Tenra 1.13: What's New and the checklist
 
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
-**The next version is 1.13**: build 113 in TestFlight since 22.12 (main `f5b3616`, adds PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
+**The next version is 1.13**: build 115 in TestFlight since 23.12 (main `062bce3`, adds PR 245, 250, 258-261, 263 and 265: the grey fill, the white currency step, repeating income, the failed Pro payment; 114 never built, no runner; 113 from `f5b3616`, PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
 
 What's New goes in 14 blocks (en-US, ru, en-GB with ru's text, de-DE, es-ES, es-MX, fr-FR, fr-CA,
 tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Store Connect,
