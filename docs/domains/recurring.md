@@ -43,7 +43,9 @@ not skipped (`RecurringDateMath.index(afterPeriodOf:)`). Pinned by `RecurringPau
 
 "Never" in the repeat menu of a transaction's edit screen stops the series when the edit is saved,
 never when it is picked, and the transaction itself stays (also a planned one). Pinned by
-`TransactionEditCoordinatorTests`.
+`TransactionEditCoordinatorTests`. The form closes once the edit and the stop are saved: the
+reminders of a stopped series are removed by their ids (`cancelNotifications(for:)`), never by
+listing the pending ones, which waits for iOS's notification service.
 
 ## Income saved as an expense before 1.13
 
