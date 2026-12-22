@@ -136,4 +136,61 @@ struct RecurringPauseOccurrenceTests {
         let futureTxs = Self.futureTransactions(store, seriesId: "sub-2")
         #expect(futureTxs.count == 1, "resume should create exactly one future tx")
     }
+
+    // MARK: - Nothing is charged for a pause
+
+    /// A subscription paused some months ago: its first charge, and nothing since.
+    private static func pausedSeries(_ store: TransactionStore, id: String, pausedOn: String?) async throws {
+        let start = startDate(monthsAgo: 4)
+        try await store.createSeries(RecurringSeries(
+            id: id, isActive: false, amount: Decimal(10), currency: "USD", category: "Entertainment",
+            description: "Netflix", accountId: "a1", frequency: .monthly, startDate: start,
+            lastGeneratedDate: pausedOn, kind: .subscription, status: .paused
+        ))
+        _ = try await store.add(Transaction(
+            id: "first-\(id)", date: start, description: "Netflix", amount: 10, currency: "USD",
+            type: .expense, category: "Entertainment", accountId: "a1", recurringSeriesId: id
+        ))
+    }
+
+    @Test("Resuming after months records nothing for the pause", arguments: [true, false])
+    func resumeAfterMonthsAddsOnlyTheNextCharge(knowsThePauseDay: Bool) async throws {
+        let store = Self.makeStore()
+        // A subscription paused by an earlier version has no day of the pause.
+        try await Self.pausedSeries(store, id: "sub-3", pausedOn: knowsThePauseDay ? Self.startDate(monthsAgo: 3) : nil)
+
+        try await store.resumeSubscription(id: "sub-3")
+
+        let today = Self.df().string(from: Date())
+        let added = store.transactions.filter { $0.recurringSeriesId == "sub-3" && $0.id != "first-sub-3" }
+        #expect(added.count == 1, "one planned charge, none for the pause: \(added.map(\.date))")
+        #expect(added.allSatisfy { $0.date > today })
+
+        // Moving the schedule afterwards does not bring the pause back either.
+        var weekly = try #require(store.seriesById["sub-3"])
+        weekly.frequency = .weekly
+        try await store.updateSeries(weekly)
+        let afterChange = store.transactions.filter { $0.recurringSeriesId == "sub-3" && $0.id != "first-sub-3" }
+        #expect(afterChange.count == 1)
+        #expect(afterChange.allSatisfy { $0.date > today })
+    }
+
+    @Test("Resuming the same day brings back what the stop deleted")
+    func resumeTheSameDayUndoesTheStop() async throws {
+        let store = Self.makeStore()
+        let start = Self.startDate(monthsAgo: 3)
+        try await store.createSeries(RecurringSeries(
+            id: "sub-4", amount: Decimal(10), currency: "USD", category: "Entertainment",
+            description: "Netflix", accountId: "a1", frequency: .monthly, startDate: start,
+            kind: .subscription, status: .active
+        ))
+        let before = store.transactions.map(\.date).sorted()
+        // "Stop recurring" on the oldest charge deletes every later one.
+        try await store.stopSeries(id: "sub-4", fromDate: start)
+        #expect(store.transactions.count == 1)
+
+        try await store.resumeSubscription(id: "sub-4")
+
+        #expect(store.transactions.map(\.date).sorted() == before)
+    }
 }

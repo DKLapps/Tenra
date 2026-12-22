@@ -83,6 +83,53 @@ struct CategoryAggregatesCalculatorTests {
         #expect(r.totalTransactions == 42)
     }
 
+    // MARK: - Long windows
+
+    /// "All time" starts in 1970: the sum of daily buckets stopped after 400 days, in 1971, so
+    /// the header of every category said 0.
+    @Test("all time adds up every year")
+    func allTimeWindowAddsEveryYear() async throws {
+        let store = Self.makeStore()
+        store.seedCategoryAggregates(from: [
+            Self.aggregate(category: "Food", year: 0, month: 0, day: 0, total: 12_500),
+            Self.aggregate(category: "Food", year: 2025, month: 0, day: 0, total: 4_500),
+            Self.aggregate(category: "Food", year: 2026, month: 0, day: 0, total: 8_000)
+        ])
+        let filter = TimeFilter(preset: .allTime)
+        let r = CategoryAggregatesCalculator.compute(
+            categoryName: "Food",
+            periodStart: filter.startDate, periodEnd: filter.endDate,
+            baseCurrency: "KZT", store: store
+        )
+        #expect(r.amountInPeriod == 12_500)
+        #expect(r.amountInPeriod == r.amountAllTime)
+    }
+
+    @Test("a custom window longer than 400 days counts to its last day")
+    func longCustomWindow() async throws {
+        let store = Self.makeStore()
+        let cal = Calendar.current
+        // 15 Nov 2024 to 10 Feb 2026, the end excluded: days, months, a whole year, a month, days.
+        store.seedCategoryAggregates(from: [
+            Self.aggregate(category: "Food", year: 2024, month: 11, day: 14, total: 1),
+            Self.aggregate(category: "Food", year: 2024, month: 11, day: 15, total: 10),
+            Self.aggregate(category: "Food", year: 2024, month: 11, day: 0, total: 11),
+            Self.aggregate(category: "Food", year: 2024, month: 12, day: 0, total: 100),
+            Self.aggregate(category: "Food", year: 2024, month: 0, day: 0, total: 111),
+            Self.aggregate(category: "Food", year: 2025, month: 0, day: 0, total: 1_000),
+            Self.aggregate(category: "Food", year: 2026, month: 1, day: 0, total: 10_000),
+            Self.aggregate(category: "Food", year: 2026, month: 2, day: 9, total: 100_000),
+            Self.aggregate(category: "Food", year: 2026, month: 2, day: 10, total: 1_000_000),
+            Self.aggregate(category: "Food", year: 2026, month: 2, day: 0, total: 1_100_000)
+        ])
+        let start = try #require(cal.date(from: DateComponents(year: 2024, month: 11, day: 15)))
+        let end = try #require(cal.date(from: DateComponents(year: 2026, month: 2, day: 10)))
+        let r = CategoryAggregatesCalculator.compute(
+            categoryName: "Food", periodStart: start, periodEnd: end, baseCurrency: "KZT", store: store
+        )
+        #expect(r.amountInPeriod == 111_110)
+    }
+
     // MARK: - Exact-month fast path
 
     @Test("exact-month period window uses the monthly bucket")
