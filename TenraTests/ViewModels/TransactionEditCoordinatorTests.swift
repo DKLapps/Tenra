@@ -119,6 +119,48 @@ struct TransactionEditCoordinatorTests {
         }
     }
 
+    /// "Never" stopped the series the moment it was picked in the menu, so ✕ could not take it
+    /// back. It stops with the save.
+    @Test func neverStopsTheSeriesOnlyWhenSaved() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        let today = DateFormatters.dateFormatter.string(from: Date())
+        let series = RecurringSeries(
+            amount: 5000, currency: "KZT", category: "Food", description: "Gym",
+            accountId: "a1", frequency: .monthly, startDate: today
+        )
+        try await graph.store.createSeries(series)
+        let charge = try #require(graph.store.transactions.first { $0.date == today })
+
+        let edit = editor(graph, charge)
+        edit.formData.recurring = .never
+        #expect(graph.store.seriesById[series.id]?.isActive == true, "picked, not saved yet")
+        #expect(graph.store.transactions.count == 2, "the next charge is still planned")
+
+        #expect(await saveAndWait(edit), "error: \(edit.errorMessage ?? "none")")
+        #expect(graph.store.seriesById[series.id]?.isActive == false)
+        #expect(graph.store.transactions.map(\.id) == [charge.id], "the planned charge is gone, this one stays")
+        #expect(graph.store.transactionById[charge.id]?.recurringSeriesId == nil)
+    }
+
+    @Test func neverOnThePlannedChargeKeepsIt() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        let today = DateFormatters.dateFormatter.string(from: Date())
+        let series = RecurringSeries(
+            amount: 5000, currency: "KZT", category: "Food", description: "Gym",
+            accountId: "a1", frequency: .monthly, startDate: today
+        )
+        try await graph.store.createSeries(series)
+        let planned = try #require(graph.store.transactions.first { $0.date > today })
+
+        let edit = editor(graph, planned)
+        edit.formData.recurring = .never
+        #expect(await saveAndWait(edit), "error: \(edit.errorMessage ?? "none")")
+
+        #expect(graph.store.seriesById[series.id]?.isActive == false)
+        #expect(graph.store.transactionById[planned.id] != nil)
+        #expect(graph.store.transactionById[planned.id]?.recurringSeriesId == nil)
+    }
+
     @Test func categoryChangeProposesSameMerchantTransactions() async throws {
         let graph = await TransactionFlowTestGraph.make()
         let first = try await add(graph, "t1", category: "")

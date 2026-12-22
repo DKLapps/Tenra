@@ -215,7 +215,7 @@ struct InsightsSummaryDetailView: View {
                 PeriodComparisonCard(
                     currentLabel: bucketLabel.isEmpty ? granularity.displayName : bucketLabel,
                     currentAmount: focusedAmount,
-                    previousLabel: granularity.headingLabel(for: granularity.previousPeriodKey),
+                    previousLabel: granularity.previousPeriodToDateLabel(),
                     previousAmount: focusedPreviousAmount,
                     currency: currency,
                     isExpenseContext: focus == .expenses

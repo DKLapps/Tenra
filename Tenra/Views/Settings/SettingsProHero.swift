@@ -6,7 +6,8 @@
 //  the page and reaches under the navigation bar. A free user sees the pitch and one button,
 //  "Get Tenra Pro", which opens the paywall (RevenueCat's, PaywallSheet); what Pro includes is
 //  the paywall's to tell. A subscriber sees the plan and its renewal date with "Manage
-//  Subscription", a Founding User the "Free forever" badge. Restore and redeem a code are rows
+//  Subscription"; when the renewal's payment did not go through, that it did not, until when Pro
+//  stays and "Check the card" first. A Founding User sees the "Free forever" badge. Restore and redeem a code are rows
 //  of Settings' About section (SettingsView). Reads PremiumManager only, never RevenueCat.
 //
 
@@ -30,9 +31,13 @@ struct SettingsProHero: View {
                 subtitle: subtitle
             ) {
                 if let badge = statusBadge {
-                    Badge(badge, systemImage: "checkmark.seal.fill", color: AppColors.Status.positive)
-                        // A holographic foil on the Pro badge: its colours follow the finger (DesignKit).
-                        .holographic()
+                    if hasBillingIssue {
+                        Badge(badge, systemImage: "exclamationmark.triangle.fill", color: AppColors.Status.warning)
+                    } else {
+                        Badge(badge, systemImage: "checkmark.seal.fill", color: AppColors.Status.positive)
+                            // A holographic foil on the Pro badge: its colours follow the finger (DesignKit).
+                            .holographic()
+                    }
                 }
             }
             button
@@ -62,6 +67,16 @@ struct SettingsProHero: View {
             .onAppear { ctaShine += 1 }
             .accessibilityIdentifier("settings.pro.subscribe")
         } else if premium.isSubscriber, premium.proStatus?.plan != .lifetime {
+            if hasBillingIssue {
+                DSButton(
+                    String(localized: "billingIssue.action"),
+                    systemImage: "creditcard",
+                    fullWidth: true
+                ) {
+                    HapticManager.light()
+                    openURL(ProStatus.paymentMethodURL)
+                }
+            }
             DSButton(
                 String(localized: "settings.pro.manage"),
                 systemImage: "gearshape",
@@ -105,8 +120,13 @@ struct SettingsProHero: View {
 
     // MARK: - Status
 
-    /// "Active" for a subscriber, "Free forever" for a Founding User, none for a free user.
+    private var hasBillingIssue: Bool {
+        premium.isSubscriber && premium.proStatus?.billingIssue == true
+    }
+
+    /// "Active" for a subscriber ("Payment failed" while the App Store cannot charge), "Free forever" for a Founding User, none for a free user.
     private var statusBadge: String? {
+        if hasBillingIssue { return String(localized: "settings.pro.status.billingIssue") }
         if premium.isSubscriber { return String(localized: "settings.pro.status.active") }
         if premium.isFounder { return String(localized: "settings.pro.founder") }
         return nil
@@ -118,7 +138,8 @@ struct SettingsProHero: View {
         return String(localized: "pro.page.subtitle")
     }
 
-    /// "Annual · Renews 12 Aug 2026" / "Monthly · Expires …" / "Lifetime access".
+    /// "Annual · Renews 12 Aug 2026" / "Monthly · Expires …" / "Annual · Pro until …" while the
+    /// payment has not gone through / "Lifetime access".
     private var subscriptionSubtitle: String? {
         guard let status = premium.proStatus else { return nil }
         if status.plan == .lifetime {
@@ -132,7 +153,9 @@ struct SettingsProHero: View {
         }
         guard let date = status.expirationDate else { return planName }
         let dateString = DateFormatters.day(date, includeYear: true, abbreviated: true)
-        let key = status.willRenew ? "settings.pro.status.renews" : "settings.pro.status.expires"
+        let key = status.billingIssue
+            ? "settings.pro.status.until"
+            : status.willRenew ? "settings.pro.status.renews" : "settings.pro.status.expires"
         return String(
             format: String(localized: String.LocalizationValue(key)),
             planName, dateString

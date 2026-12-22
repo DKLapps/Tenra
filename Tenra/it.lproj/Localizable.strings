@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "rispetto al mese precedente";
 "insights.granularity.prev.quarter" = "rispetto al trimestre precedente";
 "insights.granularity.prev.year" = "rispetto all'anno precedente";
+"insights.granularity.toDate.week" = "rispetto agli stessi giorni della settimana precedente";
+"insights.granularity.toDate.month" = "rispetto agli stessi giorni del mese precedente";
+"insights.granularity.toDate.quarter" = "rispetto agli stessi giorni del trimestre precedente";
+"insights.granularity.toDate.year" = "rispetto agli stessi giorni dell'anno precedente";
 
 // Wealth card
 "insights.wealth" = "Capitale";
@@ -1450,6 +1454,8 @@
 "settings.pro.plan.lifetime" = "Accesso a vita";
 "settings.pro.status.renews" = "%1$@ · Si rinnova il %2$@";
 "settings.pro.status.expires" = "%1$@ · Scade il %2$@";
+"settings.pro.status.billingIssue" = "Pagamento non riuscito";
+"settings.pro.status.until" = "%1$@ · Pro fino al %2$@";
 "settings.pro.founder" = "Gratis per sempre";
 "settings.pro.founder.subtitle" = "Sei un utente fondatore: tutte le funzioni Pro sono gratuite per te, per sempre. Grazie!";
 "settings.pro.manage" = "Gestisci abbonamento";
@@ -2383,6 +2389,9 @@
 "trialOffer.title" = "Prova Tenra Pro gratis";
 "trialOffer.message" = "Tieni già i tuoi conti. Pro aggiunge l'inserimento vocale, gli estratti conto, depositi e prestiti, e Ten senza limiti.";
 "trialOffer.action" = "Prova gratis";
+"billingIssue.title" = "Il pagamento di Tenra Pro non è riuscito";
+"billingIssue.message" = "Pro resta attivo fino al %@. Controlla la carta nel tuo Apple Account: l'App Store riproverà da solo.";
+"billingIssue.action" = "Controlla la carta";
 "settings.spendingReminder.title" = "Promemoria delle spese";
 "settings.spendingReminder.toggle" = "Ricordamelo la sera";
 "settings.spendingReminder.time" = "Orario";
@@ -2444,10 +2453,12 @@
 "feedback.chat.failed" = "Invio non riuscito. Controlla la connessione e scrivi di nuovo.";
 "feedback.chat.placeholder" = "Scrivi la risposta…";
 "trialReminder.title" = "La tua prova di Tenra Pro finisce tra 2 giorni";
+"trialReminder.title.billingIssue" = "Tenra Pro si chiude tra 2 giorni";
 "trialReminder.body.annual" = "Poi parte l’abbonamento annuale a %@, se non lo annulli. Per annullarlo: Impostazioni, il tuo nome, poi Abbonamenti.";
 "trialReminder.body.monthly" = "Poi parte l’abbonamento mensile a %@, se non lo annulli. Per annullarlo: Impostazioni, il tuo nome, poi Abbonamenti.";
 "trialReminder.body.noPrice" = "Poi parte l’abbonamento, se non lo annulli. Per annullarlo: Impostazioni, il tuo nome, poi Abbonamenti.";
 "trialReminder.body.cancelled" = "Il rinnovo è disattivato, non verrà addebitato nulla. Poi le funzioni Pro si chiudono e le tue registrazioni restano.";
+"trialReminder.body.billingIssue" = "Il pagamento dell'abbonamento non è riuscito. Apri Tenra per controllare la carta e tenere Pro. Le tue registrazioni restano in ogni caso.";
 "feedback.trial.notice.title" = "Rinnovo di Pro disattivato";
 "feedback.trial.notice.body" = "Mi racconti cosa non ti ha convinto? Lo passerò allo sviluppatore.";
 "feedback.chat.askTrial" = "Hai disattivato il rinnovo di Tenra Pro. Cosa non ti ha convinto? Lo passerò allo sviluppatore.";

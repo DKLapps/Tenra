@@ -513,6 +513,7 @@ class AppCoordinator {
             staleAssets: Set(assetStore.staleAssets().map(\.id)),
             loansWithoutAsset: Set(AssistantNotices.loansWithoutAsset(transactionStore.accounts, assets: assetStore.assets, now: Date()).compactMap(\.subjectId)),
             feedbackRound: feedbackRound(now: Date()),
+            billingIssue: PremiumManager.shared.proStatus?.billingIssue == true,
             reviewYear: YearReviewWindow.year(on: Date()),
             planYear: JanuaryPlan.shownYear(on: Date())
         )

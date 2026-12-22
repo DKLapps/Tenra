@@ -593,6 +593,9 @@ extension AssistantNotices {
         /// The feedback round open now (FeedbackAsk): an earlier round's message has had its
         /// time. nil keeps whatever is there.
         var feedbackRound: Int? = nil
+        /// The payment for Pro did not go through: the question why renewal is off, posted by a
+        /// version that took one for the other, does not apply.
+        var billingIssue = false
         /// The year whose review shows now (YearReviewWindow); nil outside the window, when the
         /// review's message has had its time.
         var reviewYear: Int? = nil
@@ -614,7 +617,7 @@ extension AssistantNotices {
             case .feedback:
                 // The question after a trial's renewal was turned off is not a round: it stays
                 // until it is answered or hidden.
-                if FeedbackAsk.isTrialNotice(notice.id) { return true }
+                if FeedbackAsk.isTrialNotice(notice.id) { return !billingIssue }
                 return feedbackRound.map { notice.id == FeedbackAsk.noticeID(round: $0) } ?? true
             case .yearReview: return reviewYear.map { notice.subjectId == String($0) } ?? false
             case .januaryPlan: return planYear.map { notice.subjectId == String($0) } ?? false

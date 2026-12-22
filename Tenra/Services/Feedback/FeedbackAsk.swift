@@ -75,9 +75,10 @@ extension AssistantNotices {
     /// all five trials of November were turned off, four on the second day, and nobody knows
     /// why). Ten asks what did not suit; the button opens the talk with three reasons as chips
     /// (`AssistantViewModel.startFeedback(source: .trial)`), and the answer goes to the owner.
-    /// Nil for anyone else: no Pro, renewal on, a paid period, lifetime.
+    /// Nil for anyone else: no Pro, renewal on, a payment that did not go through (nobody turned
+    /// anything off, BillingIssueCard says what happened), a paid period, lifetime.
     static func trialRenewalOff(_ status: ProStatus?, now: Date) -> AssistantNotice? {
-        guard let status, status.isTrial, !status.willRenew,
+        guard let status, status.isTrial, !status.willRenew, !status.billingIssue,
               let trialEnds = status.expirationDate, trialEnds > now else { return nil }
         return AssistantNotice(
             id: FeedbackAsk.trialNoticeID(trialEnds: trialEnds),

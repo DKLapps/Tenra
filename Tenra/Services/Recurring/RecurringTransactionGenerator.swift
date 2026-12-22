@@ -35,6 +35,8 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
     ///   - accounts: Array of accounts for resolving account names
     ///   - baseCurrency: Base currency for conversion
     ///   - horizonMonths: Number of months to generate ahead (default: 3)
+    ///   - typeOf: what the series' transactions are, an income or an expense
+    ///     (`TransactionStore.occurrenceType(of:)`)
     /// - Returns: Tuple of (new transactions, new occurrences)
     func generateTransactions(
         series: [RecurringSeries],
@@ -43,7 +45,8 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
         transactionDaysBySeries: [String: Set<String>] = [:],
         accounts: [Account],
         baseCurrency: String,
-        horizonMonths: Int = 3
+        horizonMonths: Int = 3,
+        typeOf: (RecurringSeries) -> TransactionType
     ) -> (transactions: [Transaction], occurrences: [RecurringOccurrence]) {
         let today = calendar.startOfDay(for: Date())
         guard let horizonDate = calendar.date(byAdding: .month, value: horizonMonths, to: today) else {
@@ -69,6 +72,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
         for activeSeries in series where activeSeries.isActive {
             let (transactions, occurrences) = generateTransactionsForSeries(
                 series: activeSeries,
+                type: typeOf(activeSeries),
                 horizonDate: horizonDate,
                 existingOccurrenceKeys: &existingOccurrenceKeys,
                 existingTransactionIds: existingTransactionIds,
@@ -86,6 +90,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
     /// Generate transactions for a single recurring series
     /// - Parameters:
     ///   - series: The recurring series
+    ///   - type: The type of its transactions
     ///   - horizonDate: The date to generate up to
     ///   - existingOccurrenceKeys: Set of existing occurrence keys (modified in place)
     ///   - existingTransactionIds: Set of existing transaction IDs
@@ -94,6 +99,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
     /// - Returns: Tuple of (transactions, occurrences) for this series
     private func generateTransactionsForSeries(
         series: RecurringSeries,
+        type: TransactionType,
         horizonDate: Date,
         existingOccurrenceKeys: inout Set<String>,
         existingTransactionIds: Set<String>,
@@ -136,7 +142,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
                     date: dateString,
                     description: series.description,
                     amount: amountDouble,
-                    type: .expense,
+                    type: type,
                     currency: series.currency,
                     createdAt: createdAt
                 )
@@ -163,7 +169,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
                         amount: amountDouble,
                         currency: series.currency,
                         convertedAmount: conversion.convertedAmount,
-                        type: .expense,
+                        type: type,
                         category: series.category,
                         subcategory: series.subcategory,
                         accountId: series.accountId,
@@ -274,6 +280,9 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
     ///   3. While candidateDate <= today AND occurrence doesn't exist → generate (backfill)
     ///   4. Generate 1 more future occurrence (candidateDate > today) → STOP
     ///
+    /// Nothing is generated on or before `series.lastGeneratedDate`: a series resumed after a
+    /// pause starts after the day it was resumed.
+    ///
     /// A day the series already has a transaction on (`transactionDays`) counts as an
     /// existing occurrence, and the latest of those days as a resume point, like the
     /// occurrence records. The records alone were not enough: they are saved 300 ms after a
@@ -281,12 +290,16 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
     /// were lost started over from its start date and added a second transaction on every
     /// day it already had one.
     ///
-    /// - Parameter transactionDays: the days ("yyyy-MM-dd") of the transactions already
-    ///   linked to this series.
+    /// - Parameters:
+    ///   - type: what the series' transactions are, an income or an expense. The series does
+    ///     not keep it: the store reads it from the category (`TransactionStore.occurrenceType(of:)`).
+    ///   - transactionDays: the days ("yyyy-MM-dd") of the transactions already linked to
+    ///     this series.
     /// - Returns: new transactions + occurrences to add. Empty if series has no valid startDate
     ///            or already has a future transaction.
     func generateUpToNextFuture(
         series: RecurringSeries,
+        type: TransactionType,
         existingOccurrences: [RecurringOccurrence],
         existingTransactionIds: Set<String>,
         transactionDays: Set<String> = [],
@@ -323,11 +336,17 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
         // to a period whose stored occurrence drifted under the old stepping.
         var candidateIndex: Int
         if let latest = latestOccurrenceDate {
-            candidateIndex = RecurringDateMath.periodIndex(
-                of: latest, start: startDate, frequency: series.frequency, calendar: calendar
-            ) + 1
+            candidateIndex = RecurringDateMath.index(
+                afterPeriodOf: latest, start: startDate, frequency: series.frequency, calendar: calendar
+            )
         } else {
             candidateIndex = 0
+        }
+        // A series resumed after a pause starts after the day it was resumed.
+        if let settled = series.lastGeneratedDate.flatMap({ dateFormatter.date(from: $0) }) {
+            candidateIndex = max(candidateIndex, RecurringDateMath.firstIndex(
+                after: settled, start: startDate, frequency: series.frequency, calendar: calendar
+            ))
         }
         guard var candidateDate = RecurringDateMath.occurrence(
             candidateIndex, start: startDate, frequency: series.frequency, calendar: calendar
@@ -366,7 +385,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
                 date: dateString,
                 description: series.description,
                 amount: amountDouble,
-                type: .expense,
+                type: type,
                 currency: series.currency,
                 createdAt: createdAt
             )
@@ -391,7 +410,7 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
                     amount: amountDouble,
                     currency: series.currency,
                     convertedAmount: conversion.convertedAmount,
-                    type: .expense,
+                    type: type,
                     category: series.category,
                     subcategory: series.subcategory,
                     accountId: series.accountId,

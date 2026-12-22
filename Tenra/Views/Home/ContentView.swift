@@ -27,6 +27,7 @@ struct ContentView: View {
     @Environment(TimeFilterManager.self) private var timeFilterManager
     /// Persistent UI state injected from MainTabView — survives tab-bar reconstruction.
     @Environment(HomePersistentState.self) private var homeState
+    @Environment(\.surfaceStyle) private var surfaceStyle
 
     // MARK: - State
     @State private var navigationPath = NavigationPath()
@@ -49,6 +50,8 @@ struct ContentView: View {
     @State private var iCloudAskAnswered = false
     /// Ten's trial offer, tapped or hidden (TrialOfferCard).
     @AppStorage(TrialOfferCard.doneKey) private var trialOfferDone = false
+    @AppStorage(BillingIssueCard.hiddenKey) private var billingIssueHidden = 0.0
+    @Environment(\.openURL) private var openURL
     @State private var showingTrialPaywall = false
     /// The shared manager, not `@Environment`: Home's previews would need it injected.
     private var premium: PremiumManager { .shared }
@@ -120,6 +123,12 @@ struct ContentView: View {
     var body: some View {
         NavigationStack(path: $navigationPath) {
             mainContent
+                // Over a gradient or a wallpaper the cards let the picture through: frosted in
+                // an app of grey cards, glass in one of glass; on the plain page they keep the
+                // app's surface.
+                .surfaceStyle(viewModel.appSettings.homeBackgroundMode == .none
+                    ? surfaceStyle
+                    : (surfaceStyle == .glass ? .glass : .frosted))
             // A new date or amount format (Settings › Formats) rebuilds the root, not the
             // stack: the pages open over it (Settings, Formats) stay.
             .id(coordinator.formatSettings.version)
@@ -329,7 +338,7 @@ struct ContentView: View {
         .screenPadding()
     }
 
-    /// Under the history card: Ten's offer of the evening reminder once there is a record, the
+    /// Under the history card: a payment for Pro that did not go through, Ten's offer of the evening reminder once there is a record, the
     /// one-time iCloud ask for an older install, and the auto-capture card until an automation
     /// records its first payment. "For today" is on Analytics (DailyAllowanceLink).
     @ViewBuilder
@@ -342,8 +351,18 @@ struct ContentView: View {
         let showsTrialOffer = premium.trialOfferDue(
             transactionCount: coordinator.transactionStore.transactionsCount, done: trialOfferDone
         )
-        if coordinator.isFullyInitialized, showsReminderOffer || showsICloudAsk || showsAutoCapture || showsTrialOffer {
+        let unpaidUntil = BillingIssueCard.shownUntil(premium.proStatus, hidden: billingIssueHidden)
+        if coordinator.isFullyInitialized, unpaidUntil != nil || showsReminderOffer || showsICloudAsk || showsAutoCapture || showsTrialOffer {
             VStack(spacing: AppSpacing.lg) {
+                if let unpaidUntil {
+                    BillingIssueCard(
+                        proUntil: unpaidUntil,
+                        onCheck: { openURL(ProStatus.paymentMethodURL) },
+                        onHide: {
+                            withAnimation(AppAnimation.smooth) { billingIssueHidden = unpaidUntil.timeIntervalSince1970 }
+                        }
+                    )
+                }
                 if showsTrialOffer {
                     TrialOfferCard(
                         onTry: {

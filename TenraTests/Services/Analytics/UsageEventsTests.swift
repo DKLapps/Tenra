@@ -241,6 +241,18 @@ struct UsageEventsTests {
         #expect(UsageEvents.proMilestones(from: .trialOff, to: .trialRenewing).isEmpty)
     }
 
+    @Test("Pro: a payment that did not go through is not counted as a renewal turned off")
+    func proBillingIssue() {
+        var unpaid = status(trial: true, renews: false)
+        unpaid.billingIssue = true
+        #expect(UsageEvents.phase(of: unpaid) == .trialUnpaid)
+        #expect(UsageEvents.proMilestones(from: .trialRenewing, to: .trialUnpaid).isEmpty)
+        #expect(UsageEvents.proMilestones(from: .none, to: .trialUnpaid) == [.trialStarted])
+        #expect(UsageEvents.proMilestones(from: .trialUnpaid, to: .paid) == [.converted])
+        #expect(UsageEvents.proMilestones(from: .trialUnpaid, to: .trialOff) == [.renewalOff])
+        #expect(UsageEvents.proMilestones(from: .trialUnpaid, to: .trialRenewing).isEmpty)
+    }
+
     @Test("A trial paid while the app was closed counts as converted on the next launch")
     func convertedAfterRelaunch() {
         let suite = defaults()

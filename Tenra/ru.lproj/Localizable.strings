@@ -816,6 +816,10 @@
 "insights.granularity.prev.month" = "к предыдущему месяцу";
 "insights.granularity.prev.quarter" = "к предыдущему кварталу";
 "insights.granularity.prev.year" = "к предыдущему году";
+"insights.granularity.toDate.week" = "к тем же дням прошлой недели";
+"insights.granularity.toDate.month" = "к тем же дням прошлого месяца";
+"insights.granularity.toDate.quarter" = "к тем же дням прошлого квартала";
+"insights.granularity.toDate.year" = "к тем же дням прошлого года";
 
 // Wealth card
 "insights.wealth" = "Капитал";
@@ -1450,6 +1454,8 @@
 "settings.pro.plan.lifetime" = "Навсегда";
 "settings.pro.status.renews" = "%1$@ · продлится %2$@";
 "settings.pro.status.expires" = "%1$@ · истекает %2$@";
+"settings.pro.status.billingIssue" = "Оплата не прошла";
+"settings.pro.status.until" = "%1$@ · Pro до %2$@";
 "settings.pro.founder" = "Бесплатно навсегда";
 "settings.pro.founder.subtitle" = "Вы один из первых пользователей: все функции Pro для вас бесплатны навсегда. Спасибо!";
 "settings.pro.manage" = "Управлять подпиской";
@@ -2383,6 +2389,9 @@
 "trialOffer.title" = "Попробуйте Tenra Pro бесплатно";
 "trialOffer.message" = "Вы уже ведёте учёт. Pro добавит голосовой ввод, выписки банков, вклады и кредиты и Тэна без лимита.";
 "trialOffer.action" = "Попробовать бесплатно";
+"billingIssue.title" = "Оплата Tenra Pro не прошла";
+"billingIssue.message" = "Pro работает до %@. Проверьте карту в Apple Account: App Store сам попробует списать ещё раз.";
+"billingIssue.action" = "Проверить карту";
 "settings.spendingReminder.title" = "Напоминание о тратах";
 "settings.spendingReminder.toggle" = "Напоминать вечером";
 "settings.spendingReminder.time" = "Время";
@@ -2444,10 +2453,12 @@
 "feedback.chat.failed" = "Не получилось отправить. Проверьте интернет и напишите ещё раз.";
 "feedback.chat.placeholder" = "Напишите ответ…";
 "trialReminder.title" = "Пробный Tenra Pro закончится через 2 дня";
+"trialReminder.title.billingIssue" = "Tenra Pro закроется через 2 дня";
 "trialReminder.body.annual" = "Потом начнётся подписка на год за %@, если её не отменить. Отменить можно в Настройках: ваше имя, затем «Подписки».";
 "trialReminder.body.monthly" = "Потом начнётся подписка на месяц за %@, если её не отменить. Отменить можно в Настройках: ваше имя, затем «Подписки».";
 "trialReminder.body.noPrice" = "Потом начнётся подписка, если её не отменить. Отменить можно в Настройках: ваше имя, затем «Подписки».";
 "trialReminder.body.cancelled" = "Продление выключено, списаний не будет. Потом функции Pro закроются, а записи останутся.";
+"trialReminder.body.billingIssue" = "Оплата подписки не прошла. Откройте Tenra, чтобы проверить карту и сохранить Pro. Записи останутся в любом случае.";
 "feedback.trial.notice.title" = "Продление Pro выключено";
 "feedback.trial.notice.body" = "Расскажете, что не подошло? Я передам разработчику.";
 "feedback.chat.askTrial" = "Вы выключили продление Tenra Pro. Что не подошло? Я передам разработчику.";

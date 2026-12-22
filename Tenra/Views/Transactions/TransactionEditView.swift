@@ -262,13 +262,6 @@ struct TransactionEditView: View {
             .onChange(of: coordinator.formData.selectedAccountId) { _, _ in
                 coordinator.updateCurrencyForSelectedAccount()
             }
-            .onChange(of: coordinator.formData.recurring) { oldValue, newValue in
-                if newValue == .never, case .frequency = oldValue {
-                    if coordinator.transaction.recurringSeriesId != nil {
-                        coordinator.handleRecurringDisabled()
-                    }
-                }
-            }
         }
         .softScrollEdges()
     }

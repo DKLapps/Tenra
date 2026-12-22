@@ -195,15 +195,6 @@ final class TransactionEditCoordinator {
         formData.selectedCurrency = account.currency
     }
 
-    // MARK: - Recurring Handling
-
-    /// Stop the current recurring series when recurring is disabled.
-    func handleRecurringDisabled() {
-        if let seriesId = transaction.recurringSeriesId {
-            transactionsViewModel.stopRecurringSeries(seriesId)
-        }
-    }
-
     // MARK: - Save
 
     /// Validates and saves the edited transaction.
@@ -337,6 +328,17 @@ final class TransactionEditCoordinator {
 
         do {
             try await transactionStore.update(updatedTransaction, allowSeriesDetach: detachesFromSeries)
+
+            // "Never" stops the series too, once the edit is saved: choosing it in the menu
+            // changes nothing, so ✕ leaves the series running. After the update, which took
+            // this transaction out of the series: a planned one is kept, not deleted with
+            // the series' other future transactions.
+            if detachesFromSeries, let seriesId = transaction.recurringSeriesId,
+               transactionStore.seriesById[seriesId]?.isActive == true {
+                try await transactionStore.stopSeries(
+                    id: seriesId, fromDate: DateFormatters.dateFormatter.string(from: Date())
+                )
+            }
 
             let previousSubcategoryIds = Set(
                 categoriesViewModel.getSubcategoriesForTransaction(transaction.id).map(\.id)

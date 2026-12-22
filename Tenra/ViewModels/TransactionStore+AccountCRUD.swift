@@ -147,12 +147,18 @@ extension TransactionStore {
 
     /// Deletes all transactions matching the given category name and type.
     /// Call this before deleteCategory when you want to remove a category with all its transactions.
-    /// One bulk event (`deleteTransactionsInBulk`), as for an account.
+    /// One bulk event (`deleteTransactionsInBulk`), as for an account. The series of the category
+    /// stop too: with neither a category nor a transaction left they would go on recording into
+    /// nothing.
     func deleteTransactions(forCategoryName categoryName: String, type: TransactionType) async {
+        let series = recurringSeries.filter { $0.isActive && $0.category == categoryName && occurrenceType(of: $0) == type }
         let toDelete = transactions.filter {
             $0.category == categoryName && $0.type == type
         }
         try? await deleteTransactionsInBulk(toDelete)
+        // After the rows: their planned ones went in the same bulk.
+        let today = DateFormatters.dateFormatter.string(from: Date())
+        for item in series { try? await stopSeries(id: item.id, fromDate: today) }
     }
 
     // MARK: - Account Reordering

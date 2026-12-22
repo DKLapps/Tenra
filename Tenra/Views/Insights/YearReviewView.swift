@@ -180,6 +180,9 @@ struct YearReviewView: View {
         }
         // Night, with a little colour: dark whatever the phone's appearance.
         .preferredColorScheme(.dark)
+        // The sections lie on the pages' aurora: glass lets it through, the app's grey fill
+        // would cover it.
+        .surfaceStyle(.glass)
         .sheet(isPresented: $sharing) {
             ShareCardSheet(
                 previewTitle: "Tenra",
