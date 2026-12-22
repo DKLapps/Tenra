@@ -161,6 +161,7 @@ struct AddExpenseIntent: AppIntent {
                 )
             }
 
+            UsageEvents.shared.expectEntry(.intent)
             _ = try await TransactionDraftService.commit(
                 draft,
                 store: services.store,

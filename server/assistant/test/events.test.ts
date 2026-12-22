@@ -99,8 +99,23 @@ describe("events batch", () => {
       ["c", "rating", "asked"],
       ["c", "rating", "settings"],
       ["c", "active_week", ""],
+      ["c", "open_via", "reminder"],
+      ["c", "open_via", "first_entry_nudge"],
+      ["c", "open_via", "link_add"],
+      ["c", "open_via", "file"],
+      ["c", "entry_form", "opened"],
+      ["c", "entry_form", "closed"],
+      ["c", "hint", "home_categories:shown"],
+      ["c", "hint", "voice_stop:lifted"],
+      ["c", "nudge", "first_entry"],
     ];
     for (const [kind, name, value] of valid) expect(code({ events: [event({ kind, name, value })] }), `${name}:${value}`).toBe("ok");
+  });
+
+  it("refuses a hint or an opener it does not know", () => {
+    expect(code({ events: [event({ kind: "c", name: "hint", value: "home_categories" })] })).toBe("events");
+    expect(code({ events: [event({ kind: "c", name: "open_via", value: "icon" })] })).toBe("events");
+    expect(code({ events: [event({ kind: "m", name: "nudge", value: "first_entry" })] })).toBe("events");
   });
 
   it("refuses an unknown name, value or field", () => {

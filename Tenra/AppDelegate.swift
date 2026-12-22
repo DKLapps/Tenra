@@ -93,6 +93,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let identifier = response.notification.request.identifier
+        // What opened the app (`open_via`), counted at the tap; an open without one is the icon.
+        UsageEvents.shared.count(.openVia(.notification(identifier: identifier)))
+
+        // The reminder for someone who recorded nothing yet → Home, with the category grid
+        // lit again if there is still nothing (ContentView's hint).
+        if identifier == FirstEntryNudge.identifier {
+            FirstEntryNudge.noteTapped()
+        }
 
         // Insight signal tap → switch to the Analytics tab (audit 2026-07).
         if identifier.hasPrefix(InsightSignalService.notificationIdPrefix) {

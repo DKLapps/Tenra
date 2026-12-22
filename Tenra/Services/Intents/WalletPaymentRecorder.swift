@@ -251,6 +251,7 @@ enum WalletPaymentRecorder {
         if account.isGuess {
             hooks.recordLearning = { _, _ in }
         }
+        UsageEvents.shared.expectEntry(.wallet)
         let saved = try await TransactionDraftService.commit(
             transactionDraft,
             store: services.store,

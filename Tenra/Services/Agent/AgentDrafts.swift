@@ -286,6 +286,8 @@ final class AgentDraftBook {
         var saved: [AgentSavedRecord] = []
         do {
             for operation in operations {
+                // A record this card makes is Ten's (`entry_method`).
+                UsageEvents.shared.expectEntry(.ten)
                 saved.append(try await writer.save(operation))
             }
             states[id] = .saved(saved)

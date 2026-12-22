@@ -2364,6 +2364,8 @@
 
 /* Ten's evening spending reminder (SpendingReminder, docs/plan-spending-reminder.md) */
 "spendingReminder.notification.title" = "Ten";
+"firstEntryNudge.title" = "Ten";
+"firstEntryNudge.body" = "Ten está esperando seu primeiro gasto: toque em uma categoria e digite o valor. Leva cinco segundos.";
 "spendingReminder.phrase.1" = "Ten ficou pensando: nenhum gasto hoje? Suspeito 🙂";
 "spendingReminder.phrase.2" = "Um minuto para o seu dinheiro: o que você comprou hoje?";
 "spendingReminder.phrase.3" = "O dia está quase acabando. Vamos anotar para onde foi o dinheiro?";

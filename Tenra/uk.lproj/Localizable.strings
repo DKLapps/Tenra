@@ -2364,6 +2364,8 @@
 
 /* Ten's evening spending reminder (SpendingReminder, docs/plan-spending-reminder.md) */
 "spendingReminder.notification.title" = "Тен";
+"firstEntryNudge.title" = "Тен";
+"firstEntryNudge.body" = "Тен чекає на вашу першу витрату: натисніть на категорію й введіть суму. Це п’ять секунд.";
 "spendingReminder.phrase.1" = "Тен тут подумав: сьогодні жодної витрати? Підозріло 🙂";
 "spendingReminder.phrase.2" = "Хвилинка для грошей: що сьогодні купили?";
 "spendingReminder.phrase.3" = "День майже закінчився. Запишемо, куди пішли гроші?";

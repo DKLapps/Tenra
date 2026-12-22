@@ -2364,6 +2364,8 @@
 
 /* Ten's evening spending reminder (SpendingReminder, docs/plan-spending-reminder.md) */
 "spendingReminder.notification.title" = "Ten";
+"firstEntryNudge.title" = "Ten";
+"firstEntryNudge.body" = "Ten ilk harcamanı bekliyor: bir kategoriye dokun ve tutarı gir. Beş saniye sürer.";
 "spendingReminder.phrase.1" = "Ten düşündü de: bugün hiç harcama yok mu? Şüpheli 🙂";
 "spendingReminder.phrase.2" = "Paran için bir dakika: bugün ne aldın?";
 "spendingReminder.phrase.3" = "Gün bitmek üzere. Paranın nereye gittiğini yazalım mı?";

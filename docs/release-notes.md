@@ -1,7 +1,7 @@
 # Tenra 1.13: What's New and the checklist
 
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
-**The next version is 1.13**: build 110 in TestFlight since 21.12 (main `4be9c5e`, adds PR 239, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
+**The next version is 1.13**: build 112 in TestFlight since 22.12 (main `ec773ee`, adds PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
 
 What's New goes in 14 blocks (en-US, ru, en-GB with ru's text, de-DE, es-ES, es-MX, fr-FR, fr-CA,
 tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Store Connect,
@@ -133,6 +133,13 @@ Tenra의 새로운 기능:
   currency, account, categories, then Home with the spotlight on the category grid. The first
   expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
   records (was ten, or a week with three). New installs only, so not in What's New.
+- **A reminder the day after install for someone who recorded nothing** (the owner's approval of
+  the funnel plan, 2026-12-21, [domains/insights.md](domains/insights.md) §Signal notifications):
+  once, at the hour Tenra was used (10:00 to 20:00), on the permission already given; any record
+  removes it. New installs only, so not in What's New.
+- **First-day analytics** ([domains/analytics.md](domains/analytics.md)): `open_via`,
+  `entry_form`, `hint`, `nudge`, and `entry_method` on `entry`. The Worker must be deployed
+  before the release, or the server refuses the new values.
 
 ## Phone checks
 
@@ -140,6 +147,9 @@ Tenra의 새로운 기능:
   categories; «Начать» opens Home at once, no paywall, the spotlight on the categories. ✕ on any
   step also opens Home. After three records Ten's trial card shows under the history; «Попробовать
   бесплатно» opens the paywall with prices.
+- **First-entry reminder**: on a fresh install finish onboarding, record nothing, send Tenra to
+  the background; the next day at that hour (10:00 to 20:00) a notification from Ten comes; a tap
+  opens Home with the category grid lit. With one record made before, nothing comes.
 
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
