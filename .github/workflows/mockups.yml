@@ -76,7 +76,7 @@ jobs:
               -scheme Tenra \
               -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
               -derivedDataPath "$RUNNER_TEMP/dd" \
-              '-only-testing:TenraTests/ScreenMockupTests/surfaces()' \
+              -only-testing:TenraTests/ScreenMockupTests \
               -parallel-testing-enabled NO \
               -testLanguage "$LANG_CODE" \
               2>&1 | tee "render-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
