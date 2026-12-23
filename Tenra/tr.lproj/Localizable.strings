@@ -2129,6 +2129,33 @@
 "status.pending" = "Beklemede";
 "textInput.characterCount" = "%1$lld / %2$lld karakter";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Hikâye görseli";
+"share.send" = "Paylaş";
+"share.failed" = "Görsel hazırlanamadı";
+"share.format" = "Biçim";
+"share.format.story" = "Hikâye";
+"share.format.post" = "Gönderi";
+"common.close" = "Kapat";
+"common.hide" = "Gizle";
+"common.locked" = "Kilitli";
+"loadMore.failed" = "Devamı yüklenemedi";
+"steps.position" = "Adım %1$lld / %2$lld";
+"actionLog.title" = "Adımlar";
+"actionLog.failedCount" = "Başarısız: %lld";
+"actionLog.status.running" = "Sürüyor";
+"actionLog.status.done" = "Tamamlandı";
+"actionLog.status.failed" = "Başarısız";
+"actionLog.status.skipped" = "Atlandı";
+"message.sending" = "Gönderiliyor…";
+"message.sent" = "Gönderildi";
+"message.read" = "Okundu";
+"composer.cancelQuote" = "Alıntıyı kaldır";
+"picker.search" = "Ara";
+"infoTip.label" = "Daha fazla bilgi";
+"infoTip.about" = "Daha fazla bilgi: %@";
+"iconStyle.tint.inherit" = "Metin rengi";
+
 "bankSetup.title" = "Banka bildirimlerini kur";
 "bankSetup.page.intro" = "Banka bildirimlerinden işlemler";
 "bankSetup.page.trigger" = "Banka uygulamalarınızı seçin";

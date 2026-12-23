@@ -2129,6 +2129,33 @@
 "status.pending" = "Ожидает";
 "textInput.characterCount" = "%1$lld из %2$lld символов";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Картинка для сторис";
+"share.send" = "Поделиться";
+"share.failed" = "Не удалось подготовить картинку";
+"share.format" = "Формат";
+"share.format.story" = "Сторис";
+"share.format.post" = "Пост";
+"common.close" = "Закрыть";
+"common.hide" = "Скрыть";
+"common.locked" = "Закрыто";
+"loadMore.failed" = "Не удалось загрузить ещё";
+"steps.position" = "Шаг %1$lld из %2$lld";
+"actionLog.title" = "Шаги";
+"actionLog.failedCount" = "Не удалось: %lld";
+"actionLog.status.running" = "Выполняется";
+"actionLog.status.done" = "Выполнено";
+"actionLog.status.failed" = "Не удалось";
+"actionLog.status.skipped" = "Пропущено";
+"message.sending" = "Отправляется…";
+"message.sent" = "Отправлено";
+"message.read" = "Прочитано";
+"composer.cancelQuote" = "Убрать цитату";
+"picker.search" = "Поиск";
+"infoTip.label" = "Подробнее";
+"infoTip.about" = "Подробнее: %@";
+"iconStyle.tint.inherit" = "Цвет текста";
+
 "bankSetup.title" = "Настроить уведомления банка";
 "bankSetup.page.intro" = "Операции из уведомлений банка";
 "bankSetup.page.trigger" = "Выберите приложения банков";

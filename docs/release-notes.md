@@ -234,6 +234,9 @@ Tenra의 새로운 기능:
   list has every record ticked and what the accounts gain; untick one, press «Исправить»: the
   rest become income, the balance grows by that sum, the card stays for the one left.
 - **Resume a subscription** paused for a while: no payments appear for the days of the pause.
+- **Sharing the year in review** (a build after 115, the app not in English): the last page ›
+  «Поделиться»: the sheet's title is «Картинка для сторис» and its button «Поделиться», not
+  "Picture for Stories" and "Share".
 
 ## Before 1.13 goes
 
@@ -243,8 +246,9 @@ The steps are in [release.md](release.md); for this version:
   in `main` (Actions run 51073916696): the first-day counters and the paywall's `ready` step 1.13 sends,
   counters in a Durable Object, regular payments drafted only for money that goes out. Nothing
   is waiting to be deployed.
-- **Build** (step 3): 115 from `062bce3`. `main` after it has one change to the app: Ten no longer
-  offers a lifetime purchase (PR 254, 12 languages). A build with it is needed before submission.
+- **Build** (step 3): 115 from `062bce3`. `main` after it has two changes to the app: Ten no longer
+  offers a lifetime purchase (PR 254, 12 languages), and the share sheet of the year in review and
+  VoiceOver in the CSV import speak the app's language. A build with them is needed before submission.
 - **Phone checks** (step 4): the list above, not done yet on 115.
 - **Texts** (step 5): What's New is written. The App Review notes are not; without their block
   `review-notes` stops. New to tell the reviewer: onboarding is currency, account and categories with

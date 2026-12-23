@@ -81,7 +81,10 @@ words go on screen: [design-system.md](design-system.md) §4 Actions.
   ([localization-keys.md](https://github.com/DKLapps/DesignKit/blob/main/docs/localization-keys.md)).
   Every key a component on a Tenra screen reads is in all 12 locales (`bulk.add`, `bulk.reorder`,
   `bulk.moveUp`, `bulk.moveDown` for every list's toolbar and VoiceOver, `typing.indicator` for
-  Ten's chat), else VoiceOver speaks the English default. A key with no use in Tenra's code may
+  Ten's chat), else VoiceOver speaks the English default. DesignKit's
+  `scripts/designkit_strings.py` (since 9.17.1) lists the keys Tenra's code needs and a locale lacks;
+  the DesignKit update workflow runs it at the new version and stops when one is missing, so add the
+  key to every locale first. A key with no use in Tenra's code may
   still be DesignKit's (`bulk.*`, `common.cancel`, `common.retry`, `calculator.*`): check that
   list before deleting one.
 

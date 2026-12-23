@@ -841,7 +841,7 @@
 		};
 		D6DE51A12FF0A00100DE5100 /* XCRemoteSwiftPackageReference "DesignKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/dkicekeeper/DesignKit";
+			repositoryURL = "https://github.com/DKLapps/DesignKit";
 			requirement = {
 				kind = exactVersion;
 				version = 9.16.0;

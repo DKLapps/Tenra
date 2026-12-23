@@ -2129,6 +2129,33 @@
 "status.pending" = "In attesa";
 "textInput.characterCount" = "%1$lld di %2$lld caratteri";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Immagine per le storie";
+"share.send" = "Condividi";
+"share.failed" = "Impossibile preparare l'immagine";
+"share.format" = "Formato";
+"share.format.story" = "Storia";
+"share.format.post" = "Post";
+"common.close" = "Chiudi";
+"common.hide" = "Nascondi";
+"common.locked" = "Bloccato";
+"loadMore.failed" = "Impossibile caricare altro";
+"steps.position" = "Passaggio %1$lld di %2$lld";
+"actionLog.title" = "Passaggi";
+"actionLog.failedCount" = "Non riusciti: %lld";
+"actionLog.status.running" = "In corso";
+"actionLog.status.done" = "Completato";
+"actionLog.status.failed" = "Non riuscito";
+"actionLog.status.skipped" = "Saltato";
+"message.sending" = "Invio in corso…";
+"message.sent" = "Inviato";
+"message.read" = "Letto";
+"composer.cancelQuote" = "Rimuovi citazione";
+"picker.search" = "Cerca";
+"infoTip.label" = "Maggiori informazioni";
+"infoTip.about" = "Maggiori informazioni: %@";
+"iconStyle.tint.inherit" = "Colore del testo";
+
 "bankSetup.title" = "Configura le notifiche della banca";
 "bankSetup.page.intro" = "Operazioni dalle notifiche della tua banca";
 "bankSetup.page.trigger" = "Scegli le app delle tue banche";

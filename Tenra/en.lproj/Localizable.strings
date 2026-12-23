@@ -2129,6 +2129,33 @@
 "status.pending" = "Pending";
 "textInput.characterCount" = "%1$lld of %2$lld characters";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Picture for Stories";
+"share.send" = "Share";
+"share.failed" = "Couldn’t prepare the picture";
+"share.format" = "Format";
+"share.format.story" = "Stories";
+"share.format.post" = "Post";
+"common.close" = "Close";
+"common.hide" = "Hide";
+"common.locked" = "Locked";
+"loadMore.failed" = "Couldn’t load more";
+"steps.position" = "Step %1$lld of %2$lld";
+"actionLog.title" = "Steps";
+"actionLog.failedCount" = "Failed: %lld";
+"actionLog.status.running" = "In progress";
+"actionLog.status.done" = "Done";
+"actionLog.status.failed" = "Failed";
+"actionLog.status.skipped" = "Skipped";
+"message.sending" = "Sending…";
+"message.sent" = "Sent";
+"message.read" = "Read";
+"composer.cancelQuote" = "Remove quote";
+"picker.search" = "Search";
+"infoTip.label" = "More information";
+"infoTip.about" = "About %@";
+"iconStyle.tint.inherit" = "Text color";
+
 "bankSetup.title" = "Set up bank notifications";
 "bankSetup.page.intro" = "Entries from your bank’s notifications";
 "bankSetup.page.trigger" = "Pick your bank apps";

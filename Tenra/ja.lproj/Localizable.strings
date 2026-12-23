@@ -2129,6 +2129,33 @@
 "status.pending" = "保留中";
 "textInput.characterCount" = "%2$lld文字中%1$lld文字";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "ストーリーズ用の画像";
+"share.send" = "共有";
+"share.failed" = "画像を作成できませんでした";
+"share.format" = "形式";
+"share.format.story" = "ストーリーズ";
+"share.format.post" = "投稿";
+"common.close" = "閉じる";
+"common.hide" = "非表示";
+"common.locked" = "ロック中";
+"loadMore.failed" = "続きを読み込めませんでした";
+"steps.position" = "ステップ %1$lld / %2$lld";
+"actionLog.title" = "ステップ";
+"actionLog.failedCount" = "失敗：%lld件";
+"actionLog.status.running" = "実行中";
+"actionLog.status.done" = "完了";
+"actionLog.status.failed" = "失敗";
+"actionLog.status.skipped" = "スキップ";
+"message.sending" = "送信中…";
+"message.sent" = "送信済み";
+"message.read" = "既読";
+"composer.cancelQuote" = "引用を外す";
+"picker.search" = "検索";
+"infoTip.label" = "詳しい情報";
+"infoTip.about" = "%@について";
+"iconStyle.tint.inherit" = "テキストカラー";
+
 "bankSetup.title" = "銀行の通知を設定";
 "bankSetup.page.intro" = "銀行の通知から取引を記録";
 "bankSetup.page.trigger" = "銀行アプリを選ぶ";
