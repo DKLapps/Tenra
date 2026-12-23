@@ -197,6 +197,8 @@ Tenra의 새로운 기능:
   [design-system.md](design-system.md) §2): cards, sections, chips and banners. The category
   circles, hero icons, buttons and the year in review stay glass. Notice cards have small capsule
   buttons and a smaller cross; the big icon buttons are glass circles with the title under them.
+  Since DesignKit 9.20.0 (the owner, 2026-12-23) the grey is lighter in both themes, and Home's
+  cards over a gradient or a wallpaper let more of it through.
 - **Shorter onboarding, no paywall in it** (the owner, 2026-12-21, [decisions/2026-12-21-onboarding-without-paywall.md](decisions/2026-12-21-onboarding-without-paywall.md)):
   currency, account, categories, then Home with the spotlight on the category grid. The first
   expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
@@ -220,7 +222,9 @@ Tenra의 새로운 기능:
   opens Home with the category grid lit. With one record made before, nothing comes.
 
 - **The fill** (light and dark): Home with no background, with a gradient and with a wallpaper;
-  an account's screen; Settings; a card inside a sheet is visible against it.
+  an account's screen; Settings; a card inside a sheet is visible against it. Over your own
+  wallpaper look at the small grey text on the cards (weak over a night photo in the light theme:
+  [backlog](backlog/2026-12-23-home-wallpaper-against-theme.md)).
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
   picked. The search finds a merchant by name, by a point's name and by category.
