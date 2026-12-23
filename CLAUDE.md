@@ -1,80 +1,20 @@
 # Tenra — Project Guide for Claude
 
-## gstack
+## Cloud session
 
-Use the `/browse` skill from gstack for all web browsing. Never use `mcp__claude-in-chrome__*` tools directly.
+The usual place of work is a cloud container (Linux): no Xcode, no `swiftc`, no Simulator, so Swift is never compiled here. Details and the CI jobs: [docs/testing.md](docs/testing.md).
 
-Available gstack skills:
-- `/plan-ceo-review` — review plan from a CEO/product perspective
-- `/plan-eng-review` — review plan from an engineering perspective
-- `/review` — code review
-- `/ship` — ship a feature end-to-end
-- `/browse` — web browsing (use this instead of chrome MCP tools)
-- `/qa` — QA testing
-- `/setup-browser-cookies` — configure browser session cookies
-- `/retro` — run a retrospective
+| Changed | Check here, once, before pushing | Only CI or a workflow can |
+|---|---|---|
+| Swift in `Tenra/**` | `scripts/designkit_lint.sh` | `ci.yml` on the push to `claude/**`: build and TenraTests, about 40 minutes; screens: **Mockups** on the branch |
+| Strings (`*.lproj`) | the key parity loop in docs/testing.md | plurals and formats: TenraTests |
+| `docs/**`, this file | `python3 -I <Warehouse>/standard/lint.py --root .` | |
+| The site (`docs/public/`, `scripts/build_site.py`) | `python3 scripts/build_site.py --check`, `node scripts/test_site_calc.js` | publishing (`static.yml`, from `main`) |
+| Threads (`social/`, `scripts/threads*.py`) | `python3 scripts/threads.py check`, `python3 -I scripts/test_threads.py`, `python3 -I scripts/test_threads_video.py` | |
+| `appstore/*.py` | `python3 -I appstore/test_seal.py`, `python3 -I appstore/test_ads.py` | anything that needs a key: `asc.yml`, `ads.yml`, `revenuecat.yml` |
+| `server/assistant/**` | `python3 -I server/assistant/scripts/test_app_stats.py` | types, unit tests, eval and deploy: `assistant.yml` |
 
-## Quick Start
-
-```bash
-# Open project (built with Xcode 27 / SDK 27; deployment target stays iOS 26.0)
-open Tenra.xcodeproj
-
-# Build via CLI
-xcodebuild build \
-  -scheme Tenra \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0'
-
-# Run unit tests
-xcodebuild test \
-  -scheme Tenra \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0' \
-  -only-testing:TenraTests
-
-# ⚠️ Since Xcode 27, a bare `name=iPhone 17 Pro` FAILS ("Unable to find a device matching
-# the provided destination specifier"): the implied OS:latest is now 27.0, and that model
-# only exists on 26.5. Always pass OS= together with an older model name, or use a
-# 27.0 model (iPhone 18 Pro). `-destination 'generic/platform=iOS Simulator'` compiles
-# without booting anything and sidesteps the whole issue.
-
-# Available destinations (Xcode 27): iPhone 17 Pro / 17 / Air / 17e (iOS 26.5),
-#   iPhone 18 Pro / 18 Pro Max / 17e (iOS 27.0) — an iOS 27 Simulator now exists,
-#   so iOS 27-gated code (toolbar overflow) is testable there.
-# Physical device: name:Dkicekeeper 17
-
-# ⚠️ If the user is testing on the physical device, build/run to it (-destination 'id=...' or
-# 'platform=iOS,name=Dkicekeeper 17'). A Simulator build never reaches a connected device —
-# the user will report "the fix didn't work" while running a stale binary.
-
-# Quickly isolate build errors (skip swiftc log noise)
-xcodebuild build -scheme Tenra \
-  -destination 'generic/platform=iOS Simulator' 2>&1 | grep -E "error:" | head -30
-
-# If xcodebuild reports "accessing build database ... database is locked", another
-# xcodebuild instance is still finishing — wait ~5s and retry, no other action needed.
-
-# zsh (project shell) does NOT word-split unquoted vars: `for f in $FILES` gets ONE
-# giant "filename". Iterate file lists via `grep -rl ... | while IFS= read -r f`.
-
-# Profiling on real device (xctrace, requires unlocked iPhone)
-# Open Xcode → Window → Devices and Simulators to prime the connection.
-# Disable iPhone auto-lock during recording. Performance perf needs a real
-# device, not the simulator. If xctrace fails 2-3 times after retrying,
-# abandon the trace and audit the code grounded in this file's patterns.
-xcrun xctrace record --template SwiftUI \
-  --output ~/Desktop/session.trace \
-  --device "Dkicekeeper 17" --attach Tenra
-
-# Verify an iOS 26 SDK API name (WWDC/docs names can be wrong — e.g. it's .minimize, NOT .minimizable)
-grep -n "searchToolbarBehavior" \
-  "$(xcrun --sdk iphoneos --show-sdk-path)/System/Library/Frameworks/SwiftUI.framework/Modules/SwiftUI.swiftmodule/arm64e-apple-ios.swiftinterface"
-
-# Is an SF Symbol available on iOS 26? (Image(systemName:) renders blank otherwise; year_to_release maps years to iOS versions)
-python3 -c "import plistlib;d=plistlib.load(open('/System/Library/CoreServices/CoreGlyphs.bundle/Contents/Resources/name_availability.plist','rb'));print(d['symbols'].get('car.fill'), d['year_to_release'].get('2025'))"
-
-# Run the statement import pipeline on a real PDF on macOS (no simulator): main.swift + a `struct CSVFile` stub
-xcrun swiftc -enable-bare-slash-regex -default-isolation MainActor -o /tmp/run main.swift stub.swift Tenra/Services/Import/{PDFTextLayerExtractor,StatementTableAssembler,DocumentSnapshot,ColumnRoleResolver,StatementInterpreter,DateTokenParser,DateOrderDetector,MoneyTokenParser,StatementOperationKind}.swift
-```
+After a push read the run's log, do not guess. Say in the report that a Swift change was not run on a device. A session on the owner's Mac (local `xcodebuild`, Simulators, the phone, profiling) reads [docs/testing.md](docs/testing.md) «On a Mac» first.
 
 ## Project Overview
 
@@ -194,6 +134,7 @@ New file needed?
 | `Services/Insights/**` (operational guide) | [docs/domains/insights.md](docs/domains/insights.md) |
 | `Services/Notifications/**` (insight signals, weekly digest, subscription reminders) | [docs/domains/insights.md](docs/domains/insights.md) §Signal notifications |
 | Per-metric formulas, granularity, severity behavior | [docs/domains/insights.md](docs/domains/insights.md) §Metric catalogue |
+| Building, running or writing tests, a session on a Mac, profiling | [docs/testing.md](docs/testing.md) |
 | Localization, adding/editing UI strings, `*.lproj`, `.stringsdict`, adding a language | [docs/localization.md](docs/localization.md) |
 | The order of growth work, the site's landing pages and calculators (`scripts/build_site.py`, `docs/public/`) | [docs/plan-growth.md](docs/plan-growth.md) |
 | Sales and retention: first-run, habit and trial mechanisms | [docs/plan-sales.md](docs/plan-sales.md) |
