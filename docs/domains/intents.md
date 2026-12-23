@@ -471,7 +471,9 @@ The Shortcuts trigger "When I get a notification from <app>" (iOS 27, one or sev
 a locked phone) passes the variable **Notification**, whose properties come separately: Title,
 Subtitle, Text, App, Date (and Urgent, Sender, Recipients, Related content, Name). The automation:
 the bank apps, no filter, the action **Log a bank notification** with Title, Subtitle, Text, App
-and Date. Plan and what is still open: [plan-notification-capture.md](../plan-notification-capture.md).
+and Date. The design: [plan-notification-capture.md](../archive/plans/plan-notification-capture.md)
+(archived); not built: a format learned from a correction, the unparsed list, Apple's model as a third
+layer ([task](../backlog/2026-12-23-bank-notification-templates.md)).
 
 ### 7.1 `BankNotificationParser` (bank-agnostic)
 

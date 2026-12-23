@@ -1,5 +1,5 @@
 {
- "comment": "The apartment: its value first (the result), then Finances and the assets list, the gain, growth a year, rent and yield, the valuation from listings, and net worth in Analytics with the apartment in it. Cuts picked from the frames (a still screen records shorter than it lasts). scripts/threads_video.py, docs/plan-threads-videos.md.",
+ "comment": "The apartment: its value first (the result), then Finances and the assets list, the gain, growth a year, rent and yield, the valuation from listings, and net worth in Analytics with the apartment in it. Cuts picked from the frames (a still screen records shorter than it lasts). scripts/threads_video.py, docs/threads.md.",
  "test": "testAssets",
  "segments": [
   {"from": "asset@-2.36", "to": "asset@-0.36", "caption": "Сколько стоит квартира сегодня"},

@@ -1,5 +1,5 @@
 {
- "comment": "The loan: the new schedule first (the result), then the loan with its schedule, an early repayment on the keypad, reduce the term or the payment, and the schedule unfolding with the lower payment. Cuts picked from the frames: a 2-minute take drifts ~4 s behind the marks by its end. scripts/threads_video.py, docs/plan-threads-videos.md.",
+ "comment": "The loan: the new schedule first (the result), then the loan with its schedule, an early repayment on the keypad, reduce the term or the payment, and the schedule unfolding with the lower payment. Cuts picked from the frames: a 2-minute take drifts ~4 s behind the marks by its end. scripts/threads_video.py, docs/threads.md.",
  "test": "testLoan",
  "segments": [
   {

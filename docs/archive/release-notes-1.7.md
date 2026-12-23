@@ -28,7 +28,7 @@ New since 1.6 (in the store since 2026-10-19):
 - The cloud builds compile with Xcode 27, so 1.7 is the first store build with the iOS 27 UI.
 - In the build since 2026-10-22, not in What's New until the device check says it works: "Log a
   bank notification" for the iOS 27 notification automation (any bank's expenses and incomes,
-  [plan-notification-capture.md](../plan-notification-capture.md)), its guide in Settings with
+  [plan-notification-capture.md](plans/plan-notification-capture.md)), its guide in Settings with
   "Check a notification", and transfers between the person's own cards in two banks recorded as
   one transfer.
 - From [plan-ads-readiness.md](../plan-ads-readiness.md) (2026-10-22, the 1.8 scope shipped with
@@ -327,7 +327,7 @@ Tenra 1.7의 새로운 기능:
      in light and dark, the paywall from its button, For today on Analytics and its breakdown,
      the Wallet section;
    - the bank notification automation with Kaspi and Freedom (iOS 27,
-     [plan-notification-capture.md](../plan-notification-capture.md) §11): announce it in What's New
+     [plan-notification-capture.md](plans/plan-notification-capture.md) §11): announce it in What's New
      and the App Review notes only if it works.
    The founder checked build 56 on 2026-10-24.
 2. **The store build** is the TestFlight build from GitHub that passed step 1: built with Xcode 27,

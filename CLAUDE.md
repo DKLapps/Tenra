@@ -219,7 +219,7 @@ New file needed?
 | `Tenra/Intents/**`, `Services/Intents/**`, Siri, App Shortcuts, the Wallet automation | [docs/domains/intents.md](docs/domains/intents.md) |
 | Adding a CoreData entity/attribute, bumping `Tenra.xcdatamodeld` | `/coredata-schema-bump` skill |
 | Open items and ideas; decisions that stand | `docs/backlog/` (a file per task), `docs/decisions/` (a file per decision); formats in the standard block below. The project's passport: [docs/project.md](docs/project.md) |
-| The AI assistant (Ten): `Services/Agent/**`, `Views/Assistant/**`, `server/assistant/**` (Cloudflare Worker, prompt, tools, eval), the app ↔ server protocol, the mascot, reply blocks | [docs/domains/assistant.md](docs/domains/assistant.md) (§8 protocol, §12 setup); Apple models and Siri on iOS 27: [docs/plan-assistant-ios27.md](docs/plan-assistant-ios27.md); Ten as an agent for the app: [docs/plan-ten-agent.md](docs/plan-ten-agent.md); Ten's looks, wardrobe, quests and moments: [docs/plan-ten-gamification.md](docs/plan-ten-gamification.md) |
+| The AI assistant (Ten): `Services/Agent/**`, `Views/Assistant/**`, `server/assistant/**` (Cloudflare Worker, prompt, tools, eval), the app ↔ server protocol, the mascot, reply blocks | [docs/domains/assistant.md](docs/domains/assistant.md) (§8 protocol, §12 setup); Apple models and Siri on iOS 27: [docs/plan-assistant-ios27.md](docs/plan-assistant-ios27.md); Ten as an agent for the app: [docs/plans/2026-12-10-ten-full-agent.md](docs/plans/2026-12-10-ten-full-agent.md); Ten's looks, wardrobe, quests and moments: [docs/plan-ten-gamification.md](docs/plan-ten-gamification.md) |
 
 **Rule**: before editing files in a domain, Read the matching doc.
 

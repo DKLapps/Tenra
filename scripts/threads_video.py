@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Short Threads videos recorded in the Simulator on the demo data (docs/plan-threads-videos.md).
+"""Short Threads videos recorded in the Simulator on the demo data (docs/threads.md).
 
     python3 scripts/threads_video.py record <id> [--no-build]  # build the UI tests, record the scene
     python3 scripts/threads_video.py edit <id> [--site]        # cut, caption, end card

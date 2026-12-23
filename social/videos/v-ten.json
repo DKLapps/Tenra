@@ -1,5 +1,5 @@
 {
- "comment": "Ten answers on cards: the early loan payment first (the result), then this month's spending with a donut, then the early payment asked. scripts/threads_video.py, docs/plan-threads-videos.md.",
+ "comment": "Ten answers on cards: the early loan payment first (the result), then this month's spending with a donut, then the early payment asked. scripts/threads_video.py, docs/threads.md.",
  "test": "testTen",
  "segments": [
   {"from": "q-loan@+2.58", "to": "q-loan@+4.78", "caption": "Тэн посчитает, сколько вы сэкономите"},
