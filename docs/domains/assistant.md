@@ -722,8 +722,11 @@ What an asset is worth by comparable listings found with web search, in any coun
 
 ## 9. The mascot
 
-`ParticleCreature` (DesignKit): a dark glass sphere with some 400 particles, eyes that blink and
-follow the finger, a mesh between near particles, a core glowing in the mood's colour. The mood is
+`ParticleCreature` (DesignKit) in the body of a drop (`DesignKitTheme.creature = .drop` in
+`DesignKitBridge.configure()`, since 1.14; [decision](../decisions/2026-12-23-ten-is-a-drop.md)): clear
+glass with soft lights in the mood's colours and a swarm of particles inside, eyes that blink and
+follow the finger. Drawn in Metal; where Metal cannot (a notification built in the background) it
+is the sphere of particles Ten was until 1.13. The mood is
 `render_reply`'s `mood` (`AgentMood`) once a reply arrives, and the app's own states before it:
 listening with the voice level (`AssistantVoiceSheet`), thinking while tools run, determined after
 several (`AssistantView`). Gestures, speech and a wardrobe come from DesignKit
@@ -745,8 +748,9 @@ the current run against its days ("7 days in a row with a record · 4 of 7",
 `TenWardrobeStore.progress`). On a long piece of work Ten fills with light (`TenWorkingView`,
 DesignKit's `.working(progress:)`): a statement's pages on the Import tab and a backup restored
 from Settings (`CloudSyncViewModel.restoreProgress`, by its steps; the onboarding's restore keeps
-its spinner); without the assistant, the system's bar or spinner. Touch parts the particles. At 22 pt (the tab) and under Reduce Motion it is a still glyph: 12 dots and the
-eyes (`CreatureTabLabel`). Name: Ten (Тэн). Tone: friendly, short, no moralising or shame about
+its spinner); without the assistant, the system's bar or spinner. A tap dents the drop and sends a ripple through it, a held finger gathers its lights, a quick
+drag turns it. The tab, the toolbar and the menus show its still glyph, a drop with eyes
+(`CreatureTabLabel`, `CreatureGlyph`); under Reduce Motion it is a still picture. Name: Ten (Тэн). Tone: friendly, short, no moralising or shame about
 spending, no em dashes, in all 11 languages. Open work on quests, slots, rewards and other looks:
 [plan-ten-gamification.md](../plan-ten-gamification.md).
 
