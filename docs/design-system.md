@@ -90,9 +90,9 @@ exception carries `// section-rows-lint:ignore <reason>`.
   9.16.0): cards, sections, chips, tiles, banners and icon plates are a grey layer, as in Dalada
   and Platina, not Liquid Glass; a card on a card or on colour stays visible. Controls (`DSButton`, `ChartSwitcher`, the date buttons, the voice button)
   and the chrome over content (`MessageComposer`, Ten's badge in a chat, the system's bars) stay
-  glass. Home's cards are `.frosted` (DesignKit's grey made translucent over a blur) while it has
-  a gradient or a wallpaper behind it (`ContentView`); the year in review keeps glass cards on its
-  auroras (`.surfaceStyle(.glass)`). The category circles (`CategoryGridView`, `CategoryChip`)
+  glass. Home's cards are `.frosted` (DesignKit's grey made translucent over a blur, 40% in light
+  and 50% in dark since 9.20.0) while it has a gradient or a wallpaper behind it (`ContentView`);
+  the year in review keeps glass cards on its auroras (`.surfaceStyle(.glass)`). The category circles (`CategoryGridView`, `CategoryChip`)
   stay glass too; hero icons and the action circles under a hero are glass in DesignKit itself.
 
   `DesignKitTheme.symbols = .phosphor` (DesignKit 8.29.0, the owner's decision of 2026-12-09):
