@@ -702,7 +702,32 @@ struct ScreenMockupTests {
                     .surfaceStyle(style)
             }
         }
+        // Over a wallpaper: a landscape, and the two ends a photo can reach behind a card.
+        await coordinator.settingsViewModel.updateBackgroundMode(.wallpaper)
+        for (name, image) in [("photo", Self.landscape()), ("white", Self.plain(.white)), ("black", Self.plain(.black))] {
+            let homeState = HomePersistentState()
+            homeState.wallpaperImage = image
+            try await render("surface-home-wallpaper-\(name)", height: 1500) {
+                ContentView()
+                    .environment(TimeFilterManager())
+                    .environment(coordinator)
+                    .environment(coordinator.transactionStore)
+                    .environment(homeState)
+                    .environment(PremiumManager.shared)
+                    .environment(coordinator.formatSettings)
+                    .surfaceStyle(.frosted)
+            }
+        }
         await coordinator.settingsViewModel.updateBackgroundMode(.none)
+        // The grey at every level: a card on the page, a card in it, the same in a sheet.
+        try await render("surface-levels", height: 874) {
+            Color.clear.background(AppColors.Background.page)
+                .overlay(alignment: .top) { SurfaceLevels().padding(.top, 72) }
+                .sheet(isPresented: .constant(true)) {
+                    SurfaceLevels().padding(.top, 24).presentationDetents([.medium])
+                }
+                .surfaceStyle(.fill)
+        }
         for style in [SurfaceStyle.glass, .fill] {
             let suffix = style == .glass ? "glass" : "fill"
             try await render("surface-home-\(suffix)", height: 1500) {
@@ -752,6 +777,39 @@ struct ScreenMockupTests {
         }
     }
 
+    /// A wallpaper of one colour.
+    private static func plain(_ color: UIColor) -> UIImage {
+        UIGraphicsImageRenderer(size: CGSize(width: 402, height: 874)).image { context in
+            color.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 402, height: 874))
+        }
+    }
+
+    /// A wallpaper with light and dark in it: a sunset sky over dark hills and water.
+    private static func landscape() -> UIImage {
+        let size = CGSize(width: 402, height: 874)
+        return UIGraphicsImageRenderer(size: size).image { context in
+            let cg = context.cgContext
+            let sky = [UIColor(red: 0.16, green: 0.32, blue: 0.62, alpha: 1), UIColor(red: 0.98, green: 0.72, blue: 0.52, alpha: 1)]
+            if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: sky.map(\.cgColor) as CFArray, locations: [0, 1]) {
+                cg.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: 420), options: .drawsAfterEndLocation)
+            }
+            UIColor(red: 1, green: 0.93, blue: 0.75, alpha: 1).setFill()
+            cg.fillEllipse(in: CGRect(x: 250, y: 250, width: 90, height: 90))
+            for (color, top) in [(UIColor(red: 0.35, green: 0.3, blue: 0.42, alpha: 1), 360.0), (UIColor(red: 0.09, green: 0.16, blue: 0.14, alpha: 1), 440.0)] {
+                color.setFill()
+                cg.move(to: CGPoint(x: 0, y: size.height))
+                for x in stride(from: 0.0, through: 402.0, by: 6) {
+                    cg.addLine(to: CGPoint(x: x, y: top + 34 * sin(x / 47 + top) + 16 * sin(x / 19)))
+                }
+                cg.addLine(to: CGPoint(x: size.width, y: size.height))
+                cg.fillPath()
+            }
+            UIColor(red: 0.2, green: 0.45, blue: 0.5, alpha: 1).setFill()
+            cg.fill(CGRect(x: 0, y: 620, width: size.width, height: 254))
+        }
+    }
+
     // MARK: - Rendering
 
     /// Draws `content` in an iPhone-sized window, in the light and the dark theme, into
@@ -780,6 +838,27 @@ struct ScreenMockupTests {
             window.isHidden = true
             window.rootViewController = nil
         }
+    }
+}
+
+/// A grey card with a card and a track in it, and a line of secondary text.
+private struct SurfaceLevels: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppSpacing.md) {
+            Text(verbatim: "Карточка").font(AppTypography.h4)
+            Text(verbatim: "Второстепенный текст").font(AppTypography.bodySmall)
+                .foregroundStyle(AppColors.Text.secondary)
+            LinearProgressBar(value: 0.6, animatesOnAppear: false)
+            Text(verbatim: "Карточка в карточке")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .cardContentPadding()
+                .cardStyle()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardContentPadding()
+        .cardStyle()
+        .screenPadding()
+        .frame(maxHeight: .infinity, alignment: .top)
     }
 }
 
