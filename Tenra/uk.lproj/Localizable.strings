@@ -2129,6 +2129,33 @@
 "status.pending" = "Очікує";
 "textInput.characterCount" = "%1$lld з %2$lld символів";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Картинка для сторіс";
+"share.send" = "Поділитися";
+"share.failed" = "Не вдалося підготувати картинку";
+"share.format" = "Формат";
+"share.format.story" = "Сторіс";
+"share.format.post" = "Допис";
+"common.close" = "Закрити";
+"common.hide" = "Сховати";
+"common.locked" = "Закрито";
+"loadMore.failed" = "Не вдалося завантажити ще";
+"steps.position" = "Крок %1$lld з %2$lld";
+"actionLog.title" = "Кроки";
+"actionLog.failedCount" = "Не вдалося: %lld";
+"actionLog.status.running" = "Виконується";
+"actionLog.status.done" = "Виконано";
+"actionLog.status.failed" = "Не вдалося";
+"actionLog.status.skipped" = "Пропущено";
+"message.sending" = "Надсилається…";
+"message.sent" = "Надіслано";
+"message.read" = "Прочитано";
+"composer.cancelQuote" = "Прибрати цитату";
+"picker.search" = "Пошук";
+"infoTip.label" = "Докладніше";
+"infoTip.about" = "Докладніше: %@";
+"iconStyle.tint.inherit" = "Колір тексту";
+
 "bankSetup.title" = "Налаштувати сповіщення банку";
 "bankSetup.page.intro" = "Операції зі сповіщень банку";
 "bankSetup.page.trigger" = "Виберіть застосунки банків";

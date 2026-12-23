@@ -2129,6 +2129,33 @@
 "status.pending" = "Ausstehend";
 "textInput.characterCount" = "%1$lld von %2$lld Zeichen";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Bild für die Story";
+"share.send" = "Teilen";
+"share.failed" = "Das Bild konnte nicht erstellt werden";
+"share.format" = "Format";
+"share.format.story" = "Story";
+"share.format.post" = "Beitrag";
+"common.close" = "Schließen";
+"common.hide" = "Ausblenden";
+"common.locked" = "Gesperrt";
+"loadMore.failed" = "Weitere Einträge konnten nicht geladen werden";
+"steps.position" = "Schritt %1$lld von %2$lld";
+"actionLog.title" = "Schritte";
+"actionLog.failedCount" = "Fehlgeschlagen: %lld";
+"actionLog.status.running" = "Läuft";
+"actionLog.status.done" = "Erledigt";
+"actionLog.status.failed" = "Fehlgeschlagen";
+"actionLog.status.skipped" = "Übersprungen";
+"message.sending" = "Wird gesendet…";
+"message.sent" = "Gesendet";
+"message.read" = "Gelesen";
+"composer.cancelQuote" = "Zitat entfernen";
+"picker.search" = "Suchen";
+"infoTip.label" = "Weitere Informationen";
+"infoTip.about" = "Informationen zu %@";
+"iconStyle.tint.inherit" = "Textfarbe";
+
 "bankSetup.title" = "Bankmitteilungen einrichten";
 "bankSetup.page.intro" = "Buchungen aus Ihren Bankmitteilungen";
 "bankSetup.page.trigger" = "Wählen Sie Ihre Bank-Apps";

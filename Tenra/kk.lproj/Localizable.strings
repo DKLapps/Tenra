@@ -2129,6 +2129,33 @@
 "status.pending" = "Күтуде";
 "textInput.characterCount" = "%1$lld/%2$lld таңба";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "Сториске арналған сурет";
+"share.send" = "Бөлісу";
+"share.failed" = "Суретті дайындау мүмкін болмады";
+"share.format" = "Пішім";
+"share.format.story" = "Сторис";
+"share.format.post" = "Жазба";
+"common.close" = "Жабу";
+"common.hide" = "Жасыру";
+"common.locked" = "Жабық";
+"loadMore.failed" = "Қалғанын жүктеу мүмкін болмады";
+"steps.position" = "Қадам %1$lld/%2$lld";
+"actionLog.title" = "Қадамдар";
+"actionLog.failedCount" = "Орындалмады: %lld";
+"actionLog.status.running" = "Орындалып жатыр";
+"actionLog.status.done" = "Орындалды";
+"actionLog.status.failed" = "Орындалмады";
+"actionLog.status.skipped" = "Өткізіп жіберілді";
+"message.sending" = "Жіберілуде…";
+"message.sent" = "Жіберілді";
+"message.read" = "Оқылды";
+"composer.cancelQuote" = "Дәйексөзді алып тастау";
+"picker.search" = "Іздеу";
+"infoTip.label" = "Толығырақ";
+"infoTip.about" = "Толығырақ: %@";
+"iconStyle.tint.inherit" = "Мәтін түсі";
+
 "bankSetup.title" = "Банк хабарландыруларын баптау";
 "bankSetup.page.intro" = "Банк хабарландыруларынан операциялар";
 "bankSetup.page.trigger" = "Банк қолданбаларын таңдаңыз";

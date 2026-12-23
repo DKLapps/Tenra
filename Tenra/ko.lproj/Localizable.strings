@@ -2129,6 +2129,33 @@
 "status.pending" = "대기 중";
 "textInput.characterCount" = "%2$lld자 중 %1$lld자";
 
+/* DesignKit: the other keys its components on Tenra's screens read (docs: DesignKit docs/localization-keys.md; check: DesignKit scripts/designkit_strings.py) */
+"share.title" = "스토리용 이미지";
+"share.send" = "공유";
+"share.failed" = "이미지를 준비하지 못했어요";
+"share.format" = "형식";
+"share.format.story" = "스토리";
+"share.format.post" = "게시물";
+"common.close" = "닫기";
+"common.hide" = "숨기기";
+"common.locked" = "잠김";
+"loadMore.failed" = "더 불러오지 못했어요";
+"steps.position" = "%2$lld단계 중 %1$lld단계";
+"actionLog.title" = "단계";
+"actionLog.failedCount" = "실패: %lld개";
+"actionLog.status.running" = "진행 중";
+"actionLog.status.done" = "완료";
+"actionLog.status.failed" = "실패";
+"actionLog.status.skipped" = "건너뜀";
+"message.sending" = "보내는 중…";
+"message.sent" = "보냄";
+"message.read" = "읽음";
+"composer.cancelQuote" = "인용 제거";
+"picker.search" = "검색";
+"infoTip.label" = "자세한 정보";
+"infoTip.about" = "%@ 정보";
+"iconStyle.tint.inherit" = "텍스트 색상";
+
 "bankSetup.title" = "은행 알림 설정";
 "bankSetup.page.intro" = "은행 알림으로 거래 기록";
 "bankSetup.page.trigger" = "은행 앱 선택";
