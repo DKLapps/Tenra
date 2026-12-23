@@ -177,7 +177,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 ---
 
 <!-- designkit:agents:start -->
-<!-- From DesignKit 9.16.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
+<!-- From DesignKit 9.18.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
 
 ## DesignKit for an app's agent
 
@@ -232,6 +232,12 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
    `.screenPadding()` (8.13.0); a detail screen puts its summaries beside the main column in
    `AdaptiveColumns`, the phone's layout in `narrow:` (8.15.0). No checks for the device or the
    screen size: the width the view gets decides.
+9. DesignKit ships no translations: the app adds the strings of DesignKit's own keys. A component
+   you start using, or a new DesignKit version, can bring keys: add each to the app's string
+   catalogue in every language the app ships (`docs/localization-keys.md` in the DesignKit
+   checkout: the key, where it is seen, its English). A missing one builds without a word and
+   shows English, or the raw key (`button.save`), on the screen; `designkit_strings.py` below
+   finds it.
 
 ### What a screen needs → the component
 
@@ -267,6 +273,8 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
 
 ```bash
 python3 <DesignKit>/scripts/designkit_lint.py all --source <the app's Swift folders>
+python3 <DesignKit>/scripts/designkit_strings.py --source <the app's Swift folders> \
+  --catalog <Localizable.xcstrings, or the folder of the .lproj folders> --language ru --language en
 ```
 
 `tokens` finds raw design values, swipe actions and the system `Form` (against the app's
@@ -274,7 +282,9 @@ python3 <DesignKit>/scripts/designkit_lint.py all --source <the app's Swift fold
 or divider inset; `system-symbol` finds the symbols drawn past DesignKit
 (`Image(systemName:)`, `systemImage:`) and `system-refreshable` the system's `.refreshable`
 (errors since 9.0.0), and `scripts/migrate.py --rules symbols --source … --apply` rewrites the
-symbols. A major DesignKit version: `scripts/migrate.py --from <old> --to <new> --source …`
+symbols. `designkit_strings.py` lists DesignKit's string keys the
+app's code needs and its catalogue lacks (one `--language` for each the app ships). A major
+DesignKit version: `scripts/migrate.py --from <old> --to <new> --source …`
 rewrites what it can and leaves `TODO(DesignKit X.0)` where `docs/migration-X.0.md` needs a person.
 
 <!-- designkit:agents:end -->
