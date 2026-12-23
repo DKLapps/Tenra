@@ -106,19 +106,22 @@ Certificates, Identifiers & Profiles → Identifiers:
 
 ## Каждая сборка
 
+Порядок выпуска версии целиком (сервер, сборка, тексты, отправка, что проверить после):
+[release.md](release.md). Здесь только сама сборка.
+
 Claude запускает TestFlight через GitHub API (или ты: Actions → TestFlight → Run workflow, ветка
 `main`). Сборка и загрузка 15-25 минут, обработка в App Store Connect ещё 10-30 минут. Итог запуска
 показывает номер сборки, Xcode и таблицу сборок после обработки.
 
 - Номер сборки = номер запуска + 1 (сборка 1 новой версии остаётся для загрузки из Xcode); свой
   номер можно задать в поле `build_number`.
-- **Xcode:** с 21.10.2026 все workflow на macOS (TestFlight, CI, DesignKit update, Screenshots)
-  идут на раннере GitHub `xcode-27` (образ Xcode 27 на macOS 27, у GitHub пока в статусе
+- **Xcode:** с 21.10.2026 все workflow на macOS (TestFlight, CI, DesignKit update, Screenshots, Mockups,
+  Onboarding shots) идут на раннере GitHub `xcode-27` (образ Xcode 27 на macOS 27, у GitHub пока в статусе
   preview) с Xcode 27.0. Поэтому сборка из облака содержит интерфейс iOS 27 (код за
   `#if compiler(>=6.4)`) и годится для App Store: Mac для релиза больше не нужен. Итог запуска
   пишет, каким Xcode собрано, и предупреждает, если Xcode старше 27.
 - **Версия Xcode закреплена** (`xcode-version: "27.0"`), а не `latest-stable`: в образе рядом
-  лежат 27.1 RC и 27.2 beta. Новую версию ставить сразу во все четыре workflow, вместе с Xcode
+  лежат 27.1 RC и 27.2 beta. Новую версию ставить сразу во все шесть workflow, вместе с Xcode
   на Mac. Раннер `xcode-27-xlarge` быстрее, но его минуты платные даже для публичного репозитория,
   поэтому не используется.
 - **Время:** образ `xcode-27` примерно вдвое медленнее `macos-26`: CI около 40 минут (20 сборка,

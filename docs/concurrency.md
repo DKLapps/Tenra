@@ -181,7 +181,7 @@ NotificationCenter.default.addObserver(
 
 - `private` is file-scoped — extensions in OTHER files can't access it
 - Shared helpers → `internal` (no modifier); same file only → `private`
-- `TransactionStore` indexes maintained from extension files (category, subcategory, series, account-aggregate maps) are therefore plain `var`, not `private(set)`; the ones written only in `TransactionStore.swift` (`transactionById`, `accountById`, `transactionIdsByAccount`) are `private(set)`.
+- `TransactionStore` indexes maintained from extension files (category, subcategory, series, account-aggregate maps) are therefore plain `var`, not `private(set)`; the ones written only in `TransactionStore.swift` (`transactionById`, `accountById`, `transactionIdsByAccount`, `mutationVersion`, `accountsMutationVersion`) are `private(set)`.
 - **Extension file imports are not inherited**: Each file needs its own `import os`, `import CoreData`, etc.
 
 ## Compiler Warnings to Watch
@@ -239,3 +239,11 @@ Never use `@StateObject`, `@ObservedObject`, `@EnvironmentObject` — those are 
 ### Making `@Observable` Property Reactive
 
 To make a property reactive: remove `@ObservationIgnored`, change to `private(set) var`; in the observing View add `.onChange(of: vm.property) { ... }`.
+
+### Snapshot `@State` driven by store mutation versions
+Pattern used in CategoriesManagementView, CategoryDetailView, CategorySubcategoriesView for O(1) reads with controlled invalidation.
+- `@ObservationIgnored` data (e.g. `store.subcategoryIdsByCategoryId`, and `mutationVersion` itself) read in `body` does NOT register a SwiftUI subscription. Touch an observable sibling (`store.categoriesMutationVersion`, `subcategoriesMutationVersion`, or `transactions` for transaction edits), even as `_ = store.xxx`, so the body re-evaluates when the index changes.
+- `@State` snapshot populated via `.task(id: key)` is empty on first render. NEVER gate `if snapshot.isEmpty { EmptyState }` on it — the user sees an empty-state flash. Gate on source-of-truth instead: `if !store.categories.contains { $0.type == selectedType }`. Precedent: `CategoriesManagementView.hasCategoriesForCurrentType`.
+
+### Entity detail view refresh trigger
+Account/Category/Subscription/Deposit/Loan detail views cache `[Transaction]` via `@State` and refresh through `.task(id: refreshTrigger)`. The trigger MUST key on `transactionStore.mutationVersion` (bumps on every add/update/delete) — NOT on a count of linked tx, which stays constant when an existing tx is edited and silently skips the refresh (visible bug: user edits tx → UI stale until re-navigation). Because `mutationVersion` is `@ObservationIgnored`, the trigger property must also touch the observable `transactions` array (`_ = transactionStore.transactions.count`) so the body re-evaluates on tx mutations. Precedents: [AccountDetailView](../Tenra/Views/Accounts/AccountDetailView.swift), [CategoryDetailView](../Tenra/Views/Categories/CategoryDetailView.swift), [SubscriptionDetailView](../Tenra/Views/Subscriptions/SubscriptionDetailView.swift), `TransactionCategoryPickerCoordinator.refreshKey`.

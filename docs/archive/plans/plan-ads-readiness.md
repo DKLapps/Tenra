@@ -3,7 +3,7 @@
 > В архиве с 2026-10-29: реклама в Казахстане идёт с 29.10, все четыре кампании
 > ([promotion-plan.md](../../promotion-plan.md) §5 B). Что осталось, переехало: лимит и письма о
 > тратах в консоли Anthropic (A5) и метрики с удержанием (B2) в promotion-plan §7; уведомления
-> банков, вторая часть (C4) в [plan-notification-capture.md](../../plan-notification-capture.md);
+> банков, вторая часть (C4) в [plan-notification-capture.md](plan-notification-capture.md);
 > сервер перед трафиком (C5), юрист (D7) и §5 в [backlog.md](../../backlog.md).
 
 > Статус: 1.7 со всем из §2 и §4 (решение D0: работы, задуманные на 1.8, вышли вместе с 1.7) в
@@ -63,7 +63,7 @@
 был в [archive/release-notes-1.7.md](../release-notes-1.7.md), «Submission checklist» п. 1:
 - автозапись Apple Pay по пошаговому гайду ([archive/plans/plan-auto-capture.md](plan-auto-capture.md) §8);
 - обновление с 1.6 (CoreData v15 → v16) на данных;
-- запись из пушей Kaspi и Freedom на iOS 27 ([plan-notification-capture.md](../../plan-notification-capture.md) §11).
+- запись из пушей Kaspi и Freedom на iOS 27 ([plan-notification-capture.md](plan-notification-capture.md) §11).
   В What's New 1.7 её нет: объявить в следующей версии;
 - новые экраны из §2.2 и §2.3 в светлой и тёмной теме.
 
@@ -230,7 +230,7 @@
 - *Зачем.* Первая ошибка у человека с рекламы стоит установки.
 
 **B4. Пуши банков готовы к людям** (M, только если проверка §2.1 прошла).
-- Из [plan-notification-capture.md](../../plan-notification-capture.md) §11: гайд и «Проверить пуш» в
+- Из [plan-notification-capture.md](plan-notification-capture.md) §11: гайд и «Проверить пуш» в
   Настройках, строки в 11 локалях.
 - Строка в онбординге (A3) и в карточке (B1) на iOS 27.
 - Переводы между своими счетами и слой 2: C4.

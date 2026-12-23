@@ -31,6 +31,26 @@ this file is the full index.
    domain doc.
 8. **A new document gets a row in this index**; a new domain also gets a row in the
    [CLAUDE.md](../CLAUDE.md) "When to Read Which Doc" table.
+9. **Every change updates the docs it makes stale, in the same commit.** Before committing, bring up
+   to date what the change touches:
+   - the domain doc of the area (`domains/*.md`, `design-system.md`, `architecture.md`, `asc.md`, …),
+     and CLAUDE.md when a rule, a command or a workflow changes;
+   - the plan in flight: tick the item, rewrite its status line, move the plan to `archive/plans/` once
+     it has fully landed;
+   - `backlog/`: the task that landed moves to `archive/backlog/` with `status: done`; a decision that
+     changed is rewritten in `decisions/`, the replaced one moves to `archive/decisions/`;
+   - a change the user sees: `release-notes.md` (What's New in all 14 storefronts, the submission
+     checklist);
+   - a TestFlight build, a release, App Store Connect or metrics work: `promotion-plan.md` (§1, §6, §7).
+10. **A plan is re-checked against the code, not only on the lines a change touched**: when a session
+    picks up planned work, before release prep, and in the Saturday session
+    ([promotion-plan.md](promotion-plan.md) §7). For each open item verify in the code and `git log`
+    whether it landed; fix the marks and every stale statement (a "blocked until" that no longer holds,
+    a merged PR still listed as open, a renamed screen, a build number). Fix only the plan of the current
+    task; what is stale in another plan becomes a task in `backlog/` (the Saturday session's task is the
+    check of all plans, so there it covers them all). A stale plan is a bug: the next session acts on it.
+11. **What fits in a domain doc is not written into CLAUDE.md**: it holds the routing table and the
+    rules that apply to any change.
 
 ## Project-wide references
 
@@ -40,6 +60,7 @@ this file is the full index.
 | [concurrency.md](concurrency.md) | Swift 6 concurrency, CoreData threading and write order on fresh contexts, `@Observable` rules, DataSnapshot |
 | [design-system.md](design-system.md) | Tenra on DesignKit: the bridge and hooks, what stays in Tenra, screen patterns, amount formatting, dates and category styling, effects in use (tokens and components: DesignKit's own docs) |
 | [gotchas.md](gotchas.md) | SwiftUI layout, performance hot paths, previews, ignorable console warnings |
+| [testing.md](testing.md) | What a cloud session can check and what only CI can, building and profiling on a Mac, the rules for tests |
 | [localization.md](localization.md) | Locales, rules for changing a string, permission prompts, adding a language |
 
 ## Domains
@@ -61,6 +82,7 @@ this file is the full index.
 | [domains/intents.md](domains/intents.md) | App Intents and Siri, App Shortcuts, the Wallet automation and merchant memory |
 | [domains/loans.md](domains/loans.md) | Payments, linking, amortization |
 | [domains/logos.md](domains/logos.md) | Logo provider chain, ServiceLogoRegistry |
+| [domains/premium.md](domains/premium.md) | Tenra Pro in the code: RevenueCat behind `PremiumManager`, gates and placements, the paywall sheet, offer codes, what is gated and what is free, Founding Users, testing purchases |
 | [domains/recurring.md](domains/recurring.md) | Series and occurrences, frequency cases |
 | [domains/transactions.md](domains/transactions.md) | TransactionStore CRUD, FRC, batch operations |
 | [domains/voice.md](domains/voice.md) | Voice input, speech recognition, draft resolution, EdgeGlow and the orb |
@@ -70,21 +92,19 @@ this file is the full index.
 | File | Purpose |
 |------|---------|
 | [promotion-plan.md](promotion-plan.md) | The product, Tenra Pro and the growth plan: facts, releases, decisions, channels, weekly metrics. Living doc |
-| [release-notes.md](release-notes.md) | The next version in preparation (1.13): what `main` already carries for it, its What's New once written, the phone checks, the submission checklist |
+| [release.md](release.md) | How a version is released, the same for each: the order of steps and who does what, the server deploy, TestFlight, texts, `prepare-version`, the owner's yes, submission, what to check after |
+| [release-notes.md](release-notes.md) | The next version in preparation (1.13), only what is particular to it: its What's New, what it brings, the phone checks, what is still open |
 | [asc.md](asc.md) | App Store Connect, TestFlight and Apple Ads from a cloud session (`appstore/asc.py`, `appstore/ads.py`, workflows) |
 | [threads.md](threads.md) | The Tenra account on Threads: replies to people asking for an expense tracker and a few posts, from `social/threads.json`, published by Actions after the founder's yes (`scripts/threads.py`, `threads.yml`), Tenra's voice, where to reply and where not, the one-time setup, the token, how to measure |
 | [project.md](project.md) | The project's passport: what Tenra is, its stage, its links |
 | [backlog/](backlog/) | Open items and ideas not planned yet, a file per task |
 | [decisions/](decisions/) | Decisions that stand, a file per decision |
 | [plans/](plans/) | New designs and plans in flight |
-| [plans/2026-12-10-ten-full-agent.md](plans/2026-12-10-ten-full-agent.md) | Design in review: Ten as a full agent in the app (the dialog with Ten in the navigation bar, every action of the app with what Ten does now, the action catalog, change sets with Undo, category audit v2 first) |
+| [plans/2026-12-10-ten-full-agent.md](plans/2026-12-10-ten-full-agent.md) | Plan in work, approved 2026-12-11: Ten as a full agent in the app (the dialog with Ten in the navigation bar, every action of the app with what Ten does now, the action catalog, change sets with Undo, category audit v2 first) |
 | [plan-assistant-ios27.md](plan-assistant-ios27.md) | Plan, not started: Ten on Apple's models (Private Cloud Compute, on device) behind a router, and Siri on iOS 27 |
-| [plan-ten-agent.md](plan-ten-agent.md) | Plan in flight (decisions A1-A7 taken 2026-11-12): Ten as an agent for the whole app. In the store with 1.8.3: knowing the app, buttons and prefilled forms, the app's state, help with a complaint, editing what is saved, one-tap actions on Ten's messages, order in the data; in `main` for the next version: direct requests (feedback, reminders, account changes); stage 3 and the rest of stage 4 ahead |
 | [plan-ten-gamification.md](plan-ten-gamification.md) | Plan, owner's decisions R1-R7 taken 2026-11-17, stage 0 done: Ten's emotions in the app's big moments (an overlay with dimming and blur over any screen), quests for good habits (a streak of records) and new wardrobe items in head, face and body slots, holidays by region without religious ones, and Ten's other looks (other characters, each in its own art style, particles stay Ten's alone): one in Tenra Pro, the rest as one-time purchases; concepts of three looks done 2026-11-17 (only cute looks, the warrior dropped: R7), a 3D prototype of the cash-register robot done the same day in the owner's local Blender session (§14.1: the outlined cartoon style holds in RealityKit, the tab needs a still of the head; §14.2: body motions from open libraries, Quaternius CC0 and Mixamo, retarget onto it by script; §14.3: a shared skeleton tried on a second look, the owl, with shared clips and one hat, crown and glasses fitting both through sockets; §14.4: on the phone a 3D look holds 60 fps but costs about 30% of a core against 6% for the particles; §14.5: the robot rebuilt from the owner's model sheet, its silhouette matching the sheet by 84-88%; §14.6: the coin built from its own sheet in a clay style, soft light and a knitted scarf that comes off baked into the texture, its silhouette matching by 92-96%); decisions O1-O4 taken 2026-11-20 (3D looks, the robot in Pro, the owl first paid); stage 0 done the same day (Ten's logic in `Services/Agent`, `TenWardrobeStore`, a streak of days with a record instead of app opens, Ten's wardrobe in backups) |
-| [plan-notification-capture.md](plan-notification-capture.md) | Plan in flight: expenses and incomes from any bank's push notifications through iOS 27's notification trigger (`LogBankNotificationIntent`, the bank-agnostic `BankNotificationParser`, recorded through the Wallet path), own-account transfers and the setup guide: in 1.7, checked on the owner's phone, announced in 1.8 (in the store since 2026-11-04); transfers without a bank mark and subscription charges merged into the planned one in 1.8.2 (in the store since 2026-11-10/11); learned templates, "Unparsed" and the Apple model layer still ahead |
 | [plan-investments.md](plan-investments.md) | Plan, owner's decisions taken 2026-10-16, not started: investment portfolios (KASE and US stocks, ETFs, crypto on exchanges and wallets, gold and silver by weight at the XAU and XAG rates), quote sources and their licences, read-only exchange keys, purchases in parts (trade journal, average cost, XIRR), what Ten may and may not say about investments |
 | [plan-assets-roadmap.md](plan-assets-roadmap.md) | Plan, proposed 2026-11-02, owner's decisions D1-D3, D7 and D12 taken the same day: what comes after assets phases 1-4, from the audit ([archive/assets-audit-2026-11-02.md](archive/assets-audit-2026-11-02.md)): selling them in 1.8 (What's New and the fixes in the store since 2026-11-04, the paywall list published 2026-11-10), automatic valuation in any country from listings found by web search on Ten's server (owner's decision 2026-11-02; the server, its eval, Ten's tool, the characteristics, schema v19 and the button on the asset screen in 1.8, on for Tenra Pro, 10 a month; price tracking next; precious metals moved to the investments plan), net worth stays in Analytics (D1), the core's gaps (editing a valuation, upkeep from several categories, the sale into money, charts by time), money around an asset (purchase and improvements), net worth with investments |
-| [plan-threads-videos.md](plan-threads-videos.md) | Plan, decided 2026-11-26, publishing ready, filming not started: short videos for Threads about what Qalta and Traty lack (Ten, deposits, loans, assets), filmed on the demo data in the Simulator in the founder's local session, edited to 9:16, posted from `docs/public/media/threads/` |
 | [plan-growth.md](plan-growth.md) | Plan in flight, accepted 2026-11-10: the order of work towards revenue (retention, conversion, the EU, organic traffic, scale), why ads in Kazakhstan do not pay back alone, and the site's calculators (how they are built and checked) |
 | [plan-sales.md](plan-sales.md) | Plan in flight, proposed 2026-11-25: sales and retention. The app's own anonymous usage counting on Tenra's server (events, reports, the metrics page), the retention and trial mechanisms in order of effect, a targeted redesign of the first run |
 | [public/](public/) | The site (GitHub Pages): the landing pages and the deposit and loan calculators in ru, kk and en (built by `scripts/build_site.py`, [plan-growth.md](plan-growth.md) §4), privacy policy, terms of use, support |

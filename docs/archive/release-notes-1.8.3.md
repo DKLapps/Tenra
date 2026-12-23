@@ -10,7 +10,7 @@ founder did them on 2026-11-14 in the version from the store: all fine (the list
 `prepare-version` (Actions → App Store Connect, [asc.md](../asc.md)) pasted each block into App
 Store Connect; en-GB (search in Kazakhstan) carries ru's text. No em dashes (user rule).
 
-What the version brought: Ten as a helper for the app ([plan-ten-agent.md](../plan-ten-agent.md):
+What the version brought: Ten as a helper for the app ([plan-ten-agent.md](plans/plan-ten-agent.md):
 forms opened with their fields filled in, the state of the app, help with a complaint, editing
 and deleting records, moving a merchant's records, goals and debts, a subscription's pause, the
 loan payment form, loans' and deposits' terms, subscriptions found in the history), order in the

@@ -243,11 +243,13 @@ The project default isolation is `MainActor`, so intents and services are MainAc
 
 ## 5. Local measurement and verification
 
-App Privacy stays "Data Not Collected". `IntentUsageCounters` (UserDefaults) counts
+The counters of this section stay on the phone. What the app does send, intents included (that a
+record was made and how, never its content), is declared in `Tenra/PrivacyInfo.xcprivacy` and the
+App Privacy label: [analytics.md](analytics.md). `IntentUsageCounters` (UserDefaults) counts
 transactions added via intents (`intentAdd`), added manually (`manualAdd`, from
 `TransactionsViewModel`) and intent runs handed to the app (`intentFallbackToApp`, recorded by
 `IntentHandoff`); the last ratio is the parser's health metric. Shown in
-`Views/Experiments/ExperimentsListView.swift`; nothing leaves the device.
+`Views/Experiments/ExperimentsListView.swift`.
 
 Not unit-testable, so checked on the physical device (the Simulator is unreliable for Siri):
 Siri invocation, the Shortcuts app, Spotlight, the Action Button, a cold launch with the app
@@ -325,8 +327,8 @@ guessed account kept as it was stays a guess. An account fixed in the automation
 the card at once. Guesses are never remembered on their own.
 
 **To review** (`WalletReviewView`, Settings → Wallet, also a sheet over `MainTabView`):
-`WalletCaptureStore.toReview` as `TransactionCard`s; tap edits (saving confirms), swipe right or
-the toolbar confirms. Above them, DesignKit's `NoticeCard`s for the questions: a transfer two banks'
+`WalletCaptureStore.toReview` as `TransactionCard`s; tap edits (saving confirms), a long press
+or the toolbar confirms. Above them, DesignKit's `NoticeCard`s for the questions: a transfer two banks'
 notifications were merged into on a guess (§7.3; ✕ keeps it, "Not a transfer" puts the expense
 and the income back) and a payment that may be a subscription's charge ("Merge", or ✕). Until the full load (`hasCompletedInitialLoad`) it shows `SkeletonRow`s and
 no confirm: the partial index would flash an empty list, and a confirm would read the
@@ -408,7 +410,7 @@ forgets a remembered merchant), drawn by `MerchantRowStyle`.
 - Pinned by `MerchantHistoryTests` (a brand, a point, a linked payment, the shared name).
 
 **Wallet cards** (`WalletCardsView`): `CardAccountMemory.cards`, the account picked with
-a `UniversalRow` with `.picker` (`config: .settings`), swipe to forget.
+a `UniversalRow` with `.picker` (`config: .settings`), a long press to forget.
 
 **Setup guide** (`WalletSetupGuideView`, the row of Settings → Siri & Shortcuts): a pager, one
 step per page (intro, the trigger, the cards, Tenra's action with a note on replacing "Add an
@@ -457,7 +459,7 @@ decided, empty = "no subcategory"), and the merchant as Wallet last wrote it, fo
   picked, while the Settings switch is on, as on its transaction rows) or else its category's
   icon. Tap to reassign
   (`MerchantCategoryEditView`, the transaction form's category and subcategory pickers →
-  `reassign`), swipe or "Forget merchant" to forget (`forget`: the next payment asks again).
+  `reassign`), a long press, "Forget merchant", to forget (`forget`: the next payment asks again).
 - Pinned by `MerchantCategoryMemoryTests` (normalization, subcategory decisions, the list,
   reassign, forget, entries saved before display names existed).
 
@@ -469,7 +471,9 @@ The Shortcuts trigger "When I get a notification from <app>" (iOS 27, one or sev
 a locked phone) passes the variable **Notification**, whose properties come separately: Title,
 Subtitle, Text, App, Date (and Urgent, Sender, Recipients, Related content, Name). The automation:
 the bank apps, no filter, the action **Log a bank notification** with Title, Subtitle, Text, App
-and Date. Plan and what is still open: [plan-notification-capture.md](../plan-notification-capture.md).
+and Date. The design: [plan-notification-capture.md](../archive/plans/plan-notification-capture.md)
+(archived); not built: a format learned from a correction, the unparsed list, Apple's model as a third
+layer ([task](../backlog/2026-12-23-bank-notification-templates.md)).
 
 ### 7.1 `BankNotificationParser` (bank-agnostic)
 
@@ -568,9 +572,10 @@ online for logos ([logos.md](logos.md)): they name people too (a transfer).
 
 A widget extension target (`TenraWidgetsExtension`, bundle id `dakacom.Tenra.TenraWidgets`,
 folder `TenraWidgets/`, synchronized like the app's) embedded in the app. App Group
-`group.dakacom.Tenra` in both entitlements. No DesignKit in the extension (its package uses
-APIs an extension may not): system fonts, the accent from its own asset catalog, its own
-`Localizable.strings` in 12 locales.
+`group.dakacom.Tenra` in both entitlements. The extension takes only the icons from
+DesignKit (`DesignTokens`, `DesignSupport` and the `DesignKitPhosphor` product, so its symbols are
+the app's): system fonts, the accent from its own asset catalog, its own `Localizable.strings` in
+12 locales.
 
 - **Data**: the app writes `widget-snapshot.json` into the App Group (`WidgetSnapshotStore`,
   `Services/Widgets/WidgetSnapshot.swift`) after the full load (ContentView) and when it goes to

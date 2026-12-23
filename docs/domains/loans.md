@@ -72,7 +72,7 @@ about a long annuity without an asset (`AssistantNotices.loansWithoutAsset`,
 
 ## Deleting a Payment — rollback
 
-A loan's state lives in `LoanInfo` (remaining principal, interest paid, payments made, last payment date, early repayments), written when a payment is recorded. Deleting the payment takes its effect off the loan: `TransactionStore.apply(.deleted)` calls `rollBackLoanPayment` (`TransactionStore+LoanPayments.swift`), and the loan's balance is its `remainingPrincipal`, so it follows. Every delete path goes through it: a single delete (row swipe / context menu, history, the loan screen), an account deleted with its transactions (`deleteTransactions(forAccountId:)`; deleting the paying card rolls its loans back), series delete / stop / pause.
+A loan's state lives in `LoanInfo` (remaining principal, interest paid, payments made, last payment date, early repayments), written when a payment is recorded. Deleting the payment takes its effect off the loan: `TransactionStore.apply(.deleted)` calls `rollBackLoanPayment` (`TransactionStore+LoanPayments.swift`), and the loan's balance is its `remainingPrincipal`, so it follows. Every delete path goes through it: a single delete (the row's context menu, history, the loan screen), an account deleted with its transactions (`deleteTransactions(forAccountId:)`; deleting the paying card rolls its loans back), series delete / stop / pause.
 
 ⚠️ `.bulkDeleted` never carries a payment to a loan that still exists: `deleteTransactionsInBulk` (`TransactionStore+BulkMutations.swift`) sends those one by one through `.deleted`, in order, and bulk-deletes the rest. Payments to a loan deleted in the same call join the bulk (no rollback for a loan that goes).
 

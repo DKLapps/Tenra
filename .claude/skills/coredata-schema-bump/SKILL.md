@@ -15,4 +15,4 @@ description: Bump the Tenra.xcdatamodeld CoreData schema version (new entity or 
 
 Lightweight migration only works for ADDITIVE changes (new entity, new optional attribute). Removing/renaming requires a mapping model — none in this project yet.
 
-Reminder: the Xcode project uses file-system-synchronized groups, so the new `.swift` entity files need no `project.pbxproj` edits — creating them on disk is enough (see CLAUDE.md).
+Reminder: the Xcode project uses file-system-synchronized groups, so the new `.swift` entity files need no `project.pbxproj` edits — creating them on disk is enough (see docs/architecture.md, «Where a file goes»).

@@ -24,7 +24,7 @@ Present via `.sheet()`, **NEVER via `.navigationDestination()`** (nested `Naviga
 
 ## Live preview cards are not `TransactionCard`
 
-⚠️ `TransactionCard` has built-in tap → edit sheet and swipe actions; inside another gesture
+⚠️ `TransactionCard` has built-in tap → edit sheet and a context menu; inside another gesture
 its own gesture intercepts the outer one. `VoiceInputView.previewCard(for:at:)` is a `Button`
 around the same layout (`Icon`, `FormattedAmountText`); for other read-only rows use
 `TransactionCardView`, which has no gestures or environment dependencies.

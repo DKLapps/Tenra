@@ -1,5 +1,5 @@
 {
- "comment": "The deposit: its top first (balance, the accrual so far, rate, capitalization), then Finances, Deposits, the deposit, and its history with the monthly interest. scripts/threads_video.py, docs/plan-threads-videos.md.",
+ "comment": "The deposit: its top first (balance, the accrual so far, rate, capitalization), then Finances, Deposits, the deposit, and its history with the monthly interest. scripts/threads_video.py, docs/threads.md.",
  "test": "testDeposit",
  "segments": [
   {"from": "deposit@-2.15", "to": "deposit@-0.05", "caption": "Депозит растёт каждый день"},

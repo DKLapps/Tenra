@@ -3,9 +3,9 @@
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
 **The next version is 1.13**: build 115 in TestFlight since 23.12 (main `062bce3`, adds PR 245, 250, 258-261, 263 and 265: the grey fill, the white currency step, repeating income, the failed Pro payment; 114 never built, no runner; 113 from `f5b3616`, PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
 
-What's New goes in 14 blocks (en-US, ru, en-GB with ru's text, de-DE, es-ES, es-MX, fr-FR, fr-CA,
-tr, pt-BR, it, uk, ja, ko), as for 1.12. `prepare-version` (Actions → App Store Connect,
-[asc.md](asc.md)) pastes them into App Store Connect. No em dashes (user rule).
+The steps of a release, the same for every version: [release.md](release.md). Here is only what is
+particular to 1.13: What's New in 14 blocks, what the version brings, its phone checks and what is
+still open before it can go.
 
 ## en-US
 
@@ -235,9 +235,20 @@ Tenra의 새로운 기능:
   rest become income, the balance grows by that sum, the card stays for the one left.
 - **Resume a subscription** paused for a while: no payments appear for the days of the pause.
 
-## Submission checklist
+## Before 1.13 goes
 
-1. **CI is green** on the commit of the build, then the TestFlight build.
-2. **The phone checks above**, on that build.
-3. **What's New** in the 14 blocks, then `prepare-version --version 1.13 --build <n>`.
-4. **App Review notes**, in English, set by `asc.py review-notes --version 1.13 --apply`.
+The steps are in [release.md](release.md); for this version:
+
+- **Server** (step 2): deployed on 2026-12-22 from `7f796ed`, the last change of `server/assistant`
+  in `main` (Actions run 51073916696): the first-day counters and the paywall's `ready` step 1.13 sends,
+  counters in a Durable Object, regular payments drafted only for money that goes out. Nothing
+  is waiting to be deployed.
+- **Build** (step 3): 115 from `062bce3`. `main` after it has one change to the app: Ten no longer
+  offers a lifetime purchase (PR 254, 12 languages). A build with it is needed before submission.
+- **Phone checks** (step 4): the list above, not done yet on 115.
+- **Texts** (step 5): What's New is written. The App Review notes are not; without their block
+  `review-notes` stops. New to tell the reviewer: onboarding is currency, account and categories with
+  no paywall in it, repeating income and the repair list on Home, the reminder the day after install.
+- **The owner's yes** (step 8) for the version and the build that will carry PR 254.
+- **Timing**: the featuring nomination promises an update in the last week of December, for the window
+  29.12-19.01 ([plan-growth.md](plan-growth.md) §3).

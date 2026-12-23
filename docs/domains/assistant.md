@@ -5,7 +5,7 @@ Domain reference for Ten, Tenra's AI finance assistant: the app side (`Tenra/Ser
 (`server/assistant/`, a Cloudflare Worker) and the protocol between them. Ten shipped in 1.6
 (2026-10-19). Open work (the Apple models and Siri on iOS 27) is
 [plan-assistant-ios27.md](../plan-assistant-ios27.md), and Ten as an agent for the whole app is
-[plan-ten-agent.md](../plan-ten-agent.md), and Ten's looks, wardrobe, quests and moments are
+[plans/2026-12-10-ten-full-agent.md](../plans/2026-12-10-ten-full-agent.md), and Ten's looks, wardrobe, quests and moments are
 [plan-ten-gamification.md](../plan-ten-gamification.md); smaller open items are in
 [backlog/](../backlog/). The original design with its reasoning is archived in
 [archive/plans/plan-ai-assistant.md](../archive/plans/plan-ai-assistant.md).
@@ -64,7 +64,7 @@ instead.
   in the same commit**, with a new `PROMPT_VERSION` and the eval's `howto` cases; a new feature
   adds its paragraph. The guide reaches every shipped version at once, so it describes the
   version in the store, and a feature not yet released waits for its release. Next steps (new
-  `open` destinations, prefilled forms): [plan-ten-agent.md](../plan-ten-agent.md).
+  `open` destinations, prefilled forms): [2026-12-10-ten-full-agent.md](../plans/2026-12-10-ten-full-agent.md).
 
 ## 2. Architecture
 
