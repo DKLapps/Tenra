@@ -102,6 +102,8 @@
                                                     the custom pages in preparation, NOT submitted;
                                                     --submit sends it (the founder asked for it),
                                                     --build stops unless the version carries N
+    python3 appstore/asc.py grace-period            the subscriptions' billing grace period: on or off,
+                                                    its length, which renewals (reads only)
     python3 appstore/asc.py reviews [--limit 20]    latest customer reviews
     python3 appstore/asc.py availability            storefronts, EU trader (DSA) status
     python3 appstore/asc.py crashes [--build N]     TestFlight crash reports (no tester details)
@@ -935,6 +937,15 @@ def subscriptions(app: str) -> list[dict]:
         items, _ = get_all(f"/v1/subscriptionGroups/{group['id']}/subscriptions", {"limit": 50})
         found += items
     return found
+
+
+def grace_period(app: str) -> None:
+    """The app's billing grace period setting; it is per app, not per product. Reads only."""
+    setting = get(f"/v1/apps/{app}/subscriptionGracePeriod").get("data")
+    attributes = (setting or {}).get("attributes", {})
+    table("Billing grace period", ["Setting", "Value"],
+          [[name, attributes.get(name)] for name in ("optIn", "sandboxOptIn", "duration", "renewalType")]
+          if setting else [])
 
 
 def current_prices(subscription_id: str, territory: str) -> list[tuple[str, str]]:
@@ -2480,6 +2491,8 @@ def main(argv: list[str]) -> None:
         if not version:
             sys.exit("prepare-review needs --version X.Y [--submit]")
         prepare_review(app, version, "--submit" in args, option("--build"))
+    elif command == "grace-period":
+        grace_period(app)
     elif command == "reviews":
         reviews(app, int(option("--limit", 20)))
     elif command == "availability":
