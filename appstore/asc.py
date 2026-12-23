@@ -104,6 +104,9 @@
                                                     --build stops unless the version carries N
     python3 appstore/asc.py grace-period            the subscriptions' billing grace period: on or off,
                                                     its length, which renewals (reads only)
+    python3 appstore/asc.py push-grace-period --from SIXTEEN_DAYS --to TWENTY_EIGHT_DAYS [--apply]
+                                                    its length only; stops unless it is --from now.
+                                                    Without --apply it only shows the setting
     python3 appstore/asc.py reviews [--limit 20]    latest customer reviews
     python3 appstore/asc.py availability            storefronts, EU trader (DSA) status
     python3 appstore/asc.py crashes [--build N]     TestFlight crash reports (no tester details)
@@ -946,6 +949,31 @@ def grace_period(app: str) -> None:
     table("Billing grace period", ["Setting", "Value"],
           [[name, attributes.get(name)] for name in ("optIn", "sandboxOptIn", "duration", "renewalType")]
           if setting else [])
+
+
+GRACE_DURATIONS = ("THREE_DAYS", "SIXTEEN_DAYS", "TWENTY_EIGHT_DAYS")
+
+
+def push_grace_period(app: str, before: str, after: str, apply: bool) -> None:
+    """Changes the length only: opt-in, sandbox and renewal types keep their values."""
+    if before not in GRACE_DURATIONS or after not in GRACE_DURATIONS:
+        sys.exit(f"--from and --to are one of {', '.join(GRACE_DURATIONS)}")
+    grace_period(app)
+    setting = get(f"/v1/apps/{app}/subscriptionGracePeriod")["data"]
+    was = setting["attributes"]
+    if not was.get("optIn") or was.get("duration") != before:
+        sys.exit(f"Stopped, nothing changed: expected it on with {before}, "
+                 f"found optIn={was.get('optIn')}, duration={was.get('duration')}.")
+    if not apply:
+        print(f"Would change {before} to {after}; add --apply.")
+        return
+    send("PATCH", f"/v1/subscriptionGracePeriods/{setting['id']}", {"data": {
+        "type": "subscriptionGracePeriods", "id": setting["id"], "attributes": {"duration": after}}})
+    print(f"Sent at {datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC. Now:")
+    grace_period(app)
+    now = get(f"/v1/apps/{app}/subscriptionGracePeriod")["data"]["attributes"]
+    if now != {**was, "duration": after}:
+        sys.exit("The setting read back is not what was asked for; look at it in App Store Connect.")
 
 
 def current_prices(subscription_id: str, territory: str) -> list[tuple[str, str]]:
@@ -2493,6 +2521,8 @@ def main(argv: list[str]) -> None:
         prepare_review(app, version, "--submit" in args, option("--build"))
     elif command == "grace-period":
         grace_period(app)
+    elif command == "push-grace-period":
+        push_grace_period(app, option("--from", ""), option("--to", ""), "--apply" in args)
     elif command == "reviews":
         reviews(app, int(option("--limit", 20)))
     elif command == "availability":

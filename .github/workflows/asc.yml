@@ -36,7 +36,7 @@ on:
       command:
         description: "What to show"
         type: choice
-        options: [status, builds, certificates, reviews, sales, availability, crashes, prepare-version, keywords, metadata, push-metadata, custom-pages, push-custom-pages, push-experiment, age-rating, push-version-screenshots, store-pages, push-creatives, review-submissions, subscription-prices, grace-period, iap-prices, push-price, push-iap-multiple, push-tier, nominations, push-nomination, app-events, push-app-event, retention-messages, push-retention-message, review-notes, prepare-review]
+        options: [status, builds, certificates, reviews, sales, availability, crashes, prepare-version, keywords, metadata, push-metadata, custom-pages, push-custom-pages, push-experiment, age-rating, push-version-screenshots, store-pages, push-creatives, review-submissions, subscription-prices, grace-period, push-grace-period, iap-prices, push-price, push-iap-multiple, push-tier, nominations, push-nomination, app-events, push-app-event, retention-messages, push-retention-message, review-notes, prepare-review]
         default: status
       build:
         description: "Build number (crashes: empty = all recent; prepare-version: the build to select)"
