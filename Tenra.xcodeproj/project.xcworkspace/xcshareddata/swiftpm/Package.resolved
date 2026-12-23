@@ -1,10 +1,10 @@
 {
-  "originHash" : "9fbe33e2deed13bc80933bef3882ed9d811e45461d2d8800c4cf7988b6b45c81",
+  "originHash" : "c7e3d71353aaa37e2035236ce996b0c54340448728ec3d6c362d432b1cdc36ea",
   "pins" : [
     {
       "identity" : "designkit",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/dkicekeeper/DesignKit",
+      "location" : "https://github.com/DKLapps/DesignKit",
       "state" : {
         "revision" : "60eb3f946635efe2ed06f5d7956509818b6e56f8",
         "version" : "9.16.0"

@@ -17,6 +17,7 @@ Done when:
 - comments that name `docs/plan-ten-agent.md`, `docs/plan-notification-capture.md`,
   `docs/plan-threads-videos.md` and `docs/plan-spending-reminder.md` name the domain document or
   `docs/archive/plans/`;
-- the package address in `Tenra.xcodeproj/project.pbxproj` and `Package.resolved` is
-  `https://github.com/DKLapps/DesignKit` (GitHub redirects the old `dkicekeeper` one; `scripts/designkit_lint.sh`
-  accepts both, `designkit.yml` does not read it), and the build resolves it.
+- ✓ (2026-12-23) the package address in `Tenra.xcodeproj/project.pbxproj` and `Package.resolved` is
+  `https://github.com/DKLapps/DesignKit` (`scripts/designkit_lint.sh` accepts it, `designkit.yml` does
+  not read it; `originHash` is the SHA-256 of the packages' addresses in the file's order); the
+  branch's CI build shows that it resolves.
