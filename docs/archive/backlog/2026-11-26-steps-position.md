@@ -5,6 +5,7 @@ priority: 2
 size: s
 created: 2026-11-26
 updated: 2026-12-23
+pr: 268
 branch: claude/project-thread-ndfq11
 ---
 # steps.position
