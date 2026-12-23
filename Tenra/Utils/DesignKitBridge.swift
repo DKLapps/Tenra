@@ -84,7 +84,7 @@ enum DesignKitBridge {
         // Home over a gradient or a wallpaper and the year in review keep glass cards.
         DesignKitTheme.surface = .fill
         // Ten is a drop of glass (DesignKit 9.18.0, the owner's choice of 2026-12-23): soft lights
-        // and the swarm inside, today's face. `.particles` is the sphere he was until 1.14.
+        // and the swarm inside, today's face. `.particles` is the sphere he was until 1.13.
         DesignKitTheme.creature = .drop
         // Amounts in the reader's own number format (the owner's decision of 2026-11-05):
         // DesignKit's default is a fixed "." and " " for every language.

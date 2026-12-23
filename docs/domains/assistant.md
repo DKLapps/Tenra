@@ -723,7 +723,7 @@ What an asset is worth by comparable listings found with web search, in any coun
 ## 9. The mascot
 
 `ParticleCreature` (DesignKit) in the body of a drop (`DesignKitTheme.creature = .drop` in
-`DesignKitBridge.configure()`, since 1.14; [decision](../decisions/2026-12-23-ten-is-a-drop.md)): clear
+`DesignKitBridge.configure()`, since 1.13; [decision](../decisions/2026-12-23-ten-is-a-drop.md)): clear
 glass with soft lights in the mood's colours and a swarm of particles inside, eyes that blink and
 follow the finger. Drawn in Metal; where Metal cannot (a notification built in the background) it
 is the sphere of particles Ten was until 1.13. The mood is
