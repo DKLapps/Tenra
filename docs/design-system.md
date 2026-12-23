@@ -52,12 +52,16 @@ DesignKit checkout into the project.
 **No raw design values** (`scripts/designkit_lint.sh`, CI `design-lint`): colours, fonts,
 spacing, radii and animations come from the tokens. The baseline is empty, so any literal fails;
 a justified exception carries `// design-lint:ignore <reason>`. A category's stored hex is data,
-not a design value.
+not a design value. The baseline is `scripts/design-lint-baseline.json`; after cleaning one up, lower
+it: `scripts/designkit_lint.sh tokens --update-baseline`. The script runs DesignKit's own checks at the
+pinned version, swipe actions and the system `Form` included.
 
 **Rows of a glass section** (`scripts/designkit_lint.sh`, CI `design-lint`): a
 `FormSection` or `CardList(layout: .section)` puts its rows back to back, so each row pads itself
-vertically (DesignKit's rows do: `UniversalRow`, `ItemRow` since 8.1.0; a custom row takes
-`.padding(.vertical, AppSpacing.md)`), and a link around a row with a leading icon carries
+vertically, else its text lies on the dividers (DesignKit's rows do, 12 pt above and below:
+`UniversalRow` `.standard` and `.info`, `TransactionRow`, `ScheduleRow`, `ItemRow`; a custom row takes
+`.padding(.vertical, AppSpacing.md)`; the rhythm of a list: §4 Entity detail), and a `Button`,
+`NavigationLink` or `Link` around a row with a leading icon carries
 `.rowDividerInset(_:)`, which its label keeps to itself. In a stack that spaces its rows an
 `ItemRow` takes `verticalPadding: 0` (Ten's recent chats, a fact in a reply card). A justified
 exception carries `// section-rows-lint:ignore <reason>`.
@@ -124,7 +128,29 @@ decision, 2026-10). `Tenra/Views/Components/` keeps two kinds of views:
 - **Adapters**: a view under its old Tenra name that maps a Tenra model onto a DesignKit
   component and keeps the tap, navigation and VoiceOver copy. No layout of their own.
 - **Parts of screens and flows**: views that read a store, a ViewModel, a service or
-  `AppCoordinator`, or drive navigation.
+  `AppCoordinator`, or drive navigation (`AccountsCardView`, `TransactionCard`, `LoanPaymentView`,
+  selectors that load data).
+
+A component moved to DesignKit takes text, numbers, dates, colours, icons, closures and
+`@ViewBuilder` slots, never a Tenra model, and gets a **context-neutral name and API**: any app can
+use it (a "loan card" becomes a card with a title, an amount and a progress; the `LoanInfo` mapping
+stays here as an adapter, an `init(loan:)`-style convenience init). The porting checklist is in
+DesignKit's CLAUDE.md; the move must be pixel-identical (snapshot tests in DesignKit, device check
+here).
+
+Two adapters are more than a mapping: `Charts/PeriodChartAdapters.swift` lets the insight screens
+use DesignKit's `LineChart` / `BarChart` / `ChartSwitcher` / `HeroSparkline` / `Sparkline` and keeps the
+`granularity:` / `currency:` call-site signatures ([domains/charts.md](domains/charts.md));
+`Input/SubscriptionCalendarView.swift` is `MonthCalendar` with subscription logos as markers and the
+period total in the header.
+
+No per-feature icon-style wrappers (an `InsightIconStyle`): reuse `Icon` with the canonical style,
+`Icon(source:, size: AppIconSize.Tile.sm)` for logos, like `AccountRow`, or
+`.circle(size: AppIconSize.Tile.sm, tint: .monochrome(color), backgroundColor: color.opacity(0.15))`
+for coloured category icons, like `CategoryRow`. No hand-rolled card or row shells: `FinanceCard`,
+`UniversalRow` and the shared sub-components (the row and card contracts in DesignKit's
+`docs/design-system.md`). In an audit tell `#Preview` blocks from production code: an inconsistency in
+a preview is not a drift.
 
 | Folder | Adapters (→ DesignKit component) | Screen parts |
 |---|---|---|
@@ -335,7 +361,7 @@ One name per action across the app (the action audit of 2026-11-08: "Измен�
 ### Lists
 
 Every list of things the person keeps is DesignKit's `CardList` with `.cardListToolbar` (8.0.0):
-one set of actions on all of them. A tap opens an item, a long press shows Edit and Delete (with
+one set of actions on all of them, and no swipes (the design lint fails on `.swipeActions`). A tap opens an item, a long press shows Edit and Delete (with
 a confirmation), the toolbar selects several to delete ("Delete N" under the list), reorders by
 dragging and adds; no swipe actions.
 
@@ -485,7 +511,7 @@ and redeem (free users), About.
 ### Search
 
 System search only (CLAUDE.md): `.searchable` places the field (History: the bottom bar,
-`.searchToolbarBehavior(.minimize)`), and DesignKit's `.dsSearchSuggestions` (3.5.0) puts the
+`DefaultToolbarItem(kind: .search)`, `.searchToolbarBehavior(.minimize)`), and DesignKit's `.dsSearchSuggestions` (3.5.0) puts the
 recent queries and suggestions in the system's own suggestion list. Each screen keeps its
 `RecentSearches` with `@AppStorage` under its own key:
 
@@ -493,6 +519,9 @@ recent queries and suggestions in the system's own suggestion list. Each screen 
 |---|---|---|
 | History (`HistorySearchSuggestions`) | `history.recentSearches` | the user's categories and subcategories (the search matches them by name; accounts are left out, the text search does not match them) |
 | `LinkPaymentsView` | `linkPayments.recentSearches` | none |
+
+If a system variant misbehaves, pick another system variant or restructure the screen; the precedent
+is History ([gotchas.md](gotchas.md) §SwiftUI Layout, the `.searchable` drawer).
 
 The suggestions cover the screen while the field is focused and something matches; a tap fills
 the field and hides them until the text changes, so the live list shows again. The subcategory

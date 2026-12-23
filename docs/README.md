@@ -31,6 +31,26 @@ this file is the full index.
    domain doc.
 8. **A new document gets a row in this index**; a new domain also gets a row in the
    [CLAUDE.md](../CLAUDE.md) "When to Read Which Doc" table.
+9. **Every change updates the docs it makes stale, in the same commit.** Before committing, bring up
+   to date what the change touches:
+   - the domain doc of the area (`domains/*.md`, `design-system.md`, `architecture.md`, `asc.md`, …),
+     and CLAUDE.md when a rule, a command or a workflow changes;
+   - the plan in flight: tick the item, rewrite its status line, move the plan to `archive/plans/` once
+     it has fully landed;
+   - `backlog/`: the task that landed moves to `archive/backlog/` with `status: done`; a decision that
+     changed is rewritten in `decisions/`, the replaced one moves to `archive/decisions/`;
+   - a change the user sees: `release-notes.md` (What's New in all 14 storefronts, the submission
+     checklist);
+   - a TestFlight build, a release, App Store Connect or metrics work: `promotion-plan.md` (§1, §6, §7).
+10. **A plan is re-checked against the code, not only on the lines a change touched**: when a session
+    picks up planned work, before release prep, and in the Saturday session
+    ([promotion-plan.md](promotion-plan.md) §7). For each open item verify in the code and `git log`
+    whether it landed; fix the marks and every stale statement (a "blocked until" that no longer holds,
+    a merged PR still listed as open, a renamed screen, a build number). Fix only the plan of the current
+    task; what is stale in another plan becomes a task in `backlog/` (the Saturday session's task is the
+    check of all plans, so there it covers them all). A stale plan is a bug: the next session acts on it.
+11. **What fits in a domain doc is not written into CLAUDE.md**: it holds the routing table and the
+    rules that apply to any change.
 
 ## Project-wide references
 
@@ -62,6 +82,7 @@ this file is the full index.
 | [domains/intents.md](domains/intents.md) | App Intents and Siri, App Shortcuts, the Wallet automation and merchant memory |
 | [domains/loans.md](domains/loans.md) | Payments, linking, amortization |
 | [domains/logos.md](domains/logos.md) | Logo provider chain, ServiceLogoRegistry |
+| [domains/premium.md](domains/premium.md) | Tenra Pro in the code: RevenueCat behind `PremiumManager`, gates and placements, the paywall sheet, offer codes, what is gated and what is free, Founding Users, testing purchases |
 | [domains/recurring.md](domains/recurring.md) | Series and occurrences, frequency cases |
 | [domains/transactions.md](domains/transactions.md) | TransactionStore CRUD, FRC, batch operations |
 | [domains/voice.md](domains/voice.md) | Voice input, speech recognition, draft resolution, EdgeGlow and the orb |

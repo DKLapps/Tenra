@@ -1,6 +1,6 @@
 # Architecture
 
-Deep dive on core architectural components. For high-level overview see CLAUDE.md.
+Deep dive on core architectural components. For the routing table and the rules that hold for every change see CLAUDE.md.
 
 ## MVVM + Coordinator Pattern
 
@@ -16,8 +16,8 @@ Central dependency injection point. Located at [Tenra/ViewModels/AppCoordinator.
 
 - Manages all ViewModels, Repository, Stores, and feature Coordinators
 - **Two-phase startup**:
-  - `initializeFastPath()` — loads accounts + categories → UI visible instantly
-  - `initialize()` — full 19k-transaction load runs in background
+  - `initializeFastPath()` — loads accounts + categories → UI visible instantly. It is awaited in `TenraApp.task` **before** the coordinator is published to `@State`, so the first MainTabView render already has accounts + categories
+  - `initialize()` — full 19k-transaction load, runs from `ContentView.task` afterwards, in background
 - Observable flags `isFastPathDone` / `isFullyInitialized` drive per-section content reveal (staggered fade-in via DesignKit's `.contentReveal(isReady:)`)
 - **`TransactionStore.loadAccountsOnly()` is misnamed** — it also loads categories. Both are needed for the home screen's first paint.
 - **`SettingsViewModel.loadSettingsOnly()`** is the fastPath variant (UserDefaults read only). `loadInitialData()` also loads the current wallpaper and the wallpaper history (file reads and decoding run off the main actor in `WallpaperFileIO`); only `SettingsView.task` calls it.
@@ -67,6 +67,8 @@ Maintained alongside the canonical arrays — read-only, never mutate from outsi
 - **`accountsMutationVersion: Int`** — bumped by `rebuildAccountById()`. `@ObservationIgnored`: downstream caches (e.g. `AccountsViewModel.regularAccounts/depositAccounts/loanAccounts`) compare it against their last-seen value; reading it in a view body registers nothing.
 - **`parsedDateByDateString: [String: Date]`** — cached `FastDateParser.date(from:)`, keyed by the date **string** (~1.8k entries for 19k tx, since many transactions share a day), not by `tx.id`. Never evicted on delete: siblings on the same date still need the entry.
 - **Grouping indexes** (`transactionsByAccount`, `transactionsByCategoryName`, `transactionsBySeriesId`) are computed `TransactionIndex` views over id buckets: rules in [gotchas.md §Grouping indexes store ids, not values](gotchas.md#grouping-indexes-store-ids-not-values).
+- **`@ObservationIgnored`, all of them**; which are plain `var` and which `private(set)`: [concurrency.md](concurrency.md) §Cross-File Extension Access Control.
+- **`InsightsService` cannot read them**: it is `nonisolated final`, runs through `Task.detached`, and the store's indexes (e.g. `categoryAggregatesByKey`) are MainActor-isolated. It uses the O(N) snapshot-based APIs instead, e.g. the static `CategoryBudgetService.budgetProgress(for:transactions:baseCurrency:rates:)` ([domains/insights.md](domains/insights.md)).
 
 ## BalanceCoordinator
 
@@ -86,7 +88,8 @@ persistBalance(...)
 ```
 
 - **Balance writes are serial.** `persistBalance` / `persistBalances` hand the value to one `BalancePersistQueue`: newest value per account, one write at a time, so a burst cannot land out of order (launch shows the persisted balance). Never write `AccountEntity.balance` from a detached task of its own. Tests wait with `waitForPersistedBalances()`.
-- **Targeted recalculation reads the per-account index.** `recalculateAccounts(_:accounts:transactionsByAccount:)` sums each account's own bucket of `TransactionStore.transactionsByAccount`; use it (or `TransactionsViewModel.recalculateBalances(for:)`) for a known small set of accounts. The `transactions:` overload is one pass over the array, like `recalculateAll`.
+- **Targeted recalculation reads the per-account index.** `recalculateAccounts(_:accounts:transactionsByAccount:)` sums each account's own bucket of `TransactionStore.transactionsByAccount`; use it (or `TransactionsViewModel.recalculateBalances(for:)`) for a known small set of accounts. The `transactions:` overload is one pass over the array, like `recalculateAll`. After a mutation touching a small set (a loan payment hits source bank + loan) never call `recalculateAccountBalances()`: it rescans all ~19k tx × every account on MainActor (multi-second detail-view lag).
+- ⚠️ **Changing `initialBalance` after creation** (deposit conversion, balance correction) goes through `BalanceCoordinator.persistInitialBalance`, which writes CoreData **and** memory. `AccountRepository.saveAccountsInternal` deliberately never overwrites `AccountEntity.initialBalance` ("set once at creation"), so the in-memory-only `setInitialBalance` is lost on relaunch and the full recalc then reads the stale creation-time value (a converted deposit's balance drops to 0 on day 2). `AccountBalance.isDeposit` is computed (`depositInfo != nil`), never a stored flag.
 
 ## Repository Pattern
 
@@ -97,6 +100,8 @@ All persistence goes through `DataRepositoryProtocol`. Specialized repositories 
 - **`AccountRepository`** — account operations and balance management
 - **`CategoryRepository`** — categories, subcategories, links, aggregates
 - **`RecurringRepository`** — recurring series and occurrences
+
+⚠️ **Three places to update when extending the protocol or a sub-protocol** (e.g. `AccountRepositoryProtocol`): the production impl (e.g. `AccountRepository`), `UserDefaultsRepository` (previews), and any test mock (e.g. `MockAccountRepository` in `TenraTests/Services/AccountRepositoryTests.swift`). Missing the test mock breaks `xcodebuild test` even though `xcodebuild build` passes.
 
 For Repository threading rules (`@unchecked Sendable`, `context.perform`) see [concurrency.md](concurrency.md).
 
@@ -173,3 +178,94 @@ Saves with the same operation name run one at a time; none is dropped.
 - `Services/Currency/` — see [domains/currency.md](domains/currency.md)
 - `Services/Import/` — PDF and statement text parsing
 - `Services/Cache/` — transaction caches (`TransactionCacheManager`, `UnifiedTransactionCache`, `LRUCache`, `DateSectionExpensesCache`)
+
+## Where a file goes
+
+```
+Tenra/
+├── Intents/             # App Intents / Siri surface (adapters only; logic in Services/Intents)
+├── Models/              # CoreData entities and business models
+├── ViewModels/          # Observable view models (@MainActor)
+├── Views/               # SwiftUI views and components
+│   ├── Components/      # Shared reusable components
+│   │   ├── Cards/       # Standalone card views
+│   │   ├── Rows/        # List and form row views
+│   │   ├── Forms/       # Form containers
+│   │   ├── Icons/       # Icon display and picking
+│   │   ├── Input/       # Interactive input
+│   │   ├── Charts/      # Data visualization
+│   │   ├── Headers/     # Section headers and hero displays
+│   │   ├── Feedback/    # Banners, badges, status, content reveal
+│   │   └── EntityDetail/, History/, LinkPayments/, Onboarding/
+│   ├── Accounts/        # Account management views
+│   ├── Transactions/    # Transaction views
+│   ├── Categories/      # Category views
+│   ├── Subscriptions/   # Subscription views
+│   ├── History/         # History views
+│   ├── Deposits/        # Deposit views
+│   ├── Goals/           # Savings goal views
+│   ├── Debts/           # Personal debt views
+│   ├── Assets/          # Asset (home, car) views
+│   ├── Settings/        # Settings views
+│   ├── VoiceInput/      # Voice input views
+│   ├── CSV/             # CSV views
+│   ├── Import/          # Import views
+│   ├── Home/            # Home screen
+│   └── Assistant/, Diagnostics/, Finances/, Insights/, Loans/, Onboarding/, Premium/, …
+├── Services/            # Business logic organized by domain
+├── Protocols/           # Protocol definitions
+├── Extensions/          # Swift extensions
+├── Utils/               # Helper utilities and formatters
+└── CoreData/            # CoreData stack and entities
+TenraWidgets/            # Widget extension: For today, Log an expense (domains/intents.md §8)
+```
+
+**Note:** `Account`, `Transaction`, and several related structs (`DepositInfo`, `LoanInfo`, summaries) all live in `Tenra/Models/Transaction.swift` — don't grep for `Models/Account.swift`, it doesn't exist.
+
+⚠️ **The Xcode project uses file-system-synchronized groups (`PBXFileSystemSynchronizedRootGroup`).** Adding, deleting, or renaming files (`.swift`, `.stringsdict`, etc.) needs NO `project.pbxproj` edits — just create/`rm` on disk and they're auto-included in the target. (Verified: deleted a view + added `.stringsdict` files, both picked up by the build.)
+
+```
+New file needed?
+├─ SwiftUI View?
+│  ├─ Reusable component (card, row, input, chart, etc.)? → Views/Components/<subdir>/
+│  └─ Screen, modal, or coordinator? → Views/FeatureName/
+├─ UI state management?
+│  └─ → ViewModels/ (mark with @Observable and @MainActor)
+├─ Business logic?
+│  ├─ Transactions? → Services/Transactions/
+│  ├─ Account/CoreData? → Services/Repository/
+│  ├─ Categories? → Services/Categories/
+│  ├─ Balance? → Services/Balance/
+│  ├─ CSV? → Services/CSV/
+│  ├─ Voice? → Services/Voice/
+│  ├─ PDF parsing? → Services/Import/
+│  ├─ Recurring? → Services/Recurring/
+│  ├─ Loans? → Services/Loans/
+│  ├─ Savings goals / personal debts? → Services/Goals/, Services/Debts/
+│  ├─ Assets? → Services/Assets/
+│  ├─ App Intents / Siri? → Services/Intents/
+│  ├─ Caching? → Services/Cache/
+│  ├─ Settings? → Services/Settings/
+│  ├─ Ten, insights, currency, premium, analytics, notifications, deposits, onboarding, … → the folder of that name in Services/
+│  ├─ Core protocol/shared? → Services/Core/
+│  └─ Generic utility? → Services/Utilities/
+├─ Domain model? → Models/
+├─ Protocol? → Protocols/
+└─ Utility/helper?
+   ├─ Extension? → Extensions/
+   └─ Formatter, theme, animation token? → Utils/
+```
+
+Swift filenames are unique within a target, even across directories ([testing.md](testing.md)).
+
+### Names
+
+| Type | Suffix | Location | Purpose |
+|------|--------|----------|---------|
+| **AppCoordinator** | Coordinator | ViewModels/ | Central DI |
+| **Feature Coordinators** | Coordinator | Views/Feature/ | Navigation & feature setup |
+| **Service Coordinators** | Coordinator | Services/Domain/ | Orchestrate multiple services |
+| **Domain Services** | Service | Services/Domain/ | Business logic operations |
+| **Repositories** | Repository | Services/Repository/ | Data persistence |
+| **Stores** | Store | ViewModels/ | Single source of truth |
+| **ViewModels** | ViewModel | ViewModels/ | UI state management |

@@ -27,114 +27,28 @@ Tenra is a native iOS finance management application built with SwiftUI and Core
 - Observation framework (@Observable)
 - MVVM + Coordinator architecture
 
-## Project Structure
-
-```
-Tenra/
-├── Intents/             # App Intents / Siri surface (adapters only; logic in Services/Intents)
-├── Models/              # CoreData entities and business models
-├── ViewModels/          # Observable view models (@MainActor)
-├── Views/               # SwiftUI views and components
-│   ├── Components/      # Shared reusable components
-│   │   ├── Cards/       # Standalone card views
-│   │   ├── Rows/        # List and form row views
-│   │   ├── Forms/       # Form containers
-│   │   ├── Icons/       # Icon display and picking
-│   │   ├── Input/       # Interactive input
-│   │   ├── Charts/      # Data visualization
-│   │   ├── Headers/     # Section headers and hero displays
-│   │   └── Feedback/    # Banners, badges, status, content reveal
-│   ├── Accounts/        # Account management views
-│   ├── Transactions/    # Transaction views
-│   ├── Categories/      # Category views
-│   ├── Subscriptions/   # Subscription views
-│   ├── History/         # History views
-│   ├── Deposits/        # Deposit views
-│   ├── Goals/           # Savings goal views
-│   ├── Debts/           # Personal debt views
-│   ├── Assets/          # Asset (home, car) views
-│   ├── Settings/        # Settings views
-│   ├── VoiceInput/      # Voice input views
-│   ├── CSV/             # CSV views
-│   ├── Import/          # Import views
-│   └── Home/            # Home screen
-├── Services/            # Business logic organized by domain
-├── Protocols/           # Protocol definitions
-├── Extensions/          # Swift extensions
-├── Utils/               # Helper utilities and formatters
-└── CoreData/            # CoreData stack and entities
-TenraWidgets/            # Widget extension: For today, Log an expense (domains/intents.md §8)
-```
-
-**Note:** `Account`, `Transaction`, and several related structs (`DepositInfo`, `LoanInfo`, summaries) all live in `Tenra/Models/Transaction.swift` — don't grep for `Models/Account.swift`, it doesn't exist.
-
 ## Architecture at a Glance
 
-- **AppCoordinator** — central DI container; two-phase startup: `initializeFastPath()` is awaited in `TenraApp.task` **before** the coordinator is published to `@State`, so the first MainTabView render already has accounts + categories. `initialize()` (full load) runs from `ContentView.task` afterwards.
-- **TransactionStore** — single source of truth for transactions, accounts, categories; in-memory all 19k tx
-- **BalanceCoordinator** — single entry point for balance ops + caching
-- **Repository pattern** — `DataRepositoryProtocol` facade over 5 specialized repos in `Services/Repository/`. **Three places to update when extending the protocol or a sub-protocol** (e.g. `AccountRepositoryProtocol`): production impl (e.g. `AccountRepository`), `UserDefaultsRepository` (previews), and any test mock (e.g. `MockAccountRepository` in `TenraTests/Services/AccountRepositoryTests.swift`). Missing the test mock breaks `xcodebuild test` even though `xcodebuild build` passes.
-- **InsightsService** — `nonisolated final class`, runs on background via `Task.detached`. Cannot read MainActor-isolated `TransactionStore` indexes (e.g. `categoryAggregatesByKey`); uses legacy O(N) snapshot-based APIs instead — see `CategoryBudgetService.budgetProgress(for:transactions:baseCurrency:rates:)` static helper.
-- **TransactionStore indexes** (`categoryById`, `subcategoryIdsByCategoryId`, `transactionIdsByCategoryName`, etc.) — declared `@ObservationIgnored`: plain `var` when extension files maintain them (`private(set)` would block those setters; `internal(set)` is redundant and warns), `private(set)` when only `TransactionStore.swift` writes them (`transactionById`, `accountById`, `transactionIdsByAccount`, `mutationVersion`, `accountsMutationVersion`). The three grouping indexes store **ids** and are read through computed `TransactionIndex` views (`transactionsByAccount`, `transactionsByCategoryName`, `transactionsBySeriesId`) — see [docs/gotchas.md](docs/gotchas.md) §Grouping indexes. See [TransactionStore.swift](Tenra/ViewModels/TransactionStore.swift).
+- **AppCoordinator**: the DI container, two-phase startup (accounts and categories first, the full load after).
+- **TransactionStore**: the single source of truth for transactions, accounts and categories, all ~19k transactions in memory.
+- **BalanceCoordinator**: the single entry point for balances.
+- **Repositories**: `DataRepositoryProtocol` over `Services/Repository/`. A new method goes into three places: the repository, `UserDefaultsRepository` (previews) and the test mock.
+- `Account`, `Transaction`, `DepositInfo` and `LoanInfo` all live in `Tenra/Models/Transaction.swift`; there is no `Models/Account.swift`.
+- The Xcode project uses file-system-synchronized groups: adding, deleting or renaming a file needs no `project.pbxproj` edit.
 
-For deep details see [docs/architecture.md](docs/architecture.md).
-
-## File Organization Decision Tree
-
-```
-New file needed?
-├─ SwiftUI View?
-│  ├─ Reusable component (card, row, input, chart, etc.)? → Views/Components/<subdir>/
-│  └─ Screen, modal, or coordinator? → Views/FeatureName/
-├─ UI state management?
-│  └─ → ViewModels/ (mark with @Observable and @MainActor)
-├─ Business logic?
-│  ├─ Transactions? → Services/Transactions/
-│  ├─ Account/CoreData? → Services/Repository/
-│  ├─ Categories? → Services/Categories/
-│  ├─ Balance? → Services/Balance/
-│  ├─ CSV? → Services/CSV/
-│  ├─ Voice? → Services/Voice/
-│  ├─ PDF parsing? → Services/Import/
-│  ├─ Recurring? → Services/Recurring/
-│  ├─ Loans? → Services/Loans/
-│  ├─ Savings goals / personal debts? → Services/Goals/, Services/Debts/
-│  ├─ Assets? → Services/Assets/
-│  ├─ App Intents / Siri? → Services/Intents/
-│  ├─ Caching? → Services/Cache/
-│  ├─ Settings? → Services/Settings/
-│  ├─ Core protocol/shared? → Services/Core/
-│  └─ Generic utility? → Services/Utilities/
-├─ Domain model? → Models/
-├─ Protocol? → Protocols/
-└─ Utility/helper?
-   ├─ Extension? → Extensions/
-   └─ Formatter, theme, animation token? → Utils/
-```
-
-## Naming Conventions
-
-| Type | Suffix | Location | Purpose |
-|------|--------|----------|---------|
-| **AppCoordinator** | Coordinator | ViewModels/ | Central DI |
-| **Feature Coordinators** | Coordinator | Views/Feature/ | Navigation & feature setup |
-| **Service Coordinators** | Coordinator | Services/Domain/ | Orchestrate multiple services |
-| **Domain Services** | Service | Services/Domain/ | Business logic operations |
-| **Repositories** | Repository | Services/Repository/ | Data persistence |
-| **Stores** | Store | ViewModels/ | Single source of truth |
-| **ViewModels** | ViewModel | ViewModels/ | UI state management |
+Folders, where a new file goes, names: [docs/architecture.md](docs/architecture.md) «Where a file goes».
 
 ## When to Read Which Doc
 
 | Working on... | Read first |
 |---|---|
-| AppCoordinator, TransactionStore role, BalanceCoordinator, Repository pattern, CoreData v19 model | [docs/architecture.md](docs/architecture.md) |
-| `@Observable`, `Task`, `MainActor`, `nonisolated`, CoreData threading, `Sendable` | [docs/concurrency.md](docs/concurrency.md) |
+| AppCoordinator, TransactionStore role, BalanceCoordinator, Repository pattern, CoreData v19 model, backups; where a new file goes and how it is named | [docs/architecture.md](docs/architecture.md) |
+| `@Observable`, `Task`, `MainActor`, `nonisolated`, CoreData threading, `Sendable`; a view that caches store data in `@State`, a detail screen's refresh trigger | [docs/concurrency.md](docs/concurrency.md) |
 | `Views/Components/**`, a new screen or sheet, DesignKit in Tenra (bridge, adapters, screen patterns), amount formatting, the formats of Settings › Formats (`FormatSettings`, `NumberDisplay`, `AppCalendar`), dates and category styling, animations and effects | [docs/design-system.md](docs/design-system.md); tokens and components themselves: DesignKit's `docs/design-system.md` |
 | `Services/Insights/**` (operational guide) | [docs/domains/insights.md](docs/domains/insights.md) |
 | `Services/Notifications/**` (insight signals, weekly digest, subscription reminders) | [docs/domains/insights.md](docs/domains/insights.md) §Signal notifications |
 | Per-metric formulas, granularity, severity behavior | [docs/domains/insights.md](docs/domains/insights.md) §Metric catalogue |
-| Building, running or writing tests, a session on a Mac, profiling | [docs/testing.md](docs/testing.md) |
+| Building, running or writing tests, iOS 27 APIs, a session on a Mac, profiling | [docs/testing.md](docs/testing.md) |
 | Localization, adding/editing UI strings, `*.lproj`, `.stringsdict`, adding a language | [docs/localization.md](docs/localization.md) |
 | The order of growth work, the site's landing pages and calculators (`scripts/build_site.py`, `docs/public/`) | [docs/plan-growth.md](docs/plan-growth.md) |
 | Sales and retention: first-run, habit and trial mechanisms | [docs/plan-sales.md](docs/plan-sales.md) |
@@ -149,6 +63,7 @@ New file needed?
 | Loans, LoanInfo, LoanPaymentService, manual payments, linking | [docs/domains/loans.md](docs/domains/loans.md) |
 | Savings goals, personal debts (`GoalStore`, `DebtStore`, `Views/Goals`, `Views/Debts`, `MoneyEntrySheet`) | [docs/domains/goals-and-debts.md](docs/domains/goals-and-debts.md) |
 | Assets (`AssetStore`, `Services/Assets`, `Views/Assets`, `AssetEntity`), valuations, gain and growth, rent and upkeep, the sale, net worth (`NetWorthCalculator`) | [docs/domains/assets.md](docs/domains/assets.md) |
+| Tenra Pro in the code: `Services/Premium/**`, `Views/Premium/**`, a gate, the paywall sheet, offer codes, Founding Users | [docs/domains/premium.md](docs/domains/premium.md) |
 | Recurring transactions, RecurringStore, series + occurrences | [docs/domains/recurring.md](docs/domains/recurring.md) |
 | Swift Charts (insight charts = DesignKit trend charts + `PeriodChartAdapters.swift`, scrollable, sparklines) | [docs/domains/charts.md](docs/domains/charts.md) |
 | CSV import/export round-trip rules | [docs/domains/csv.md](docs/domains/csv.md) |
@@ -201,167 +116,65 @@ These cause silent data corruption or crashes — internalize even without readi
 - Read [domains/transactions.md](docs/domains/transactions.md) before mutating CRUD/FRC/batch paths
 
 ### Working with Balance
-- Use `BalanceCoordinator` as single entry point
-- Balance operations are cached automatically
-- Public methods modifying balance MUST update `self.balances` AND call `persistBalance()` — see [architecture.md](docs/architecture.md)
-- After a mutation touching a *known small set* of accounts (e.g. a loan payment hits source bank + loan), call `transactionsViewModel.recalculateBalances(for: Set<String>)` — NOT `recalculateAccountBalances()`, which rescans all ~19k tx × every account on MainActor (multi-second detail-view lag).
-- ⚠️ To change an account's `initialBalance` after creation (deposit conversion, balance correction), use `BalanceCoordinator.persistInitialBalance` (writes CoreData **and** memory). `AccountRepository.saveAccountsInternal` deliberately NEVER overwrites `AccountEntity.initialBalance` ("set once at creation"), so the in-memory-only `setInitialBalance` is lost on relaunch — the full recalc then reads the stale creation-time value (caused the converted-deposit "balance drops to 0 on day 2" bug). `AccountBalance.isDeposit` is computed (`depositInfo != nil`), never a stored flag.
+- `BalanceCoordinator` only. A public method that changes a balance MUST update `self.balances` AND call `persistBalance()`.
+- After a mutation on a known small set of accounts: `transactionsViewModel.recalculateBalances(for:)`, never `recalculateAccountBalances()` (rescans all transactions on MainActor).
+- ⚠️ `initialBalance` changes after creation only through `BalanceCoordinator.persistInitialBalance`; the in-memory `setInitialBalance` is lost on relaunch and the balance comes back wrong. Why: [docs/architecture.md](docs/architecture.md) «BalanceCoordinator».
 
 ### UI Components
-- **The design system lives in the DesignKit package** (github.com/DKLapps/DesignKit, shared with Dalada): tokens (`AppColors`, `AppSpacing`, `AppTypography`, `AppAnimation`, modifiers, buttons) and the shared components (`UniversalRow`, `FormSection`, `FinanceCard`, `Icon`, charts, …). They are re-exported to the whole app by [DesignKitBridge.swift](Tenra/Utils/DesignKitBridge.swift) — no per-file imports.
-- **Changing a shared component or token = a DesignKit PR** (its CI builds Tenra and Dalada against the change). Don't fork a copy into Tenra. Develop with Xcode's local package override: drag a local DesignKit checkout into the project. Tenra pins an exact DesignKit version (Package Dependencies); the **DesignKit update** workflow (`.github/workflows/designkit.yml`) checks daily for a newer release, builds + runs TenraTests, and commits the bump to `main`. Visual changes are listed in DesignKit's release notes; check them on device.
-- `Views/Components/` keeps only Tenra-bound components (transactions, accounts, categories, loans, …) and the adapters: `DesignKitBridge.swift` (custom category colours, `IconSource.brandDomain`, `DonutSlice.from(...)`, the `InsightsStatCard` sparkline, logo/FX hooks) and `Charts/PeriodChartAdapters.swift` (insight charts are DesignKit's `LineChart` / `BarChart` / `ChartSwitcher` / `HeroSparkline` / `Sparkline`; this file makes `PeriodDataPoint` a `ChartPoint`, maps `PeriodChartSeries` to `ChartSeries` and keeps the `granularity:` / `currency:` call-site signatures), and `Input/SubscriptionCalendarView.swift` (DesignKit's `MonthCalendar` with subscription logos as markers and the period total in the header). Inter comes from DesignKit (`DesignKitFonts.registerIfNeeded()` in `DesignKitBridge.configure()`); Tenra has no font files or `UIAppFonts` of its own.
-- **New component: DesignKit or Tenra?** Look in DesignKit first (Gallery in TestFlight, its `docs/design-system.md`). **Every component goes to DesignKit**, even if only Tenra uses it (owner's decision, 2026-10): DesignKit is the single source of truth for how things look. What stays in `Views/Components/`:
-  - **parts of screens and flows**: views that read the store, a ViewModel, a service or `AppCoordinator`, or drive navigation (`AccountsCardView`, `TransactionCard`, `LoanPaymentView`, selectors that load data);
-  - **adapters**: extensions that map Tenra models onto DesignKit components (`DonutSlice.from(...)`, `InsightTrendBadge` → `TrendBadge`, `init(loan:)`-style convenience inits).
-
-  A component moved to DesignKit takes text, numbers, dates, colours, icons, closures and `@ViewBuilder` slots, never a Tenra model, and gets a **context-neutral name and API**: any app can use it (a "loan card" becomes a card with a title, an amount and a progress; the `LoanInfo` mapping stays here as an adapter). Porting checklist in DesignKit's CLAUDE.md; the move must be pixel-identical (snapshot tests in DesignKit, device check here).
-- **No raw design values** (CI `design-lint`, `scripts/designkit_lint.sh`: DesignKit's checks at the pinned version since 8.9.0, swipe actions and the system `Form` included): colours, fonts, spacing, corner radii and animations come from DesignKit tokens (`AppColors`, `AppTypography`, `AppSpacing`, `AppRadius`, `AppAnimation`) and components. The baseline (`scripts/design-lint-baseline.json`) is empty since 2026-10: any literal fails the check. Data-driven colours (a category's stored hex) are fine. A justified exception carries `// design-lint:ignore <reason>`. After cleaning one up, lower the baseline: `scripts/designkit_lint.sh tokens --update-baseline`.
-- **Rows of a glass section pad themselves** (CI `design-lint`, `scripts/designkit_lint.sh`): a `FormSection` or `CardList(layout: .section)` puts its rows back to back, so a row without its own vertical padding has its text on the dividers (backups, Ten's memory and subcategories did, Tenra#88). DesignKit's rows pad themselves, 12 pt above and below (`UniversalRow` `.standard` and `.info`, `TransactionRow`, `ScheduleRow`, `ItemRow`; DesignKit 8.6.0); a custom row takes `.padding(.vertical, AppSpacing.md)`. A list of rows is a `FormSection` (or by hand `VStack(spacing: 0)` + `RowDivider`, the card padded only at the sides), never a spaced stack without dividers; a header stands 12 pt above its card ([design-system.md](docs/design-system.md) §4 Entity detail). A `Button`, `NavigationLink` or `Link` around a row with a leading icon carries `.rowDividerInset(_:)`. A justified exception carries `// section-rows-lint:ignore <reason>`.
-- See [design-system.md](docs/design-system.md) for the bridge, what stays in Tenra, screen patterns and the amount rules; tokens, components, decision trees and the padding contract are in DesignKit's `docs/design-system.md`
-
-### Snapshot `@State` driven by store mutation versions
-Pattern used in CategoriesManagementView, CategoryDetailView, CategorySubcategoriesView for O(1) reads with controlled invalidation.
-- `@ObservationIgnored` data (e.g. `store.subcategoryIdsByCategoryId`, and `mutationVersion` itself) read in `body` does NOT register a SwiftUI subscription. Touch an observable sibling (`store.categoriesMutationVersion`, `subcategoriesMutationVersion`, or `transactions` for transaction edits), even as `_ = store.xxx`, so the body re-evaluates when the index changes.
-- `@State` snapshot populated via `.task(id: key)` is empty on first render. NEVER gate `if snapshot.isEmpty { EmptyState }` on it — the user sees an empty-state flash. Gate on source-of-truth instead: `if !store.categories.contains { $0.type == selectedType }`. Precedent: `CategoriesManagementView.hasCategoriesForCurrentType`.
+- Tokens and shared components live in the **DesignKit** package (shared with Dalada). **Every component goes to DesignKit**, by a DesignKit PR, even if only Tenra uses it (owner's decision, 2026-10); never a copy here. `Views/Components/` keeps parts of screens and adapters over Tenra's models.
+- **No raw design values**, no per-feature icon wrappers, no hand-rolled card or row shells; rows of a section pad themselves. CI `design-lint` checks it, `scripts/designkit_lint.sh` here.
+- Rules, adapters, screen patterns and amounts: [docs/design-system.md](docs/design-system.md).
 
 ### Entity detail view refresh trigger
-Account/Category/Subscription/Deposit/Loan detail views cache `[Transaction]` via `@State` and refresh through `.task(id: refreshTrigger)`. The trigger MUST key on `transactionStore.mutationVersion` (bumps on every add/update/delete) — NOT on a count of linked tx, which stays constant when an existing tx is edited and silently skips the refresh (visible bug: user edits tx → UI stale until re-navigation). Because `mutationVersion` is `@ObservationIgnored`, the trigger property must also touch the observable `transactions` array (`_ = transactionStore.transactions.count`) so the body re-evaluates on tx mutations. Precedents: [AccountDetailView](Tenra/Views/Accounts/AccountDetailView.swift), [CategoryDetailView](Tenra/Views/Categories/CategoryDetailView.swift), [SubscriptionDetailView](Tenra/Views/Subscriptions/SubscriptionDetailView.swift), `TransactionCategoryPickerCoordinator.refreshKey`.
+A detail screen that caches transactions in `@State` keys its `.task(id:)` on `transactionStore.mutationVersion` (never on a count) and also reads `transactionStore.transactions.count`, since `mutationVersion` is `@ObservationIgnored`. An empty state is gated on the store, never on the snapshot. Both patterns: [docs/concurrency.md](docs/concurrency.md) «@Observable Rules».
 
 ### No swipe actions
 The app has none (DesignKit 8.0.0's one set of actions, and the design lint fails on `.swipeActions`): a tap opens or edits, a long press (`.contextMenu`) shows the rest, as on [`TransactionCard`](Tenra/Views/Components/Cards/TransactionCard.swift). A new action on a row goes into its context menu.
 
 ## Monetization (Tenra Pro)
 
-- **Apple Search Ads attribution**: `PremiumManager.configure()` turns on RevenueCat's AdServices token collection (no ATT); the RevenueCat dashboard's Apple Search Ads integration ties trials and purchases to campaigns.
-- **SDK isolation**: ONLY [ProductAnalytics](Tenra/Services/Analytics/ProductAnalytics.swift) imports `PostHog` ([domains/analytics.md](docs/domains/analytics.md) §PostHog); ONLY [PremiumManager](Tenra/Services/Premium/PremiumManager.swift) imports `RevenueCat`; ONLY [PaywallSheet](Tenra/Views/Premium/PaywallSheet.swift) imports `RevenueCatUI`. Feature gates depend solely on `premium.isPro` — never import the SDK elsewhere.
-- **Gate pattern** (3 lines): `@Environment(PremiumManager.self)` + `@State showingPaywall` + `.paywallSheet(isPresented:source:onUnlocked:)`; `onUnlocked` resumes the interrupted flow (after a purchase, or a restore that actually unlocked Pro). Whole-tab gates use `PremiumLockedView` (Voice/OCR tabs in TabViews.swift). `source` (`PaywallSource`) names the gate: `PremiumManager.notePaywallShown(from:)` writes it to RevenueCat's subscriber attribute `paywall_source` when the sheet appears, so conversions can be told apart by gate; a new gate adds a case. The raw value is also the gate's RevenueCat placement: `PaywallSheet` shows `PremiumManager.paywallOffer(for:)` (the placement's offering) when the dashboard sets one up, else the current offering; placements belong to a Targeting rule, so the Kazakh rule needs its own ([promotion-plan.md](docs/promotion-plan.md) §2).
-- **Unprompted offers**: onboarding shows no paywall (owner's decision, [docs/decisions/2026-12-21-onboarding-without-paywall.md](docs/decisions/2026-12-21-onboarding-without-paywall.md)). Two offers come once the app is in use: Ten's trial card on Home (`PremiumManager.trialOfferDue`, `TrialOfferCard`, source `trial_offer`: from three records, never after a trial or a purchase, once) and the Analytics soft paywall (`PremiumManager.softPaywallDue`, from three entries). Activation milestones go to RevenueCat as anonymous attributes through `ActivationAttributes` (`onboarding`, `onboarding_step` the furthest screen reached, `entries`, `ten_opened`). Rules: [promotion-plan.md](docs/promotion-plan.md) §2.
-- **Paywall shows RevenueCatUI only when there is something to sell**: `PaywallSheet` first awaits `PremiumManager.checkOfferings()` (`OfferingsAvailability`, plain values); otherwise it shows a localized "temporarily unavailable" state with a retry (RevenueCatUI's own error alert closes the sheet: the 3-month "opens then closes" bug, RevenueCat error 23). A restore closes the sheet only when `applyPaywallResult(_:)` says `pro` is active, else "nothing to restore". Settings → About → Diagnostics shows whether the App Store returns products (launch health check).
-- **Offer codes** (promo codes): free users redeem them in Settings → "Redeem code", above About ([SettingsPurchaseSection](Tenra/Views/Settings/SettingsPurchaseSection.swift), StoreKit's `offerCodeRedemption` sheet, so the view imports StoreKit, never RevenueCat); `PremiumManager.syncAfterOfferCodeRedemption()` syncs with RevenueCat when the sheet closes. Codes are created in App Store Connect → the subscription → Offer Codes; one-off grants without a code: Actions → RevenueCat (`revenuecat.yml`, `grant`) or the RevenueCat dashboard → customer → grant entitlement.
-- **Subscription status display**: read `PremiumManager.proStatus` (`ProStatus`: plan, renewal date, `willRenew`, `managementURL`) — never import RevenueCat for status. Settings is a page of Home's stack (the gear) topped by the self-contained [SettingsProHero](Tenra/Views/Settings/SettingsProHero.swift): the crown on `AuroraBackground` with one button, "Get Tenra Pro" opening the paywall (free), "Manage Subscription" (subscriber) or the "Free forever" badge (Founding User). What Pro includes is the RevenueCat paywall's to list (configured in its dashboard); restore and redeem are rows of `SettingsPurchaseSection` for free users.
-- **Gated**: 4th account (AccountsManagementView, incl. convert-to-deposit path), voice, PDF/CSV import (OCR tab + SettingsView), deposits, loans, personal debts (adding one; kept debts stay open), assets (adding one; kept assets stay open, [domains/assets.md](docs/domains/assets.md)), the estimate from listings (10 a month, the screen's menu and Ten's `estimate_asset_value`), Ten past its free allowance ([domains/assistant.md](docs/domains/assistant.md) §11). **Deliberately free — do NOT gate**: Insights (aha-moment that sells Pro; soft paywall from 3 entries with a 3-show/14-day cap lives in AnalyticsTab), CSV **export** (user data must always be exportable), savings goals (owner's decision, 2026-10-14), Apple Pay auto-capture and merchants (owner's decision, 2026-10-19), bank notification capture (2026-10-22), the year in review and its picture (2026-11-24).
-- **Grandfathering** ([FoundingUserPolicy](Tenra/Services/Premium/FoundingUserPolicy.swift)): Founding User = onboarded before the first Pro-build launch on this device (decided once in `configure()`), OR the App Store's signed `AppTransaction.originalPurchaseDate` (production only; TestFlight/sandbox dates are placeholders) is before `PremiumConfig.foundingUserDownloadCutoff`, so the status survives a reinstall or a new phone. `isFounder` is stored + observable and NEVER revoked (only `markFounder` writes it, only `true`). Build numbers can't identify pre-Pro downloads: they restart at 1 per marketing version. Product IDs / entitlement `pro` / offering `default` / free limits live in [PremiumConfig](Tenra/Services/Premium/PremiumConfig.swift) — must match ASC + RevenueCat dashboard exactly.
-- **Local testing**: Edit Scheme → Options → StoreKit Configuration → `Tenra/Tenra.storekit` (sandbox purchases, no ASC needed). The unit-test host, UI tests and `-ScreenshotDemo` never configure RevenueCat (`PremiumManager.isAutomatedRun`, DEBUG only), else every fresh Simulator counts as a new customer in the charts; a new UI test passes `-NoRevenueCat` in its launch arguments. Paywall content/design is configured in the RevenueCat dashboard (incl. required Terms/Privacy footer links — App Review 3.1.2(c)), not in code. RevenueCat has no Kazakh locale, so a Kazakh copy of the paywall sits on its own offering `default_kk`, served by a Targeting rule on `locale`, and each gate has its own offering in both languages (`gate_<gate>`, `gate_<gate>_kk`): every paywall change is made in all eighteen copies ([promotion-plan.md](docs/promotion-plan.md) §2).
-- The model, the prices and what Pro sells: [docs/promotion-plan.md](docs/promotion-plan.md) §2.
-- **Prices are read, never remembered**: before stating or changing a price, read it from App Store Connect (`asc.py subscription-prices`, `asc.py iap-prices`); a change is a dry run shown to the owner first, then `--apply`. Changing lifetime in Kazakhstan (its base territory) changes it in every storefront. Rules and the current price table: [promotion-plan.md](docs/promotion-plan.md) §2 «Цены по витринам».
+- **SDK isolation**: only `ProductAnalytics` imports `PostHog`, only `PremiumManager` imports `RevenueCat`, only `PaywallSheet` imports `RevenueCatUI`. A gate depends on `premium.isPro` alone.
+- **Never gated**: Insights, CSV export (the user's data is always exportable), savings goals, Apple Pay auto-capture and merchants, bank notification capture, the year in review; debts and assets already kept stay open without Pro.
+- `isFounder` (free forever) is never revoked: only `markFounder` writes it, only `true`.
+- **Prices are read, never remembered**: read them from App Store Connect before stating or changing one; a change is a dry run shown to the owner, then `--apply` ([docs/promotion-plan.md](docs/promotion-plan.md) §2 «Цены по витринам»).
+- What is gated, placements, the paywall, offer codes, testing purchases: [docs/domains/premium.md](docs/domains/premium.md).
 
 ## CoreData Schema Bumps
 
-⚠️ **The Xcode project uses file-system-synchronized groups (`PBXFileSystemSynchronizedRootGroup`).** Adding, deleting, or renaming files (`.swift`, `.stringsdict`, etc.) needs NO `project.pbxproj` edits — just create/`rm` on disk and they're auto-included in the target. (Verified: deleted a view + added `.stringsdict` files, both picked up by the build.)
-
-Schema version-bump checklist (currently v19) lives in the `/coredata-schema-bump` skill ([.claude/skills/coredata-schema-bump/SKILL.md](.claude/skills/coredata-schema-bump/SKILL.md)) — invoke it before touching `Tenra.xcdatamodeld`.
+The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/skills/coredata-schema-bump/SKILL.md](.claude/skills/coredata-schema-bump/SKILL.md)): invoke it before touching `Tenra.xcdatamodeld`.
 
 ## Testing
 
-- Unit tests: `TenraTests/`
-- UI tests: `TenraUITests/`
-- ⚠️ **Simulator ≠ device for interactive UI.** An iOS 27.0 Simulator now exists (iPhone 18 Pro), so the OS-version gap with the user's iPhone is closed, but hit-testing / nav-bar / search-drawer behavior still differs from real touch input: a green Simulator run does NOT clear an interactive-UI bug. Verify touch/layout bugs ON DEVICE with UI tests against real data:
-  `TEST_RUNNER_NO_DEMO=1 xcodebuild test -destination 'platform=iOS,name=Dkicekeeper 17' -only-testing:TenraUITests/<Suite>`
-  NEVER pass `-ScreenshotDemo` on the personal device — it overwrites UserDefaults and seeds the real CoreData store (the `NO_DEMO=1` env in HistoryFilterUITests exists exactly for this). Phone must be unlocked; a "Lost pending connection to the test runner" system failure = screen locked, retry.
-- Failed UI tests attach screenshots + a full AX hierarchy dump — the primary diagnostic for layout/hit-test bugs: `xcrun xcresulttool export attachments --path <bundle.xcresult> --output-path <dir>` (manifest.json maps files to names). Brighten dark screenshots (PIL `ImageEnhance.Brightness`) to expose plates invisible on black.
-- Run UI test suites with `-parallel-testing-enabled NO` — simulator clones double-print every test case line and can flake the runner launch.
-- Test ViewModels with mock repositories
-- Test CoreData operations with in-memory stores
-- ⚠️ Currency conversion tests must call `CurrencyRateStore.shared.clearAll()` in suite `init()`, AND any suite that mutates `CurrencyRateStore.shared` must be `@MainActor` so its synchronous tests serialize on the main actor (else they race other suites' rate writes → intermittent failures). See [domains/currency.md](docs/domains/currency.md)
-- ⚠️ A test suite that constructs MainActor-isolated types (most `Services/`/`Stores` — project default `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`; e.g. `TransactionQueryService`, `TransactionCacheManager`, `TransactionStore`) must be annotated `@MainActor`, else `call to main actor-isolated initializer in a synchronous nonisolated context`.
-- ⚠️ `CategoryStyleCache.shared` is a process-global singleton (like `CurrencyRateStore`) — assertions on resolved category icon/colour flake across parallel suites; test the cache-key/invalidation layer instead of the resolved style, or invalidate it in the suite.
-- ⚠️ swift-testing `-only-testing:TenraTests/Suite/method()` runs **0 tests** but still prints `** TEST SUCCEEDED **` — method-level filtering doesn't work; filter at the **suite** level. `Suite` must be the **type name** (e.g. `ExpressionEvaluatorTests`), NOT the `@Suite("display name")` — the display name also silently runs 0 tests.
-- ⚠️ The xcodebuild log may hold only `** TEST SUCCEEDED **`: no swift-testing summary line, and a run of 0 tests also "succeeds". Read counts from the result bundle: `xcrun xcresulttool get test-results summary --path <last *.xcresult in the log>` (`totalTestCount`/`passedTests`/`failedTests`); failing cases via `get test-results tests`. Don't grep `expect` (it matches `#expect` warnings).
-- ⚠️ **Suites touching process-global state must carry `.sharedProcessState`** ([TenraTests/SharedProcessStateTrait.swift](TenraTests/SharedProcessStateTrait.swift)). `.serialized` only orders tests *within* one suite, so two suites that both build in-memory `NSPersistentContainer(name: "Tenra")` or both mutate `CurrencyRateStore.shared` corrupted each other and made the full run fail ~half the time, blaming a different random set of tests each run. The trait serializes annotated suites against each other process-wide.
-- ⚠️ **Test waits count polls, never wall-clock time** (`for _ in 0..<1000 { …; try? await Task.sleep(for: .milliseconds(10)) }`, no `ContinuousClock` deadlines, no short semaphore timeouts). The CI host freezes simulator clones for minutes (every test in the clone then reports 300-800 s): a time deadline expires during the freeze and the test fails on a race it never ran.
-- ⚠️ A full-suite run can still occasionally print `** TEST FAILED **` with ZERO failing `Test case` lines, or a burst of `failed … (0.000 seconds)` across unrelated suites — both are harness-level flakes, not tests. Re-run once; if the re-run fails the same way, `grep -aE "error:|The following build commands failed"` the log before blaming the harness.
-- ⚠️ Tests that build a `TransactionStore` must **retain** it — `AccountsViewModel.transactionStore` is `weak`, so `accounts` (= `transactionStore?.accounts`) goes empty once the store deallocates.
-- ⚠️ `xcodebuild test -only-testing:...` does NOT skip compilation — one broken test file fails the whole target, and the test target is the ONLY place test files compile: adding a parameter to a production `init` (e.g. a new ViewModel dependency) breaks them while `xcodebuild build` stays green. When a test file's API has drifted, bring the tests up to date in the same change (rewritten that way: `TenraTests/Onboarding/OnboardingViewModelTests.swift`); a test is never wrapped in `#if false`, skipped or disabled to make a run green.
-- ⚠️ Swift filenames must be unique within a target. Xcode rejects two `.swift` files with the same name even in different directories of the same target. When replacing a legacy test file with a fresh-API rewrite, rename the new one (precedent: `CategoryBudgetServiceStoreBackedTests.swift` replaces the legacy `CategoryBudgetServiceTests.swift`).
-- ⚠️ `try #require(f(try #require(x)))` doesn't compile ("recursive expansion of macro"): unwrap the inner value into a `let` first.
-- ⚠️ `#expect(optionalDouble == 1000 + 300)` always fails: against a `Double?` the macro types an integer-literal *expression* as `Int` and compares the two through `AnyHashable` (prints `1300.0 == 1300`). Write `Double(1000 + 300)`; a single literal (`== 1300`) is fine.
-- Extract crash details from `.xcresult`: `xcrun xcresulttool get test-results tests --path <bundle.xcresult> --filter-by-test-id 'TenraTests/<Suite>/<test>'`
-- Re-test onboarding: `OnboardingState.reset()` clears the `hasCompletedOnboarding` UserDefaults key (a fresh Simulator install also resets it). Flow: `OnboardingFlowView` → welcome (`Начать`; «Восстановить из копии» when iCloud holds a backup) → currency/account (the name prefilled «Карта»)/categories, whose «Начать» saves everything and opens Home, where the spotlight on the category grid shows how to add the first expense (the evening reminder is offered on Home after the first record). The ✕ on any step saves the same (the typed account or a card with no money in the chosen currency, the picked categories or all), so Home is ready for the first expense.
+- A test is never skipped, disabled or wrapped in `#if false` to make a run green: when the API has drifted, bring the test up to date in the same change.
+- ⚠️ NEVER pass `-ScreenshotDemo` on the owner's phone: it overwrites UserDefaults and seeds the real CoreData store (`TEST_RUNNER_NO_DEMO=1` exists for this).
+- A green Simulator run does not clear a touch or layout bug: that is checked on a device.
+- Testing effort follows the standard's SES-6 to SES-8 (the block below), with one exception: a full run that fails with no failing test is re-run once.
+- Before writing a test read [docs/testing.md](docs/testing.md) «Rules for tests»: shared state (`.sharedProcessState`, `CurrencyRateStore`), `@MainActor` suites, waits that count polls, a retained `TransactionStore`, `-only-testing` by suite.
 
-## Git Workflow
+## Working rules
 
-Current branch: `main`
-- Commit messages should be descriptive and concise
-- Follow conventional commits when possible
-- Always review changes before committing
-- Include co-author tag for AI assistance
-
-## AI Assistant Instructions
-
-When working with this project:
-
-1. **Always read before editing**: Use Read tool to understand existing code
-2. **Check the trigger table**: before touching domain files, read the matching doc from `docs/`
-3. **Follow architecture**: respect MVVM + Coordinator patterns
-4. **Use existing patterns**: check similar implementations before creating new ones
-5. **Update AppCoordinator**: when adding new ViewModels or dependencies
-6. **Maintain consistency**: follow existing code style and conventions
-7. **Performance first**: consider performance implications; consult [gotchas.md](docs/gotchas.md) for known hot-paths
-8. **Test changes**: verify builds and runs after modifications
-9. **Docs follow every change, in the same commit**: a task is not done while a doc it touches is stale (rules in Documentation below)
-10. **Growth work updates the plan**: any release prep, ASO/metadata change, or ASC/RevenueCat analytics pull must also refresh [docs/promotion-plan.md](docs/promotion-plan.md) (releases §1, the weekly metrics table §6, open tasks §7) — it is the single source of truth for growth state
-
-### Preferred Tools
-- Use SwiftUI Expert skill for SwiftUI-specific tasks
-- Use Read/Edit tools for file operations (not Bash cat/sed)
-- Use Grep for searching code patterns
-- Use Glob for finding files by pattern
+- Read the code and the matching doc before editing; follow the existing patterns, no abstractions or features nobody asked for. Observation, not Combine. Unsure about a business requirement: ask the owner.
+- Commits: short, descriptive, conventional where it fits, with the co-author line.
+- A growth task (release prep, ASO or metadata, App Store Connect or RevenueCat analytics) also updates [docs/promotion-plan.md](docs/promotion-plan.md) (§1, §6, §7), the single source of truth for growth.
+- An iOS 27 API goes inside `#if compiler(>=6.4)` with `if #available(iOS 27, *)` and the iOS 26 path in `#else` ([docs/testing.md](docs/testing.md) «iOS 27 APIs»).
 
 ### Don't
-- **Don't build custom search UI — system search only** (`.searchable`, bottom-bar `DefaultToolbarItem(kind: .search)`, `.searchToolbarBehavior(.minimize)`); recent queries and suggestions go in the system's suggestion list through DesignKit's `.dsSearchSuggestions` (docs/design-system.md §4 Search). If a system variant misbehaves, pick another SYSTEM variant or restructure the screen (see gotchas.md §searchable drawer for the History precedent). User rule.
+- **Don't build custom search UI, system search only** ([docs/design-system.md](docs/design-system.md) §4 Search). User rule.
 - **Don't use em dashes (—) in any user-facing text**: UI strings (`Localizable.strings`), ASC metadata (description/promo/What's New), release notes, screenshot captions, push/notification copy. Reads as AI-generated. Rephrase with a comma, colon, period, or split the sentence. (Legitimate uses stay: minus signs for amounts, list bullets in code/docs.)
-- Don't create unnecessary abstractions
-- Don't ignore existing architectural patterns
-- Don't add features without understanding context
-- Don't skip reading existing code before modifications
-- Don't use Combine when Observation framework is preferred
-- Don't create per-feature icon-style wrappers (e.g. an `InsightIconStyle`) — reuse `Icon` with the canonical style: `Icon(source:, size: AppIconSize.Tile.sm)` (logos, like AccountRow) or `.circle(size: AppIconSize.Tile.sm, tint: .monochrome(color), backgroundColor: color.opacity(0.15))` (colored category icons, like CategoryRow)
-- Don't hand-roll card/row shells — reuse `FinanceCard`, `UniversalRow` and the shared sub-components (DesignKit's `docs/design-system.md`, the row and card contracts)
-- Don't flag `#Preview` block inconsistencies as production drifts in audits — distinguish preview-only from production usage when grep'ing
-- Don't write CLAUDE.md inline rules for things that fit in a domain doc — keep this file thin
-- Don't auto build/install/launch/screenshot the Simulator to verify UI changes — the user verifies visually. Build only to confirm compilation, then report what to check. (White-on-white plates are invisible in screenshots — `xcrun simctl ui <dev> appearance dark` exposes them.)
-- Don't treat a green `xcodebuild build` as "previews work" — it compiles `#Preview` bodies but never *renders* them, so preview-only breakage is invisible to every check available here. Adding `@Environment(T.self)` to a view means updating every `#Preview` in that file, else the preview process traps (`EXC_BREAKPOINT` in `EnvironmentValues.subscript.getter`) on a green build. Details in [gotchas.md](docs/gotchas.md).
-- To check a layout you changed, render it with `ImageRenderer` in a throwaway test that writes a PNG to a host path (e.g. your scratchpad), run it with `-parallel-testing-enabled NO` (parallel clones discard their tmp), look at it, delete the test. To show the owner a layout before it ships (no Mac needed), add it to `TenraTests/Mockups/ScreenMockupTests.swift` and run the **Mockups** workflow on your branch (it never starts by itself; whoever changes a screen runs it once and looks at the pictures before the merge): it draws the screen in a real window (glass and navigation included), per language, light and dark ([docs/asc.md](docs/asc.md) «Макеты экранов»).
+- Don't treat a green build as "previews work": a new `@Environment(T.self)` in a view means updating every `#Preview` in that file, else the preview crashes ([docs/gotchas.md](docs/gotchas.md)).
+- To check a layout you changed, or to show the owner one before it ships: the **Mockups** workflow on your branch, once, when the change is ready ([docs/testing.md](docs/testing.md), [docs/asc.md](docs/asc.md) «Макеты экранов»).
 - **Don't change the layout of shipped UI components as a side effect of an audit or plan** (category grid: 3 per row, one-line titles). Report and ask first. User rule.
 - ⚠️ Bank statements the user shares contain name/IIN/IBAN/balances/counterparties: never commit the files or any value from them (tests, comments, docs, commit messages). Invent fixtures; grep the diff for real values before committing.
 - ⚠️ **The repository is public, its whole history and its Actions logs too** (owner's decision, [docs/decisions/2026-11-10-repositories-public.md](docs/decisions/2026-11-10-repositories-public.md)): a key that lands in a commit stays readable after it is deleted, so it must be revoked, not just removed. Secrets live only in GitHub repository secrets (and the cloud environment's network secrets); the code carries only keys made to ship inside the app (RevenueCat `appl_…`, Logo.dev `pk_…`). Scan a change before pushing: `gitleaks git . --log-opts="origin/main..HEAD" --redact` (`brew install gitleaks`; in a cloud session `go install github.com/zricethezav/gitleaks/v8@v8.28.0`). Evidence: the 2026-11-10 audit of every public repository, archived at [docs/archive/security-audit-2026-11-10.md](docs/archive/security-audit-2026-11-10.md).
 
-## Testing Effort and Independence
-
-The rules are the standard's (SES-6 to SES-8, in the block below). Tenra's one exception: if the full suite fails with no failing tests, one re-run is allowed (Testing above).
-
-## Questions?
-
-When unsure about architecture decisions:
-1. Check the trigger table above and read the matching doc
-2. Check existing similar implementations
-3. Review `AppCoordinator` for dependency patterns
-4. Look at recent commits for refactoring context
-5. Ask user for clarification on business requirements
-
----
-
 ## Documentation
 
-- **Every change updates the docs it makes stale, in the same commit.** Before committing, check what the change touches and bring each of these up to date:
-  - the domain doc of the area (the "When to Read Which Doc" table: `docs/domains/*.md`, `design-system.md`, `architecture.md`, `asc.md`, …) and this file when a rule, a command or a workflow changes;
-  - the plan in flight (`docs/plan-*.md`): tick the item, rewrite its status line, and move the plan to `docs/archive/plans/` once it has fully landed;
-  - `docs/backlog/`: the task that landed moves to `docs/archive/backlog/` with `status: done`; a decision that changed is rewritten in `docs/decisions/` (the replaced one moves to `docs/archive/decisions/`);
-  - a change the user sees: `docs/release-notes.md` (What's New in all 14 storefronts, the submission checklist);
-  - a TestFlight build, a release, App Store Connect or metrics work: `docs/promotion-plan.md` (§1, §6, §7).
-- **Re-check the current task's plan against the code, not only the lines a change touched**: when a session picks up planned work, before release prep, and in the Saturday session ([promotion-plan.md](docs/promotion-plan.md) §7). Fix stale items only in that plan; what is stale in another plan becomes a task in `docs/backlog/` (the Saturday session's task is the check of all plans, so there it covers them all). For each open item of the plan verify in the code and `git log` whether it landed; fix the marks and every stale statement (a "blocked until" that no longer holds, a merged PR still listed as open, a renamed screen, a build number). A stale plan is a bug: the next session acts on it.
-- **All current documentation lives in `docs/`; anything no longer current moves to `docs/archive/`** in the same commit that makes it stale (a plan that landed → `docs/archive/plans/`, release notes once the version ships, a finished audit → `docs/archive/`, a superseded spec → `docs/archive/specs/` after its lasting rules go into the domain doc). Current = describes the app as it is now, or work in flight. No docs elsewhere, apart from the tool-mandated `CLAUDE.md`, `AGENTS.md` and `.claude/skills/*/SKILL.md`.
-- **Flat, with the standard's folders:** `docs/domains/` (one file per domain), `docs/public/` (the Pages site), `docs/backlog/`, `docs/plans/`, `docs/decisions/` and `docs/archive/` (the standard block below). A new design or plan is a file in `docs/plans/` (`<date>-<topic>.md` with its header); the plans already in flight keep their names, `docs/plan-<topic>.md`, until they land. The What's New of the version being prepared is `docs/release-notes.md`; open items and ideas are tasks in `docs/backlog/`, decisions are files in `docs/decisions/`. Skills that default to other folders (superpowers → `docs/superpowers/`, GSD → `.planning/`) write to `docs/plans/` instead.
-- **No history in current docs:** "before X it did Y", bug stories and finished checklists go in the commit message or the archive.
-- **Names: lowercase, words joined by hyphens** (`promotion-plan.md`, `performance-audit-2026-07.md`), ISO dates, for folders and for `docs/archive/` too. Exceptions: `README.md` and locale codes (`pt-BR.md`).
-- **Index and layout: [docs/README.md](docs/README.md).** A new doc gets a row there; a new domain also gets a row in the "When to Read Which Doc" table above.
+- **Every change updates the docs it makes stale, in the same commit**: the domain doc, the plan in flight, the backlog task, `docs/release-notes.md` for what the user sees, and this file when a rule or a command changes. A task is not done while a doc it touches is stale.
+- **A plan is re-checked against the code** when a session picks it up, before release prep and in the Saturday session. A stale plan is a bug.
+- Current documentation is in `docs/`, what is no longer current moves to `docs/archive/`. This file stays thin: what fits a domain doc goes there, with a row in the table above.
+- What to update when, where things live, names, skills with folders of their own: [docs/README.md](docs/README.md) «Rules».
 
 ---
-
-**Last Updated**: 2026-11-14
-**iOS Target**: 26.0+ (built with Xcode 27 / SDK 27 — iOS 27 APIs need `if #available(iOS 27, *)` **inside `#if compiler(>=6.4)`**, with the iOS 26 path in `#else`, so the project still builds with Xcode 26. All six GitHub workflows that use Xcode (CI, TestFlight, DesignKit update, Screenshots, Mockups, Onboarding shots) build with Xcode 27.0 on the `xcode-27` runner, so the iOS 27 paths are compiled, tested and shipped from the cloud; the Xcode pin is raised in all six at once, see [docs/asc.md](docs/asc.md))
-**Swift Version**: 5.0 project setting; Swift 6 patterns; `SWIFT_STRICT_CONCURRENCY = minimal`; `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`
 
 <!-- designkit:agents:start -->
 <!-- From DesignKit 9.16.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
