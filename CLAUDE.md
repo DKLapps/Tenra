@@ -39,7 +39,7 @@ xcodebuild test \
 
 # Available destinations (Xcode 27): iPhone 17 Pro / 17 / Air / 17e (iOS 26.5),
 #   iPhone 18 Pro / 18 Pro Max / 17e (iOS 27.0) — an iOS 27 Simulator now exists,
-#   so iOS 27-gated code (`swipeActionsContainer`, toolbar overflow) is testable there.
+#   so iOS 27-gated code (toolbar overflow) is testable there.
 # Physical device: name:Dkicekeeper 17
 
 # ⚠️ If the user is testing on the physical device, build/run to it (-destination 'id=...' or
@@ -287,8 +287,8 @@ Pattern used in CategoriesManagementView, CategoryDetailView, CategorySubcategor
 ### Entity detail view refresh trigger
 Account/Category/Subscription/Deposit/Loan detail views cache `[Transaction]` via `@State` and refresh through `.task(id: refreshTrigger)`. The trigger MUST key on `transactionStore.mutationVersion` (bumps on every add/update/delete) — NOT on a count of linked tx, which stays constant when an existing tx is edited and silently skips the refresh (visible bug: user edits tx → UI stale until re-navigation). Because `mutationVersion` is `@ObservationIgnored`, the trigger property must also touch the observable `transactions` array (`_ = transactionStore.transactions.count`) so the body re-evaluates on tx mutations. Precedents: [AccountDetailView](Tenra/Views/Accounts/AccountDetailView.swift), [CategoryDetailView](Tenra/Views/Categories/CategoryDetailView.swift), [SubscriptionDetailView](Tenra/Views/Subscriptions/SubscriptionDetailView.swift), `TransactionCategoryPickerCoordinator.refreshKey`.
 
-### SwiftUI `.swipeActions` outside a `List`
-On iOS 26 `.swipeActions` silently no-ops outside a `List` (e.g. `LazyVStack`, `ScrollView`). iOS 27 honors it once the enclosing scroll container calls `swipeActionsContainer()` — gated once in `swipeActionsContainerIfAvailable()` (DesignKit, `View+SwipeActionsContainer.swift`) and applied to the `ScrollView` in [EntityDetailScaffold](Tenra/Views/Components/EntityDetail/EntityDetailScaffold.swift). [GroupedTransactionList](Tenra/Views/Components/History/GroupedTransactionList.swift) still renders in `LazyVStack`, so on iOS 26 entity-detail screens reach delete/recurring only through [`TransactionCard`](Tenra/Views/Components/Cards/TransactionCard.swift)'s `.contextMenu` (long press). Keep `.contextMenu` and `.swipeActions` mirrored when adding new actions — the context menu stays on both versions.
+### No swipe actions
+The app has none (DesignKit 8.0.0's one set of actions, and the design lint fails on `.swipeActions`): a tap opens or edits, a long press (`.contextMenu`) shows the rest, as on [`TransactionCard`](Tenra/Views/Components/Cards/TransactionCard.swift). A new action on a row goes into its context menu.
 
 ## Monetization (Tenra Pro)
 
@@ -331,7 +331,7 @@ Schema version-bump checklist (currently v19) lives in the `/coredata-schema-bum
 - ⚠️ **Test waits count polls, never wall-clock time** (`for _ in 0..<1000 { …; try? await Task.sleep(for: .milliseconds(10)) }`, no `ContinuousClock` deadlines, no short semaphore timeouts). The CI host freezes simulator clones for minutes (every test in the clone then reports 300-800 s): a time deadline expires during the freeze and the test fails on a race it never ran.
 - ⚠️ A full-suite run can still occasionally print `** TEST FAILED **` with ZERO failing `Test case` lines, or a burst of `failed … (0.000 seconds)` across unrelated suites — both are harness-level flakes, not tests. Re-run once; if the re-run fails the same way, `grep -aE "error:|The following build commands failed"` the log before blaming the harness.
 - ⚠️ Tests that build a `TransactionStore` must **retain** it — `AccountsViewModel.transactionStore` is `weak`, so `accounts` (= `transactionStore?.accounts`) goes empty once the store deallocates.
-- ⚠️ `xcodebuild test -only-testing:...` does NOT skip compilation — one broken test file fails the whole target, and the test target is the ONLY place test files compile: adding a parameter to a production `init` (e.g. a new ViewModel dependency) breaks them while `xcodebuild build` stays green. When a test file's API has drifted, wrap it in `#if false` / `#endif` with a header comment (existing precedent: `TenraTests/Onboarding/OnboardingViewModelTests.swift`, `TenraTests/Services/Voice/VoiceInputParserTests.swift`).
+- ⚠️ `xcodebuild test -only-testing:...` does NOT skip compilation — one broken test file fails the whole target, and the test target is the ONLY place test files compile: adding a parameter to a production `init` (e.g. a new ViewModel dependency) breaks them while `xcodebuild build` stays green. When a test file's API has drifted, bring the tests up to date in the same change (rewritten that way: `TenraTests/Onboarding/OnboardingViewModelTests.swift`); a test is never wrapped in `#if false`, skipped or disabled to make a run green.
 - ⚠️ Swift filenames must be unique within a target. Xcode rejects two `.swift` files with the same name even in different directories of the same target. When replacing a legacy test file with a fresh-API rewrite, rename the new one (precedent: `CategoryBudgetServiceStoreBackedTests.swift` replaces the legacy `CategoryBudgetServiceTests.swift`).
 - ⚠️ `try #require(f(try #require(x)))` doesn't compile ("recursive expansion of macro"): unwrap the inner value into a `let` first.
 - ⚠️ `#expect(optionalDouble == 1000 + 300)` always fails: against a `Double?` the macro types an integer-literal *expression* as `Int` and compares the two through `AnyHashable` (prints `1300.0 == 1300`). Write `Double(1000 + 300)`; a single literal (`== 1300`) is fine.
@@ -419,7 +419,7 @@ When unsure about architecture decisions:
 ---
 
 **Last Updated**: 2026-11-14
-**iOS Target**: 26.0+ (built with Xcode 27 / SDK 27 — iOS 27 APIs need `if #available(iOS 27, *)` **inside `#if compiler(>=6.4)`**, with the iOS 26 path in `#else`, so the project still builds with Xcode 26. Every GitHub workflow (CI, TestFlight, DesignKit update, Screenshots) builds with Xcode 27.0 on the `xcode-27` runner since 2026-10-21, so the iOS 27 paths are compiled, tested and shipped from the cloud; the Xcode pin is raised in all four at once, see [docs/asc.md](docs/asc.md))
+**iOS Target**: 26.0+ (built with Xcode 27 / SDK 27 — iOS 27 APIs need `if #available(iOS 27, *)` **inside `#if compiler(>=6.4)`**, with the iOS 26 path in `#else`, so the project still builds with Xcode 26. All six GitHub workflows that use Xcode (CI, TestFlight, DesignKit update, Screenshots, Mockups, Onboarding shots) build with Xcode 27.0 on the `xcode-27` runner, so the iOS 27 paths are compiled, tested and shipped from the cloud; the Xcode pin is raised in all six at once, see [docs/asc.md](docs/asc.md))
 **Swift Version**: 5.0 project setting; Swift 6 patterns; `SWIFT_STRICT_CONCURRENCY = minimal`; `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`
 
 <!-- designkit:agents:start -->

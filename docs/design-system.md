@@ -122,13 +122,13 @@ Every component that can be generic lives in DesignKit, even if only Tenra uses 
 decision, 2026-10). `Tenra/Views/Components/` keeps two kinds of views:
 
 - **Adapters**: a view under its old Tenra name that maps a Tenra model onto a DesignKit
-  component and keeps the tap, swipe, navigation and VoiceOver copy. No layout of their own.
+  component and keeps the tap, navigation and VoiceOver copy. No layout of their own.
 - **Parts of screens and flows**: views that read a store, a ViewModel, a service or
   `AppCoordinator`, or drive navigation.
 
 | Folder | Adapters (→ DesignKit component) | Screen parts |
 |---|---|---|
-| `Cards` | `AccountCard` → `BalanceCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard` (8.2.0), `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, swipe, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
+| `Cards` | `AccountCard` → `BalanceCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard` (8.2.0), `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
 | `Charts` | `PeriodChartAdapters` (`PeriodDataPoint: ChartPoint`, `PeriodChartSeries` → `ChartSeries`) | |
 | `EntityDetail` | | `EntityDetailScaffold` |
 | `Feedback` | `AnimatedTranscriptionText` → `StreamingText`, `InsightTrendBadge` → `TrendBadge`, `LoanTypeBadge` / `LoanMonthStatusBadge` → `Badge`, `StatusIndicatorBadge` (status mapping) | `ExportActivityView` |
@@ -746,8 +746,8 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
    Every symbol is DesignKit's `Icon` (7.0.0): under 44 pt a glyph without a plate
    (`Icon("checkmark", size: AppIconSize.md)`, at the text style's size: caption → `xs`,
    bodySmall → `sm`, body → `md`; `scalesWithText: false` in a control of a fixed size), from
-   44 pt a tile on its plate (`HeroSymbol` for a screen's big symbol). A toolbar's, menu's, swipe
-   action's, tab's or segment's symbol stays an `Image`: iOS draws it. Never `systemName:` /
+   44 pt a tile on its plate (`HeroSymbol` for a screen's big symbol). A toolbar's, menu's,
+   tab's or segment's symbol stays an `Image`: iOS draws it. Never `systemName:` /
    `systemImage:`: `Image(symbol:)`, `UIImage.symbol(_:)`, `symbol:` on `Label`, `Button`,
    `Menu`, `Toggle`, `Tab`, so the symbol follows Phosphor (§2). Apple's stay only where
    another process draws them: App Shortcuts' `systemImageName:` and the Control Center control
