@@ -106,6 +106,9 @@ Certificates, Identifiers & Profiles → Identifiers:
 
 ## Каждая сборка
 
+Порядок выпуска версии целиком (сервер, сборка, тексты, отправка, что проверить после):
+[release.md](release.md). Здесь только сама сборка.
+
 Claude запускает TestFlight через GitHub API (или ты: Actions → TestFlight → Run workflow, ветка
 `main`). Сборка и загрузка 15-25 минут, обработка в App Store Connect ещё 10-30 минут. Итог запуска
 показывает номер сборки, Xcode и таблицу сборок после обработки.
