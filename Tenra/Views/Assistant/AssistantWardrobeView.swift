@@ -51,7 +51,7 @@ struct WardrobePicker: View {
         /// The things of one place.
         case place(CreatureAccessory.Place)
 
-        static let all: [Shelf] = [.looks] + AssistantWardrobe.places.map { .place($0) }
+        static let all: [Shelf] = [.looks] + AssistantWardrobe.places.map { Shelf.place($0) }
 
         var name: String {
             switch self {
@@ -104,12 +104,12 @@ struct WardrobePicker: View {
 
     /// Opens on what is new, else on the looks.
     /// - Parameter tryingOn: The card to open on, for the mockups; else what is worn there.
-    init(wardrobe: TenWardrobeStore, shelf: Shelf? = nil, tryingOn: Option? = nil) {
+    init(wardrobe: TenWardrobeStore, shelf givenShelf: Shelf? = nil, tryingOn: Option? = nil) {
         self.wardrobe = wardrobe
         _news = State(initialValue: wardrobe.unseen)
         _newLooks = State(initialValue: wardrobe.unseenLooks)
-        let first: Shelf = wardrobe.unseenLooks.isEmpty ? wardrobe.unseen.first.map { .place($0.place) } ?? .looks : .looks
-        let shelf = shelf ?? first
+        var shelf = givenShelf ?? .looks
+        if givenShelf == nil, wardrobe.unseenLooks.isEmpty, let thing = wardrobe.unseen.first { shelf = .place(thing.place) }
         _shelf = State(initialValue: shelf)
         let card = tryingOn ?? Self.worn(on: shelf, wardrobe)
         _focused = State(initialValue: card.id)
@@ -120,7 +120,7 @@ struct WardrobePicker: View {
     private static func worn(on shelf: Shelf, _ wardrobe: TenWardrobeStore) -> Option {
         switch shelf {
         case .looks: .look(wardrobe.look)
-        case .place(let place): wardrobe.chosen(in: place).map { .thing($0) } ?? .nothing
+        case .place(let place): wardrobe.chosen(in: place).map { Option.thing($0) } ?? .nothing
         }
     }
 
@@ -128,8 +128,8 @@ struct WardrobePicker: View {
 
     private var options: [Option] {
         switch shelf {
-        case .looks: AssistantWardrobe.looks.map { .look($0) }
-        case .place(let place): [.nothing] + AssistantWardrobe.things(in: place).map { .thing($0) }
+        case .looks: AssistantWardrobe.looks.map { Option.look($0) }
+        case .place(let place): [Option.nothing] + AssistantWardrobe.things(in: place).map { Option.thing($0) }
         }
     }
 
