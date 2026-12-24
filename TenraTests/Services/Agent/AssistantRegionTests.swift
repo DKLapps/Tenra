@@ -88,6 +88,16 @@ struct AssistantRegionTests {
         #expect(transport.calls == 1)
     }
 
+    @Test("Only the region's refusal offers the add form, and it cannot be retried")
+    func refusalOffersTheEntryForm() {
+        let others: [AssistantFailure] = [
+            .offline, .busy, .limitReached, .proRequired, .unavailable, .refused, .freeLimit, .unsupportedDevice, .tooLong, .generic,
+        ]
+        #expect(AssistantFailure.regionUnavailable.offersEntryForm)
+        #expect(!AssistantFailure.regionUnavailable.canRetry)
+        #expect(others.allSatisfy { !$0.offersEntryForm })
+    }
+
     @Test("A week on a question goes out again; refused again, the short answer")
     func askedAgainAfterAWeek() async {
         let region = makeRegion()

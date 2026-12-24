@@ -1811,8 +1811,9 @@
 "assistant.error.busy" = "アシスタントは混み合っています。少し待ってからもう一度お試しください。";
 "assistant.error.limit" = "今月の質問回数を使い切りました。上限は来月リセットされます。";
 "assistant.error.pro" = "アシスタントは Tenra Pro の機能です。";
-"assistant.error.region" = "お住まいの地域ではまだアシスタントを利用できません。";
+"assistant.error.region" = "ここではまだ質問にお答えできませんが、支出は記録できます。「コーヒー 500」と入力するか、フォームで支出を追加してください。";
 "assistant.region.explained" = "お住まいの地域では、まだ質問にお答えできません。回答に使う AI サービスがこの地域で利用できないためです。支出の記録はこれまでどおりです。「コーヒー 500」と入力するか、話しかけてください。";
+"assistant.region.addExpense" = "支出を追加";
 "assistant.error.unavailable" = "アシスタントは現在利用できません。後でもう一度お試しください。";
 "assistant.error.device" = "このデバイスではアシスタントを利用できません。";
 "assistant.error.refused" = "その内容にはお答えできません。お金のことを聞いてください。";

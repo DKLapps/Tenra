@@ -1811,8 +1811,9 @@
 "assistant.error.busy" = "The assistant is busy right now. Try again in a moment.";
 "assistant.error.limit" = "You’ve used this month’s questions. The limit renews next month.";
 "assistant.error.pro" = "The assistant is part of Tenra Pro.";
-"assistant.error.region" = "The assistant isn’t available in your region yet.";
+"assistant.error.region" = "I can’t answer questions here yet, but I still log expenses: type “coffee 5” or add one in the form.";
 "assistant.region.explained" = "In your region I can’t answer questions yet: the AI service behind them isn’t available here. I still log expenses as usual: type “coffee 5” or say it.";
+"assistant.region.addExpense" = "Add an expense";
 "assistant.error.unavailable" = "The assistant is unavailable right now. Try again later.";
 "assistant.error.device" = "The assistant isn’t available on this device.";
 "assistant.error.refused" = "I can’t help with that. Ask me about your money.";

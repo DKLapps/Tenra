@@ -804,12 +804,14 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
   that answer (`AssistantRegion`, UserDefaults `assistant.region.outOfRegionAt`) for a week. The
   first 451 ever becomes Ten's own message (`assistant.region.explained`: questions are not
   answered here, records are, with the language's example), not an error. While the mark holds:
-  no question goes to the server (a typed one gets the short `assistant.error.region`), Ten
+  no question goes to the server (a typed one the phone cannot read as a record gets
+  `assistant.error.region`, which says how to record, and the button «Добавить трату», which pushes
+  the category grid and its add form into the chat: `AssistantFailure.offersEntryForm`), Ten
   offers no questions (no ready-made ones on its home, no suggestions), the field asks for a
   record (`assistant.composer.placeholder.entries`), "Ask Ten" is gone from the screens, and a
   guessed category stays on the phone. Records drafted on the phone (FastPath), voice included,
   work as everywhere. A week on, one question goes to the server again; an answer clears the
-  mark. Home's notices stay (their "go through it" gets the short answer). Pinned by
+  mark. Home's notices stay (their "go through it" gets the same answer). Pinned by
   `AssistantRegionTests`.
 
 ## 11. Limits, Pro and cost

@@ -1176,6 +1176,10 @@ enum AssistantFailure: Equatable {
         }
     }
 
+    /// Whether the chat offers the add form under the refusal: where the cloud does not answer,
+    /// recording is what still works, and the message was not one the phone could read.
+    var offersEntryForm: Bool { self == .regionUnavailable }
+
     var message: String {
         switch self {
         case .offline: String(localized: "assistant.error.offline")

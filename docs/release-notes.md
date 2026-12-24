@@ -229,6 +229,10 @@ Tenra의 새로운 기능:
 - **First-day analytics** ([domains/analytics.md](domains/analytics.md)): `open_via`,
   `entry_form`, `hint`, `nudge`, and `entry_method` on `entry`. The Worker with the new
   values is deployed (2026-12-22).
+- **Ten's refusal where the cloud does not answer** (the owner, 2026-12-24; after build 116, so
+  only in a later build): the repeated answer in Russia and Belarus says how to record an expense
+  and has a button to the add form ([domains/assistant.md](domains/assistant.md) §10). Two
+  countries only, so not in What's New.
 
 ## Phone checks
 

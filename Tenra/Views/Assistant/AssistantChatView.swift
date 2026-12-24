@@ -44,6 +44,8 @@ struct AssistantChatView: View {
     var reportTransport: AgentFeedbackTransport? = nil
 
     @Environment(PremiumManager.self) private var premium
+    @Environment(AppCoordinator.self) private var coordinator
+    @Environment(TimeFilterManager.self) private var timeFilterManager
     /// Optional so a preview without the tab bar's owner does not trap.
     @Environment(TabBarVisibility.self) private var tabBarVisibility: TabBarVisibility?
     @State private var draft = ""
@@ -57,6 +59,7 @@ struct AssistantChatView: View {
     @State private var attachmentError: String?
     @State private var showingPaywall = false
     @State private var showingConsent = false
+    @State private var showingEntryForm = false
     @State private var questionAwaitingConsent: String?
     @AppStorage(AssistantMetrics.consentKey) private var hasConsent = false
     @FocusState private var composerFocused: Bool
@@ -101,6 +104,7 @@ struct AssistantChatView: View {
                 model.refreshAllowance()
                 retryFailed()
             }
+            .navigationDestination(isPresented: $showingEntryForm) { entryForm }
             .sheet(isPresented: $showingVoice) {
                 AssistantVoiceSheet { send($0, spoken: true) }
             }
@@ -315,6 +319,28 @@ struct AssistantChatView: View {
                 showingPaywall = true
             }
         }
+        // The cloud does not answer in this country and the phone could not read the message as
+        // a record: the way to add it by hand, so the refusal is not a dead end.
+        if case .failed(let failure) = model.phase, failure.offersEntryForm {
+            DSButton(String(localized: "assistant.region.addExpense"), systemImage: "plus") {
+                showingEntryForm = true
+            }
+            .accessibilityIdentifier("assistant.region.addExpense")
+        }
+    }
+
+    /// The category grid and its add form, pushed into the chat's stack as on an account's page.
+    private var entryForm: some View {
+        TransactionCategoryPickerView(
+            transactionsViewModel: coordinator.transactionsViewModel,
+            categoriesViewModel: coordinator.categoriesViewModel,
+            accountsViewModel: coordinator.accountsViewModel,
+            transactionStore: coordinator.transactionStore,
+            timeFilterManager: timeFilterManager
+        )
+        .environment(timeFilterManager)
+        .navigationTitle(String(localized: "assistant.region.addExpense"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     /// The latest question at the top of the screen.
