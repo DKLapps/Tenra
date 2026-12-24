@@ -41,7 +41,13 @@ struct AssistantCharacterTests {
         #expect(!week.contains("crown"))
         let month = AssistantWardrobe.unlocked(remembered: [], bestStreak: 30, hasGoal: true, hasReachedGoal: true,
                                                at: day(2026, 3, 22), calendar: calendar)
-        #expect(month == Set(CreatureAccessory.allCases.map(\.rawValue)))
+        #expect(month == Set(AssistantWardrobe.things.map(\.rawValue)))
+    }
+
+    @Test("Every thing the wardrobe offers has a name")
+    func names() {
+        for thing in AssistantWardrobe.things { #expect(!AssistantWardrobe.name(thing).isEmpty, "\(thing)") }
+        #expect(Set(AssistantWardrobe.things).count == AssistantWardrobe.things.count)
     }
 
     @Test("What was opened stays open")

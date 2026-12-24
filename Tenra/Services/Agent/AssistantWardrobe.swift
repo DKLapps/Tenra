@@ -26,6 +26,13 @@ enum AssistantWardrobe {
     /// The accessories already opened, their raw values joined by commas.
     static let unlockedKey = "assistant.wardrobe.unlocked"
 
+    /// What the wardrobe offers, in the order of its cards. A list of its own, not DesignKit's
+    /// `allCases`: a thing DesignKit adds joins the wardrobe with its name, its condition and its
+    /// strings.
+    static let things: [CreatureAccessory] = [
+        .partyHat, .crown, .beanie, .taqiya, .headphones, .glasses, .sunglasses, .sleepMask,
+    ]
+
     /// What opens an accessory.
     enum Requirement: Equatable {
         case open
@@ -43,6 +50,8 @@ enum AssistantWardrobe {
         case .partyHat: .firstGoal
         case .crown: .goalReached
         case .taqiya: .nauryz
+        // Not among `things`: never offered, never open.
+        default: .goalReached
         }
     }
 
@@ -50,7 +59,7 @@ enum AssistantWardrobe {
     static func unlocked(remembered: Set<String>, bestStreak: Int, hasGoal: Bool, hasReachedGoal: Bool,
                          at date: Date, calendar: Calendar = .current) -> Set<String> {
         var open = remembered
-        for accessory in CreatureAccessory.allCases {
+        for accessory in things {
             let met: Bool
             switch requirement(accessory) {
             case .open: met = true
@@ -114,6 +123,7 @@ enum AssistantWardrobe {
         case .glasses: String(localized: "assistant.wardrobe.glasses")
         case .sunglasses: String(localized: "assistant.wardrobe.sunglasses")
         case .sleepMask: String(localized: "assistant.wardrobe.sleepMask")
+        default: ""
         }
     }
 }
