@@ -2152,7 +2152,7 @@
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Visual";
 "ten.look.drop" = "Gota";
-"ten.look.drop.about" = "Clareza em tudo, nada escapa";
+"ten.look.drop.about" = "Vê tudo bem claro, nada escapa";
 "ten.look.slime" = "Slime";
 "ten.look.slime.about" = "Pura bondade, nunca tem pressa";
 "ten.look.aquarium" = "Aquário";
@@ -2161,9 +2161,9 @@
 "ten.look.spark.about" = "Pura velocidade, nem um minuto de sossego";
 "ten.look.aquarium.lock" = "Uma primeira meta ou 7 dias com registros";
 "ten.drop.hello.1" = "Oi! Vejo você com clareza";
-"ten.drop.hello.2" = "Ping, ping! Olha você aí";
+"ten.drop.hello.2" = "Plic, ploc! Olha você aí";
 "ten.drop.night" = "Psiu… até as gotas dormem";
-"ten.drop.tap.1" = "Ping…";
+"ten.drop.tap.1" = "Plic…";
 "ten.drop.tap.2" = "Fiquei com ondinhas";
 "ten.drop.tap.3" = "Cuidado com as digitais!";
 "ten.drop.thought.1" = "Um cisco está fora do lugar";
@@ -2174,14 +2174,14 @@
 "ten.slime.hello.2" = "Eu já estava indo até você";
 "ten.slime.night" = "Hora de derreter…";
 "ten.slime.tap.1" = "De novo! Tenho mola";
-"ten.slime.tap.2" = "Macio, né?";
+"ten.slime.tap.2" = "Que maciez, né?";
 "ten.slime.tap.3" = "O amassado some";
 "ten.slime.thought.1" = "Eu derreteria aqui mesmo…";
 "ten.slime.thought.2" = "Sem pressa. Que bom";
 "ten.slime.thought.3" = "Acho que o chão gostou de mim";
 "ten.slime.dizzy" = "Que chacoalhão…";
 "ten.aquarium.hello.1" = "O peixe acena com a nadadeira";
-"ten.aquarium.hello.2" = "O peixe e eu esperávamos você";
+"ten.aquarium.hello.2" = "A gente te esperava, eu e o peixe";
 "ten.aquarium.night" = "Psiu… o peixe já dormiu";
 "ten.aquarium.tap.1" = "Blub";
 "ten.aquarium.tap.2" = "Peixe, temos visita!";
@@ -2192,7 +2192,7 @@
 "ten.aquarium.dizzy" = "Opa, mar agitado…";
 "ten.spark.hello.1" = "Oi! Já estou soltando faísca";
 "ten.spark.hello.2" = "Você chegou! Bora?";
-"ten.spark.night" = "Queimando baixinho…";
+"ten.spark.night" = "Em fogo baixo…";
 "ten.spark.tap.1" = "Ai, quente!";
 "ten.spark.tap.2" = "Fsss!";
 "ten.spark.tap.3" = "Mais rápido! De novo!";
@@ -2207,8 +2207,8 @@
 "ten.piggy.sneeze.2" = "Atchim! A moeda está bem";
 "ten.piggy.coin.1" = "Plim! No cofrinho";
 "ten.piggy.coin.2" = "O porquinho ficou mais pesado";
-"ten.look.footer" = "O visual muda em tudo: no chat, no Início e na aba.";
-"ten.piggy.hint" = "O porquinho está vivo: faça carinho. Quando uma meta cresce, cai uma moeda nele.";
+"ten.look.footer" = "O visual muda em todo lugar: no chat, no Início e no ícone da aba.";
+"ten.piggy.hint" = "O porquinho está vivo: faça carinho. Quando uma meta avança, cai uma moeda nele.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Vamos juntar para algo?";

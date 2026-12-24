@@ -2152,7 +2152,7 @@
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Aspecto";
 "ten.look.drop" = "Gota";
-"ten.look.drop.about" = "Claridad en todo, no se le escapa nada";
+"ten.look.drop.about" = "Lo ve todo claro, no se le escapa nada";
 "ten.look.slime" = "Slime";
 "ten.look.slime.about" = "Pura bondad, nunca tiene prisa";
 "ten.look.aquarium" = "Acuario";
@@ -2162,7 +2162,7 @@
 "ten.look.aquarium.lock" = "Una primera meta o 7 días con registros";
 "ten.drop.hello.1" = "¡Hola! Te veo con claridad";
 "ten.drop.hello.2" = "¡Plic, plac! Aquí estás";
-"ten.drop.night" = "Chis… hasta las gotas duermen";
+"ten.drop.night" = "Shh… hasta las gotas duermen";
 "ten.drop.tap.1" = "Plic…";
 "ten.drop.tap.2" = "Me salen ondas";
 "ten.drop.tap.3" = "¡Cuidado, huellas!";
@@ -2173,8 +2173,8 @@
 "ten.slime.hello.1" = "¡Plaf! Hola";
 "ten.slime.hello.2" = "Justo iba hacia ti";
 "ten.slime.night" = "Hora de derretirse…";
-"ten.slime.tap.1" = "¡Otra! Tengo muelle";
-"ten.slime.tap.2" = "Blandito, ¿verdad?";
+"ten.slime.tap.1" = "¡Otra vez! Yo reboto";
+"ten.slime.tap.2" = "Qué suave, ¿verdad?";
 "ten.slime.tap.3" = "La marca se quita sola";
 "ten.slime.thought.1" = "Me derretiría aquí mismo…";
 "ten.slime.thought.2" = "Sin prisa. Qué bien";
@@ -2182,33 +2182,33 @@
 "ten.slime.dizzy" = "Qué meneo…";
 "ten.aquarium.hello.1" = "El pez te saluda con la aleta";
 "ten.aquarium.hello.2" = "El pez y yo te esperábamos";
-"ten.aquarium.night" = "Chis… el pez ya duerme";
+"ten.aquarium.night" = "Shh… el pez ya duerme";
 "ten.aquarium.tap.1" = "Blub";
 "ten.aquarium.tap.2" = "¡Pez, tenemos visita!";
 "ten.aquarium.tap.3" = "Viene una ola…";
-"ten.aquarium.thought.1" = "El pez cuenta vueltas. Ya se perdió";
+"ten.aquarium.thought.1" = "El pez cuenta vueltas. Ya perdió la cuenta";
 "ten.aquarium.thought.2" = "¿Sabrá el pez que es un pez?";
 "ten.aquarium.thought.3" = "Qué bien quedan esas monedas ahí abajo";
 "ten.aquarium.dizzy" = "Uy, hay marejada…";
 "ten.spark.hello.1" = "¡Hola! Ya echo chispas";
 "ten.spark.hello.2" = "¡Ya estás aquí! ¿Vamos?";
-"ten.spark.night" = "Ardo bajito…";
+"ten.spark.night" = "Bajo la llama…";
 "ten.spark.tap.1" = "¡Ay, quema!";
 "ten.spark.tap.2" = "¡Fsss!";
 "ten.spark.tap.3" = "¡Más rápido! ¡Otra!";
 "ten.spark.thought.1" = "Un segundo entero sin moverme";
-"ten.spark.thought.2" = "¿Adónde salgo disparando?";
+"ten.spark.thought.2" = "¿Adónde corro ahora?";
 "ten.spark.thought.3" = "¿Una carrera?";
 "ten.spark.dizzy" = "¡Veo chispas!";
-"ten.piggy.pet.1" = "¡Le hace cosquillas!";
+"ten.piggy.pet.1" = "¡Tiene cosquillas!";
 "ten.piggy.pet.2" = "¡Oinc!";
 "ten.piggy.pet.3" = "Detrás de la oreja, sí";
 "ten.piggy.sneeze.1" = "¡Salud, cerdito!";
 "ten.piggy.sneeze.2" = "¡Achís! La moneda está bien";
 "ten.piggy.coin.1" = "¡Clin! A la hucha";
 "ten.piggy.coin.2" = "El cerdito pesa más";
-"ten.look.footer" = "El aspecto cambia en todas partes: en el chat, en Inicio y en la pestaña.";
-"ten.piggy.hint" = "El cerdito está vivo: acarícialo. Cuando una meta crece, le cae una moneda.";
+"ten.look.footer" = "El aspecto cambia en todas partes: en el chat, en Inicio y en el icono de la pestaña.";
+"ten.piggy.hint" = "El cerdito está vivo: acarícialo. Cuando una meta avanza, le cae dentro una moneda.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "¿Ahorramos para algo?";

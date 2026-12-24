@@ -2152,7 +2152,7 @@
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Look";
 "ten.look.drop" = "Drop";
-"ten.look.drop.about" = "Clear about everything, misses nothing";
+"ten.look.drop.about" = "Crystal clear, misses nothing";
 "ten.look.slime" = "Slime";
 "ten.look.slime.about" = "Kindness itself, never in a hurry";
 "ten.look.aquarium" = "Aquarium";
@@ -2207,8 +2207,8 @@
 "ten.piggy.sneeze.2" = "Achoo! Coin’s fine";
 "ten.piggy.coin.1" = "Clink! Into the piggy";
 "ten.piggy.coin.2" = "Piggy’s got heavier";
-"ten.look.footer" = "The look changes everywhere: in the chat, on Home and on the tab.";
-"ten.piggy.hint" = "The piggy is alive: pet it. When a goal grows, a coin drops into it.";
+"ten.look.footer" = "The look changes everywhere: in the chat, on Home and on the tab icon.";
+"ten.piggy.hint" = "The piggy is alive: pet it. When money is added to a goal, a coin drops in.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Shall we save for something?";

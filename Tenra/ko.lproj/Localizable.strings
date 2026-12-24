@@ -2134,7 +2134,7 @@
 "assistant.wardrobe.progress" = "%1$lld/%2$lld";
 "assistant.wardrobe.titleNew" = "텐의 옷장, 새 아이템 있음";
 "assistant.wardrobe.headphones.line" = "둠칫둠칫";
-"assistant.wardrobe.beanie.line" = "으슬으슬… 아, 따뜻해요";
+"assistant.wardrobe.beanie.line" = "오들오들… 아, 따뜻해요";
 "assistant.wardrobe.partyHat.line" = "제가 있는 곳이 파티예요";
 "assistant.wardrobe.scholarCap.line" = "과학은 정확해야죠";
 "assistant.wardrobe.topHat.line" = "안녕하십니까";
@@ -2161,7 +2161,7 @@
 "ten.look.spark.about" = "속도를 좋아해요, 잠시도 가만있지 않아요";
 "ten.look.aquarium.lock" = "첫 목표 또는 기록한 날 7일";
 "ten.drop.hello.1" = "안녕하세요! 또렷하게 보여요";
-"ten.drop.hello.2" = "똑똑! 오셨군요";
+"ten.drop.hello.2" = "또르르! 오셨군요";
 "ten.drop.night" = "쉿… 물방울도 자요";
 "ten.drop.tap.1" = "똑…";
 "ten.drop.tap.2" = "물결이 번져요";
@@ -2176,7 +2176,7 @@
 "ten.slime.tap.1" = "한 번 더! 통통 튀어요";
 "ten.slime.tap.2" = "말랑하죠?";
 "ten.slime.tap.3" = "눌린 자국은 금방 펴져요";
-"ten.slime.thought.1" = "이대로 녹고 싶다…";
+"ten.slime.thought.1" = "이대로 녹고 싶어요…";
 "ten.slime.thought.2" = "서두를 것 없죠. 좋네요";
 "ten.slime.thought.3" = "바닥이 저를 안 놔줘요";
 "ten.slime.dizzy" = "출렁출렁…";
@@ -2186,13 +2186,13 @@
 "ten.aquarium.tap.1" = "뽀글";
 "ten.aquarium.tap.2" = "금붕어야, 손님 오셨어!";
 "ten.aquarium.tap.3" = "파도가 와요…";
-"ten.aquarium.thought.1" = "금붕어가 바퀴 수를 세요. 벌써 잊었대요";
+"ten.aquarium.thought.1" = "금붕어가 몇 바퀴째인지 세다 잊었대요";
 "ten.aquarium.thought.2" = "금붕어는 자기가 금붕어인 걸 알까요?";
 "ten.aquarium.thought.3" = "바닥의 동전, 보기 좋네요";
-"ten.aquarium.dizzy" = "어이쿠, 풍랑이에요…";
+"ten.aquarium.dizzy" = "어이쿠, 파도가 거세요…";
 "ten.spark.hello.1" = "안녕하세요! 벌써 불꽃이 튀어요";
 "ten.spark.hello.2" = "오셨네요! 가 볼까요?";
-"ten.spark.night" = "작게 타는 중…";
+"ten.spark.night" = "약불로 타는 중이에요…";
 "ten.spark.tap.1" = "앗, 뜨거워!";
 "ten.spark.tap.2" = "치익!";
 "ten.spark.tap.3" = "더 빨리! 한 번 더!";
@@ -2200,15 +2200,15 @@
 "ten.spark.thought.2" = "다음엔 어디로 튈까요?";
 "ten.spark.thought.3" = "달리기 시합할까요?";
 "ten.spark.dizzy" = "눈앞에 불꽃이!";
-"ten.piggy.pet.1" = "돼지가 간지럽대요!";
+"ten.piggy.pet.1" = "꿀꿀이가 간지럽대요!";
 "ten.piggy.pet.2" = "꿀꿀!";
 "ten.piggy.pet.3" = "귀 뒤, 거기예요";
-"ten.piggy.sneeze.1" = "돼지야, 몸조심해!";
+"ten.piggy.sneeze.1" = "꿀꿀아, 감기 조심해!";
 "ten.piggy.sneeze.2" = "에취! 동전은 무사해요";
 "ten.piggy.coin.1" = "짤랑! 저금통으로";
-"ten.piggy.coin.2" = "돼지가 묵직해졌어요";
+"ten.piggy.coin.2" = "꿀꿀이가 묵직해졌어요";
 "ten.look.footer" = "모습은 채팅, 홈, 탭 아이콘까지 모든 곳에서 바뀌어요.";
-"ten.piggy.hint" = "돼지는 살아 있어요. 쓰다듬어 보세요. 목표 금액이 늘면 동전이 떨어져요.";
+"ten.piggy.hint" = "꿀꿀이는 살아 있어요. 쓰다듬어 보세요. 목표에 돈이 모이면 동전이 쏙 들어가요.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "뭔가를 위해 모아 볼까요?";

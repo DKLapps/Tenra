@@ -2152,7 +2152,7 @@
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Aspetto";
 "ten.look.drop" = "Goccia";
-"ten.look.drop.about" = "Chiarezza in tutto, non le sfugge nulla";
+"ten.look.drop.about" = "Vede tutto chiaro, non perde un dettaglio";
 "ten.look.slime" = "Slime";
 "ten.look.slime.about" = "La bontà in persona, mai di fretta";
 "ten.look.aquarium" = "Acquario";
@@ -2164,7 +2164,7 @@
 "ten.drop.hello.2" = "Plic, ploc! Eccoti";
 "ten.drop.night" = "Sst… dormono anche le gocce";
 "ten.drop.tap.1" = "Plic…";
-"ten.drop.tap.2" = "Mi vengono i cerchi";
+"ten.drop.tap.2" = "Faccio le ondine";
 "ten.drop.tap.3" = "Attenzione alle impronte!";
 "ten.drop.thought.1" = "Un granello è fuori posto";
 "ten.drop.thought.2" = "Piove. C’è la mia famiglia in città";
@@ -2174,7 +2174,7 @@
 "ten.slime.hello.2" = "Stavo proprio strisciando da te";
 "ten.slime.night" = "È ora di sciogliersi…";
 "ten.slime.tap.1" = "Ancora! Sono a molla";
-"ten.slime.tap.2" = "Morbido, vero?";
+"ten.slime.tap.2" = "Che morbidezza, vero?";
 "ten.slime.tap.3" = "L’ammaccatura passa";
 "ten.slime.thought.1" = "Mi scioglierei qui…";
 "ten.slime.thought.2" = "Nessuna fretta. Che bello";
@@ -2192,23 +2192,23 @@
 "ten.aquarium.dizzy" = "Uh, mare mosso…";
 "ten.spark.hello.1" = "Ciao! Faccio già scintille";
 "ten.spark.hello.2" = "Ci sei! Si parte?";
-"ten.spark.night" = "Brucio piano…";
+"ten.spark.night" = "Brucio a fuoco lento…";
 "ten.spark.tap.1" = "Ahi, scotta!";
 "ten.spark.tap.2" = "Fsss!";
 "ten.spark.tap.3" = "Più veloce! Ancora!";
 "ten.spark.thought.1" = "Un secondo intero senza muovermi";
-"ten.spark.thought.2" = "Dove scatto adesso?";
+"ten.spark.thought.2" = "Dove sfreccio adesso?";
 "ten.spark.thought.3" = "Facciamo a gara?";
 "ten.spark.dizzy" = "Vedo le scintille!";
-"ten.piggy.pet.1" = "Gli fa il solletico!";
+"ten.piggy.pet.1" = "Soffre il solletico!";
 "ten.piggy.pet.2" = "Oink!";
 "ten.piggy.pet.3" = "Dietro l’orecchio, sì";
 "ten.piggy.sneeze.1" = "Salute, maialino!";
 "ten.piggy.sneeze.2" = "Etciù! La moneta è salva";
 "ten.piggy.coin.1" = "Clin! Nel salvadanaio";
 "ten.piggy.coin.2" = "Il maialino pesa di più";
-"ten.look.footer" = "L’aspetto cambia ovunque: in chat, nella Home e nella scheda.";
-"ten.piggy.hint" = "Il maialino è vivo: accarezzalo. Quando un obiettivo cresce, ci cade una moneta.";
+"ten.look.footer" = "L’aspetto cambia ovunque: in chat, nella Home e nell’icona della scheda.";
+"ten.piggy.hint" = "Il maialino è vivo: accarezzalo. Quando un obiettivo avanza, ci cade dentro una moneta.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Risparmiamo per qualcosa?";

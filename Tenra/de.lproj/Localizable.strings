@@ -2145,20 +2145,20 @@
 "assistant.wardrobe.sleepMask.line" = "Noch fünf Minuten…";
 "assistant.wardrobe.starGlasses.line" = "Ich sehe nur Sterne";
 "assistant.wardrobe.scarf.line" = "So gemütlich";
-"assistant.wardrobe.bowTie.line" = "Fein gemacht!";
+"assistant.wardrobe.bowTie.line" = "Fein herausgeputzt!";
 "assistant.wardrobe.cape.line" = "Wen retten wir?";
 "assistant.wardrobe.piggyBank.line" = "Jetzt sind wir zu zweit";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Look";
 "ten.look.drop" = "Tropfen";
-"ten.look.drop.about" = "Klar in allem, bemerkt jede Kleinigkeit";
-"ten.look.slime" = "Schleim";
+"ten.look.drop.about" = "Glasklar, bemerkt jede Kleinigkeit";
+"ten.look.slime" = "Slime";
 "ten.look.slime.about" = "Die Güte selbst, immer ohne Eile";
 "ten.look.aquarium" = "Aquarium";
-"ten.look.aquarium.about" = "Mit dem Kopf in den Wolken und einem Fisch im Glas";
+"ten.look.aquarium.about" = "Kopf in den Wolken, Goldfisch als Mitbewohner";
 "ten.look.spark" = "Funke";
-"ten.look.spark.about" = "Voller Tempo, sitzt nie still";
+"ten.look.spark.about" = "Immer auf Tempo, sitzt nie still";
 "ten.look.aquarium.lock" = "Ein erstes Ziel oder 7 Tage mit Einträgen";
 "ten.drop.hello.1" = "Hallo! Ich sehe Sie ganz klar";
 "ten.drop.hello.2" = "Plitsch, platsch! Da sind Sie ja";
@@ -2166,7 +2166,7 @@
 "ten.drop.tap.1" = "Tropf…";
 "ten.drop.tap.2" = "Ich schlage Wellen";
 "ten.drop.tap.3" = "Vorsicht, Fingerabdrücke!";
-"ten.drop.thought.1" = "Ein Stäubchen liegt falsch";
+"ten.drop.thought.1" = "Ein Stäubchen ist verrutscht";
 "ten.drop.thought.2" = "Es regnet. Meine Familie ist da";
 "ten.drop.thought.3" = "Heute ist es schön hier drin";
 "ten.drop.dizzy" = "Alles verschwimmt…";
@@ -2192,7 +2192,7 @@
 "ten.aquarium.dizzy" = "Oh, hoher Seegang…";
 "ten.spark.hello.1" = "Hallo! Ich sprühe schon Funken";
 "ten.spark.hello.2" = "Da sind Sie! Los geht’s?";
-"ten.spark.night" = "Ich brenne leiser…";
+"ten.spark.night" = "Nur noch auf Sparflamme…";
 "ten.spark.tap.1" = "Autsch, heiß!";
 "ten.spark.tap.2" = "Zisch!";
 "ten.spark.tap.3" = "Schneller! Nochmal!";
@@ -2207,8 +2207,8 @@
 "ten.piggy.sneeze.2" = "Hatschi! Münze ist heil";
 "ten.piggy.coin.1" = "Klimper! Ins Sparschwein";
 "ten.piggy.coin.2" = "Das Schweinchen wird schwerer";
-"ten.look.footer" = "Der Look gilt überall: im Chat, in der Übersicht und im Tab.";
-"ten.piggy.hint" = "Das Schweinchen lebt: Streicheln Sie es. Wächst ein Ziel, fällt eine Münze hinein.";
+"ten.look.footer" = "Der Look gilt überall: im Chat, in der Übersicht und am Tab-Symbol.";
+"ten.piggy.hint" = "Das Schweinchen lebt: Streicheln Sie es. Kommt Geld zu einem Ziel dazu, fällt eine Münze hinein.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Sparen wir auf etwas?";

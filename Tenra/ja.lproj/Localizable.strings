@@ -2135,7 +2135,7 @@
 "assistant.wardrobe.titleNew" = "テンのワードローブ、新しいアイテムあり";
 "assistant.wardrobe.headphones.line" = "ズンズン";
 "assistant.wardrobe.beanie.line" = "ぶるぶる…あ、あったかい";
-"assistant.wardrobe.partyHat.line" = "パーティーはここです";
+"assistant.wardrobe.partyHat.line" = "わたしがいれば、そこがパーティー";
 "assistant.wardrobe.scholarCap.line" = "科学は正確に";
 "assistant.wardrobe.topHat.line" = "ごきげんよう";
 "assistant.wardrobe.crown.line" = "テンでいいですよ";
@@ -2159,7 +2159,7 @@
 "ten.look.aquarium.about" = "夢みがちで、金魚と暮らしています";
 "ten.look.spark" = "スパーク";
 "ten.look.spark.about" = "スピードが大好き、じっとしていられません";
-"ten.look.aquarium.lock" = "最初の目標、または記録した日が7日";
+"ten.look.aquarium.lock" = "最初の目標を作成、または7日分の記録";
 "ten.drop.hello.1" = "こんにちは！くっきり見えてます";
 "ten.drop.hello.2" = "ぽたぽた！いらっしゃい";
 "ten.drop.night" = "しーっ…しずくも寝てます";
@@ -2170,29 +2170,29 @@
 "ten.drop.thought.2" = "外は雨。親せきが来てます";
 "ten.drop.thought.3" = "今日は中がきれいです";
 "ten.drop.dizzy" = "ぼやけてきました…";
-"ten.slime.hello.1" = "べちゃっ！こんにちは";
+"ten.slime.hello.1" = "ぷるんっ！こんにちは";
 "ten.slime.hello.2" = "ちょうどそちらへ向かってました";
 "ten.slime.night" = "そろそろとける時間…";
 "ten.slime.tap.1" = "もう一回！ばねみたいでしょ";
 "ten.slime.tap.2" = "やわらかいでしょ？";
 "ten.slime.tap.3" = "へこみはすぐ戻ります";
 "ten.slime.thought.1" = "このままとけたい…";
-"ten.slime.thought.2" = "急ぐことはない。いい気分";
+"ten.slime.thought.2" = "急がなくていいんです。いい気分";
 "ten.slime.thought.3" = "床がはなしてくれません";
-"ten.slime.dizzy" = "ゆさゆさ…";
+"ten.slime.dizzy" = "かきまぜられました…";
 "ten.aquarium.hello.1" = "金魚がひれを振ってます";
 "ten.aquarium.hello.2" = "金魚と待ってました";
 "ten.aquarium.night" = "しーっ…金魚はもう寝てます";
 "ten.aquarium.tap.1" = "ぶくっ";
 "ten.aquarium.tap.2" = "金魚さん、お客さまです！";
 "ten.aquarium.tap.3" = "波が来ます…";
-"ten.aquarium.thought.1" = "金魚が周回を数え中。もう忘れたみたい";
-"ten.aquarium.thought.2" = "金魚は自分が金魚だと知ってるのかな";
+"ten.aquarium.thought.1" = "金魚が何周したか数えてます。もう忘れたみたい";
+"ten.aquarium.thought.2" = "金魚は自分が金魚だと知ってるんでしょうか";
 "ten.aquarium.thought.3" = "底のコイン、いいながめ";
 "ten.aquarium.dizzy" = "おっと、大しけです…";
 "ten.spark.hello.1" = "こんにちは！もう火花が出てます";
-"ten.spark.hello.2" = "来ましたね！行きますか？";
-"ten.spark.night" = "小さく燃えてます…";
+"ten.spark.hello.2" = "待ってました！行きますか？";
+"ten.spark.night" = "とろ火で燃えてます…";
 "ten.spark.tap.1" = "あちち！";
 "ten.spark.tap.2" = "シュッ！";
 "ten.spark.tap.3" = "もっと速く！もう一回！";
@@ -2208,7 +2208,7 @@
 "ten.piggy.coin.1" = "チャリン！貯金箱へ";
 "ten.piggy.coin.2" = "ブタさん、重くなりました";
 "ten.look.footer" = "すがたはチャット、ホーム、タブのアイコンなど、すべての場所で変わります。";
-"ten.piggy.hint" = "ブタさんは生きています。なでてみてください。目標の貯金が増えると、コインが落ちてきます。";
+"ten.piggy.hint" = "ブタさんは生きてるんです。なでてみてください。目標の貯金が増えると、コインがチャリンと入ります。";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "何か目標に向けて貯めてみる？";
