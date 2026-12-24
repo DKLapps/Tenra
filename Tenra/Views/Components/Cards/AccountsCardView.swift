@@ -74,35 +74,12 @@ struct AccountsCardView: View {
 
     // MARK: - Total Calculation
 
-    /// Sums account balances converted to base currency. Mirrors the parallel
-    /// task-group pattern used in SubscriptionsCardView so per-account FX lookups
-    /// run concurrently rather than sequentially.
+    /// The accounts' balances in the base currency (`AccountsTotal`, as in the accounts list).
     private func refreshTotal() async {
-        let isFirstLoad = totalAmount == 0
-        if isFirstLoad { isLoadingTotal = true }
-
-        let baseCur = baseCurrency
-        let balancesById = balanceCoordinator.balances
-        let tuples: [(id: String, currency: String, balance: Double)] = accounts.map {
-            (id: $0.id, currency: $0.currency, balance: balancesById[$0.id] ?? 0)
-        }
-
-        let total = await withTaskGroup(of: Double.self) { group in
-            for tuple in tuples {
-                group.addTask {
-                    if tuple.currency == baseCur { return tuple.balance }
-                    let converted = await CurrencyConverter.convert(
-                        amount: tuple.balance, from: tuple.currency, to: baseCur
-                    )
-                    return converted ?? tuple.balance
-                }
-            }
-            var sum: Double = 0
-            for await value in group { sum += value }
-            return sum
-        }
-
-        totalAmount = total
+        if totalAmount == 0 { isLoadingTotal = true }
+        totalAmount = await AccountsTotal.sum(
+            of: accounts, balances: balanceCoordinator.balances, in: baseCurrency
+        )
         isLoadingTotal = false
     }
 }

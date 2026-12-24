@@ -19,6 +19,7 @@ What's new in Tenra:
 • More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one.
 • Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
 • A category with a budget shows how the period is going: what is left and how much a day. A new Upcoming payments screen lists subscriptions, loans and planned expenses day by day.
+• Your accounts are now a stack of cards in their banks' colours. In a transfer, tap an account to change it, or swap the two with one button.
 ```
 
 ## ru
@@ -33,6 +34,7 @@ What's new in Tenra:
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 • В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
+• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
 ```
 
 ## en-GB
@@ -47,6 +49,7 @@ What's new in Tenra:
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 • В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
+• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
 ```
 
 ## de-DE
@@ -61,6 +64,7 @@ Neu in Tenra:
 • Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen und der Vergleich mit denselben Tagen des Vormonats.
 • Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
 • Eine Kategorie mit Budget zeigt, wie der Zeitraum läuft: was übrig ist und wie viel pro Tag. Der neue Bildschirm „Anstehende Zahlungen“ listet Abos, Kredite und geplante Ausgaben Tag für Tag.
+• Deine Konten sind jetzt ein Stapel Karten in den Farben ihrer Banken. Beim Umbuchen änderst du ein Konto mit einem Tipp oder tauschst beide mit einer Taste.
 ```
 
 ## es-ES
@@ -75,6 +79,7 @@ Novedades de Tenra:
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 • Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día a día.
+• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
 ```
 
 ## es-MX
@@ -89,6 +94,7 @@ Novedades de Tenra:
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 • Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día por día.
+• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
 ```
 
 ## fr-FR
@@ -103,6 +109,7 @@ Nouveautés de Tenra :
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 • Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les crédits et les dépenses prévues jour par jour.
+• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
 ```
 
 ## fr-CA
@@ -117,6 +124,7 @@ Nouveautés de Tenra :
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 • Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les prêts et les dépenses prévues jour par jour.
+• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
 ```
 
 ## tr
@@ -131,6 +139,7 @@ Tenra'da yenilikler:
 • Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı ve geçen ayın aynı günleriyle karşılaştırma.
 • Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
 • Bütçesi olan bir kategori dönemin nasıl gittiğini gösterir: ne kadar kaldı ve günde ne kadar. Yeni Yaklaşan ödemeler ekranı abonelikleri, kredileri ve planlanan harcamaları gün gün listeler.
+• Hesapların artık bankalarının renklerinde bir kart destesi. Aktarımda bir hesabı değiştirmek için dokun ya da ikisini tek düğmeyle yer değiştir.
 ```
 
 ## pt-BR
@@ -145,6 +154,7 @@ Novidades no Tenra:
 • Números mais exatos: o total anual de uma categoria, a saúde financeira e a comparação com os mesmos dias do mês anterior.
 • Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
 • Uma categoria com orçamento mostra como vai o período: quanto resta e quanto por dia. A nova tela Próximos pagamentos lista assinaturas, empréstimos e gastos planejados dia a dia.
+• Suas contas agora são uma pilha de cartões nas cores dos bancos. Na transferência, toque em uma conta para trocá-la ou inverta as duas com um botão.
 ```
 
 ## it
@@ -159,6 +169,7 @@ Novità in Tenra:
 • Numeri più precisi: il totale annuale di una categoria, la salute finanziaria e il confronto con gli stessi giorni del mese scorso.
 • Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
 • Una categoria con un budget mostra come va il periodo: quanto resta e quanto al giorno. La nuova schermata Prossimi pagamenti elenca abbonamenti, prestiti e spese pianificate giorno per giorno.
+• I tuoi conti ora sono una pila di carte nei colori delle loro banche. In un trasferimento tocca un conto per cambiarlo, o scambia i due con un pulsante.
 ```
 
 ## uk
@@ -173,6 +184,7 @@ Novità in Tenra:
 • Точніші числа: сума категорії за рік, оцінка фінансового здоров’я та порівняння місяця з тими самими днями минулого.
 • Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
 • У категорії з бюджетом видно, як іде період: скільки залишилося і скільки можна витрачати на день. Новий екран «Найближчі платежі» показує підписки, кредити та заплановані витрати по днях.
+• Рахунки тепер виглядають стосом карток у кольорах своїх банків. У переказі рахунок змінюється дотиком, а кнопка між рахунками міняє їх місцями.
 ```
 
 ## ja
@@ -187,6 +199,7 @@ Tenraの新機能:
 • 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較。
 • カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
 • 予算のあるカテゴリで、期間の進み具合がわかります: 残りの金額と1日あたりの金額。新しい「今後の支払い」画面には、サブスク、ローン、予定している支出が日ごとに並びます。
+• 口座が銀行の色のカードの束になりました。振替では口座をタップして変更でき、ボタン一つで入れ替えられます。
 ```
 
 ## ko
@@ -201,6 +214,7 @@ Tenra의 새로운 기능:
 • 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교.
 • 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
 • 예산이 있는 카테고리에서 기간이 어떻게 진행되는지 볼 수 있습니다: 남은 금액과 하루에 쓸 수 있는 금액. 새로운 예정된 결제 화면은 구독, 대출, 예정된 지출을 날짜별로 보여 줍니다.
+• 계좌가 은행 색상의 카드 묶음으로 바뀌었습니다. 이체할 때 계좌를 탭해 변경하거나 버튼 하나로 서로 바꿀 수 있습니다.
 ```
 
 ## In this version (since build 106)
@@ -254,7 +268,21 @@ Tenra의 새로운 기능:
   ([domains/recurring.md](domains/recurring.md)); while the chat's microphone listens, Ten is in
   the middle of the screen with the words under him. Home is as it was.
 
+- **Accounts as cards, the transfer's accounts** (the same approval): the accounts list is a stack of
+  cards in their logos' colours with the total above it; an account's screen starts with its card
+  and has three actions (record, transfer, top up) and its income and expenses side by side; in a
+  transfer a tap on an account picks another, a button swaps the two, ready amounts and what the
+  account is left with are under the amount ([domains/accounts.md](domains/accounts.md)). The
+  transfer screen is the same one an account's card on Home opens; Home itself is as it was.
+
 ## Phone checks
+
+- **Accounts** (Finances › Accounts): each card in its logo's colour with readable text; pull down and
+  let go, the cards fan and return, also after the page scrolls; a tap opens the account and back
+  returns to its card; a long press edits and deletes; the toolbar still selects and reorders.
+- **Transfer**: change each account, swap them, «Всё» puts the whole balance in, the line under the
+  amount agrees; save with «Сегодня»: both balances move. The same from an account in another currency
+  and from a deposit. Top up from the account's screen.
 
 - **Budget pace**: a category with a monthly budget: the card says what is left, how much a day and
   how many days; the amount spent agrees with the ring when the period is this month. The same with

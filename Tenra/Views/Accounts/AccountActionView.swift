@@ -20,6 +20,9 @@ struct AccountActionView: View {
     @State private var calc = CalculatorInputModel()
     @State private var showingSubcategorySearch = false
     @State private var showingAddIncomeCategory = false
+    /// The end of the transfer whose account is being picked.
+    @State private var pickingEnd: AccountActionViewModel.TransferEnd?
+    @Environment(\.amountsHidden) private var amountsHidden
     @FocusState private var descriptionFocused: Bool
 
     init(
@@ -52,11 +55,14 @@ struct AccountActionView: View {
                     .frame(height: 0)
                     .glassEffectID("account-card-\(account.id)", in: namespace)
 
-                fromSection
-
-                subcategorySection
-
-                toSection
+                switch viewModel.selectedAction {
+                case .transfer:
+                    transferRoute
+                case .income:
+                    categorySection
+                    subcategorySection
+                    toSection
+                }
 
                 AmountInputView(
                     amount: $viewModel.amountText,
@@ -71,6 +77,10 @@ struct AccountActionView: View {
                     calculatorModel: calc,
                     onCalculatorTap: { descriptionFocused = false }
                 )
+
+                if viewModel.selectedAction == .transfer {
+                    transferHints
+                }
 
                 FormTextField(
                     text: $viewModel.descriptionText,
@@ -110,6 +120,17 @@ struct AccountActionView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
+        }
+        .sheet(item: $pickingEnd) { end in
+            TransferAccountPickerView(
+                end: end,
+                accounts: viewModel.pickableAccounts(for: end),
+                selectedAccountId: end == .source ? viewModel.selectedSourceAccountId : viewModel.selectedTargetAccountId,
+                balanceCoordinator: accountsViewModel.balanceCoordinator,
+                onSelect: { viewModel.pick($0.id, for: end) }
+            )
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showingAddIncomeCategory) {
             CategoryEditView(
@@ -155,40 +176,88 @@ struct AccountActionView: View {
 
     // MARK: - Sections
 
+    /// The transfer's two accounts: a tap on one picks another, the button between them turns
+    /// the transfer around.
+    private var transferRoute: some View {
+        TransferRoute(
+            from: endpoint(viewModel.selectedSourceAccountId),
+            to: endpoint(viewModel.selectedTargetAccountId),
+            onSwap: viewModel.selectedTargetAccountId == nil ? nil : { viewModel.swapTransferEnds() },
+            onSelectFrom: { pickingEnd = .source },
+            onSelectTo: { pickingEnd = .target }
+        )
+        .screenPadding()
+    }
+
+    private func endpoint(_ accountId: String?) -> TransferRoute.Endpoint {
+        guard let account = accountsViewModel.accounts.first(where: { $0.id == accountId }) else {
+            return .init(title: String(localized: "transfer.chooseAccount"), iconSource: .sfSymbol("creditcard.fill"))
+        }
+        return .init(
+            title: account.name,
+            iconSource: account.iconSource ?? .sfSymbol("creditcard.fill"),
+            amount: balance(of: account),
+            currency: account.currency
+        )
+    }
+
+    private func balance(of account: Account) -> Double {
+        accountsViewModel.balanceCoordinator?.balances[account.id] ?? 0
+    }
+
+    /// Under the amount: what the source account is left with, and the ready amounts.
     @ViewBuilder
-    private var fromSection: some View {
+    private var transferHints: some View {
+        if let source = accountsViewModel.accounts.first(where: { $0.id == viewModel.selectedSourceAccountId }) {
+            let balance = balance(of: source)
+            VStack(spacing: AppSpacing.md) {
+                if let remaining = viewModel.remainingBalance(from: balance) {
+                    Text(String(
+                        format: String(localized: "transfer.remaining"),
+                        source.name,
+                        amountsHidden
+                            ? Formatting.hiddenAmount(currency: source.currency)
+                            : Formatting.formatCurrencySmart(remaining, currency: source.currency)
+                    ))
+                    .font(AppTypography.bodySmall)
+                    .foregroundStyle(remaining < 0 ? AppColors.Text.warning : AppColors.Text.secondary)
+                    .multilineTextAlignment(.center)
+                }
+                // "All" is the balance, so only while the amount is typed in the account's currency.
+                QuickAmountChips(
+                    TransferQuickAmounts.amounts(in: viewModel.selectedCurrency),
+                    currency: viewModel.selectedCurrency,
+                    maximum: viewModel.selectedCurrency == source.currency && balance > 0 ? balance : nil,
+                    selection: viewModel.amountValue
+                ) { amount in
+                    descriptionFocused = false
+                    calc.seed(String(format: "%.2f", amount))
+                }
+            }
+            .screenPadding()
+        }
+    }
+
+    /// A top-up's income category.
+    @ViewBuilder
+    private var categorySection: some View {
         @Bindable var viewModel = viewModel
         VStack(alignment: .leading, spacing: AppSpacing.md) {
             SectionHeader(String(localized: "transactionForm.fromHeader"))
                 .screenPadding()
 
-            switch viewModel.selectedAction {
-            case .transfer:
-                if let coordinator = accountsViewModel.balanceCoordinator {
-                    AccountSelectorView(
-                        accounts: viewModel.availableSourceAccounts,
-                        selectedAccountId: $viewModel.selectedSourceAccountId,
-                        onSelectionChange: { _ in
-                            viewModel.handleSourceSelectionChange()
-                        },
-                        emptyStateMessage: String(localized: "transactionForm.noAccountsForTransfer"),
-                        balanceCoordinator: coordinator
-                    )
-                }
-            case .income:
-                CategoryCardSelectorView(
-                    categories: viewModel.incomeCategories,
-                    type: .income,
-                    customCategories: transactionsViewModel.customCategories,
-                    selectedCategory: $viewModel.selectedCategory,
-                    onSelectionChange: { _ in
-                        viewModel.handleCategorySelectionChange()
-                    },
-                    emptyStateMessage: String(localized: "transactionForm.noCategories"),
-                    emptyStateAction: { showingAddIncomeCategory = true },
-                    emptyStateActionTitle: String(localized: "transactionForm.addIncomeCategory")
-                )
-            }
+            CategoryCardSelectorView(
+                categories: viewModel.incomeCategories,
+                type: .income,
+                customCategories: transactionsViewModel.customCategories,
+                selectedCategory: $viewModel.selectedCategory,
+                onSelectionChange: { _ in
+                    viewModel.handleCategorySelectionChange()
+                },
+                emptyStateMessage: String(localized: "transactionForm.noCategories"),
+                emptyStateAction: { showingAddIncomeCategory = true },
+                emptyStateActionTitle: String(localized: "transactionForm.addIncomeCategory")
+            )
         }
     }
 

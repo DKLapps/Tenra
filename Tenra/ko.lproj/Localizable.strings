@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "거래 추가";
-"account.detail.actions.transfer" = "이체";
 "account.detail.totalIncome" = "총 수입";
 "account.detail.totalExpense" = "총 지출";
-"account.detail.transactionCount" = "거래";
 "accounts.type" = "유형";
-"accounts.currency" = "통화";
-"accounts.type.deposit" = "예금";
-"accounts.type.loan" = "대출";
-"accounts.type.regular" = "계좌";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "거래 추가";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "반복 결제";
 "upcomingPayments.loanPayment" = "%2$lld회 중 %1$lld회차 상환";
 "common.stop" = "중지";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "기록";
+"account.action.transfer" = "이체";
+"account.action.topUp" = "입금";
+"accounts.total" = "모든 계좌 합계";
+"accounts.total.counted" = "잔액에 포함된 계좌 합계";
+"transfer.pickFrom" = "출금 계좌";
+"transfer.pickTo" = "입금 계좌";
+"transfer.chooseAccount" = "계좌 선택";
+"transfer.remaining" = "%1$@에 남는 금액: %2$@";
+"transfer.all" = "전액";
+"transfer.swap" = "계좌 바꾸기";
+"avatar.status.online" = "온라인";
+"avatar.status.busy" = "방해금지";
+"avatar.status.offline" = "오프라인";

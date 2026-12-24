@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "Ajouter une opération";
-"account.detail.actions.transfer" = "Virement";
 "account.detail.totalIncome" = "Revenus totaux";
 "account.detail.totalExpense" = "Dépenses totales";
-"account.detail.transactionCount" = "Opérations";
 "accounts.type" = "Type";
-"accounts.currency" = "Devise";
-"accounts.type.deposit" = "Compte épargne";
-"accounts.type.loan" = "Crédit";
-"accounts.type.regular" = "Compte";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "Ajouter une opération";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Paiement récurrent";
 "upcomingPayments.loanPayment" = "Échéance %1$lld sur %2$lld";
 "common.stop" = "Arrêter";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Saisir";
+"account.action.transfer" = "Virer";
+"account.action.topUp" = "Alimenter";
+"accounts.total" = "Sur tous les comptes";
+"accounts.total.counted" = "Sur les comptes inclus dans le solde";
+"transfer.pickFrom" = "Virer depuis";
+"transfer.pickTo" = "Virer vers";
+"transfer.chooseAccount" = "Choisir un compte";
+"transfer.remaining" = "Restera sur %1$@ : %2$@";
+"transfer.all" = "Tout";
+"transfer.swap" = "Inverser les comptes";
+"avatar.status.online" = "En ligne";
+"avatar.status.busy" = "Ne pas déranger";
+"avatar.status.offline" = "Hors ligne";

@@ -174,12 +174,77 @@ struct AccountActionViewModelTests {
             categoriesViewModel: coord.categoriesViewModel,
             defaultAction: .transfer
         )
-        #expect(vm.availableSourceAccounts.map(\.id) == ["card", "d1"])
+        #expect(vm.pickableAccounts(for: .source).map(\.id) == ["card"])
+        #expect(vm.pickableAccounts(for: .target).map(\.id) == ["d1"])
         #expect(vm.availableTargetAccounts.map(\.id) == ["card", "d1"])
         #expect(vm.selectedTargetAccountId == "d1")
 
         vm.selectedTargetAccountId = "card"
         vm.handleTargetSelectionChange()
         #expect(vm.selectedSourceAccountId == "d1")
+    }
+
+    // MARK: - The transfer's ends
+
+    /// Three accounts, a transfer out of the first one, restored after `body`.
+    private func withTransfer(_ body: (AccountActionViewModel) -> Void) {
+        let coord = AppCoordinator()
+        let saved = coord.transactionStore.accounts
+        defer { coord.transactionStore.accounts = saved }
+        coord.transactionStore.accounts = [
+            Account(id: "a", name: "A", currency: "KZT", order: 0),
+            Account(id: "b", name: "B", currency: "USD", order: 1),
+            Account(id: "c", name: "C", currency: "KZT", order: 2),
+        ]
+        body(AccountActionViewModel(
+            account: coord.transactionStore.accounts[0],
+            accountsViewModel: coord.accountsViewModel,
+            transactionsViewModel: coord.transactionsViewModel,
+            categoriesViewModel: coord.categoriesViewModel,
+            defaultAction: .transfer
+        ))
+    }
+
+    @Test("a picked end leaves the other one and the amount alone, and is not offered to it")
+    func pickingAnEnd() {
+        withTransfer { vm in
+            vm.amountText = "5000"
+            vm.pick("c", for: .target)
+            #expect(vm.selectedSourceAccountId == "a")
+            #expect(vm.selectedTargetAccountId == "c")
+            vm.pick("b", for: .source)
+            #expect(vm.selectedSourceAccountId == "b")
+            #expect(vm.selectedTargetAccountId == "c")
+            #expect(vm.selectedCurrency == "USD")
+            #expect(vm.amountText == "5000")
+            #expect(vm.pickableAccounts(for: .source).map(\.id) == ["a", "b"])
+            #expect(vm.pickableAccounts(for: .target).map(\.id) == ["a", "c"])
+        }
+    }
+
+    @Test("a swap turns the transfer around, and twice brings it back")
+    func swappingEnds() {
+        withTransfer { vm in
+            vm.pick("b", for: .target)
+            vm.swapTransferEnds()
+            #expect(vm.selectedSourceAccountId == "b")
+            #expect(vm.selectedTargetAccountId == "a")
+            #expect(vm.selectedCurrency == "USD")
+            vm.swapTransferEnds()
+            #expect(vm.selectedSourceAccountId == "a")
+            #expect(vm.selectedTargetAccountId == "b")
+            #expect(vm.selectedCurrency == "KZT")
+        }
+    }
+
+    @Test("what is left counts the amount in the account's currency, and is unknown without a rate")
+    func remainingBalance() {
+        withTransfer { vm in
+            #expect(vm.remainingBalance(from: 1_000) { amount, _, _ in amount } == 1_000)
+            vm.amountText = "300"
+            #expect(vm.remainingBalance(from: 1_000) { amount, _, _ in amount } == 700)
+            #expect(vm.remainingBalance(from: 1_000) { amount, _, _ in amount * 2 } == 400)
+            #expect(vm.remainingBalance(from: 1_000) { _, _, _ in nil } == nil)
+        }
     }
 }

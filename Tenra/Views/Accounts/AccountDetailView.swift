@@ -20,6 +20,7 @@ struct AccountDetailView: View {
     @State private var showingDeleteConfirm = false
     @State private var showingAddTransaction = false
     @State private var showingTransfer = false
+    @State private var showingTopUp = false
     @State private var convertingAccount: Account?
     @State private var showingPaywall = false
     @State private var cachedTransactions: [Transaction] = []
@@ -86,16 +87,20 @@ struct AccountDetailView: View {
             navigationAmount: liveBalance,
             navigationCurrency: liveAccount.currency,
             primaryAction: ActionConfig(
-                title: String(localized: "account.detail.actions.addTransaction", defaultValue: "Add transaction"),
+                title: String(localized: "account.action.record"),
                 systemImage: "plus",
                 action: { showingAddTransaction = true }
             ),
             secondaryAction: ActionConfig(
-                title: String(localized: "account.detail.actions.transfer", defaultValue: "Transfer"),
+                title: String(localized: "account.action.transfer"),
                 systemImage: "arrow.left.arrow.right",
                 action: { showingTransfer = true }
             ),
-            infoRows: infoRowConfigs(),
+            tertiaryAction: ActionConfig(
+                title: String(localized: "account.action.topUp"),
+                systemImage: "arrow.down",
+                action: { showingTopUp = true }
+            ),
             transactions: cachedTransactions,
             historyCurrency: liveAccount.currency,
             accountsById: accountsById,
@@ -111,18 +116,39 @@ struct AccountDetailView: View {
             accountsViewModel: accountsViewModel,
             balanceCoordinator: accountsViewModel.balanceCoordinator,
             hero: {
-                HeroSection(
-                    icon: liveAccount.iconSource,
-                    title: liveAccount.name,
-                    primaryAmount: liveBalance,
-                    primaryCurrency: liveAccount.currency,
-                    showBaseConversion: true,
-                    baseCurrency: transactionsViewModel.appSettings.baseCurrency
-                )
+                VStack(spacing: AppSpacing.sm) {
+                    AccountWalletCard(account: liveAccount, balance: liveBalance)
+                        .frame(height: CardStackMetrics.cardHeight)
+                    if liveAccount.currency != transactionsViewModel.appSettings.baseCurrency {
+                        ConvertedAmount(
+                            amount: liveBalance,
+                            fromCurrency: liveAccount.currency,
+                            toCurrency: transactionsViewModel.appSettings.baseCurrency,
+                            fontSize: AppTypography.body,
+                            color: AppColors.Text.secondary
+                        )
+                    }
+                }
+            },
+            customSections: {
+                if aggregates.totalTransactions > 0 {
+                    TotalsCard([
+                        .init(
+                            id: "income",
+                            title: String(localized: "account.detail.totalIncome", defaultValue: "Total income"),
+                            amount: aggregates.totalIncome
+                        ),
+                        .init(
+                            id: "expense",
+                            title: String(localized: "account.detail.totalExpense", defaultValue: "Total expense"),
+                            amount: aggregates.totalExpense
+                        ),
+                    ], currency: liveAccount.currency)
+                    .screenPadding()
+                }
             },
             toolbarMenu: { toolbarMenu }
         )
-        .heroAccentGlow(icon: liveAccount.iconSource)
         .sheet(isPresented: $showingEdit) {
             AccountEditView(
                 accountsViewModel: accountsViewModel,
@@ -161,6 +187,16 @@ struct AccountDetailView: View {
                 account: liveAccount,
                 namespace: transferNamespace,
                 categoriesViewModel: categoriesViewModel
+            )
+        }
+        .navigationDestination(isPresented: $showingTopUp) {
+            AccountActionView(
+                transactionsViewModel: transactionsViewModel,
+                accountsViewModel: accountsViewModel,
+                account: liveAccount,
+                namespace: transferNamespace,
+                categoriesViewModel: categoriesViewModel,
+                defaultAction: .income
             )
         }
         .sheet(item: $convertingAccount) { converting in
@@ -230,50 +266,6 @@ struct AccountDetailView: View {
         .task(id: transactionStore.accountsMutationVersion) {
             accountsById = Dictionary(uniqueKeysWithValues: transactionStore.accounts.map { ($0.id, $0) })
         }
-    }
-
-    // MARK: - Info rows
-
-    private func infoRowConfigs() -> [InfoRowConfig] {
-        var rows: [InfoRowConfig] = []
-        rows.append(InfoRowConfig(
-            icon: "creditcard",
-            label: String(localized: "accounts.type", defaultValue: "Type"),
-            value: accountTypeLabel()
-        ))
-        rows.append(InfoRowConfig(
-            icon: "dollarsign.circle",
-            label: String(localized: "accounts.currency", defaultValue: "Currency"),
-            value: liveAccount.currency
-        ))
-        rows.append(InfoRowConfig(
-            icon: "number",
-            label: String(localized: "account.detail.transactionCount", defaultValue: "Transactions"),
-            value: "\(aggregates.totalTransactions)"
-        ))
-        rows.append(InfoRowConfig(
-            icon: "arrow.down.circle",
-            label: String(localized: "account.detail.totalIncome", defaultValue: "Total income"),
-            amount: aggregates.totalIncome,
-            currency: liveAccount.currency
-        ))
-        rows.append(InfoRowConfig(
-            icon: "arrow.up.circle",
-            label: String(localized: "account.detail.totalExpense", defaultValue: "Total expense"),
-            amount: aggregates.totalExpense,
-            currency: liveAccount.currency
-        ))
-        return rows
-    }
-
-    private func accountTypeLabel() -> String {
-        if liveAccount.isDeposit {
-            return String(localized: "accounts.type.deposit", defaultValue: "Deposit")
-        }
-        if liveAccount.isLoan {
-            return String(localized: "accounts.type.loan", defaultValue: "Loan")
-        }
-        return String(localized: "accounts.type.regular", defaultValue: "Account")
     }
 
     @ViewBuilder

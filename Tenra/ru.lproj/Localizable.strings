@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "Добавить операцию";
-"account.detail.actions.transfer" = "Перевод";
 "account.detail.totalIncome" = "Всего доходов";
 "account.detail.totalExpense" = "Всего расходов";
-"account.detail.transactionCount" = "Операций";
 "accounts.type" = "Тип";
-"accounts.currency" = "Валюта";
-"accounts.type.deposit" = "Депозит";
-"accounts.type.loan" = "Кредит";
-"accounts.type.regular" = "Счёт";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "Добавить операцию";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Повторяющийся платёж";
 "upcomingPayments.loanPayment" = "Платёж %1$lld из %2$lld";
 "common.stop" = "Остановить";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Записать";
+"account.action.transfer" = "Перевести";
+"account.action.topUp" = "Пополнить";
+"accounts.total" = "На всех счетах";
+"accounts.total.counted" = "На счетах, которые входят в баланс";
+"transfer.pickFrom" = "Откуда перевести";
+"transfer.pickTo" = "Куда перевести";
+"transfer.chooseAccount" = "Выберите счёт";
+"transfer.remaining" = "На %1$@ останется %2$@";
+"transfer.all" = "Всё";
+"transfer.swap" = "Поменять счета местами";
+"avatar.status.online" = "В сети";
+"avatar.status.busy" = "Не беспокоить";
+"avatar.status.offline" = "Не в сети";

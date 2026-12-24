@@ -154,7 +154,7 @@ a preview is not a drift.
 
 | Folder | Adapters (→ DesignKit component) | Screen parts |
 |---|---|---|
-| `Cards` | `AccountCard` → `BalanceCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard` (8.2.0), `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `UpcomingPaymentsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
+| `Cards` | `AccountCard` → `BalanceCard`, `AccountWalletCard` → `WalletCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard` (8.2.0), `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `UpcomingPaymentsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
 | `Charts` | `PeriodChartAdapters` (`PeriodDataPoint: ChartPoint`, `PeriodChartSeries` → `ChartSeries`) | |
 | `EntityDetail` | | `EntityDetailScaffold` |
 | `Feedback` | `AnimatedTranscriptionText` → `StreamingText`, `InsightTrendBadge` → `TrendBadge`, `LoanTypeBadge` / `LoanMonthStatusBadge` → `Badge`, `StatusIndicatorBadge` (status mapping) | `ExportActivityView` |
@@ -302,8 +302,8 @@ on a debt (only a note and a date) is `MoneyEntrySheet`, an adapter over DesignK
 ```
 ScrollView
 └── VStack(spacing: AppSpacing.lg)
-    ├── hero (HeroSection)         .screenPadding().scrollHero()
-    ├── actions bar                primary + secondary DSButton
+    ├── hero (HeroSection; an account's is its card, `AccountWalletCard`)  .screenPadding().scrollHero()
+    ├── actions bar                up to three DSButtons (an account: record, transfer, top up)
     ├── info rows card             UniversalRow(config: .info) + InfoRowLayout rows in a FormSection
     ├── custom sections            the screen's own cards (FormSection for a list of rows)
     └── GroupedTransactionList     day headers SectionHeader (default style), TransactionCard rows
@@ -365,6 +365,8 @@ one set of actions on all of them, and no swipes (the design lint fails on `.swi
 a confirmation), the toolbar selects several to delete ("Delete N" under the list), reorders by
 dragging and adds; no swipe actions.
 
+- **Accounts** (`AccountsManagementView`): a `CardStack` of `AccountWalletCard`s while browsing,
+  the list below while selecting or reordering ([domains/accounts.md](domains/accounts.md)).
 - **A card per item** (`AccountsManagementView`, `DepositsListView`, `CategoriesManagementView`):
   `CardList(.cards)` of `AccountRow` / `CategoryRow` (DesignKit's `AmountRow` in the list style)
   padded in a glass card each; `CardListSkeleton` while the balances load. The order is
@@ -750,7 +752,7 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
 | Financial health hero | `ScoreGaugeCard(decodesScore: true, style: .hero, showsMaximum: true)` (DesignKit 4.2.0: edge to edge, a gauge wider than the screen, on a gradient of the grade colour; the weighting card rises over its end), with a trend in points against the score at the end of last month (4.3.0, `FinancialHealthScore.previousScore`) | not on the feed's `HealthScoreCardView`: a lazy feed would replay it on scroll |
 | Savings rate detail | `SavingsRateHeroCard` over `ScoreGaugeCard(value:unit: "%", style: .hero)` (4.3.0): the rate on 0–40% with the 10% and 20% marks, its band, the saved amount; in place of the header and the hero gauge, the formula card rises over its end; `entranceDelay` waits for the zoom into the detail | the insight's feed card keeps its mini gauge |
 | Insight details | DesignKit 4.5.0: the header (`HeroSection` with its trend) and the hero visual on `.heroBackground(insight.severity.color)` (only with a hero visual and never on a screen with an `OrbChart`, the owner's rules of 2026-10: a header alone, as cash flow, income growth, the daily average, wealth change and the budget lists have, stays on the page, as do the category and account orbs; `InsightDetailView.showsHeroColour`), edge to edge from the screen's top edge (`.heroScrollEdge()` on the scroll view; 4.5.1); in dark mode a deep gradient with the pieces in white, in light mode a pale tint with black text (4.5.1); the chart and detail cards rise over the gradient's end. A long amount shrinks inside the gauge's arc (4.5.1). Large expense: `LargeTransactionHeroCard` over `ScoreGaugeCard(amount:…norm:)`, the expense against the usual one ("13,9× the usual"). Budget headroom: `BudgetHeadroomHeroCard`, what is left of the budgets ("left of 380 000 ₸") | the colour is the insight's tone; the paged category breakdown keeps its own layout |
-| Entity detail | `.scrollHero()` on the hero (from `EntityDetailScaffold`), `.heroAccentGlow` on the screen | every detail screen; the glow's colour comes from the hero icon |
+| Entity detail | `.scrollHero()` on the hero (from `EntityDetailScaffold`), `.heroAccentGlow` on the screen | every detail screen but an account's, whose card has the logo's colour itself; the glow's colour comes from the hero icon |
 | Voice screen | `EdgeGlow`, `VoiceWave(style: .orb)` stop button, `.thinkingShimmer`, `StreamingText`, `.cascadeIn`, `.borderBeam` on the live card, a one-time `.spotlight` | [domains/voice.md](domains/voice.md) |
 | Loan detail | `.celebration` on the false → true edge of `isPaidOffLoan`, with the banner and the haptic | the moment only, never the state |
 | Assets | the list's hero on `.heroBackground(Color.income)` while the assets gained (the accent otherwise) with `HeroSparkline` of their worth over time; `HoldingCard(isLive: true)` rolling the values up and `.scrollReveal()` on each card; on an asset's screen `HeroSparkline` of its valuations under the hero, `.sparkleBurst` for a valuation above the value, `.celebration(playsHaptic: false)` for a sale above the purchase price | a still background under the glass, as Home's; the charts wait for the push (`entranceDelay` 0.3 s) |

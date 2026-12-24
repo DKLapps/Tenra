@@ -924,6 +924,67 @@ struct ScreenMockupTests {
         }
     }
 
+    /// The accounts as a stack, an account's screen with its card, the transfer and the sheet
+    /// that picks its account (the DesignKit components' round, 2026-12-24).
+    @Test func accountsAndTransfer() async throws {
+        let coordinator = try await demoCoordinator()
+        let store = coordinator.transactionStore
+        await coordinator.accountsViewModel.addAccount(
+            name: "Travel", initialBalance: 1_240, currency: "USD", iconSource: .sfSymbol("airplane")
+        )
+        let accounts = store.accounts.sortedByOrder()
+        let account = try #require(accounts.first)
+        try await render("accounts-stack", height: 874) {
+            NavigationStack {
+                AccountsManagementView(
+                    accountsViewModel: coordinator.accountsViewModel,
+                    depositsViewModel: coordinator.depositsViewModel,
+                    loansViewModel: coordinator.loansViewModel,
+                    transactionsViewModel: coordinator.transactionsViewModel
+                )
+            }
+            .environment(coordinator)
+            .environment(store)
+            .environment(TimeFilterManager())
+            .environment(PremiumManager.shared)
+        }
+        for (name, shown) in [("account-card", account), ("account-card-usd", accounts.last ?? account)] {
+            try await render(name, height: 874) {
+                NavigationStack {
+                    AccountDetailView(
+                        transactionStore: store,
+                        transactionsViewModel: coordinator.transactionsViewModel,
+                        accountsViewModel: coordinator.accountsViewModel,
+                        categoriesViewModel: coordinator.categoriesViewModel,
+                        account: shown
+                    )
+                }
+                .environment(coordinator)
+                .environment(store)
+                .environment(TimeFilterManager())
+                .environment(PremiumManager.shared)
+            }
+        }
+        for (name, action) in [("transfer", AccountActionViewModel.ActionType.transfer), ("top-up", .income)] {
+            try await render(name, height: 874) {
+                NavigationStack { TransferMockup(coordinator: coordinator, account: account, action: action) }
+                    .environment(coordinator)
+                    .environment(store)
+                    .environment(TimeFilterManager())
+                    .environment(PremiumManager.shared)
+            }
+        }
+        try await render("transfer-pick", height: 600) {
+            TransferAccountPickerView(
+                end: .source,
+                accounts: Array(accounts.dropLast()),
+                selectedAccountId: account.id,
+                balanceCoordinator: coordinator.balanceCoordinator,
+                onSelect: { _ in }
+            )
+        }
+    }
+
     /// A wallpaper of one colour.
     private static func plain(_ color: UIColor) -> UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: 402, height: 874)).image { context in
@@ -985,6 +1046,25 @@ struct ScreenMockupTests {
             window.isHidden = true
             window.rootViewController = nil
         }
+    }
+}
+
+/// The transfer screen with the namespace it takes from the screen that pushes it.
+private struct TransferMockup: View {
+    let coordinator: AppCoordinator
+    let account: Account
+    let action: AccountActionViewModel.ActionType
+    @Namespace private var namespace
+
+    var body: some View {
+        AccountActionView(
+            transactionsViewModel: coordinator.transactionsViewModel,
+            accountsViewModel: coordinator.accountsViewModel,
+            account: account,
+            namespace: namespace,
+            categoriesViewModel: coordinator.categoriesViewModel,
+            defaultAction: action
+        )
     }
 }
 

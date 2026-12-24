@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "İşlem ekle";
-"account.detail.actions.transfer" = "Transfer";
 "account.detail.totalIncome" = "Toplam gelir";
 "account.detail.totalExpense" = "Toplam gider";
-"account.detail.transactionCount" = "İşlemler";
 "accounts.type" = "Tür";
-"accounts.currency" = "Para birimi";
-"accounts.type.deposit" = "Mevduat";
-"accounts.type.loan" = "Kredi";
-"accounts.type.regular" = "Hesap";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "İşlem ekle";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Tekrarlanan ödeme";
 "upcomingPayments.loanPayment" = "Ödeme %1$lld / %2$lld";
 "common.stop" = "Durdur";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Kaydet";
+"account.action.transfer" = "Aktar";
+"account.action.topUp" = "Para ekle";
+"accounts.total" = "Tüm hesaplarda";
+"accounts.total.counted" = "Bakiyeye dahil hesaplarda";
+"transfer.pickFrom" = "Nereden aktarılsın";
+"transfer.pickTo" = "Nereye aktarılsın";
+"transfer.chooseAccount" = "Hesap seç";
+"transfer.remaining" = "%1$@ hesabında kalacak: %2$@";
+"transfer.all" = "Tümü";
+"transfer.swap" = "Hesapları değiştir";
+"avatar.status.online" = "Çevrimiçi";
+"avatar.status.busy" = "Rahatsız etmeyin";
+"avatar.status.offline" = "Çevrimdışı";

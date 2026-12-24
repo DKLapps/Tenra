@@ -87,9 +87,15 @@ private var refreshTrigger: RefreshKey {
 
 `AccountRankingService.suggestedTransferCounterpart(forSource:)` scores *counterparts of that specific source* from `.internalTransfer` history, with the same `Decay.tau` recency weighting. Incoming transfers count at `reverseDirectionWeight` (0.35) — still evidence the two accounts are paired, weaker evidence about where money goes when it leaves.
 
-Call site: `AccountsViewModel.suggestedTransferTarget(forSource:)` → `AccountActionViewModel.defaultTargetAccountId(for:)`, which falls back to the carousel neighbour when there's no transfer history. Once the user picks a target themselves (`userPickedTarget`), source changes stop re-suggesting and only nudge on a source == target clash.
+Call site: `AccountsViewModel.suggestedTransferTarget(forSource:)` → `AccountActionViewModel.defaultTargetAccountId(for:)`, which falls back to the neighbour in the accounts' order when there's no transfer history. Once the user picks a target themselves (`userPickedTarget`), source changes stop re-suggesting and only nudge on a source == target clash.
 
-The transfer and top-up screen (`AccountActionViewModel.availableSourceAccounts` / `availableTargetAccounts`) offers accounts and deposits, never a loan, and neither the learned target nor the neighbour lands on one: a loan is paid on its own screen (`LoanPaymentView`), its balance is `remainingPrincipal`, never a sum of transfer legs ([loans.md](loans.md)). Pinned by `AccountActionViewModelTests`.
+The transfer's two ends are a `TransferRoute`: a tap on one opens `TransferAccountPickerView` (`AccountActionViewModel.pickableAccounts(for:)`, without the other end's account), the button between them swaps them (`swapTransferEnds()`, which counts as the user's own choice of target). Under the amount: what the source account is left with (`remainingBalance`) and `TransferQuickAmounts` (50 000, 100 000, 150 000 ₸, or round amounts of that worth in another currency; "All" only while the amount is in the account's currency).
+
+The transfer and top-up screen (`pickableAccounts(for:)` / `availableTargetAccounts`) offers accounts and deposits, never a loan, and neither the learned target nor the neighbour lands on one: a loan is paid on its own screen (`LoanPaymentView`), its balance is `remainingPrincipal`, never a sum of transfer legs ([loans.md](loans.md)). Pinned by `AccountActionViewModelTests`.
+
+## The accounts list
+
+`AccountsManagementView` shows a `CardStack` of `AccountWalletCard`s while browsing: a tap opens the account, a long press shows Edit and Delete. Selecting and reordering (the toolbar) switch to `CardList`, where every row is whole. The total above the stack is `AccountsTotal.sum`, the Finances card's own arithmetic: without the accounts left out of the balance, and then its label says so. The colour of a card is its logo's (`DominantColorExtractor`, through DesignKit's `WalletCard`).
 
 ## Caveats
 

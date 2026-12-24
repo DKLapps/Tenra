@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "Aggiungi operazione";
-"account.detail.actions.transfer" = "Bonifico";
 "account.detail.totalIncome" = "Entrate totali";
 "account.detail.totalExpense" = "Spese totali";
-"account.detail.transactionCount" = "Operazioni";
 "accounts.type" = "Tipo";
-"accounts.currency" = "Valuta";
-"accounts.type.deposit" = "Deposito";
-"accounts.type.loan" = "Prestito";
-"accounts.type.regular" = "Conto";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "Aggiungi operazione";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Pagamento ricorrente";
 "upcomingPayments.loanPayment" = "Rata %1$lld di %2$lld";
 "common.stop" = "Interrompi";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Registra";
+"account.action.transfer" = "Trasferisci";
+"account.action.topUp" = "Ricarica";
+"accounts.total" = "Su tutti i conti";
+"accounts.total.counted" = "Sui conti inclusi nel saldo";
+"transfer.pickFrom" = "Trasferisci da";
+"transfer.pickTo" = "Trasferisci a";
+"transfer.chooseAccount" = "Scegli conto";
+"transfer.remaining" = "Resterà su %1$@: %2$@";
+"transfer.all" = "Tutto";
+"transfer.swap" = "Scambia i conti";
+"avatar.status.online" = "Online";
+"avatar.status.busy" = "Non disturbare";
+"avatar.status.offline" = "Offline";
