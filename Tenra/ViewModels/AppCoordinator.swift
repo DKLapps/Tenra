@@ -304,6 +304,8 @@ class AppCoordinator {
                 )
             }
         )
+        // A question to Ten counts towards the scholar's cap once it has its answer.
+        model.onAsked = { [weak wardrobe = tenWardrobe] in wardrobe?.noteQuestion() }
         assistantModel = model
         return model
     }
@@ -383,14 +385,25 @@ class AppCoordinator {
         return pendingStatementPick
     }
 
-    /// Opens what Ten's wardrobe has earned now: the record streak, the goals, a holiday
-    /// (plan-ten-gamification.md §7.3). Runs on every return to the app, after a first goal or a
-    /// goal reached, and when the wardrobe opens, so the taqiya opens on Nauryz without a visit
+    /// Opens what Ten's wardrobe has earned now: the record streak, the records, the goals, the
+    /// budgets, the season, a holiday (plan-ten-gamification.md §7.3). Runs once the app has loaded,
+    /// on every return to it, after a first goal or a goal reached, and when the wardrobe opens, so the taqiya opens on Nauryz without a visit
     /// to the wardrobe that day.
     func refreshTenWardrobe() async {
+        // Not before the records are read: a count of nothing would stay, and what opens would not
+        // be told to someone who has records.
+        guard isFullyInitialized else { return }
         await goalStore.load()
-        tenWardrobe.refreshUnlocks(hasGoal: !goalStore.goals.isEmpty,
-                                   hasReachedGoal: goalStore.goals.contains { $0.reachedAt != nil })
+        // Imported ones among them: nothing tells them apart any more.
+        tenWardrobe.seedRecords {
+            transactionStore.transactions.count { $0.recurringSeriesId == nil && $0.type != .depositInterestAccrual }
+        }
+        tenWardrobe.refreshUnlocks(AssistantWardrobe.Earned(
+            hasGoal: !goalStore.goals.isEmpty,
+            hasReachedGoal: goalStore.goals.contains { $0.reachedAt != nil },
+            hasBudget: transactionStore.categories.contains { ($0.budgetAmount ?? 0) > 0 },
+            hasBudgetMonth: TenMoments.shared.hasCelebratedBudgetMonth
+        ))
     }
 
     /// Ten writes first about the subscriptions charged tomorrow, the debts due tomorrow, the
@@ -635,7 +648,8 @@ class AppCoordinator {
         let wardrobe = TenWardrobeStore()
         self.tenWardrobe = wardrobe
         // Ten wears in a moment what he wears everywhere (TenMoments).
-        TenMoments.shared.accessory = { wardrobe.accessory() }
+        TenMoments.shared.outfit = { wardrobe.outfit() }
+        TenMoments.shared.wear = { wardrobe.wear($0) }
         // Where the person is, on every usage event (UsageEvents, plan-sales §4): no
         // identifier, only these labels.
         let usageStore = transactionStore
@@ -828,6 +842,13 @@ class AppCoordinator {
             // The usage counts' own entries: no statement's rows, no series payments.
             UsageEvents.shared.noteOwnRecords(transactions)
         }
+        // Something opened in Ten's wardrobe: he says so in a moment, "Wear it" puts it on. During
+        // onboarding, and before the first record (the scarf in winter), it is only the dot on the
+        // hanger.
+        tenWardrobe.onOpened = { [weak self] things in
+            guard let self, !self.needsOnboarding, self.tenWardrobe.records > 0 else { return }
+            TenMoments.shared.noteOpened(things)
+        }
         // A first goal or one reached opens Ten's party hat or crown at once, not on the next
         // visit to the wardrobe.
         goalStore.onMilestone = { [weak self] in
@@ -989,6 +1010,8 @@ class AppCoordinator {
             await self?.goalStore.refreshAllReached()
             // Due debts and goals behind schedule, now that they are read.
             self?.refreshAssistantInbox()
+            // The records are read now: what they opened in Ten's wardrobe.
+            await self?.refreshTenWardrobe()
         }
         let t5 = CACurrentMediaTime()
         logger.debug("✅ [INIT] isFullyInitialized=true: total so far \(String(format: "%.0f", (t5-t_init_start)*1000))ms")

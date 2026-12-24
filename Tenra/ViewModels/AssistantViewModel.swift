@@ -175,6 +175,10 @@ final class AssistantViewModel {
     /// phone then, so the model never hears about them (`draftStatus`), now or later.
     @ObservationIgnored private var draftsBeforeConsent: Set<String> = []
     @ObservationIgnored private let access: Access
+    /// Ten answered a message of the person's (the wardrobe counts them): not one that waits for
+    /// the consent, nor the feedback talk. Once the answer is there, so that what it opens is not
+    /// said over the wait.
+    @ObservationIgnored var onAsked: (() -> Void)?
     @ObservationIgnored private let persistence: Persistence?
     @ObservationIgnored private let fastPath: FastPath?
     /// The messages answered on the phone, with where they sit in the thread.
@@ -791,6 +795,7 @@ final class AssistantViewModel {
             replyMood = .happy
             phase = .idle
             await persist()
+            onAsked?()
             return true
         }
         guard cloudAllowed else {
@@ -803,6 +808,7 @@ final class AssistantViewModel {
         let entry = Entry(id: UUID(), content: .question(text), date: access.now())
         entries.append(entry)
         await ask(text, entry: entry.id)
+        onAsked?()
         return true
     }
 

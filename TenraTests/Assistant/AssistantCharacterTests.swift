@@ -26,45 +26,90 @@ struct AssistantCharacterTests {
 
     @Test("Three accessories are open from the start")
     func openFromStart() {
-        let open = AssistantWardrobe.unlocked(remembered: [], bestStreak: 1, hasGoal: false, hasReachedGoal: false,
-                                              at: day(2026, 10, 15), calendar: calendar)
+        let open = AssistantWardrobe.unlocked(remembered: [], earned: .init(bestStreak: 1),
+                                              at: day(2026, 10, 15), calendar: calendar, region: "KZ")
         #expect(open == ["glasses", "headphones", "beanie"])
     }
 
     @Test("Streaks, goals and Nauryz open the rest")
     func unlocks() {
-        let week = AssistantWardrobe.unlocked(remembered: [], bestStreak: 7, hasGoal: true, hasReachedGoal: false,
-                                              at: day(2026, 10, 15), calendar: calendar)
+        let week = AssistantWardrobe.unlocked(remembered: [], earned: .init(bestStreak: 7, hasGoal: true),
+                                              at: day(2026, 10, 15), calendar: calendar, region: "KZ")
         #expect(week.contains("sunglasses"))
         #expect(week.contains("partyHat"))
         #expect(!week.contains("sleepMask"))
         #expect(!week.contains("crown"))
-        let month = AssistantWardrobe.unlocked(remembered: [], bestStreak: 30, hasGoal: true, hasReachedGoal: true,
-                                               at: day(2026, 3, 22), calendar: calendar)
-        #expect(month == Set(AssistantWardrobe.things.map(\.rawValue)))
+        let all = AssistantWardrobe.unlocked(
+            remembered: ["scarf"],
+            earned: .init(bestStreak: 100, records: 50, questions: 10, hasGoal: true, hasReachedGoal: true,
+                          hasBudget: true, hasBudgetMonth: true),
+            at: day(2026, 3, 22), calendar: calendar, region: "KZ"
+        )
+        #expect(all == Set(AssistantWardrobe.things.map(\.rawValue)))
+    }
+
+    @Test("Records, questions and budgets open their own things")
+    func counted() {
+        func opened(_ earned: AssistantWardrobe.Earned) -> Set<String> {
+            AssistantWardrobe.unlocked(remembered: [], earned: earned, at: day(2026, 10, 15), calendar: calendar, region: "KZ")
+                .subtracting(["glasses", "headphones", "beanie"])
+        }
+        #expect(opened(.init(records: 4)) == [])
+        #expect(opened(.init(records: 5)) == ["bowTie"])
+        #expect(opened(.init(records: 50)) == ["bowTie", "cape"])
+        #expect(opened(.init(questions: 9)) == [])
+        #expect(opened(.init(questions: 10)) == ["scholarCap"])
+        #expect(opened(.init(hasBudget: true)) == ["piggyBank"])
+        #expect(opened(.init(hasBudgetMonth: true)) == ["topHat"])
+    }
+
+    @Test("The scarf opens in winter, June to August in the south")
+    func winter() {
+        func scarf(_ date: Date, _ region: String?) -> Bool {
+            AssistantWardrobe.unlocked(remembered: [], earned: .init(), at: date, calendar: calendar, region: region)
+                .contains("scarf")
+        }
+        #expect(scarf(day(2026, 12, 24), "KZ"))
+        #expect(scarf(day(2026, 2, 1), nil))
+        #expect(!scarf(day(2026, 10, 15), "KZ"))
+        #expect(!scarf(day(2026, 12, 24), "AU"))
+        #expect(scarf(day(2026, 7, 1), "AU"))
     }
 
     @Test("Every thing the wardrobe offers has a name")
     func names() {
-        for thing in AssistantWardrobe.things { #expect(!AssistantWardrobe.name(thing).isEmpty, "\(thing)") }
+        for thing in AssistantWardrobe.things {
+            #expect(!AssistantWardrobe.name(thing).isEmpty, "\(thing)")
+            #expect(AssistantWardrobe.requirement(thing) == .open || !AssistantWardrobe.condition(thing).isEmpty, "\(thing)")
+        }
+        #expect(AssistantWardrobe.places.allSatisfy { !AssistantWardrobe.things(in: $0).isEmpty })
+        #expect(Set(AssistantWardrobe.places) == Set(CreatureAccessory.Place.allCases))
         #expect(Set(AssistantWardrobe.things).count == AssistantWardrobe.things.count)
     }
 
     @Test("What was opened stays open")
     func remembered() {
-        let open = AssistantWardrobe.unlocked(remembered: ["crown"], bestStreak: 1, hasGoal: false, hasReachedGoal: false,
-                                              at: day(2026, 10, 15), calendar: calendar)
+        let open = AssistantWardrobe.unlocked(remembered: ["crown"], earned: .init(bestStreak: 1),
+                                              at: day(2026, 10, 15), calendar: calendar, region: "KZ")
         #expect(open.contains("crown"))
         #expect(AssistantWardrobe.decode(AssistantWardrobe.encode(open)) == open)
     }
 
-    @Test("Holidays dress Ten, then the crown day, then the choice")
+    @Test("A holiday, then the crown day, dress the head; the rest stays as chosen")
     func dressing() {
-        #expect(AssistantWardrobe.accessory(choice: "glasses", crownDay: "", at: day(2027, 1, 1), calendar: calendar) == .partyHat)
-        #expect(AssistantWardrobe.accessory(choice: "glasses", crownDay: "", at: day(2026, 3, 21), calendar: calendar) == .taqiya)
-        #expect(AssistantWardrobe.accessory(choice: "glasses", crownDay: "2026-10-15", at: day(2026, 10, 15), calendar: calendar) == .crown)
-        #expect(AssistantWardrobe.accessory(choice: "glasses", crownDay: "", at: day(2026, 10, 15), calendar: calendar) == .glasses)
-        #expect(AssistantWardrobe.accessory(choice: "", crownDay: "", at: day(2026, 10, 15), calendar: calendar) == nil)
+        func outfit(_ choice: String, crownDay: String = "", _ date: Date) -> [CreatureAccessory] {
+            AssistantWardrobe.outfit(choice: choice, crownDay: crownDay, at: date, calendar: calendar)
+        }
+        let plain = day(2026, 10, 15)
+        #expect(Set(outfit("beanie,scarf", day(2027, 1, 1))) == [.partyHat, .scarf])
+        #expect(Set(outfit("glasses", day(2026, 3, 21))) == [.taqiya, .glasses])
+        #expect(Set(outfit("beanie,glasses", crownDay: "2026-10-15", plain)) == [.crown, .glasses])
+        #expect(outfit("", plain).isEmpty)
+        // One thing alone, as stored before 1.14; a name this version does not know is left out.
+        #expect(outfit("glasses", plain) == [.glasses])
+        #expect(outfit("glasses,jetpack", plain) == [.glasses])
+        // Two in one place: the later one.
+        #expect(outfit("scarf,bowTie", plain) == [.bowTie])
     }
 
     // MARK: Daydreams

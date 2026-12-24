@@ -430,6 +430,7 @@ enum UsageCounter: Equatable, Sendable {
         case .assetSold: "asset"
         case .budgetMonth: "budget"
         case .firstCapture: "capture"
+        case .wardrobe: "wardrobe"
         }
     }
 }

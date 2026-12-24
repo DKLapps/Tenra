@@ -96,6 +96,7 @@ describe("events batch", () => {
       ["c", "ten_draft", "plan:undone"],
       ["c", "ten_not_that", "not_done"],
       ["c", "moment", "budget"],
+      ["c", "moment", "wardrobe"],
       ["c", "rating", "asked"],
       ["c", "rating", "settings"],
       ["c", "active_week", ""],

@@ -140,19 +140,100 @@ struct TenWardrobeStoreTests {
     func choose() {
         let defaults = defaults()
         let store = TenWardrobeStore(defaults: defaults)
-        store.choose(.crown)
-        #expect(store.choice == "")
-        store.choose(.beanie)
-        #expect(TenWardrobeStore(defaults: defaults).choice == "beanie")
-        #expect(TenWardrobeStore(defaults: defaults).accessory(at: noon(2026, 10, 15)) == .beanie)
+        store.choose(.crown, for: .head)
+        #expect(store.chosen.isEmpty)
+        store.choose(.beanie, for: .head)
+        #expect(TenWardrobeStore(defaults: defaults).chosen == [.beanie])
+        #expect(TenWardrobeStore(defaults: defaults).outfit(at: noon(2026, 10, 15)) == [.beanie])
+    }
+
+    @Test("One thing in each place; a choice for one place leaves the others")
+    func places() {
+        let defaults = defaults()
+        let store = TenWardrobeStore(defaults: defaults)
+        store.choose(.beanie, for: .head)
+        store.choose(.glasses, for: .face)
+        store.choose(.headphones, for: .head)
+        // A thing belongs to its own place only.
+        store.choose(.glasses, for: .neck)
+        #expect(Set(TenWardrobeStore(defaults: defaults).chosen) == [.headphones, .glasses])
+        #expect(store.chosen(in: .face) == .glasses)
+        store.choose(nil, for: .face)
+        #expect(TenWardrobeStore(defaults: defaults).chosen == [.headphones])
+    }
+
+    @Test("A single accessory chosen before 1.14 is still worn")
+    func oldChoice() {
+        let defaults = defaults()
+        defaults.set("sunglasses", forKey: AssistantWardrobe.choiceKey)
+        #expect(TenWardrobeStore(defaults: defaults).chosen == [.sunglasses])
+    }
+
+    @Test("Records are counted from what was there, once, then one by one")
+    func records() {
+        let defaults = defaults()
+        let store = TenWardrobeStore(defaults: defaults)
+        store.seedRecords { 3 }
+        let now = noon(2026, 10, 10)
+        store.noteRecords([expense(createdAt: now), expense(createdAt: now, seriesId: "s1")], now: now, calendar: utc)
+        #expect(store.records == 4)
+        #expect(store.progress(.bowTie)?.done == 4)
+        let again = TenWardrobeStore(defaults: defaults)
+        again.seedRecords { 100 }
+        #expect(again.records == 4)
+        again.noteRecords([expense(createdAt: now)], now: now, calendar: utc)
+        #expect(again.unlocked.contains("bowTie"))
+        #expect(!again.unlocked.contains("cape"))
+    }
+
+    @Test("Ten questions open the scholar's cap")
+    func questions() {
+        let defaults = defaults()
+        let store = TenWardrobeStore(defaults: defaults)
+        for _ in 1...9 { store.noteQuestion() }
+        #expect(!store.unlocked.contains("scholarCap"))
+        #expect(store.progress(.scholarCap)?.of == 10)
+        TenWardrobeStore(defaults: defaults).noteQuestion()
+        #expect(TenWardrobeStore(defaults: defaults).unlocked.contains("scholarCap"))
+    }
+
+    @Test("What opens is told once, together, without what is open from the start; it can be put on")
+    func opened() {
+        let store = TenWardrobeStore(defaults: defaults())
+        var told: [[CreatureAccessory]] = []
+        store.onOpened = { told.append($0) }
+        let known = AssistantWardrobe.Earned(hasGoal: true, hasBudget: true)
+        store.refreshUnlocks(known, at: noon(2026, 10, 10), calendar: utc, region: "KZ")
+        store.refreshUnlocks(known, at: noon(2026, 10, 10), calendar: utc, region: "KZ")
+        #expect(told == [[.partyHat, .piggyBank]])
+        #expect(store.unseen == [.partyHat, .piggyBank])
+        store.choose(.glasses, for: .face)
+        store.wear([.partyHat, .piggyBank, .crown])
+        #expect(Set(store.chosen) == [.partyHat, .piggyBank, .glasses])
+        #expect(!store.hasUnseen)
+    }
+
+    @Test("Of two opened for one place one goes on, the other stays news; a place looked at is seen")
+    func twoForOnePlace() {
+        let store = TenWardrobeStore(defaults: defaults())
+        store.seedRecords { 50 }
+        store.refreshUnlocks(at: noon(2026, 12, 24), calendar: utc, region: "KZ")
+        #expect(store.unseen == [.scarf, .bowTie, .cape])
+        store.wear([.scarf, .bowTie])
+        #expect(store.chosen == [.bowTie])
+        #expect(store.unseen == [.scarf, .cape])
+        store.markSeen(in: .back)
+        #expect(store.unseen == [.scarf])
+        store.markSeen(in: .neck)
+        #expect(!store.hasUnseen)
     }
 
     @Test("A celebrated day puts the crown on for that day only")
     func crown() {
         let store = TenWardrobeStore(defaults: defaults())
         store.celebrate(at: .now)
-        #expect(store.accessory() == .crown || AssistantWardrobe.holiday(at: .now) != nil)
-        #expect(store.accessory(at: .now.addingTimeInterval(3 * 86_400)) != .crown)
+        #expect(store.outfit() == [.crown] || AssistantWardrobe.holiday(at: .now) != nil)
+        #expect(!store.outfit(at: .now.addingTimeInterval(3 * 86_400)).contains(.crown))
     }
 
     @Test("A restored backup loses nothing earned on either side")
@@ -162,7 +243,9 @@ struct TenWardrobeStoreTests {
             let now = noon(2026, 10, day)
             backup.noteRecords([expense(createdAt: now)], now: now, calendar: utc)
         }
-        backup.choose(.sunglasses)
+        backup.seedRecords { 20 }
+        backup.noteQuestion()
+        backup.choose(.sunglasses, for: .face)
         let data = try #require(backup.backupData())
 
         let phone = TenWardrobeStore(defaults: defaults())
@@ -171,7 +254,9 @@ struct TenWardrobeStoreTests {
         phone.merge(backup: data)
 
         #expect(phone.unlocked.contains("sunglasses"))
-        #expect(phone.choice == "sunglasses")
+        #expect(phone.chosen == [.sunglasses])
+        #expect(phone.records == 20)
+        #expect(phone.questions == 1)
         #expect(phone.streak.best == 7)
         #expect(phone.streak.lastDay == "2026-10-20")   // the later run goes on
         #expect(phone.streak.count == 1)
@@ -246,10 +331,10 @@ struct TenWardrobeNewsTests {
     func dot() {
         let defaults = defaults()
         let store = TenWardrobeStore(defaults: defaults)
-        store.refreshUnlocks(hasGoal: false, hasReachedGoal: false, at: noon(2026, 10, 10), calendar: utc)
+        store.refreshUnlocks(at: noon(2026, 10, 10), calendar: utc)
         // What is open from the start is never news.
         #expect(!store.hasUnseen)
-        store.refreshUnlocks(hasGoal: true, hasReachedGoal: false, at: noon(2026, 10, 10), calendar: utc)
+        store.refreshUnlocks(.init(hasGoal: true), at: noon(2026, 10, 10), calendar: utc)
         #expect(store.hasUnseen)
         #expect(TenWardrobeStore(defaults: defaults).hasUnseen)
         store.markSeen()
@@ -260,7 +345,7 @@ struct TenWardrobeNewsTests {
     @Test("Nauryz opens the taqiya on the day, without a visit to the wardrobe")
     func nauryz() {
         let store = TenWardrobeStore(defaults: defaults())
-        store.refreshUnlocks(hasGoal: false, hasReachedGoal: false, at: noon(2027, 3, 22), calendar: utc)
+        store.refreshUnlocks(at: noon(2027, 3, 22), calendar: utc)
         #expect(store.unlocked.contains("taqiya"))
         #expect(store.hasUnseen)
     }
@@ -271,7 +356,7 @@ struct TenWardrobeNewsTests {
         defaults.set("glasses,partyHat", forKey: AssistantWardrobe.unlockedKey)
         let store = TenWardrobeStore(defaults: defaults)
         #expect(!store.hasUnseen)
-        store.refreshUnlocks(hasGoal: true, hasReachedGoal: true, at: noon(2026, 10, 10), calendar: utc)
+        store.refreshUnlocks(.init(hasGoal: true, hasReachedGoal: true), at: noon(2026, 10, 10), calendar: utc)
         #expect(store.hasUnseen)
         #expect(TenWardrobeStore(defaults: defaults).hasUnseen)
     }
@@ -284,16 +369,16 @@ struct TenWardrobeNewsTests {
             store.noteRecords([expense(createdAt: now)], now: now, calendar: utc)
         }
         let day = noon(2026, 10, 4)
-        #expect(store.progress(.sunglasses, at: day, calendar: utc)?.days == 4)
+        #expect(store.progress(.sunglasses, at: day, calendar: utc)?.done == 4)
         #expect(store.progress(.sunglasses, at: day, calendar: utc)?.of == 7)
         #expect(store.progress(.sleepMask, at: day, calendar: utc)?.of == 30)
         // The run broken: back to nothing.
-        #expect(store.progress(.sunglasses, at: noon(2026, 10, 9), calendar: utc)?.days == 0)
+        #expect(store.progress(.sunglasses, at: noon(2026, 10, 9), calendar: utc)?.done == 0)
         #expect(store.progress(.crown, at: day, calendar: utc) == nil)
         #expect(store.progress(.glasses, at: day, calendar: utc) == nil)
         // The tile's words: the condition, then the count.
         #expect(AssistantWardrobeView.condition(.sunglasses, progress: nil) == AssistantWardrobe.condition(.sunglasses))
-        let withCount = AssistantWardrobeView.condition(.sunglasses, progress: (days: 4, of: 7))
+        let withCount = AssistantWardrobeView.condition(.sunglasses, progress: (done: 4, of: 7))
         #expect(withCount.hasPrefix(AssistantWardrobe.condition(.sunglasses)))
         #expect(withCount.contains("4") && withCount.contains("7"))
     }
@@ -301,7 +386,7 @@ struct TenWardrobeNewsTests {
     @Test("A backup keeps what was seen; one made before the dot counts what it opened as seen")
     func backup() throws {
         let made = TenWardrobeStore(defaults: defaults())
-        made.refreshUnlocks(hasGoal: true, hasReachedGoal: false, at: noon(2026, 10, 10), calendar: utc)
+        made.refreshUnlocks(.init(hasGoal: true), at: noon(2026, 10, 10), calendar: utc)
         let unseen = try #require(made.backupData())
         let phone = TenWardrobeStore(defaults: defaults())
         phone.merge(backup: unseen)
@@ -313,5 +398,8 @@ struct TenWardrobeNewsTests {
         other.merge(backup: old)
         #expect(other.unlocked.contains("partyHat"))
         #expect(!other.hasUnseen)
+        // Its records were never counted: they are, once they are read.
+        other.seedRecords { 12 }
+        #expect(other.records == 12)
     }
 }
