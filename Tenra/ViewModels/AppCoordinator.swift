@@ -390,12 +390,13 @@ class AppCoordinator {
     /// on every return to it, after a first goal or a goal reached, and when the wardrobe opens, so the taqiya opens on Nauryz without a visit
     /// to the wardrobe that day.
     func refreshTenWardrobe() async {
+        // Not before the records are read: a count of nothing would stay, and what opens would not
+        // be told to someone who has records.
+        guard isFullyInitialized else { return }
         await goalStore.load()
-        // Not before the records are read: a count of nothing would stay.
-        if isFullyInitialized {
-            tenWardrobe.seedRecords {
-                transactionStore.transactions.count { $0.recurringSeriesId == nil && $0.type != .depositInterestAccrual }
-            }
+        // Imported ones among them: nothing tells them apart any more.
+        tenWardrobe.seedRecords {
+            transactionStore.transactions.count { $0.recurringSeriesId == nil && $0.type != .depositInterestAccrual }
         }
         tenWardrobe.refreshUnlocks(AssistantWardrobe.Earned(
             hasGoal: !goalStore.goals.isEmpty,

@@ -124,6 +124,10 @@ struct WardrobePicker: View {
             }
             .padding(.vertical, AppSpacing.lg)
         }
+        // "Wear it" in a moment over the wardrobe puts a thing on past the cards.
+        .onChange(of: wardrobe.chosen(in: place)) { _, thing in
+            focused = Option(thing).id
+        }
         .onChange(of: focused) { _, id in
             // What is worn already, as when another place's row opens on it: nothing to put on.
             guard let id, let option = options.first(where: { $0.id == id }),
