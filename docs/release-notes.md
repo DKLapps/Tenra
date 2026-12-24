@@ -11,6 +11,7 @@ still open before it can go.
 
 ```
 What's new in Tenra:
+• Ten is now a drop of glass, with soft light inside that changes with the mood. The glasses, hats and headphones have real shape and move along.
 • Points of one store you combined now show as one merchant in the Wallet merchants list, with each point inside. The list has a search.
 • A merchant's screen lets you pick the period: this month, this year or all time.
 • Repeating income, like a salary, is now saved as income. If earlier ones were saved as expenses, Home offers a list to fix them.
@@ -23,6 +24,7 @@ What's new in Tenra:
 
 ```
 Что нового в Tenra:
+• Тэн стал каплей стекла: внутри мягкий свет под его настроение, а очки, шапки и наушники теперь объёмные и двигаются вместе с ним.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход. Если прежний записан расходом, на главной появится список, где это можно исправить.
@@ -35,6 +37,7 @@ What's new in Tenra:
 
 ```
 Что нового в Tenra:
+• Тэн стал каплей стекла: внутри мягкий свет под его настроение, а очки, шапки и наушники теперь объёмные и двигаются вместе с ним.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход. Если прежний записан расходом, на главной появится список, где это можно исправить.
@@ -47,6 +50,7 @@ What's new in Tenra:
 
 ```
 Neu in Tenra:
+• Ten ist jetzt ein Tropfen aus Glas, mit sanftem Licht im Inneren, das zur Stimmung passt. Brillen, Mützen und Kopfhörer sind plastisch und bewegen sich mit.
 • Filialen eines Geschäfts, die du zusammengelegt hast, erscheinen in der Liste der Wallet-Händler jetzt als ein Händler, die Filialen darin. Die Liste hat eine Suche.
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
 • Wiederkehrende Einnahmen wie ein Gehalt werden jetzt als Einnahme gespeichert. Wurden frühere als Ausgabe gespeichert, zeigt der Startbildschirm eine Liste zum Korrigieren.
@@ -59,6 +63,7 @@ Neu in Tenra:
 
 ```
 Novedades de Tenra:
+• Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su ánimo. Las gafas, los gorros y los auriculares tienen volumen y se mueven con él.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos. Si los anteriores se guardaron como gastos, en Inicio verás una lista para corregirlos.
@@ -71,6 +76,7 @@ Novedades de Tenra:
 
 ```
 Novedades de Tenra:
+• Ten ahora es una gota de cristal, con una luz suave adentro que cambia con su ánimo. Los lentes, los gorros y los audífonos tienen volumen y se mueven con él.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos. Si los anteriores se guardaron como gastos, en Inicio verás una lista para corregirlos.
@@ -83,6 +89,7 @@ Novedades de Tenra:
 
 ```
 Nouveautés de Tenra :
+• Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Lunettes, bonnets et casque ont du volume et bougent avec lui.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus. Si d’anciens ont été enregistrés comme dépenses, l’accueil propose une liste pour les corriger.
@@ -95,6 +102,7 @@ Nouveautés de Tenra :
 
 ```
 Nouveautés de Tenra :
+• Ten est maintenant une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Lunettes, tuques et casque d’écoute ont du volume et bougent avec lui.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus. Si d’anciens ont été enregistrés comme dépenses, l’accueil propose une liste pour les corriger.
@@ -107,6 +115,7 @@ Nouveautés de Tenra :
 
 ```
 Tenra'da yenilikler:
+• Ten artık bir cam damlası: içinde ruh haline göre değişen yumuşak bir ışık var. Gözlükler, şapkalar ve kulaklık artık hacimli ve onunla birlikte hareket ediyor.
 • Birleştirdiğiniz bir mağazanın şubeleri artık Wallet satıcıları listesinde tek satıcı olarak görünüyor, şubeler içinde. Listeye arama eklendi.
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
 • Maaş gibi tekrarlanan gelirler artık gelir olarak kaydediliyor. Eskiler gider olarak kaydedildiyse ana ekranda düzeltmek için bir liste çıkar.
@@ -119,6 +128,7 @@ Tenra'da yenilikler:
 
 ```
 Novidades no Tenra:
+• O Ten agora é uma gota de vidro, com uma luz suave por dentro que muda com o humor. Óculos, gorros e fones têm volume e se movem com ele.
 • Os pontos de venda de uma loja que você juntou agora aparecem como um só estabelecimento na lista de estabelecimentos do Wallet, com cada ponto dentro. A lista ganhou busca.
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
 • Receitas recorrentes, como o salário, agora são salvas como receita. Se as anteriores foram salvas como despesa, a tela inicial mostra uma lista para corrigir.
@@ -131,6 +141,7 @@ Novidades no Tenra:
 
 ```
 Novità in Tenra:
+• Ten ora è una goccia di vetro, con una luce morbida all’interno che cambia con il suo umore. Occhiali, cappelli e cuffie hanno volume e si muovono con lui.
 • I punti vendita di un negozio che hai unito ora appaiono come un solo esercente nell’elenco degli esercenti di Wallet, con ogni punto all’interno. L’elenco ha la ricerca.
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
 • Le entrate ricorrenti, come lo stipendio, ora vengono salvate come entrate. Se quelle passate erano salvate come spese, nella Home trovi un elenco per correggerle.
@@ -143,6 +154,7 @@ Novità in Tenra:
 
 ```
 Що нового в Tenra:
+• Тен став краплею скла: усередині м’яке світло під його настрій, а окуляри, шапки й навушники тепер об’ємні та рухаються разом із ним.
 • Точки одного магазину, які ви об’єднали, тепер видно одним продавцем у списку продавців Wallet, а точки всередині. У списку з’явився пошук.
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
 • Регулярний дохід, наприклад зарплата, тепер зберігається як дохід. Якщо попередній записано витратою, на головній з’явиться список, де це можна виправити.
@@ -155,6 +167,7 @@ Novità in Tenra:
 
 ```
 Tenraの新機能:
+• Tenがガラスのしずくになりました。中のやわらかな光が気分に合わせて変わります。メガネ、帽子、ヘッドホンも立体になり、Tenと一緒に動きます。
 • まとめた同じお店の店舗が、Walletの加盟店リストで1つの加盟店として表示され、各店舗はその中に並びます。リストで検索もできます。
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
 • 給与などの繰り返しの収入が、収入として保存されるようになりました。以前の収入が支出として保存されていた場合は、ホームのリストから修正できます。
@@ -167,6 +180,7 @@ Tenraの新機能:
 
 ```
 Tenra의 새로운 기능:
+• Ten이 유리 물방울이 되었습니다. 안쪽의 부드러운 빛이 기분에 따라 바뀝니다. 안경, 모자, 헤드폰도 입체가 되어 Ten과 함께 움직입니다.
 • 하나로 합친 매장의 지점들이 이제 Wallet 가맹점 목록에 하나의 가맹점으로 표시되고, 지점은 그 안에 있습니다. 목록에서 검색할 수 있습니다.
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
 • 급여처럼 반복되는 수입이 이제 수입으로 저장됩니다. 이전 수입이 지출로 저장되었다면 홈의 목록에서 바로잡을 수 있습니다.
@@ -176,6 +190,11 @@ Tenra의 새로운 기능:
 ```
 
 ## In this version (since build 106)
+
+- **Ten is a drop of glass** (the owner's choice, 2026-12-23, [decisions/2026-12-23-ten-is-a-drop.md](decisions/2026-12-23-ten-is-a-drop.md)):
+  clear glass with soft lights in the mood's colours and the swarm inside; the same face, moods,
+  gestures and speech. What Ten wears is solid now: light and shadow, glass in the glasses, a strap round the
+  back, and it leans and squashes with the body ([domains/assistant.md](domains/assistant.md) §9).
 
 - **Wallet merchants by brand** (the owner's request, 2026-12-19): points combined into a brand show
   as one row of Settings › Wallet › Merchants, opening the brand's points (`MerchantBrandView`); the
@@ -212,6 +231,12 @@ Tenra의 새로운 기능:
   values is deployed (2026-12-22).
 
 ## Phone checks
+
+- **Ten, a drop** (new in this build, light and dark): Home's button, the chat's header, the voice screen
+  and the wardrobe. Drag a finger over Ten, tap, pull and let go: the glass bends, the face
+  follows, the phone answers with a tap. Tilt the phone: the light inside shifts. In the wardrobe
+  put on each thing that is open: it sits on the head or over the eyes, and stays there while
+  Ten hops, laughs and is pulled. With «Уменьшение движения» on, Ten stands still.
 
 - **Onboarding** (delete the app, install the TestFlight build): welcome → currency → account →
   categories; «Начать» opens Home at once, no paywall, the spotlight on the categories. ✕ on any
