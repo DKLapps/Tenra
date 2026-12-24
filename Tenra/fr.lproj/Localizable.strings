@@ -1811,8 +1811,9 @@
 "assistant.error.busy" = "L’assistant est occupé pour le moment. Réessayez dans un instant.";
 "assistant.error.limit" = "Vous avez utilisé les questions de ce mois-ci. La limite se renouvelle le mois prochain.";
 "assistant.error.pro" = "L’assistant fait partie de Tenra Pro.";
-"assistant.error.region" = "L’assistant n’est pas encore disponible dans votre région.";
+"assistant.error.region" = "Ici, je ne peux pas encore répondre aux questions, mais je note vos dépenses : écrivez « café 3 ».";
 "assistant.region.explained" = "Dans votre région, je ne peux pas encore répondre aux questions : le service d’IA qui les traite n’y est pas disponible. Je note toujours vos dépenses : écrivez « café 3 » ou dites-le.";
+"assistant.region.addExpense" = "Ajouter une dépense";
 "assistant.error.unavailable" = "L’assistant est indisponible pour le moment. Réessayez plus tard.";
 "assistant.error.device" = "L’assistant n’est pas disponible sur cet appareil.";
 "assistant.error.refused" = "Je ne peux pas vous aider avec ça. Posez-moi une question sur votre argent.";

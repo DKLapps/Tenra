@@ -301,6 +301,22 @@ struct ScreenMockupTests {
         return model
     }
 
+    /// Where the cloud does not answer: a second message the phone could not read as a record.
+    @Test func chatOutOfRegion() async throws {
+        let defaults = try #require(UserDefaults(suiteName: "ScreenMockupTests.region"))
+        defaults.removePersistentDomain(forName: "ScreenMockupTests.region")
+        var access = AssistantViewModel.Access.unlimited
+        access.region = AssistantRegion(defaults: defaults)
+        access.region.markOutOfRegion(now: access.now())
+        let model = AssistantViewModel(
+            conversation: AgentConversation(transport: ScriptedTransport([]), toolkit: FakeToolkit()),
+            context: { "" },
+            access: access
+        )
+        await model.send("Сколько я потратил на кафе в декабре?")
+        try await renderChat("chat-out-of-region", model)
+    }
+
     private func renderChat(_ name: String, _ model: AssistantViewModel) async throws {
         let coordinator = AppCoordinator()
         try await render(name) {
@@ -309,6 +325,7 @@ struct ScreenMockupTests {
             }
             .environment(coordinator)
             .environment(PremiumManager.shared)
+            .environment(TimeFilterManager())
         }
     }
 

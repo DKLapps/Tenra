@@ -1811,8 +1811,9 @@
 "assistant.error.busy" = "Der Assistent ist gerade ausgelastet. Versuchen Sie es gleich noch einmal.";
 "assistant.error.limit" = "Ihre Fragen für diesen Monat sind aufgebraucht. Das Limit erneuert sich im nächsten Monat.";
 "assistant.error.pro" = "Der Assistent gehört zu Tenra Pro.";
-"assistant.error.region" = "Der Assistent ist in Ihrer Region noch nicht verfügbar.";
+"assistant.error.region" = "Fragen kann ich hier noch nicht beantworten, Ausgaben notiere ich aber: Schreiben Sie „Kaffee 5“.";
 "assistant.region.explained" = "In Ihrer Region kann ich noch keine Fragen beantworten: Der KI-Dienst dafür ist hier nicht verfügbar. Ausgaben notiere ich wie gewohnt: Schreiben Sie „Kaffee 5“ oder sagen Sie es.";
+"assistant.region.addExpense" = "Ausgabe hinzufügen";
 "assistant.error.unavailable" = "Der Assistent ist gerade nicht verfügbar. Versuchen Sie es später erneut.";
 "assistant.error.device" = "Der Assistent ist auf diesem Gerät nicht verfügbar.";
 "assistant.error.refused" = "Dabei kann ich nicht helfen. Fragen Sie mich etwas zu Ihrem Geld.";

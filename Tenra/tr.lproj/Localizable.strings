@@ -1811,8 +1811,9 @@
 "assistant.error.busy" = "Asistan şu an meşgul. Birazdan tekrar dene.";
 "assistant.error.limit" = "Bu ayın sorularını kullandın. Sınır gelecek ay yenilenir.";
 "assistant.error.pro" = "Asistan Tenra Pro’ya dahildir.";
-"assistant.error.region" = "Asistan henüz bölgende kullanılamıyor.";
+"assistant.error.region" = "Burada henüz soruları yanıtlayamıyorum ama harcamalarını kaydederim: “kahve 80” yaz.";
 "assistant.region.explained" = "Bölgende henüz soruları yanıtlayamıyorum: arkalarındaki yapay zekâ hizmeti burada kullanılamıyor. Harcamalarını her zamanki gibi kaydederim: “kahve 80” yaz ya da söyle.";
+"assistant.region.addExpense" = "Gider ekle";
 "assistant.error.unavailable" = "Asistan şu an kullanılamıyor. Daha sonra tekrar dene.";
 "assistant.error.device" = "Asistan bu cihazda kullanılamıyor.";
 "assistant.error.refused" = "Bu konuda yardımcı olamam. Bana paranla ilgili sor.";
