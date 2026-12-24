@@ -86,6 +86,7 @@ struct WardrobePicker: View {
 
     let wardrobe: TenWardrobeStore
 
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     /// What was new when this visit began, or opened during it: named and marked till the screen
     /// is left.
     @State private var news: [CreatureAccessory]
@@ -191,7 +192,8 @@ struct WardrobePicker: View {
         switch tryingOn {
         case .look(let look):
             AssistantWardrobe.about(look) + "\n" + String(localized: "ten.look.footer")
-        case .thing(let accessory) where AssistantWardrobe.entry(accessory)?.companion != nil:
+        case .thing(let accessory) where AssistantWardrobe.entry(accessory)?.companion != nil && !voiceOver:
+            // VoiceOver does not reach the piggy, so it is not told to pet it.
             String(localized: "ten.piggy.hint")
         default:
             String(localized: "assistant.wardrobe.footer")

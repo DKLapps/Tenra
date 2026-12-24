@@ -844,7 +844,7 @@
 			repositoryURL = "https://github.com/DKLapps/DesignKit";
 			requirement = {
 				kind = revision;
-				revision = 7f5827358579137c02921904f9d00298e2729894;
+				revision = ef0a8213ca728af38e41d7aede1a69102ac8a40d;
 			};
 		};
 		E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {

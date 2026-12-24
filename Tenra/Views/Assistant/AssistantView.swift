@@ -495,9 +495,10 @@ struct AssistantView: View {
         // Before the balances are read every goal would seem to grow.
         guard coordinator.isFullyInitialized else { return }
         await coordinator.goalStore.load()
-        guard coordinator.goalStore.isLoaded, TenSavings.noteVisit(coordinator.goalStore.exactlySaved) else { return }
         try? await Task.sleep(for: pause)
-        guard !Task.isCancelled else { return }
+        // Left before the coin: the next visit still has it.
+        guard !Task.isCancelled, coordinator.goalStore.isLoaded,
+              TenSavings.noteVisit(coordinator.goalStore.exactlySaved) else { return }
         let sign = Formatting.currencySymbol(for: coordinator.transactionsViewModel.appSettings.baseCurrency)
         // The coin holds one character ("₸", "$"), not "R$" or "CHF".
         play(.coin(sign.count == 1 ? sign : "+"))

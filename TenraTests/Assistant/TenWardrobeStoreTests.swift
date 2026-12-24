@@ -373,13 +373,16 @@ struct TenLookTests {
 
     @Test("Days with a record: one for each day, a series' payments left out")
     func recordDays() {
-        func made(_ day: Int, seriesId: String? = nil) -> Transaction {
+        func made(_ day: Int, hour: Double = 0, seriesId: String? = nil) -> Transaction {
             Transaction(id: UUID().uuidString, date: "2026-10-10", description: "", amount: 1, currency: "KZT",
                         type: .expense, category: "Food", recurringSeriesId: seriesId,
-                        createdAt: noon(2026, 10, day).timeIntervalSince1970)
+                        createdAt: noon(2026, 10, day).timeIntervalSince1970 + hour * 3600 + 0.004)
         }
         #expect(AssistantWardrobe.recordDays([], calendar: utc) == 0)
         #expect(AssistantWardrobe.recordDays([made(1), made(1), made(3), made(4, seriesId: "s")], calendar: utc) == 2)
+        // Rows of an imported table stand at the midnight of their own dates.
+        let rows = (1...9).map { made($0, hour: -12) }
+        #expect(AssistantWardrobe.recordDays(rows + [made(3)], calendar: utc) == 1)
     }
 
     @Test("A backup keeps the look; a restored one is worn unless another was chosen here")

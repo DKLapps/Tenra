@@ -137,11 +137,10 @@ enum AssistantSetupQuestions {
 private enum AskAssistantGlyph {
     private static var drawn: [String: UIImage] = [:]
 
-    static var toolbar: UIImage { image(AppIconSize.lg) }
-    static var menu: UIImage { image(AppIconSize.md) }
+    static func toolbar(_ look: CreatureBody) -> UIImage { image(AppIconSize.lg, look) }
+    static func menu(_ look: CreatureBody) -> UIImage { image(AppIconSize.md, look) }
 
-    private static func image(_ size: CGFloat) -> UIImage {
-        let look = DesignKitTheme.creature
+    private static func image(_ size: CGFloat, _ look: CreatureBody) -> UIImage {
         let key = "\(look.rawValue)-\(size)"
         if let image = drawn[key] { return image }
         let image = CreatureGlyph.templateImage(size: size, body: look)
@@ -166,7 +165,7 @@ struct AskAssistantToolbarButton: View {
                 Label {
                     Text(String(localized: "assistant.ask"))
                 } icon: {
-                    Image(uiImage: AskAssistantGlyph.toolbar)
+                    Image(uiImage: AskAssistantGlyph.toolbar(coordinator.tenWardrobe.look))
                 }
             }
         }
@@ -187,7 +186,7 @@ struct AskAssistantMenuItem: View {
                 Label {
                     Text(String(localized: "assistant.ask"))
                 } icon: {
-                    Image(uiImage: AskAssistantGlyph.menu)
+                    Image(uiImage: AskAssistantGlyph.menu(coordinator.tenWardrobe.look))
                 }
             }
             Divider()

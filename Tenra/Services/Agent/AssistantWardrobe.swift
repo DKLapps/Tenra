@@ -160,16 +160,22 @@ enum AssistantWardrobe {
         }
     }
 
-    /// Days on which the person added a record of their own (a statement read in one day is one day).
+    /// Days on which the person added a record of their own. A row of an imported table is no day: it is
+    /// stamped with the midnight of its own date and its row's milliseconds (EntityMappingService).
     static func recordDays(_ transactions: [Transaction], calendar: Calendar = .current) -> Int {
         var days = Set<Int>()
-        // The zone of today for every record: a day more or less near midnight changes nothing here.
-        let shift = TimeInterval(calendar.timeZone.secondsFromGMT())
         for transaction in transactions where transaction.recurringSeriesId == nil && transaction.type != .depositInterestAccrual {
-            days.insert(Int(((transaction.createdAt + shift) / 86_400).rounded(.down)))
+            let made = Date(timeIntervalSince1970: transaction.createdAt)
+            let local = transaction.createdAt + TimeInterval(calendar.timeZone.secondsFromGMT(for: made))
+            let day = (local / 86_400).rounded(.down)
+            guard local - day * 86_400 >= importedRowsEnd else { continue }
+            days.insert(Int(day))
         }
         return days.count
     }
+
+    /// How far past midnight the rows of an imported table reach, in seconds: 60 000 of them.
+    private static let importedRowsEnd: TimeInterval = 60
 
     /// Where winter is in June, July and August.
     private static let southern: Set<String> = [

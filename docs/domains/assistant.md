@@ -763,8 +763,8 @@ spending, no em dashes, in all 12 languages. Open work on quests, rewards and ho
 **Looks** (1.14, [decision](../decisions/2026-12-25-ten-looks-have-characters.md)): the Drop, the
 Slime, the Spark and the Aquarium (DesignKit's `CreatureBody`), chosen in the wardrobe beside the
 things and kept in `TenWardrobeStore.look` (key `ten.look`, in the backup too). The Aquarium opens for
-a first goal or 7 days with a record (`AssistantWardrobe.recordDays`, days of `createdAt`; in a row or
-not) and never closes; Ten says so in a moment (`TenMomentEvent.look`, "Try it on"). The look is
+a first goal or 7 days with a record (`AssistantWardrobe.recordDays`, days of `createdAt`, the
+rows of an imported table left out; in a row or not) and never closes; Ten says so in a moment (`TenMomentEvent.look`, "Try it on"). The look is
 everywhere: views read it from the environment (`.creatureBody` in `MainTabView`), the moments'
 window, the pictures on notifications and the toolbar's glyph from `DesignKitTheme.creature`, which
 `DesignKitBridge.configure()` sets at launch and `TenWardrobeStore.onLook` on a change. A look is a
