@@ -187,7 +187,7 @@ final class TenWardrobeStore {
     private func keepWhatAppOpensOpened() {
         guard Self.legacyStreakKeys.contains(where: { defaults.object(forKey: $0) != nil }) else { return }
         let best = max(defaults.integer(forKey: "streak.best"), defaults.integer(forKey: "streak.count"))
-        for accessory in CreatureAccessory.allCases {
+        for accessory in AssistantWardrobe.things {
             if case .streak(let days) = AssistantWardrobe.requirement(accessory), best >= days {
                 unlocked.insert(accessory.rawValue)
             }

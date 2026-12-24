@@ -25,7 +25,7 @@ struct AssistantWardrobeView: View {
     }
 
     private let options: [Option] = {
-        let all: [CreatureAccessory?] = [nil] + CreatureAccessory.allCases
+        let all: [CreatureAccessory?] = [nil] + AssistantWardrobe.things
         return all.map { Option(accessory: $0) }
     }()
 
