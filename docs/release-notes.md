@@ -1,7 +1,7 @@
 # Tenra 1.13: What's New and the checklist
 
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
-**The next version is 1.13**: build 115 in TestFlight since 23.12 (main `062bce3`, adds PR 245, 250, 258-261, 263 and 265: the grey fill, the white currency step, repeating income, the failed Pro payment; 114 never built, no runner; 113 from `f5b3616`, PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
+**The next version is 1.13**: build 116 in TestFlight since 24.12 (main `a56500a`, adds PR 254, 270 and 271: Ten as a drop of glass with solid things to wear, lighter grey cards, no lifetime purchase from Ten, DesignKit 9.21.0; 115 from `062bce3` on 23.12, PR 245, 250, 258-261, 263 and 265: the grey fill, the white currency step, repeating income, the failed Pro payment; 114 never built, no runner; 113 from `f5b3616`, PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
 
 The steps of a release, the same for every version: [release.md](release.md). Here is only what is
 particular to 1.13: What's New in 14 blocks, what the version brings, its phone checks and what is
@@ -263,7 +263,7 @@ Tenra의 새로운 기능:
   list has every record ticked and what the accounts gain; untick one, press «Исправить»: the
   rest become income, the balance grows by that sum, the card stays for the one left.
 - **Resume a subscription** paused for a while: no payments appear for the days of the pause.
-- **Sharing the year in review** (a build after 115, the app not in English): the last page ›
+- **Sharing the year in review** (build 116, the app not in English): the last page ›
   «Поделиться»: the sheet's title is «Картинка для сторис» and its button «Поделиться», not
   "Picture for Stories" and "Share".
 
@@ -275,13 +275,12 @@ The steps are in [release.md](release.md); for this version:
   in `main` (Actions run 51073916696): the first-day counters and the paywall's `ready` step 1.13 sends,
   counters in a Durable Object, regular payments drafted only for money that goes out. Nothing
   is waiting to be deployed.
-- **Build** (step 3): 115 from `062bce3`. `main` after it has two changes to the app: Ten no longer
-  offers a lifetime purchase (PR 254, 12 languages), and the share sheet of the year in review and
-  VoiceOver in the CSV import speak the app's language. A build with them is needed before submission.
-- **Phone checks** (step 4): the list above, not done yet on 115.
+- **Build** (step 3): 116 from `a56500a`; it carries everything merged so far: PR 254, the share
+  sheet and VoiceOver in the app's language, the lighter cards and the new Ten.
+- **Phone checks** (step 4): the list above, not done yet on 116.
 - **Texts** (step 5): What's New is written. The App Review notes are not; without their block
   `review-notes` stops. New to tell the reviewer: onboarding is currency, account and categories with
   no paywall in it, repeating income and the repair list on Home, the reminder the day after install.
-- **The owner's yes** (step 8) for the version and the build that will carry PR 254.
+- **The owner's yes** (step 8) for the version and the build that carries all of it (116).
 - **Timing**: the featuring nomination promises an update in the last week of December, for the window
   29.12-19.01 ([plan-growth.md](plan-growth.md) §3).
