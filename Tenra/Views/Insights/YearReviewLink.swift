@@ -63,7 +63,7 @@ struct YearReviewLink: View {
                         showingReview = true
                     }
                 ) {
-                    ParticleCreature(mood: .celebrating, style: .compact, accessory: coordinator.tenWardrobe.accessory())
+                    ParticleCreature(mood: .celebrating, style: .compact, accessories: coordinator.tenWardrobe.outfit())
                         .frame(width: NoticeCardMetrics.leadingSize, height: NoticeCardMetrics.leadingSize)
                         .accessibilityHidden(true)
                 }
@@ -77,7 +77,7 @@ struct YearReviewLink: View {
                     review: review,
                     categories: store.categories,
                     series: store.recurringSeries,
-                    accessory: coordinator.tenWardrobe.accessory(),
+                    accessories: coordinator.tenWardrobe.outfit(),
                     onPlan: YearReviewView.januaryPlan(coordinator)
                 )
             }

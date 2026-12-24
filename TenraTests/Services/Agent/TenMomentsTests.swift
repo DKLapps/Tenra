@@ -67,6 +67,23 @@ struct TenMomentsTests {
         #expect(moments.unsolicitedToday(now: now) == 2)
     }
 
+    @Test("What opened in the wardrobe is said once, all together; the taqiya is not")
+    func wardrobe() {
+        let (moments, _) = makeMoments()
+        let now = date(2026, 12, 24)
+        moments.noteOpened([.taqiya], now: now)
+        #expect(moments.unsolicitedToday(now: now) == 0)
+        moments.noteOpened([.scarf, .cape], now: now)
+        moments.noteOpened([.scarf, .cape], now: now)
+        #expect(moments.unsolicitedToday(now: now) == 1)
+        let moment = TenMoment.make(.wardrobe([.scarf, .cape]), key: "k")
+        #expect(moment.opened == [.scarf, .cape])
+        #expect(moment.message.contains(AssistantWardrobe.name(.scarf)) && moment.message.contains(AssistantWardrobe.name(.cape)))
+        #expect(!moments.hasCelebratedBudgetMonth)
+        moments.celebrate(.budgetMonth, key: "budgetMonth:2026-11", now: now)
+        #expect(moments.hasCelebratedBudgetMonth)
+    }
+
     @Test("Nothing without Ten on the device or with the switch off: the screens keep their confetti")
     func offMeansConfetti() {
         let (noTen, _) = makeMoments(available: false)
@@ -85,7 +102,7 @@ struct TenMomentsTests {
         let asset = TenMoment.make(.assetSold(name: "Flat"), key: "k")
         #expect(!asset.celebrates)
         #expect(asset.mood == .proud)
-        for event in [TenMomentEvent.goalReached(name: "x"), .debtSettled(name: "x"), .loanPaidOff(name: "x"), .assetSold(name: "x"), .budgetMonth, .firstCapture] {
+        for event in [TenMomentEvent.goalReached(name: "x"), .debtSettled(name: "x"), .loanPaidOff(name: "x"), .assetSold(name: "x"), .budgetMonth, .firstCapture, .wardrobe([.scarf])] {
             let moment = TenMoment.make(event, key: "k")
             #expect(!moment.title.isEmpty && !moment.line.isEmpty)
         }

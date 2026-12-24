@@ -175,6 +175,8 @@ final class AssistantViewModel {
     /// phone then, so the model never hears about them (`draftStatus`), now or later.
     @ObservationIgnored private var draftsBeforeConsent: Set<String> = []
     @ObservationIgnored private let access: Access
+    /// A message of the person's was dealt with (the wardrobe counts them).
+    @ObservationIgnored var onAsked: (() -> Void)?
     @ObservationIgnored private let persistence: Persistence?
     @ObservationIgnored private let fastPath: FastPath?
     /// The messages answered on the phone, with where they sit in the thread.
@@ -752,6 +754,8 @@ final class AssistantViewModel {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty, !isWorking, !draftingLocally else { return false }
         UsageEvents.shared.count(.ten(.asked))
+        // When the answer is there: what it opens in the wardrobe is not said over the wait.
+        defer { onAsked?() }
         // In the feedback talk every message is an answer to Ten's question about Tenra: it goes
         // to the owner, never to the model, so it needs no consent and spends no answer.
         if let step = feedbackStep {

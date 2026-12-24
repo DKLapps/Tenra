@@ -252,7 +252,7 @@ struct AssistantView: View {
             ParticleCreature(mood: AssistantMetrics.mood(for: model, reading: readingAttachment ? readingProgress ?? 0 : nil),
                              isInteractive: true,
                              speech: chatterOn ? speech : nil,
-                             accessory: coordinator.tenWardrobe.accessory())
+                             accessories: coordinator.tenWardrobe.outfit())
                 .creatureGesture(gesture, trigger: gestureCount)
                 // A life of its own (DesignKit 4.11): it looks round, stretches, dozes off when
                 // left alone and, while "Ten chats" is on, daydreams of what is on the person's

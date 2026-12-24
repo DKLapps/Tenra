@@ -28,7 +28,7 @@ struct YearReviewShareCard: View {
     let review: YearReview
     let showsAmounts: Bool
     var categories: [CustomCategory] = []
-    var accessory: CreatureAccessory? = nil
+    var accessories: [CreatureAccessory] = []
     var format: ShareCard.Format = .story
 
     /// The brand line in Inter, the app's typeface, after the app's icon (DesignKit 8.16.0), so
@@ -54,7 +54,7 @@ struct YearReviewShareCard: View {
             photo: Self.aurora(for: format),
             style: Self.style
         ) {
-            ParticleCreature(mood: .happy, accessory: accessory)
+            ParticleCreature(mood: .happy, accessories: accessories)
                 .frame(width: YearReviewShareMetrics.creatureSize, height: YearReviewShareMetrics.creatureSize)
                 .designKitMotion(false)
 

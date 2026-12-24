@@ -733,19 +733,23 @@ several (`AssistantView`). Gestures, speech and a wardrobe come from DesignKit
 (`ParticleCreature*`; the wardrobe opens from the assistant's home). The rules live in
 `Services/Agent/` (`AssistantChatter`, `AssistantDaydreams`, the wardrobe's catalogue
 `AssistantWardrobe`); its state in `TenWardrobeStore` (`AppCoordinator.tenWardrobe`): what Ten
-wears, what is open (never closes again), the crown day and the record streak
-(`TenRecordStreak`: days the person added a record of their own, through
+wears, one thing in each place (the head, the face, the neck, behind, beside: DesignKit's
+`CreatureAccessory.Place`; a holiday's thing or the crown takes the head and leaves the rest), what
+is open (never closes again), the crown day, how many records and messages to Ten the person made,
+and the record streak (`TenRecordStreak`: days the person added a record of their own, through
 `TransactionStore.onOwnRecords`, which leaves out a CSV and a statement; a series' own payments
 and deposit interest are not the person's; one missed day a week is a day off). It is kept in
 UserDefaults and copied into every backup as `ten.json` (`CloudBackupService` `extraFiles`),
 merged on restore so nothing earned is lost. What opens is checked on every return to the app
-and after a first goal or a goal reached (`AppCoordinator.refreshTenWardrobe`, from `MainTabView`
-and `GoalStore.onMilestone`), not only in the wardrobe, so the taqiya opens on Nauryz without a
-visit. A dot on the hanger stays while an accessory opened that the wardrobe has not shown yet
+after a first goal or a goal reached (`AppCoordinator.refreshTenWardrobe`, from `MainTabView`
+and `GoalStore.onMilestone`), after a record and an answer of Ten's, not only in the wardrobe, so the taqiya opens on Nauryz without a
+visit. What opens what is `AssistantWardrobe.requirement` (the table in
+[plan-ten-gamification.md](../plan-ten-gamification.md) §7.2). Ten says what opened in a moment,
+wearing it, with "Wear it" (`TenWardrobeStore.onOpened`, `TenMoments.noteOpened`; below). A dot on the hanger stays while an accessory opened that the wardrobe has not shown yet
 (`TenWardrobeStore.seen`, `hasUnseen`, `markSeen`; what is open from the start is never news,
-and what was open before the dot counts as seen); a locked accessory of the record streak shows
-the current run against its days ("7 days in a row with a record · 4 of 7",
-`TenWardrobeStore.progress`). On a long piece of work Ten fills with light (`TenWorkingView`,
+and what was open before the dot counts as seen), and the wardrobe opens on that thing's place; a
+locked thing with something to count (a streak, records, questions) shows how far it is ("7 days in
+a row with a record · 4 of 7", `TenWardrobeStore.progress`). On a long piece of work Ten fills with light (`TenWorkingView`,
 DesignKit's `.working(progress:)`): a statement's pages on the Import tab and a backup restored
 from Settings (`CloudSyncViewModel.restoreProgress`, by its steps; the onboarding's restore keeps
 its spinner); without the assistant, the system's bar or spinner. A tap dents the drop and sends a ripple through it, a held finger gathers its lights, a quick
@@ -763,7 +767,9 @@ Ten notices shows when the app comes to the front (`checkNoticed`, from `MainTab
 two a day and never before onboarding is done: last month inside every monthly budget in its first
 week (`TenMomentRules.budgetMonthKept`: budgets reset on the 1st and set before the month began,
 10 expenses or more, each within its limit by `CategoryBudgetService.spent`, the budgets' own rule,
-summed off the main actor), and the first payment that recorded itself while it is a week old.
+summed off the main actor), the first payment that recorded itself while it is a week old, and what opened in the wardrobe, all
+that opened together in one ("Wear it" or "Later"; not the taqiya, which Ten wears that day anyway,
+and nothing before the person's first record).
 Each event's key once (`tenMoments.shown.v1`). Ten comes in his mood with a gesture and, while
 "Ten chats" is on, a line; Settings › Assistant › "Ten's moments" turns them off. Without Ten on
 the device (`AssistantAvailability`) the screens keep their confetti. Last month inside the

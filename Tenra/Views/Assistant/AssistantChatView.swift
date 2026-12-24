@@ -233,7 +233,7 @@ struct AssistantChatView: View {
     /// through to the thread.
     private var mascotBadge: some View {
         VStack(spacing: -AssistantMetrics.chatBadgeLabelOverlap) {
-            ParticleCreature(mood: mascotMood, style: .compact, accessory: wardrobe.accessory())
+            ParticleCreature(mood: mascotMood, style: .compact, accessories: wardrobe.outfit())
                 .creatureGesture(gesture, trigger: gestureCount, haptic: true)
                 // It looks round and stretches between replies (DesignKit 4.11).
                 .creatureAmbience(.lively)

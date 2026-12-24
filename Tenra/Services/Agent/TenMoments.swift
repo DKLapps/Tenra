@@ -5,12 +5,12 @@
 //  Ten's moments (docs/plan-ten-gamification.md §6, stage 1): when something good happens, Ten
 //  comes out over the whole app (DesignKit's MomentOverlay in MomentPresenter's own window): a
 //  goal reached, a debt settled, a loan paid off, an asset sold for more than it cost, a month
-//  inside the budgets, the first payment that recorded itself. Only good news; warnings stay
-//  cards and Home's messages.
+//  inside the budgets, the first payment that recorded itself, something new in his wardrobe
+//  ("Wear it" puts it on). Only good news; warnings stay cards and Home's messages.
 //
 //  Rules (§6.3): one moment at a time; a moment of the person's own action shows after the
 //  action finished (a short pause, the sheet gone); the others (a month inside the budgets, the
-//  first capture) at most two a day, not before onboarding is done; each event's key once. The
+//  first capture, the wardrobe) at most two a day, not before onboarding is done; each event's key once. The
 //  switch "Ten's moments" in Settings › Assistant turns them off; "Ten chats" off drops Ten's
 //  line. Where Ten is not on the device (AssistantAvailability), the screens keep their confetti.
 //
@@ -28,12 +28,14 @@ enum TenMomentEvent: Equatable, Sendable {
     case budgetMonth
     /// A payment recorded itself for the first time (Wallet or a bank notification).
     case firstCapture
+    /// Things opened in Ten's wardrobe, all that opened together (TenWardrobeStore.onOpened).
+    case wardrobe([CreatureAccessory])
 
     /// Celebrates what the person just did (always shown) rather than something noticed.
     var isOwnAction: Bool {
         switch self {
         case .goalReached, .debtSettled, .loanPaidOff, .assetSold: true
-        case .budgetMonth, .firstCapture: false
+        case .budgetMonth, .firstCapture, .wardrobe: false
         }
     }
 }
@@ -48,6 +50,11 @@ struct TenMoment: Equatable {
     let mood: ParticleCreature.Mood
     let gesture: CreatureGesture
     let celebrates: Bool
+
+    /// What opened in the wardrobe, for the moment that says so.
+    var opened: [CreatureAccessory] {
+        if case .wardrobe(let things) = event { things } else { [] }
+    }
 
     /// The catalog (§6.4) in words.
     static func make(_ event: TenMomentEvent, key: String) -> TenMoment {
@@ -88,6 +95,12 @@ struct TenMoment: Equatable {
                       message: String(localized: "moment.capture.text"),
                       line: String(localized: "moment.capture.line"),
                       mood: .happy, gesture: .perk, celebrates: false)
+        case .wardrobe(let things):
+            TenMoment(key: key, event: event,
+                      title: String(localized: "moment.wardrobe.title"),
+                      message: things.map { AssistantWardrobe.name($0) }.joined(separator: ", "),
+                      line: String(localized: "moment.wardrobe.line"),
+                      mood: .happy, gesture: .hop, celebrates: false)
         }
     }
 }
@@ -102,6 +115,7 @@ nonisolated enum TenMomentRules {
     static let settle: Duration = .milliseconds(1500)
     /// The first days of a month, when last month's budgets are celebrated.
     static let budgetMonthDays = 7
+    static let budgetMonthPrefix = "budgetMonth:"
     /// Expenses last month for it to count as a month of use.
     static let budgetMonthExpenses = 10
     /// How recent the first capture is for its moment (an older one was before the moments).
@@ -118,7 +132,7 @@ nonisolated enum TenMomentRules {
         guard day <= budgetMonthDays,
               let lastMonth = calendar.date(byAdding: .month, value: -1, to: now) else { return nil }
         let parts = calendar.dateComponents([.year, .month], from: lastMonth)
-        return String(format: "budgetMonth:%04d-%02d", parts.year ?? 0, parts.month ?? 0)
+        return budgetMonthPrefix + String(format: "%04d-%02d", parts.year ?? 0, parts.month ?? 0)
     }
 
     /// Whether every monthly budget that ran through last month (reset on the 1st, set before
@@ -186,7 +200,9 @@ final class TenMoments {
     private var tries = 0
     private static let maxTries = 3
     /// What Ten wears (TenWardrobeStore), read when a moment shows.
-    var accessory: () -> CreatureAccessory? = { nil }
+    var outfit: () -> [CreatureAccessory] = { [] }
+    /// Puts on what just opened ("Wear it").
+    var wear: ([CreatureAccessory]) -> Void = { _ in }
 
     private static let storageKey = "tenMoments.shown.v1"
 
@@ -207,6 +223,18 @@ final class TenMoments {
     }
 
     func hasShown(_ key: String) -> Bool { shown[key] != nil }
+
+    /// Whether a month inside the budgets was ever celebrated.
+    var hasCelebratedBudgetMonth: Bool { shown.keys.contains { $0.hasPrefix(TenMomentRules.budgetMonthPrefix) } }
+
+    /// Something opened in the wardrobe: Ten says so, wearing it. The taqiya is not said: it opens
+    /// on Nauryz, with Ten in it already. Not said today (two noticed moments are the most), it
+    /// stays a dot on the wardrobe's hanger.
+    func noteOpened(_ things: [CreatureAccessory], now: Date = Date()) {
+        let news = things.filter { $0 != .taqiya }
+        guard !news.isEmpty else { return }
+        celebrate(.wardrobe(news), key: "wardrobe:" + news.map(\.rawValue).joined(separator: ","), now: now)
+    }
 
     /// Moments today the person did not call up.
     func unsolicitedToday(now: Date = Date(), calendar: Calendar = .current) -> Int {
@@ -259,6 +287,8 @@ final class TenMoments {
             guard kept else { return }
             if wantsNotice { inbox.post([AssistantNotices.budgetMonth(key: key, now: now)], now: now) }
             if wantsMoment { celebrate(.budgetMonth, key: key, now: now) }
+            // The top hat, after the moment it is for.
+            coordinator.tenWardrobe.refreshUnlocks(.init(hasBudgetMonth: true), at: now)
         }
     }
 
@@ -272,7 +302,8 @@ final class TenMoments {
             let shownNow = present(moment) { [weak self] in
                 guard let self else { return }
                 // A celebrated moment is a good one to ask for a rating, once the last is closed.
-                if self.queue.isEmpty { RatingPromptService.shared.recordSuccessMoment() }
+                // Something new to wear is not one.
+                if self.queue.isEmpty, moment.opened.isEmpty { RatingPromptService.shared.recordSuccessMoment() }
                 self.showNext(after: TenMomentRules.pause)
             }
             if shownNow {
@@ -290,15 +321,18 @@ final class TenMoments {
     /// The moment in DesignKit's window over the app: over sheets, the tab bar and navigation.
     private static func presentOverApp(_ moment: TenMoment, defaults: UserDefaults, closed: @escaping () -> Void) -> Bool {
         let chats = defaults.object(forKey: AssistantChatter.enabledKey) as? Bool ?? true
-        let accessory = TenMoments.shared.accessory()
+        let shared = TenMoments.shared
+        let opened = moment.opened
+        let outfit = shared.outfit()
         return MomentPresenter.shared.present(onDismissed: closed) {
             MomentOverlay(
                 title: moment.title,
                 message: moment.message,
                 celebrates: moment.celebrates,
-                dismissTitle: String(localized: "moment.dismiss")
+                primary: opened.isEmpty ? nil : MomentAction(String(localized: "moment.wardrobe.wear")) { shared.wear(opened) },
+                dismissTitle: String(localized: opened.isEmpty ? "moment.dismiss" : "moment.wardrobe.later")
             ) {
-                TenMomentHero(moment: moment, accessory: accessory, chats: chats)
+                TenMomentHero(moment: moment, accessories: CreatureAccessory.outfit(outfit + opened), chats: chats)
             }
         }
     }
@@ -307,7 +341,7 @@ final class TenMoments {
 /// Ten in a moment: his face for it, a gesture once he is in, his line while "Ten chats" is on.
 struct TenMomentHero: View {
     let moment: TenMoment
-    let accessory: CreatureAccessory?
+    let accessories: [CreatureAccessory]
     let chats: Bool
 
     @State private var gestures = 0
@@ -316,7 +350,7 @@ struct TenMomentHero: View {
         ParticleCreature(
             mood: moment.mood,
             speech: chats ? CreatureSpeech(moment.line, emotion: .joy) : nil,
-            accessory: accessory
+            accessories: accessories
         )
         .creatureGesture(moment.gesture, trigger: gestures)
         .frame(width: TenMomentMetrics.hero, height: TenMomentMetrics.hero)

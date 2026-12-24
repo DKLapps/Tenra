@@ -36,7 +36,7 @@ struct YearReviewScreen: View {
                     review: review,
                     categories: coordinator.transactionStore.categories,
                     series: coordinator.transactionStore.recurringSeries,
-                    accessory: coordinator.tenWardrobe.accessory(),
+                    accessories: coordinator.tenWardrobe.outfit(),
                     onPlan: YearReviewView.januaryPlan(coordinator)
                 )
             } else {
@@ -85,7 +85,7 @@ struct YearReviewView: View {
     /// The person's series: the subscriptions' names and logos.
     let series: [RecurringSeries]
     /// What Ten wears today (TenWardrobeStore).
-    let accessory: CreatureAccessory?
+    let accessories: [CreatureAccessory]
     /// "Plan for January" on the last page: the review closes and Ten's chat opens with the
     /// plan's question. nil hides the button (no Ten in this region).
     let onPlan: (() -> Void)?
@@ -110,14 +110,14 @@ struct YearReviewView: View {
         review: YearReview,
         categories: [CustomCategory] = [],
         series: [RecurringSeries] = [],
-        accessory: CreatureAccessory? = nil,
+        accessories: [CreatureAccessory] = [],
         onPlan: (() -> Void)? = nil,
         initialPage: Int = 0
     ) {
         self.review = review
         self.categories = categories
         self.series = series
-        self.accessory = accessory
+        self.accessories = accessories
         self.onPlan = onPlan
         let pages = YearReviewPage.pages(for: review)
         let start = pages.indices.contains(initialPage) ? initialPage : 0
@@ -194,7 +194,7 @@ struct YearReviewView: View {
                         review: review,
                         showsAmounts: shareAmounts,
                         categories: categories,
-                        accessory: accessory,
+                        accessories: accessories,
                         format: format
                     )
                 }
@@ -275,7 +275,7 @@ struct YearReviewView: View {
 
     private var cover: some View {
         VStack(spacing: AppSpacing.lg) {
-            ParticleCreature(mood: .happy, accessory: accessory)
+            ParticleCreature(mood: .happy, accessories: accessories)
                 .frame(width: YearReviewMetrics.creatureSize, height: YearReviewMetrics.creatureSize)
                 .accessibilityHidden(true)
             Text(verbatim: String(review.year))
@@ -534,7 +534,7 @@ struct YearReviewView: View {
 
     private var finale: some View {
         VStack(spacing: AppSpacing.xl) {
-            ParticleCreature(mood: .happy, accessory: accessory)
+            ParticleCreature(mood: .happy, accessories: accessories)
                 .frame(width: YearReviewMetrics.creatureSize, height: YearReviewMetrics.creatureSize)
                 .celebration(trigger: confetti, colors: YearReviewPalette.finale.map(\.color))
                 .accessibilityHidden(true)

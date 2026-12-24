@@ -82,7 +82,7 @@ const COUNTERS: Record<string, readonly string[]> = {
   ten_draft: TEN_DRAFT_KINDS.flatMap((kind) => TEN_DRAFT_STATUSES.map((status) => `${kind}:${status}`)),
   /** "Не то" under a reply, by its reason (AgentFeedbackMessage.ReplyReason). */
   ten_not_that: ["wrong", "misunderstood", "not_done", "other"],
-  moment: ["goal", "debt", "loan", "asset", "budget", "capture"],
+  moment: ["goal", "debt", "loan", "asset", "budget", "capture", "wardrobe"],
   /** Apple's rating prompt asked for, or "Rate Tenra" in Settings tapped. */
   rating: ["asked", "settings"],
   /** The second open of an ISO week, once per install and week: active more than once. */
