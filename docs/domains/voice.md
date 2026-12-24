@@ -115,14 +115,16 @@ redraw only it):
 ## Speaking to the assistant
 
 The assistant's microphone opens [`AssistantVoiceSheet`](../../Tenra/Views/Assistant/AssistantVoiceSheet.swift):
-the same `VoiceLevelGlow`, `ListeningPrompt`, `VoiceStopOrb` and `AnimatedTranscriptionText`,
-its own `VoiceInputService`, the 5-second silence stop. Stopped, it shows what it heard; "Ask
+DesignKit's `VoiceConversation` (Ten in what he wears, swelling with the voice, the words under
+him, the stop orb), its own `VoiceInputService`, the 5-second silence stop. The orb is there from
+the start, before the microphone opens: a stop then cancels the start (`startTask`), so the
+microphone never opens after it. Stopped, it shows what it heard; "Ask
 Ten" sends it as a message, "Say it again" records anew. There is no local preview: a plain
 record ("кофе 1500 и такси 2300") is drafted on the phone by the assistant's FastPath
 (`AgentFastPath`, the same `parseMulti`), anything else goes to the model
 ([assistant.md](assistant.md) §7).
 
-Screenshot mode (`isScreenshotDemo`) passes no level: the glow and the orb breathe on their own.
+Screenshot mode (`isScreenshotDemo`) passes no level: Ten, the glow and the orb breathe on their own.
 
 ## Live preview card border
 

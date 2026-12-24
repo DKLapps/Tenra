@@ -339,7 +339,8 @@ final class ScreenshotCaptureTests: XCTestCase {
             return
         }
         microphone.tap()
-        let orb = app.descendants(matching: .any)["assistant.voice.orb"].firstMatch
+        // A button: the words over it carry the same identifier (the conversation is one component).
+        let orb = app.buttons["assistant.voice.orb"].firstMatch
         guard orb.waitForExistence(timeout: 10) else {
             debugSnapshot("voice")
             return

@@ -2643,3 +2643,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "vorher %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "übrig";
+"spendPace.over" = "zu viel";
+"spendPace.ofLimit" = "von";
+"spendPace.onTrack" = "Im Plan";
+"spendPace.tooFast" = "Ausgaben zu schnell";
+"spendPace.overLimit" = "Limit überschritten";
+"spendPace.perDay" = "pro Tag";
+"upcoming.today" = "Heute";
+"upcoming.tomorrow" = "Morgen";
+"upcoming.paid" = "Bezahlt";
+"upcoming.hasPayments" = "Zahlungen fällig";
+"voiceConversation.listening" = "Ich höre zu";
+"voiceConversation.thinking" = "Ich denke nach";
+"voiceConversation.speaking" = "Ich spreche";
+"upcomingPayments.title" = "Anstehende Zahlungen";
+"upcomingPayments.all" = "Alle anstehenden Zahlungen";
+"upcomingPayments.untilMonthEnd" = "Bis Monatsende";
+"upcomingPayments.nextWeek" = "Nächste 7 Tage";
+"upcomingPayments.empty" = "Keine Zahlungen in Sicht";
+"upcomingPayments.includes" = "Hier erscheinen Abos, Kreditraten und geplante Ausgaben.";
+"upcomingPayments.subscription" = "Abo";
+"upcomingPayments.recurring" = "Wiederkehrende Zahlung";
+"upcomingPayments.loanPayment" = "Rate %1$lld von %2$lld";
+"common.stop" = "Stoppen";

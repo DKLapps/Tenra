@@ -2643,3 +2643,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "было %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "осталось";
+"spendPace.over" = "сверх лимита";
+"spendPace.ofLimit" = "из";
+"spendPace.onTrack" = "По плану";
+"spendPace.tooFast" = "Траты идут слишком быстро";
+"spendPace.overLimit" = "Лимит превышен";
+"spendPace.perDay" = "в день";
+"upcoming.today" = "Сегодня";
+"upcoming.tomorrow" = "Завтра";
+"upcoming.paid" = "Оплачено";
+"upcoming.hasPayments" = "Есть платежи";
+"voiceConversation.listening" = "Слушаю";
+"voiceConversation.thinking" = "Думаю";
+"voiceConversation.speaking" = "Отвечаю";
+"upcomingPayments.title" = "Ближайшие платежи";
+"upcomingPayments.all" = "Все ближайшие платежи";
+"upcomingPayments.untilMonthEnd" = "До конца месяца";
+"upcomingPayments.nextWeek" = "Ближайшие 7 дней";
+"upcomingPayments.empty" = "Платежей впереди нет";
+"upcomingPayments.includes" = "Здесь появятся подписки, платежи по кредитам и запланированные траты.";
+"upcomingPayments.subscription" = "Подписка";
+"upcomingPayments.recurring" = "Повторяющийся платёж";
+"upcomingPayments.loanPayment" = "Платёж %1$lld из %2$lld";
+"common.stop" = "Остановить";
