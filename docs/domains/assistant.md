@@ -747,7 +747,9 @@ visit. What opens what is `AssistantWardrobe.requirement` (the table in
 [plan-ten-gamification.md](../plan-ten-gamification.md) §7.2). Ten says what opened in a moment,
 wearing it, with "Wear it" (`TenWardrobeStore.onOpened`, `TenMoments.noteOpened`; below). A dot on the hanger stays while an accessory opened that the wardrobe has not shown yet
 (`TenWardrobeStore.seen`, `hasUnseen`, `markSeen`; what is open from the start is never news,
-and what was open before the dot counts as seen), and the wardrobe opens on that thing's place; a
+and what was open before the dot counts as seen). The wardrobe opens on that thing's place, names
+what is new and marks its tabs; the dot goes once every such place was looked at. A thing is worn
+once the cards rest on it, not on every card that passes. A
 locked thing with something to count (a streak, records, questions) shows how far it is ("7 days in
 a row with a record · 4 of 7", `TenWardrobeStore.progress`). On a long piece of work Ten fills with light (`TenWorkingView`,
 DesignKit's `.working(progress:)`): a statement's pages on the Import tab and a backup restored

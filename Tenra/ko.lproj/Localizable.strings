@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "나비넥타이";
 "assistant.wardrobe.cape" = "망토";
 "assistant.wardrobe.piggyBank" = "저금통";
+"assistant.wardrobe.news" = "새 아이템: %@";
 "assistant.wardrobe.place" = "위치";
 "assistant.wardrobe.place.head" = "머리";
 "assistant.wardrobe.place.face" = "얼굴";
 "assistant.wardrobe.place.neck" = "목";
 "assistant.wardrobe.place.back" = "등";
 "assistant.wardrobe.place.beside" = "옆";
-"assistant.wardrobe.footer" = "명절에는 텐이 스스로 차려입어요. 새해에는 파티 모자, 나우르즈에는 타키야, 함께 축하한 날에는 왕관을 써요. 새 아이템은 기록, 목표, 예산, 텐에게 한 질문으로 열려요.";
+"assistant.wardrobe.footer" = "명절에는 텐이 스스로 차려입어요. 새해에는 파티 모자, 나우르즈에는 타키야, 함께 축하한 날에는 왕관을 써요. 새 아이템은 기록, 연속 기록, 목표, 예산, 텐에게 한 질문으로 열려요.";
 "assistant.wardrobe.lock.streak7" = "7일 연속 기록";
 "assistant.wardrobe.lock.streak30" = "30일 연속 기록";
 "assistant.wardrobe.lock.streak100" = "100일 연속 기록";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "자동으로 기록됨";
 "moment.capture.text" = "첫 결제가 자동으로 기록됐어요. 앞으로도 이렇게 돼요.";
 "moment.capture.line" = "자동으로!";
-"moment.wardrobe.title" = "옷장에 새 아이템";
+"moment.wardrobe.title" = "텐의 옷장에 새 아이템";
+"moment.wardrobe.more" = "옷장에도 있어요: %@";
 "moment.wardrobe.line" = "잘 어울려요?";
 "moment.wardrobe.wear" = "입히기";
 "moment.wardrobe.later" = "나중에";

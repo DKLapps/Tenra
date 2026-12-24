@@ -95,8 +95,13 @@ final class TenWardrobeStore {
 
     /// Opened and not yet seen in the wardrobe: the dot on the hanger. What is open from the
     /// start is never news.
-    var hasUnseen: Bool {
-        unlocked.contains { !seen.contains($0) && !Self.isOpenFromStart($0) }
+    var hasUnseen: Bool { !unseen.isEmpty }
+
+    /// What opened and the wardrobe has not shown yet, in the order of its cards.
+    var unseen: [CreatureAccessory] {
+        AssistantWardrobe.things.filter {
+            unlocked.contains($0.rawValue) && !seen.contains($0.rawValue) && !Self.isOpenFromStart($0.rawValue)
+        }
     }
 
     /// How far a locked accessory is, where there is something to count: the record streak's
@@ -118,10 +123,12 @@ final class TenWardrobeStore {
 
     // MARK: - Changes
 
-    /// The wardrobe showed what is open: the hanger's dot goes.
-    func markSeen() {
-        guard !unlocked.isSubset(of: seen) else { return }
-        seen.formUnion(unlocked)
+    /// The wardrobe showed what is open in a place (nil: in all of them). The hanger's dot goes
+    /// once every place with something new was looked at.
+    func markSeen(in place: CreatureAccessory.Place? = nil) {
+        let shown = unseen.filter { place == nil || $0.place == place }
+        guard !shown.isEmpty else { return }
+        seen.formUnion(shown.map(\.rawValue))
         save()
     }
 
@@ -135,9 +142,10 @@ final class TenWardrobeStore {
         save()
     }
 
-    /// "Wear it" under Ten's word of what opened (TenMoments): on at once, and no longer news.
+    /// "Wear it" under Ten's word of what opened (TenMoments): on at once, and no longer news. Of
+    /// two for one place only one goes on; the other stays news.
     func wear(_ things: [CreatureAccessory]) {
-        let open = things.filter { isOpen($0) }
+        let open = CreatureAccessory.outfit(things.filter { isOpen($0) })
         guard !open.isEmpty else { return }
         chosen = CreatureAccessory.outfit(chosen + open)
         seen.formUnion(open.map(\.rawValue))
@@ -148,12 +156,6 @@ final class TenWardrobeStore {
     func celebrate(at date: Date = .now) {
         crownDay = AssistantChatter.dayKey(date)
         save()
-    }
-
-    /// The first thing opened that the wardrobe has not shown yet, in the order of its cards.
-    var firstUnseen: CreatureAccessory? {
-        AssistantWardrobe.things.first { unlocked.contains($0.rawValue) && !seen.contains($0.rawValue)
-            && !Self.isOpenFromStart($0.rawValue) }
     }
 
     /// Records just added (TransactionStore.onOwnRecords, imports already left out): the

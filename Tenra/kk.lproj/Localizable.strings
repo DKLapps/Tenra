@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Көбелек галстук";
 "assistant.wardrobe.cape" = "Жамылғы";
 "assistant.wardrobe.piggyBank" = "Ақша жинағыш";
+"assistant.wardrobe.news" = "Жаңа: %@";
 "assistant.wardrobe.place" = "Орны";
 "assistant.wardrobe.place.head" = "Бас";
 "assistant.wardrobe.place.face" = "Бет";
 "assistant.wardrobe.place.neck" = "Мойын";
 "assistant.wardrobe.place.back" = "Арқа";
 "assistant.wardrobe.place.beside" = "Қасында";
-"assistant.wardrobe.footer" = "Мерекелерде Тэн өзі киінеді: Жаңа жылда мерекелік қалпақ, Наурызда тақия, бірге атап өткен күні тәж киеді. Жаңалары жазба, мақсат, бюджет және Тэнге қойылған сұрақтар үшін ашылады.";
+"assistant.wardrobe.footer" = "Мерекелерде Тэн өзі киінеді: Жаңа жылда мерекелік қалпақ, Наурызда тақия, бірге атап өткен күні тәж киеді. Жаңалары жазба, қатарынан өткен күндер, мақсат, бюджет және Тэнге қойылған сұрақтар үшін ашылады.";
 "assistant.wardrobe.lock.streak7" = "Қатарынан 7 күн жазбамен";
 "assistant.wardrobe.lock.streak30" = "Қатарынан 30 күн жазбамен";
 "assistant.wardrobe.lock.streak100" = "Қатарынан 100 күн жазбамен";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Өзі жазылды";
 "moment.capture.text" = "Алғашқы төлем сізсіз жазылды. Енді солай болады.";
 "moment.capture.line" = "Өзі!";
-"moment.wardrobe.title" = "Гардеробта жаңа зат";
+"moment.wardrobe.title" = "Тэннің гардеробында жаңа зат";
+"moment.wardrobe.more" = "Гардеробта тағы: %@";
 "moment.wardrobe.line" = "Маған жараса ма?";
 "moment.wardrobe.wear" = "Кигізу";
 "moment.wardrobe.later" = "Кейін";

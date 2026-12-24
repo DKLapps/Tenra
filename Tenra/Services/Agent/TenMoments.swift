@@ -98,7 +98,7 @@ struct TenMoment: Equatable {
         case .wardrobe(let things):
             TenMoment(key: key, event: event,
                       title: String(localized: "moment.wardrobe.title"),
-                      message: things.map { AssistantWardrobe.name($0) }.joined(separator: ", "),
+                      message: AssistantWardrobe.announcement(things),
                       line: String(localized: "moment.wardrobe.line"),
                       mood: .happy, gesture: .hop, celebrates: false)
         }

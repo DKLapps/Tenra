@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "蝶ネクタイ";
 "assistant.wardrobe.cape" = "マント";
 "assistant.wardrobe.piggyBank" = "貯金箱";
+"assistant.wardrobe.news" = "新着：%@";
 "assistant.wardrobe.place" = "場所";
 "assistant.wardrobe.place.head" = "頭";
 "assistant.wardrobe.place.face" = "顔";
 "assistant.wardrobe.place.neck" = "首";
 "assistant.wardrobe.place.back" = "背中";
 "assistant.wardrobe.place.beside" = "となり";
-"assistant.wardrobe.footer" = "祝日にはテンが自分で着替えます。お正月はパーティー帽、ナウルズにはタキヤ、一緒にお祝いした日には王冠。新しいアイテムは記録、目標、予算、テンへの質問で解放されます。";
+"assistant.wardrobe.footer" = "祝日にはテンが自分で着替えます。お正月はパーティー帽、ナウルズにはタキヤ、一緒にお祝いした日には王冠。新しいアイテムは記録、連続日数、目標、予算、テンへの質問で解放されます。";
 "assistant.wardrobe.lock.streak7" = "7日連続で記録する";
 "assistant.wardrobe.lock.streak30" = "30日連続で記録する";
 "assistant.wardrobe.lock.streak100" = "100日連続で記録する";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "自動で記録";
 "moment.capture.text" = "最初の支払いが自動で記録されました。これからはこうなります。";
 "moment.capture.line" = "自動で！";
-"moment.wardrobe.title" = "ワードローブに新アイテム";
+"moment.wardrobe.title" = "テンのワードローブに新アイテム";
+"moment.wardrobe.more" = "ワードローブにもあります：%@";
 "moment.wardrobe.line" = "似合うかな？";
 "moment.wardrobe.wear" = "着せる";
 "moment.wardrobe.later" = "あとで";

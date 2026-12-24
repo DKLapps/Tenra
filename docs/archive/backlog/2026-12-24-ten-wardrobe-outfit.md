@@ -1,11 +1,12 @@
 ---
-status: in-progress
+status: done
 type: feature
 priority: 2
 size: m
 created: 2026-12-24
 updated: 2026-12-24
 branch: claude/ten-wardrobe-outfit-l97xbf
+pr: 275
 ---
 # Наряд Тэна: семь вещей на пяти местах
 
@@ -18,5 +19,5 @@ branch: claude/ten-wardrobe-outfit-l97xbf
 - об открытом Тэн говорит моментом с кнопкой «Надеть», сервер принимает его событие;
 - правила покрыты тестами, гардероб и момент просмотрены на макетах в светлой и тёмной теме.
 
-Заметки: [план](../plan-ten-gamification.md) §7, этап 2; DesignKit с `CreatureAccessory.Place`.
+Заметки: [план](../../plan-ten-gamification.md) §7, этап 2; DesignKit с `CreatureAccessory.Place`.
 Входит в 1.14: 1.13 ждёт проверки владельца, версию в `main` до её выпуска не поднимать.

@@ -11,8 +11,8 @@ import SwiftUI
 /// Ten's wardrobe, from the assistant's home (the owner's review on a device): Ten in everything
 /// the person chose, trying on the thing in the middle of DesignKit's PickerCarousel (4.14.0) under
 /// it; the places it is dressed in (the head, the face, the neck, behind, beside) as tabs, and the
-/// things of the one picked as cards. Scrolling puts an open thing on at once and only tries a
-/// locked one on. The cards are all one size (Ten, still, in that thing alone, with room for a
+/// things of the one picked as cards. An open thing is worn once the cards settle on it, a locked
+/// one is only tried on, and what opened since the last visit is named, its tabs marked. The cards are all one size (Ten, still, in that thing alone, with room for a
 /// two-line name, a lock when closed).
 struct AssistantWardrobeView: View {
     @Environment(AppCoordinator.self) private var coordinator
@@ -25,8 +25,6 @@ struct AssistantWardrobeView: View {
             .task {
                 UsageEvents.shared.reach(.firstScreen(.wardrobe))
                 await coordinator.refreshTenWardrobe()
-                // What is open now has been shown: the hanger's dot goes.
-                coordinator.tenWardrobe.markSeen()
             }
     }
 
@@ -44,16 +42,21 @@ struct AssistantWardrobeView: View {
 struct WardrobePicker: View {
     let wardrobe: TenWardrobeStore
 
+    /// What was new when this visit began, or opened during it: named and marked till the screen
+    /// is left.
+    @State private var news: [CreatureAccessory]
     @State private var place: CreatureAccessory.Place
     /// The card in the middle of the carousel, by its id; it starts on what Ten wears there.
     @State private var focused: String?
 
     /// Opens on the place of what is new, else on the head.
-    init(wardrobe: TenWardrobeStore, place: CreatureAccessory.Place? = nil) {
+    /// - Parameter tryingOn: The card to open on, for the mockups; else what is worn there.
+    init(wardrobe: TenWardrobeStore, place: CreatureAccessory.Place? = nil, tryingOn: CreatureAccessory? = nil) {
         self.wardrobe = wardrobe
-        let place = place ?? wardrobe.firstUnseen?.place ?? .head
+        _news = State(initialValue: wardrobe.unseen)
+        let place = tryingOn?.place ?? place ?? wardrobe.unseen.first?.place ?? .head
         _place = State(initialValue: place)
-        _focused = State(initialValue: Option(wardrobe.chosen(in: place)).id)
+        _focused = State(initialValue: Option(tryingOn ?? wardrobe.chosen(in: place)).id)
     }
 
     /// A thing, or none, as a card of the carousel.
@@ -75,6 +78,8 @@ struct WardrobePicker: View {
         Binding {
             place
         } set: { new in
+            // Picked a moment ago, not yet worn (the cards wait to settle).
+            leavePlace()
             place = new
             focused = Option(wardrobe.chosen(in: new)).id
         }
@@ -96,9 +101,21 @@ struct WardrobePicker: View {
                 SegmentedPicker(
                     title: String(localized: "assistant.wardrobe.place"),
                     selection: shownPlace,
-                    options: AssistantWardrobe.places.map { (label: AssistantWardrobe.name($0), value: $0) }
+                    options: AssistantWardrobe.places.map { place in
+                        let isNew = news.contains { $0.place == place }
+                        return (label: AssistantWardrobe.name(place) + (isNew ? " •" : ""), value: place)
+                    }
                 )
                 .screenPadding()
+
+                if !news.isEmpty {
+                    Text(String(format: String(localized: "assistant.wardrobe.news"),
+                                news.map { AssistantWardrobe.name($0) }.formatted(.list(type: .and))))
+                        .font(AppTypography.bodySmall)
+                        .foregroundStyle(AppColors.Text.action)
+                        .multilineTextAlignment(.center)
+                        .screenPadding()
+                }
 
                 PickerCarousel(
                     items: options,
@@ -128,19 +145,38 @@ struct WardrobePicker: View {
         .onChange(of: wardrobe.chosen(in: place)) { _, thing in
             focused = Option(thing).id
         }
-        .onChange(of: focused) { _, id in
-            // What is worn already, as when another place's row opens on it: nothing to put on.
-            guard let id, let option = options.first(where: { $0.id == id }),
-                  option.id != Option(wardrobe.chosen(in: place)).id else { return }
-            HapticManager.selection()
-            wardrobe.choose(option.accessory, for: place)
+        .onChange(of: focused) { _, _ in HapticManager.selection() }
+        // Not on every card that passes the middle: on the way to a locked one Ten would end up in
+        // the last open one it passed.
+        .task(id: focused) {
+            try? await Task.sleep(for: WardrobeMetrics.settle)
+            guard !Task.isCancelled else { return }
+            wear()
         }
+        .onChange(of: wardrobe.unseen) { _, unseen in
+            news = AssistantWardrobe.things.filter { news.contains($0) || unseen.contains($0) }
+        }
+        .onDisappear(perform: leavePlace)
+    }
+
+    /// What the cards stopped at is worn, and what is new in this place was seen.
+    private func leavePlace() {
+        wear()
+        wardrobe.markSeen(in: place)
+    }
+
+    /// Puts on what the cards stopped at; a locked thing is only tried on (TenWardrobeStore.choose).
+    private func wear() {
+        guard let focused, let option = options.first(where: { $0.id == focused }) else { return }
+        wardrobe.choose(option.accessory, for: place)
     }
 }
 
 private enum WardrobeMetrics {
     /// Ten trying on, above the carousel.
     static let preview: CGFloat = 200
+    /// How long the cards rest before what they stopped at is worn.
+    static let settle: Duration = .milliseconds(350)
 }
 
 #Preview {

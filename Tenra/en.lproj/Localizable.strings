@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Bow tie";
 "assistant.wardrobe.cape" = "Cape";
 "assistant.wardrobe.piggyBank" = "Piggy bank";
+"assistant.wardrobe.news" = "New: %@";
 "assistant.wardrobe.place" = "Place";
 "assistant.wardrobe.place.head" = "Head";
 "assistant.wardrobe.place.face" = "Face";
 "assistant.wardrobe.place.neck" = "Neck";
 "assistant.wardrobe.place.back" = "Back";
 "assistant.wardrobe.place.beside" = "Beside";
-"assistant.wardrobe.footer" = "On holidays Ten dresses up on its own: a party hat for the New Year, a taqiya for Nauryz, a crown on a day you celebrate together. New ones open for records, goals, budgets and questions to Ten.";
+"assistant.wardrobe.footer" = "On holidays Ten dresses up on its own: a party hat for the New Year, a taqiya for Nauryz, a crown on a day you celebrate together. New ones open for records, days in a row, goals, budgets and questions to Ten.";
 "assistant.wardrobe.lock.streak7" = "7 days in a row with a record";
 "assistant.wardrobe.lock.streak30" = "30 days in a row with a record";
 "assistant.wardrobe.lock.streak100" = "100 days in a row with a record";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "It recorded itself";
 "moment.capture.text" = "Your first payment was recorded without you. From now on it works like this.";
 "moment.capture.line" = "On its own!";
-"moment.wardrobe.title" = "New in the wardrobe";
+"moment.wardrobe.title" = "New in Ten's wardrobe";
+"moment.wardrobe.more" = "Also in the wardrobe: %@";
 "moment.wardrobe.line" = "Does it suit me?";
 "moment.wardrobe.wear" = "Wear it";
 "moment.wardrobe.later" = "Later";

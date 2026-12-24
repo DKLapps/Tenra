@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Gravata-borboleta";
 "assistant.wardrobe.cape" = "Capa";
 "assistant.wardrobe.piggyBank" = "Cofrinho";
+"assistant.wardrobe.news" = "Novo: %@";
 "assistant.wardrobe.place" = "Lugar";
 "assistant.wardrobe.place.head" = "Cabeça";
 "assistant.wardrobe.place.face" = "Rosto";
 "assistant.wardrobe.place.neck" = "Pescoço";
 "assistant.wardrobe.place.back" = "Costas";
 "assistant.wardrobe.place.beside" = "Ao lado";
-"assistant.wardrobe.footer" = "Nos feriados o Ten se veste sozinho: um chapéu de festa no Ano-Novo, uma taqiya no Nauryz, uma coroa no dia em que vocês comemoram algo juntos. As novidades abrem com registros, metas, orçamentos e perguntas ao Ten.";
+"assistant.wardrobe.footer" = "Nos feriados o Ten se veste sozinho: um chapéu de festa no Ano-Novo, uma taqiya no Nauryz, uma coroa no dia em que vocês comemoram algo juntos. As novidades abrem com registros, dias seguidos, metas, orçamentos e perguntas ao Ten.";
 "assistant.wardrobe.lock.streak7" = "7 dias seguidos com um registro";
 "assistant.wardrobe.lock.streak30" = "30 dias seguidos com um registro";
 "assistant.wardrobe.lock.streak100" = "100 dias seguidos com um registro";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Registrado sozinho";
 "moment.capture.text" = "Seu primeiro pagamento foi registrado sem você. Daqui em diante, vai ser assim.";
 "moment.capture.line" = "Sozinho!";
-"moment.wardrobe.title" = "Novidade no guarda-roupa";
+"moment.wardrobe.title" = "Novidade no guarda-roupa do Ten";
+"moment.wardrobe.more" = "Também no guarda-roupa: %@";
 "moment.wardrobe.line" = "Ficou bem em mim?";
 "moment.wardrobe.wear" = "Vestir";
 "moment.wardrobe.later" = "Mais tarde";

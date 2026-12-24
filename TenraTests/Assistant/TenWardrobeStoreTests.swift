@@ -206,10 +206,25 @@ struct TenWardrobeStoreTests {
         store.refreshUnlocks(known, at: noon(2026, 10, 10), calendar: utc, region: "KZ")
         store.refreshUnlocks(known, at: noon(2026, 10, 10), calendar: utc, region: "KZ")
         #expect(told == [[.partyHat, .piggyBank]])
-        #expect(store.firstUnseen == .partyHat)
+        #expect(store.unseen == [.partyHat, .piggyBank])
         store.choose(.glasses, for: .face)
         store.wear([.partyHat, .piggyBank, .crown])
         #expect(Set(store.chosen) == [.partyHat, .piggyBank, .glasses])
+        #expect(!store.hasUnseen)
+    }
+
+    @Test("Of two opened for one place one goes on, the other stays news; a place looked at is seen")
+    func twoForOnePlace() {
+        let store = TenWardrobeStore(defaults: defaults())
+        store.seedRecords { 50 }
+        store.refreshUnlocks(at: noon(2026, 12, 24), calendar: utc, region: "KZ")
+        #expect(store.unseen == [.scarf, .bowTie, .cape])
+        store.wear([.scarf, .bowTie])
+        #expect(store.chosen == [.bowTie])
+        #expect(store.unseen == [.scarf, .cape])
+        store.markSeen(in: .back)
+        #expect(store.unseen == [.scarf])
+        store.markSeen(in: .neck)
         #expect(!store.hasUnseen)
     }
 

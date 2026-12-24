@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Метелик";
 "assistant.wardrobe.cape" = "Плащ";
 "assistant.wardrobe.piggyBank" = "Скарбничка";
+"assistant.wardrobe.news" = "Нове: %@";
 "assistant.wardrobe.place" = "Місце";
 "assistant.wardrobe.place.head" = "Голова";
 "assistant.wardrobe.place.face" = "Обличчя";
 "assistant.wardrobe.place.neck" = "Шия";
 "assistant.wardrobe.place.back" = "Спина";
 "assistant.wardrobe.place.beside" = "Поруч";
-"assistant.wardrobe.footer" = "На свята Тен вбирається сам: ковпак на Новий рік, тюбетейка на Наурыз, корона в день, коли ви щось святкували разом. Нові речі відкриваються за записи, цілі, бюджети й запитання Тену.";
+"assistant.wardrobe.footer" = "На свята Тен вбирається сам: ковпак на Новий рік, тюбетейка на Науриз, корона в день, коли ви щось святкували разом. Нові речі відкриваються за записи, дні поспіль, цілі, бюджети й запитання Тену.";
 "assistant.wardrobe.lock.streak7" = "7 днів поспіль із записом";
 "assistant.wardrobe.lock.streak30" = "30 днів поспіль із записом";
 "assistant.wardrobe.lock.streak100" = "100 днів поспіль із записом";
@@ -2127,7 +2128,7 @@
 "assistant.wardrobe.lock.winter" = "Відкриється взимку";
 "assistant.wardrobe.lock.firstGoal" = "Поставте ціль";
 "assistant.wardrobe.lock.goalReached" = "Досягніть цілі";
-"assistant.wardrobe.lock.nauryz" = "Відкриється на Наурыз";
+"assistant.wardrobe.lock.nauryz" = "Відкриється на Науриз";
 "assistant.wardrobe.locked" = "Закрито";
 "assistant.wardrobe.progress" = "%1$lld з %2$lld";
 "assistant.wardrobe.titleNew" = "Гардероб Тена, є нове";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Записалося само";
 "moment.capture.text" = "Перша оплата записалася без вас. Далі так і буде.";
 "moment.capture.line" = "Само!";
-"moment.wardrobe.title" = "Нове в гардеробі";
+"moment.wardrobe.title" = "Нове в гардеробі Тена";
+"moment.wardrobe.more" = "Ще в гардеробі: %@";
 "moment.wardrobe.line" = "Мені личить?";
 "moment.wardrobe.wear" = "Вдягнути";
 "moment.wardrobe.later" = "Пізніше";

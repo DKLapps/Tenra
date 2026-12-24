@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Nœud papillon";
 "assistant.wardrobe.cape" = "Cape";
 "assistant.wardrobe.piggyBank" = "Tirelire";
+"assistant.wardrobe.news" = "Nouveau : %@";
 "assistant.wardrobe.place" = "Emplacement";
 "assistant.wardrobe.place.head" = "Tête";
 "assistant.wardrobe.place.face" = "Visage";
 "assistant.wardrobe.place.neck" = "Cou";
 "assistant.wardrobe.place.back" = "Dos";
 "assistant.wardrobe.place.beside" = "À côté";
-"assistant.wardrobe.footer" = "Les jours de fête, Ten s'habille tout seul : un chapeau pour le Nouvel An, une taqiya pour Nauryz, une couronne le jour où vous fêtez quelque chose ensemble. Le reste s'ouvre avec des saisies, des objectifs, des budgets et des questions à Ten.";
+"assistant.wardrobe.footer" = "Les jours de fête, Ten s'habille tout seul : un chapeau pour le Nouvel An, une taqiya pour Nauryz, une couronne le jour où vous fêtez quelque chose ensemble. Le reste s'ouvre avec des saisies, des jours d'affilée, des objectifs, des budgets et des questions à Ten.";
 "assistant.wardrobe.lock.streak7" = "7 jours d'affilée avec une saisie";
 "assistant.wardrobe.lock.streak30" = "30 jours d'affilée avec une saisie";
 "assistant.wardrobe.lock.streak100" = "100 jours d'affilée avec une saisie";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Enregistré tout seul";
 "moment.capture.text" = "Votre premier paiement s'est enregistré sans vous. Désormais, ce sera ainsi.";
 "moment.capture.line" = "Tout seul !";
-"moment.wardrobe.title" = "Du nouveau dans la garde-robe";
+"moment.wardrobe.title" = "Du nouveau dans la garde-robe de Ten";
+"moment.wardrobe.more" = "Aussi dans la garde-robe : %@";
 "moment.wardrobe.line" = "Ça me va ?";
 "moment.wardrobe.wear" = "Mettre";
 "moment.wardrobe.later" = "Plus tard";

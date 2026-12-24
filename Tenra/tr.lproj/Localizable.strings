@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Papyon";
 "assistant.wardrobe.cape" = "Pelerin";
 "assistant.wardrobe.piggyBank" = "Kumbara";
+"assistant.wardrobe.news" = "Yeni: %@";
 "assistant.wardrobe.place" = "Yer";
 "assistant.wardrobe.place.head" = "Baş";
 "assistant.wardrobe.place.face" = "Yüz";
 "assistant.wardrobe.place.neck" = "Boyun";
 "assistant.wardrobe.place.back" = "Sırt";
 "assistant.wardrobe.place.beside" = "Yanında";
-"assistant.wardrobe.footer" = "Bayramlarda Ten kendi giyinir: yılbaşında parti şapkası, Nevruz'da takke, birlikte bir şey kutladığınız gün taç. Yenileri kayıtlarla, hedeflerle, bütçelerle ve Ten'e sorulan sorularla açılır.";
+"assistant.wardrobe.footer" = "Bayramlarda Ten kendi giyinir: yılbaşında parti şapkası, Nevruz'da takke, birlikte bir şey kutladığınız gün taç. Yenileri kayıtlarla, üst üste günlerle, hedeflerle, bütçelerle ve Ten'e sorulan sorularla açılır.";
 "assistant.wardrobe.lock.streak7" = "Kayıtla 7 gün üst üste";
 "assistant.wardrobe.lock.streak30" = "Kayıtla 30 gün üst üste";
 "assistant.wardrobe.lock.streak100" = "Kayıtla 100 gün üst üste";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Kendiliğinden kaydedildi";
 "moment.capture.text" = "İlk ödemen sen olmadan kaydedildi. Artık böyle olacak.";
 "moment.capture.line" = "Kendiliğinden!";
-"moment.wardrobe.title" = "Gardıropta yenilik";
+"moment.wardrobe.title" = "Ten'in gardırobunda yenilik";
+"moment.wardrobe.more" = "Gardıropta ayrıca: %@";
 "moment.wardrobe.line" = "Yakıştı mı?";
 "moment.wardrobe.wear" = "Giydir";
 "moment.wardrobe.later" = "Daha sonra";

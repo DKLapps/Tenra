@@ -346,7 +346,7 @@ struct ScreenMockupTests {
 
     /// Something opened in the wardrobe: Ten wears it, "Wear it" keeps it on.
     @Test func tenMomentWardrobe() async throws {
-        let moment = TenMoment.make(.wardrobe([.scarf, .cape, .piggyBank]), key: "mockup")
+        let moment = TenMoment.make(.wardrobe([.scarf, .bowTie, .cape, .piggyBank]), key: "mockup")
         try await render("ten-moment-wardrobe") {
             ZStack {
                 AppColors.Background.page
@@ -357,7 +357,7 @@ struct ScreenMockupTests {
                     primary: MomentAction(String(localized: "moment.wardrobe.wear")) {},
                     dismissTitle: String(localized: "moment.wardrobe.later")
                 ) {
-                    TenMomentHero(moment: moment, accessories: [.beanie, .glasses] + moment.opened, chats: true)
+                    TenMomentHero(moment: moment, accessories: [.beanie] + moment.opened, chats: true)
                 }
             }
         }
@@ -374,10 +374,15 @@ struct ScreenMockupTests {
         store.choose(.glasses, for: .face)
         store.choose(.bowTie, for: .neck)
         store.choose(.piggyBank, for: .beside)
-        for place in AssistantWardrobe.places {
-            try await render("ten-wardrobe-\(place.rawValue)") {
+        // The scarf in winter and the piggy bank are new; the bow tie, worn, is not.
+        store.markSeen(in: .head)
+        let cards: [(name: String, place: CreatureAccessory.Place, tryingOn: CreatureAccessory?)] = [
+            ("head", .head, nil), ("neck", .neck, nil), ("locked-cape", .back, .cape), ("locked-stars", .face, .starGlasses),
+        ]
+        for card in cards {
+            try await render("ten-wardrobe-\(card.name)") {
                 NavigationStack {
-                    WardrobePicker(wardrobe: store, place: place)
+                    WardrobePicker(wardrobe: store, place: card.place, tryingOn: card.tryingOn)
                         .background(AppColors.Background.baseAlt)
                         .navigationTitle(String(localized: "assistant.wardrobe.title"))
                         .navigationBarTitleDisplayMode(.inline)

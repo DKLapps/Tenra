@@ -207,6 +207,23 @@ enum AssistantWardrobe {
         }
     }
 
+    /// What opened, in Ten's moment: what he has on, then, of two for one place, the one that waits
+    /// in the wardrobe ("Bow tie and Cape. Also in the wardrobe: Scarf"). One alone says what it was
+    /// for ("Bow tie · 5 records"), where that reads as something done.
+    static func announcement(_ things: [CreatureAccessory]) -> String {
+        if things.count == 1, let thing = things.first {
+            switch requirement(thing) {
+            case .streak, .records, .questions, .budgetMonth: return "\(name(thing)) · \(condition(thing))"
+            default: return name(thing)
+            }
+        }
+        let worn = CreatureAccessory.outfit(things)
+        let shown = things.filter(worn.contains).map { name($0) }.formatted(.list(type: .and))
+        let waiting = things.filter { !worn.contains($0) }.map { name($0) }
+        guard !waiting.isEmpty else { return shown }
+        return shown + "\n" + String(format: String(localized: "moment.wardrobe.more"), waiting.formatted(.list(type: .and)))
+    }
+
     /// A place's name, for the wardrobe's tabs.
     static func name(_ place: CreatureAccessory.Place) -> String {
         switch place {

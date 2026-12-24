@@ -79,6 +79,14 @@ struct TenMomentsTests {
         let moment = TenMoment.make(.wardrobe([.scarf, .cape]), key: "k")
         #expect(moment.opened == [.scarf, .cape])
         #expect(moment.message.contains(AssistantWardrobe.name(.scarf)) && moment.message.contains(AssistantWardrobe.name(.cape)))
+        // Of two for one place the moment names the one Ten has on first.
+        let two = AssistantWardrobe.announcement([.scarf, .bowTie, .cape]).split(separator: "\n")
+        #expect(two.count == 2)
+        #expect(two[0].contains(AssistantWardrobe.name(.bowTie)) && two[0].contains(AssistantWardrobe.name(.cape)))
+        #expect(two[1].contains(AssistantWardrobe.name(.scarf)))
+        // One alone says what it was for, unless its condition reads as a task ("Set a budget").
+        #expect(AssistantWardrobe.announcement([.bowTie]).contains(AssistantWardrobe.condition(.bowTie)))
+        #expect(AssistantWardrobe.announcement([.piggyBank]) == AssistantWardrobe.name(.piggyBank))
         #expect(!moments.hasCelebratedBudgetMonth)
         moments.celebrate(.budgetMonth, key: "budgetMonth:2026-11", now: now)
         #expect(moments.hasCelebratedBudgetMonth)

@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Fliege";
 "assistant.wardrobe.cape" = "Umhang";
 "assistant.wardrobe.piggyBank" = "Sparschwein";
+"assistant.wardrobe.news" = "Neu: %@";
 "assistant.wardrobe.place" = "Platz";
 "assistant.wardrobe.place.head" = "Kopf";
 "assistant.wardrobe.place.face" = "Gesicht";
 "assistant.wardrobe.place.neck" = "Hals";
 "assistant.wardrobe.place.back" = "Rücken";
 "assistant.wardrobe.place.beside" = "Daneben";
-"assistant.wardrobe.footer" = "An Feiertagen zieht sich Ten selbst an: einen Partyhut zu Neujahr, eine Taqiya zu Nauryz, eine Krone an einem Tag, an dem ihr zusammen feiert. Neues öffnet sich durch Einträge, Ziele, Budgets und Fragen an Ten.";
+"assistant.wardrobe.footer" = "An Feiertagen zieht sich Ten selbst an: einen Partyhut zu Neujahr, eine Taqiya zu Nauryz, eine Krone an einem Tag, an dem ihr zusammen feiert. Neues öffnet sich durch Einträge, Tage in Folge, Ziele, Budgets und Fragen an Ten.";
 "assistant.wardrobe.lock.streak7" = "7 Tage in Folge mit einem Eintrag";
 "assistant.wardrobe.lock.streak30" = "30 Tage in Folge mit einem Eintrag";
 "assistant.wardrobe.lock.streak100" = "100 Tage in Folge mit einem Eintrag";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Von selbst erfasst";
 "moment.capture.text" = "Ihre erste Zahlung wurde ohne Sie erfasst. So geht es jetzt weiter.";
 "moment.capture.line" = "Von selbst!";
-"moment.wardrobe.title" = "Neu in der Garderobe";
+"moment.wardrobe.title" = "Neu in Tens Garderobe";
+"moment.wardrobe.more" = "Auch in der Garderobe: %@";
 "moment.wardrobe.line" = "Steht mir das?";
 "moment.wardrobe.wear" = "Anziehen";
 "moment.wardrobe.later" = "Später";

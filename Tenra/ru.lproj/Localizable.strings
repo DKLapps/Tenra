@@ -2109,13 +2109,14 @@
 "assistant.wardrobe.bowTie" = "Бабочка";
 "assistant.wardrobe.cape" = "Плащ";
 "assistant.wardrobe.piggyBank" = "Свинка-копилка";
+"assistant.wardrobe.news" = "Новое: %@";
 "assistant.wardrobe.place" = "Место";
 "assistant.wardrobe.place.head" = "Голова";
 "assistant.wardrobe.place.face" = "Лицо";
 "assistant.wardrobe.place.neck" = "Шея";
 "assistant.wardrobe.place.back" = "Спина";
 "assistant.wardrobe.place.beside" = "Рядом";
-"assistant.wardrobe.footer" = "По праздникам Тэн наряжается сам: колпак на Новый год, тюбетейка на Наурыз, корона в день, когда вы что-то отпраздновали вместе. Новые вещи открываются за записи, цели, бюджеты и вопросы Тэну.";
+"assistant.wardrobe.footer" = "По праздникам Тэн наряжается сам: колпак на Новый год, тюбетейка на Наурыз, корона в день, когда вы что-то отпраздновали вместе. Новые вещи открываются за записи, дни подряд, цели, бюджеты и вопросы Тэну.";
 "assistant.wardrobe.lock.streak7" = "7 дней подряд с записью";
 "assistant.wardrobe.lock.streak30" = "30 дней подряд с записью";
 "assistant.wardrobe.lock.streak100" = "100 дней подряд с записью";
@@ -2593,7 +2594,8 @@
 "moment.capture.title" = "Записалось само";
 "moment.capture.text" = "Первая оплата записалась без вас. Дальше так и будет.";
 "moment.capture.line" = "Само!";
-"moment.wardrobe.title" = "Новое в гардеробе";
+"moment.wardrobe.title" = "Новое в гардеробе Тэна";
+"moment.wardrobe.more" = "Ещё в гардеробе: %@";
 "moment.wardrobe.line" = "Мне идёт?";
 "moment.wardrobe.wear" = "Надеть";
 "moment.wardrobe.later" = "Позже";
