@@ -384,6 +384,8 @@ struct AssistantChatView: View {
                 failure: failure?.message,
                 onRetry: failure?.canRetry == true ? { retryFailed() } : nil
             )
+            // The whole question: with a failure of three lines under it, its text was cut to one line.
+            .fixedSize(horizontal: false, vertical: true)
             .transition(openedWith.contains(entry.id) ? .identity : AnyTransition(MessageBubbleTransition(.outgoing)))
         case .reply(let reply, let results):
             AssistantReplyView(reply: reply, results: results, drafts: model.drafts)

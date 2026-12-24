@@ -1811,7 +1811,7 @@
 "assistant.error.busy" = "지금은 어시스턴트가 바쁩니다. 잠시 후 다시 시도하세요.";
 "assistant.error.limit" = "이번 달 질문을 모두 사용했습니다. 한도는 다음 달에 초기화됩니다.";
 "assistant.error.pro" = "어시스턴트는 Tenra Pro에 포함되어 있습니다.";
-"assistant.error.region" = "여기서는 아직 질문에 답할 수 없지만 지출은 기록할 수 있어요. “커피 5000”이라고 입력하거나 양식에서 지출을 추가해 주세요.";
+"assistant.error.region" = "여기서는 아직 질문에 답할 수 없지만 지출은 기록할 수 있어요. “커피 5000”이라고 입력해 주세요.";
 "assistant.region.explained" = "아직 해당 지역에서는 질문에 답할 수 없어요. 답변에 쓰는 AI 서비스를 이 지역에서 사용할 수 없거든요. 지출 기록은 그대로 할 수 있어요. “커피 5000”이라고 입력하거나 말해 주세요.";
 "assistant.region.addExpense" = "지출 추가";
 "assistant.error.unavailable" = "지금은 어시스턴트를 사용할 수 없습니다. 나중에 다시 시도하세요.";
