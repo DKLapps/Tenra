@@ -398,7 +398,10 @@ class AppCoordinator {
         tenWardrobe.seedRecords {
             transactionStore.transactions.count { $0.recurringSeriesId == nil && $0.type != .depositInterestAccrual }
         }
+        // Counted only while it can still open something.
+        let recordDays = tenWardrobe.isOpen(.aquarium) ? 0 : AssistantWardrobe.recordDays(transactionStore.transactions)
         tenWardrobe.refreshUnlocks(AssistantWardrobe.Earned(
+            recordDays: recordDays,
             hasGoal: !goalStore.goals.isEmpty,
             hasReachedGoal: goalStore.goals.contains { $0.reachedAt != nil },
             hasBudget: transactionStore.categories.contains { ($0.budgetAmount ?? 0) > 0 },
@@ -650,6 +653,10 @@ class AppCoordinator {
         // Ten wears in a moment what he wears everywhere (TenMoments).
         TenMoments.shared.outfit = { wardrobe.outfit() }
         TenMoments.shared.wear = { wardrobe.wear($0) }
+        TenMoments.shared.chooseLook = { wardrobe.choose($0) }
+        // Ten's look reaches the views through the environment (MainTabView); the moments' own
+        // window and the pictures on notifications read the app's.
+        wardrobe.onLook = { DesignKitTheme.creature = $0 }
         // Where the person is, on every usage event (UsageEvents, plan-sales §4): no
         // identifier, only these labels.
         let usageStore = transactionStore
@@ -848,6 +855,10 @@ class AppCoordinator {
         tenWardrobe.onOpened = { [weak self] things in
             guard let self, !self.needsOnboarding, self.tenWardrobe.records > 0 else { return }
             TenMoments.shared.noteOpened(things)
+        }
+        tenWardrobe.onLookOpened = { [weak self] look in
+            guard let self, !self.needsOnboarding, self.tenWardrobe.records > 0 else { return }
+            TenMoments.shared.celebrate(.look(look), key: AssistantWardrobe.storedName(look))
         }
         // A first goal or one reached opens Ten's party hat or crown at once, not on the next
         // visit to the wardrobe.

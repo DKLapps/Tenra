@@ -6,9 +6,12 @@
 //  once a day on the assistant's home (morning, afternoon, evening, a whisper late at night), a
 //  hint pointing at the ready-made questions while there are no chats, a thought while it works,
 //  a cheer for a celebrated reply, a word for a proud, a kind or a worrying one, a word when
-//  something goes wrong, and a line now and then when it is tapped. "Ten chats" in Settings turns the lines off; the gestures stay. The details
-//  of an error stay in the thread: the words are only Ten's reaction. Each line's emotion sets
-//  how its letters move (joy hops, a thought sways, worry trembles); unset, it follows the mood.
+//  something goes wrong, and a line now and then when it is tapped. Half of what Ten says for its
+//  own sake is in the character of its look (TenCharacter) or about what it wears
+//  (WardrobeThing), and comes with a movement of that look's. "Ten chats" in Settings turns the
+//  lines off; the gestures stay. The details of an error stay in the thread: the words are only
+//  Ten's reaction. Each line's emotion sets how its letters move (joy hops, a thought sways, worry
+//  trembles); unset, it follows the mood.
 //
 
 import SwiftUI
@@ -24,6 +27,8 @@ enum AssistantChatter {
     /// (as ParticleCreature's own dizzy reaction).
     static let tapLineGap: TimeInterval = 2
     static let dizzyWindow: TimeInterval = 2
+    /// How long after a line Ten says one nobody asked for (the piggy sneezed).
+    static let quietGap: TimeInterval = 5
 
     /// A day as `yyyy-MM-dd` in the person's calendar.
     nonisolated static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {
@@ -37,19 +42,29 @@ enum AssistantChatter {
         return hour >= 23 || hour < 5
     }
 
-    /// The greeting for the hour, glad, and its wave (none for the late-night whisper).
-    static func greeting(at date: Date, calendar: Calendar = .current) -> (CreatureSpeech, CreatureGesture?) {
-        let hour = calendar.component(.hour, from: date)
-        switch hour {
-        case 5..<12:
-            return (CreatureSpeech(String(localized: "assistant.chatter.morning"), emotion: .joy), .wave)
-        case 12..<18:
-            return (CreatureSpeech(String(localized: "assistant.chatter.afternoon"), emotion: .joy), .wave)
-        case 18..<23:
-            return (CreatureSpeech(String(localized: "assistant.chatter.evening"), emotion: .joy), .wave)
-        default:
-            return (CreatureSpeech(String(localized: "assistant.chatter.night"), emotion: .whisper), nil)
+    /// The day's greeting: the hour's words or, on two days of three, the look's own, glad, with
+    /// their gesture. Late at night a whisper, the plain one and the look's by turns.
+    static func greeting(at date: Date, look: CreatureBody, calendar: Calendar = .current) -> TenLine {
+        let character = TenCharacter.of(look)
+        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        let plain: String
+        switch calendar.component(.hour, from: date) {
+        case 5..<12: plain = "assistant.chatter.morning"
+        case 12..<18: plain = "assistant.chatter.afternoon"
+        case 18..<23: plain = "assistant.chatter.evening"
+        default: return line(day, of: [TenLine("assistant.chatter.night"), character.night])
         }
+        return line(day, of: [TenLine(plain, .wave)] + character.hello)
+    }
+
+    /// Ten's line as it is said: glad, or a whisper late at night.
+    static func speech(greeting line: TenLine, at date: Date, calendar: Calendar = .current) -> CreatureSpeech {
+        CreatureSpeech(line.text, emotion: isLate(date, calendar: calendar) ? .whisper : .joy)
+    }
+
+    /// One of `lines` by turns.
+    static func line(_ turn: Int, of lines: [TenLine]) -> TenLine {
+        lines[((turn % lines.count) + lines.count) % lines.count]
     }
 
     /// While there are no chats: a hint at the ready-made questions under Ten.
@@ -119,19 +134,27 @@ enum AssistantChatter {
         }
     }
 
-    /// A line for a tap on Ten, tickled, taking turns, so the same one never comes twice in a row.
-    static func tapLine(_ turn: Int) -> CreatureSpeech {
-        let lines = [
-            String(localized: "assistant.chatter.tickles"),
-            String(localized: "assistant.chatter.here"),
-            String(localized: "assistant.chatter.help"),
-            String(localized: "assistant.chatter.hehe"),
-        ]
-        return CreatureSpeech(lines[turn % lines.count], emotion: .joy, id: "tap-\(turn)")
+    /// What Ten may say to a tap: a line of its look, one any look says and one of a thing it wears,
+    /// by turns, so the same one never comes twice in a row.
+    static func tapLines(look: CreatureBody, wearing things: [CreatureAccessory]) -> [TenLine] {
+        let own = TenCharacter.of(look).taps
+        let plain = ["tickles", "here", "help", "hehe"].map { TenLine("assistant.chatter.\($0)") }
+        let worn = things.compactMap { AssistantWardrobe.line($0) }
+        return (0..<max(own.count, plain.count, worn.count)).flatMap { k in
+            [own, plain, worn].compactMap { k < $0.count ? $0[k] : nil }
+        }
     }
 
-    /// Three quick taps.
-    static func dizzy(_ turn: Int) -> CreatureSpeech {
-        CreatureSpeech(String(localized: "assistant.chatter.dizzy"), emotion: .dizzy, id: "dizzy-\(turn)")
+    /// Three quick taps: the look's word for it and the plain one by turns.
+    static func dizzy(_ turn: Int, look: CreatureBody) -> CreatureSpeech {
+        let said = line(turn, of: [TenCharacter.of(look).dizzy, TenLine("assistant.chatter.dizzy")])
+        return CreatureSpeech(said.text, emotion: .dizzy, id: "dizzy-\(turn)")
+    }
+
+    /// What Ten thinks to itself, starting from another line each day.
+    static func thoughts(look: CreatureBody, at date: Date, calendar: Calendar = .current) -> [String] {
+        let lines = TenCharacter.of(look).thoughts
+        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        return lines.indices.map { line(day + $0, of: lines).text }
     }
 }

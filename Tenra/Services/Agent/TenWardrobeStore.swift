@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  Ten's wardrobe state, one source for the wardrobe, Ten's home and the chat
-//  (plan-ten-gamification.md §10): what Ten wears, what is open, the crown day, the record streak
+//  (plan-ten-gamification.md §10): Ten's look, what it wears, what is open, the crown day, the record streak
 //  (TenRecordStreak), and how many records and questions to Ten the person has made. Kept in UserDefaults under the keys the wardrobe always used, and
 //  copied into every backup as `ten.json` (CloudBackupService), so restoring a backup on a new
 //  phone brings it back. Not the iCloud key-value store: that needs a new entitlement and a new
@@ -31,6 +31,11 @@ final class TenWardrobeStore {
     /// How many messages the person sent to Ten.
     nonisolated static let questionsKey = "ten.questions"
 
+    /// The look the person chose (CreatureBody's raw value); absent: the Drop.
+    nonisolated static let lookKey = "ten.look"
+
+    /// Ten's look, in the whole app.
+    private(set) var look: CreatureBody
     /// The person's choice, one thing for each place at most.
     private(set) var chosen: [CreatureAccessory]
     /// The day Ten last celebrated with the person, `yyyy-MM-dd`: a crown all that day.
@@ -43,15 +48,24 @@ final class TenWardrobeStore {
     private(set) var streak: TenRecordStreak
     private(set) var records: Int
     private(set) var questions: Int
+    /// Days with a record, as last counted (AppCoordinator.refreshTenWardrobe): not kept, for the
+    /// Aquarium's "3 of 7".
+    private(set) var recordDays = 0
     @ObservationIgnored private var hasCountedRecords: Bool
 
     /// Things just opened (never what is open from the start), for Ten to say so (TenMoments).
     @ObservationIgnored var onOpened: (([CreatureAccessory]) -> Void)?
+    /// A look just opened, for Ten to say so.
+    @ObservationIgnored var onLookOpened: ((CreatureBody) -> Void)?
+    /// The look changed: what is outside the views' environment follows it (DesignKitTheme.creature:
+    /// the moments' window, the pictures on notifications).
+    @ObservationIgnored var onLook: ((CreatureBody) -> Void)?
 
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        look = Self.storedLook(defaults) ?? .drop
         chosen = AssistantWardrobe.chosen(defaults.string(forKey: AssistantWardrobe.choiceKey) ?? "")
         records = defaults.integer(forKey: Self.recordsKey)
         questions = defaults.integer(forKey: Self.questionsKey)
@@ -74,6 +88,32 @@ final class TenWardrobeStore {
 
     // MARK: - Reading
 
+    /// The look as it is kept, for the app's start, before there is a store; nil while none was
+    /// chosen, or one this version does not know.
+    nonisolated static func storedLook(_ defaults: UserDefaults = .standard) -> CreatureBody? {
+        defaults.string(forKey: lookKey).flatMap(CreatureBody.init(rawValue:))
+    }
+
+    /// Open from the start, opened before, or worn now.
+    func isOpen(_ look: CreatureBody) -> Bool {
+        look == self.look || AssistantWardrobe.requirement(look) == .open
+            || unlocked.contains(AssistantWardrobe.storedName(look))
+    }
+
+    /// Looks that opened and the wardrobe has not shown yet.
+    var unseenLooks: [CreatureBody] {
+        AssistantWardrobe.looks.filter {
+            let name = AssistantWardrobe.storedName($0)
+            return AssistantWardrobe.requirement($0) != .open && unlocked.contains(name) && !seen.contains(name)
+        }
+    }
+
+    /// How far a locked look is: the days with a record.
+    func progress(_ look: CreatureBody) -> (done: Int, of: Int)? {
+        guard !isOpen(look), case .goalOrDays(let days) = AssistantWardrobe.requirement(look) else { return nil }
+        return (done: min(max(recordDays, streak.best), days), of: days)
+    }
+
     /// What Ten wears at `date`: the choice, with a holiday's thing or, on a day it celebrated,
     /// the crown on its head.
     func outfit(at date: Date = .now) -> [CreatureAccessory] {
@@ -95,7 +135,7 @@ final class TenWardrobeStore {
 
     /// Opened and not yet seen in the wardrobe: the dot on the hanger. What is open from the
     /// start is never news.
-    var hasUnseen: Bool { !unseen.isEmpty }
+    var hasUnseen: Bool { !unseen.isEmpty || !unseenLooks.isEmpty }
 
     /// What opened and the wardrobe has not shown yet, in the order of its cards.
     var unseen: [CreatureAccessory] {
@@ -127,9 +167,28 @@ final class TenWardrobeStore {
     /// once every place with something new was looked at.
     func markSeen(in place: CreatureAccessory.Place? = nil) {
         let shown = unseen.filter { place == nil || $0.place == place }
+        if place == nil { markLooksSeen() }
         guard !shown.isEmpty else { return }
         seen.formUnion(shown.map(\.rawValue))
         save()
+    }
+
+    /// The wardrobe showed the looks.
+    func markLooksSeen() {
+        let shown = unseenLooks
+        guard !shown.isEmpty else { return }
+        seen.formUnion(shown.map(AssistantWardrobe.storedName))
+        save()
+    }
+
+    /// Ten in another look, everywhere. A locked one is only tried on in the wardrobe.
+    func choose(_ look: CreatureBody) {
+        guard isOpen(look) else { return }
+        seen.insert(AssistantWardrobe.storedName(look))
+        let isNew = look != self.look
+        self.look = look
+        save()
+        if isNew { onLook?(look) }
     }
 
     /// Picked in the wardrobe for a place; nil leaves the place empty. A locked accessory is only
@@ -195,15 +254,24 @@ final class TenWardrobeStore {
         earned.bestStreak = streak.best
         earned.records = records
         earned.questions = questions
-        let remembered = unlocked.union(chosen.map(\.rawValue))
+        if known.recordDays > 0 { recordDays = known.recordDays }
+        earned.recordDays = recordDays
+        let remembered = unlocked.union(chosen.map(\.rawValue)).union([AssistantWardrobe.storedName(look)])
+        let looks = AssistantWardrobe.openLooks(remembered: remembered, earned: earned)
         let open = AssistantWardrobe.unlocked(remembered: remembered, earned: earned, at: date, calendar: calendar, region: region)
+            .union(looks)
         guard open != unlocked else { return }
         let new = AssistantWardrobe.things.filter {
             open.contains($0.rawValue) && !remembered.contains($0.rawValue) && !Self.isOpenFromStart($0.rawValue)
         }
+        let newLooks = AssistantWardrobe.looks.filter {
+            let name = AssistantWardrobe.storedName($0)
+            return AssistantWardrobe.requirement($0) != .open && open.contains(name) && !remembered.contains(name)
+        }
         unlocked = open
         save()
         if !new.isEmpty { onOpened?(new) }
+        newLooks.forEach { onLookOpened?($0) }
     }
 
     // MARK: - Backup
@@ -220,18 +288,21 @@ final class TenWardrobeStore {
         /// nil in a backup made before 1.14.
         var records: Int? = nil
         var questions: Int? = nil
+        /// nil in a backup made before the looks, or while none was chosen.
+        var look: String? = nil
     }
 
     /// `ten.json` for a new backup.
     func backupData() -> Data? {
         try? JSONEncoder().encode(Snapshot(choice: AssistantWardrobe.encode(chosen), crownDay: crownDay,
                                            unlocked: unlocked.sorted(), streak: streak, seen: seen.sorted(),
-                                           records: hasCountedRecords ? records : nil, questions: questions))
+                                           records: hasCountedRecords ? records : nil, questions: questions,
+                                           look: look == .drop ? nil : look.rawValue))
     }
 
     /// A restored backup's `ten.json`. Nothing earned is lost on either side: what is open
     /// joins, the longer best run and the larger counts stay, the run with the later day goes on,
-    /// the choice here stays unless there is none.
+    /// the choice here stays unless there is none, the look here unless it is the Drop.
     func merge(backup data: Data) {
         guard let saved = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
         unlocked.formUnion(saved.unlocked)
@@ -246,7 +317,10 @@ final class TenWardrobeStore {
         var run = saved.streak.lastDay > streak.lastDay ? saved.streak : streak
         run.best = max(run.best, streak.best, saved.streak.best)
         streak = run
+        let before = look
+        if look == .drop, let kept = saved.look.flatMap(CreatureBody.init(rawValue:)) { look = kept }
         save()
+        if look != before { onLook?(look) }
     }
 
     // MARK: - Storage
@@ -266,6 +340,11 @@ final class TenWardrobeStore {
     }
 
     private func save() {
+        if look == .drop {
+            defaults.removeObject(forKey: Self.lookKey)
+        } else {
+            defaults.set(look.rawValue, forKey: Self.lookKey)
+        }
         defaults.set(AssistantWardrobe.encode(chosen), forKey: AssistantWardrobe.choiceKey)
         // Absent until the records were counted once (`seedRecords`), so that count is not lost.
         if hasCountedRecords {

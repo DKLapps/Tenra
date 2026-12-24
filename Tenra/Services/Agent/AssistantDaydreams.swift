@@ -6,7 +6,8 @@
 //  owner's choice of what is on the person's mind): the next payment in the coming 3 days (its
 //  icon, or a card), the goal closest to done (its icon, or a target; a trophy for one reached
 //  this week), spending that is rising (a chart going up), a debt due within a week (a
-//  handshake), then a coffee, a star and a plane. Pictures only: no amount or name ever shows.
+//  handshake), then what its look and its things make it think of (a fish, a note of music), then a
+//  coffee, a star and a plane. Pictures only: no amount or name ever shows.
 //
 
 import SwiftUI
@@ -32,12 +33,14 @@ enum AssistantDaydreams {
         var reachedAt: Date?
     }
 
-    /// The pictures, the person's own first. `exists` tells a symbol this system can draw.
+    /// The pictures, the person's own first, then the character's (`pictures(look:wearing:)`).
+    /// `exists` tells a symbol this system can draw.
     static func symbols(
         payments: [Payment],
         goals: [Goal],
         spendingRising: Bool,
         debtDueDates: [Date],
+        character: [String] = [],
         now: Date,
         exists: (String) -> Bool = { UIImage.symbol($0) != nil }
     ) -> [String] {
@@ -68,10 +71,15 @@ enum AssistantDaydreams {
             add("handshake.fill", fallback: "banknote.fill")
         }
 
-        for symbol in neutral where !symbols.contains(symbol) {
+        for symbol in character.filter(exists) + neutral where !symbols.contains(symbol) {
             symbols.append(symbol)
         }
         return symbols
+    }
+
+    /// What a look and the things Ten wears make it think of.
+    static func pictures(look: CreatureBody, wearing things: [CreatureAccessory]) -> [String] {
+        TenCharacter.of(look).pictures + things.flatMap { AssistantWardrobe.entry($0)?.pictures ?? [] }
     }
 
     /// An SF Symbol's name; nil for a brand logo, which Ten cannot draw in dots.

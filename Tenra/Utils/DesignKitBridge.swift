@@ -83,9 +83,10 @@ enum DesignKitBridge {
         // owner's review of 2026-12-21). Controls and the chrome over content stay glass;
         // Home over a gradient or a wallpaper and the year in review keep glass cards.
         DesignKitTheme.surface = .fill
-        // Ten is a drop of glass (DesignKit 9.18.0, the owner's choice of 2026-12-23): soft lights
-        // and the swarm inside, today's face. `.particles` is the sphere he was until 1.13.
-        DesignKitTheme.creature = .drop
+        // Ten is a drop of glass (DesignKit 9.18.0, the owner's choice of 2026-12-23) until the
+        // person picks another look in the wardrobe (TenWardrobeStore.look). `.particles` is the
+        // sphere he was until 1.13.
+        DesignKitTheme.creature = TenWardrobeStore.storedLook() ?? .drop
         // Amounts in the reader's own number format (the owner's decision of 2026-11-05):
         // DesignKit's default is a fixed "." and " " for every language.
         apply(FormatSettings.snapshot)

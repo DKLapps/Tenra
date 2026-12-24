@@ -131,10 +131,23 @@ enum AssistantSetupQuestions {
     }
 }
 
-/// The creature's glyph at the sizes of a bar button and a menu row (DesignKit 4.7.0), drawn once.
+/// The creature's glyph at the sizes of a bar button and a menu row (DesignKit 4.7.0), drawn once for
+/// each look.
+@MainActor
 private enum AskAssistantGlyph {
-    static let toolbar = CreatureGlyph.templateImage(size: AppIconSize.lg)
-    static let menu = CreatureGlyph.templateImage(size: AppIconSize.md)
+    private static var drawn: [String: UIImage] = [:]
+
+    static var toolbar: UIImage { image(AppIconSize.lg) }
+    static var menu: UIImage { image(AppIconSize.md) }
+
+    private static func image(_ size: CGFloat) -> UIImage {
+        let look = DesignKitTheme.creature
+        let key = "\(look.rawValue)-\(size)"
+        if let image = drawn[key] { return image }
+        let image = CreatureGlyph.templateImage(size: size, body: look)
+        drawn[key] = image
+        return image
+    }
 }
 
 /// "Ask Ten" in a screen's toolbar: the creature's glyph. Not where the cloud does not answer

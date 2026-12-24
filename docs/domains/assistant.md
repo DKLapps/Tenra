@@ -725,13 +725,13 @@ What an asset is worth by comparable listings found with web search, in any coun
 `ParticleCreature` (DesignKit) in the body of a drop (`DesignKitTheme.creature = .drop` in
 `DesignKitBridge.configure()`, since 1.13; [decision](../decisions/2026-12-23-ten-is-a-drop.md)): clear
 glass with soft lights in the mood's colours and a swarm of particles inside, eyes that blink and
-follow the finger. Drawn in Metal; where Metal cannot (a notification built in the background) it
+follow the finger. The person can give Ten another look in the wardrobe (below). Drawn in Metal; where Metal cannot (a notification built in the background) it
 is the sphere of particles Ten was until 1.13. The mood is
 `render_reply`'s `mood` (`AgentMood`) once a reply arrives, and the app's own states before it:
 listening with the voice level (`AssistantVoiceSheet`), thinking while tools run, determined after
 several (`AssistantView`). Gestures, speech and a wardrobe come from DesignKit
 (`ParticleCreature*`; the wardrobe opens from the assistant's home). The rules live in
-`Services/Agent/` (`AssistantChatter`, `AssistantDaydreams`, the wardrobe's catalogue
+`Services/Agent/` (`AssistantChatter`, `TenCharacter`, `AssistantDaydreams`, the wardrobe's catalogue
 `AssistantWardrobe`); its state in `TenWardrobeStore` (`AppCoordinator.tenWardrobe`): what Ten
 wears, one thing in each place (the head, the face, the neck, behind, beside: DesignKit's
 `CreatureAccessory.Place`; a holiday's thing or the crown takes the head and leaves the rest), what
@@ -757,8 +757,34 @@ from Settings (`CloudSyncViewModel.restoreProgress`, by its steps; the onboardin
 its spinner); without the assistant, the system's bar or spinner. A tap dents the drop and sends a ripple through it, a held finger gathers its lights, a quick
 drag turns it. The tab, the toolbar and the menus show its still glyph, a drop with eyes
 (`CreatureTabLabel`, `CreatureGlyph`); under Reduce Motion it is a still picture. Name: Ten (Тэн). Tone: friendly, short, no moralising or shame about
-spending, no em dashes, in all 11 languages. Open work on quests, slots, rewards and other looks:
+spending, no em dashes, in all 12 languages. Open work on quests, rewards and holidays:
 [plan-ten-gamification.md](../plan-ten-gamification.md).
+
+**Looks** (1.14, [decision](../decisions/2026-12-25-ten-looks-have-characters.md)): the Drop, the
+Slime, the Spark and the Aquarium (DesignKit's `CreatureBody`), chosen in the wardrobe beside the
+things and kept in `TenWardrobeStore.look` (key `ten.look`, in the backup too). The Aquarium opens for
+a first goal or 7 days with a record (`AssistantWardrobe.recordDays`, days of `createdAt`; in a row or
+not) and never closes; Ten says so in a moment (`TenMomentEvent.look`, "Try it on"). The look is
+everywhere: views read it from the environment (`.creatureBody` in `MainTabView`), the moments'
+window, the pictures on notifications and the toolbar's glyph from `DesignKitTheme.creature`, which
+`DesignKitBridge.configure()` sets at launch and `TenWardrobeStore.onLook` on a change. A look is a
+character (`TenCharacter`): its greetings, its answers to a tap, what it thinks and daydreams of, its
+word when dizzy, each line with a movement only that body can do (DesignKit's `CreatureHabit`). They
+take turns with the plain lines (`AssistantChatter.greeting`, `tapLines`, `thoughts`). What Ten says
+about the person's money (moments, empty lists, reactions to a failure) is the same in every look.
+
+**What a thing brings**: one entry of `AssistantWardrobe.catalogue` (`WardrobeThing`: what opens it,
+the pictures Ten daydreams of in it, what Ten says about it when it is alive) and two strings, its
+name `assistant.wardrobe.<raw value>` and its line `….line`, in every language; how it is drawn, where
+it sits and the movement it brings are DesignKit's (`CreatureAccessory.traits`). Ten says the line when
+the thing is tried on, and now and then when tapped in it. `AssistantCharacterTests` finds a missing
+string.
+
+**The piggy bank beside Ten is alive** (DesignKit): it breathes, looks about, sneezes its coin, is
+petted by a tap; `.onCreatureEvent` tells the home, which answers with a line (`TenCompanion.piggy`).
+When a goal has more than when the home was last open, a coin drops into it, or Ten shows the coin
+where there is no piggy (`TenSavings`; only sums with no exchange rate in them,
+`GoalStore.exactlySaved`).
 
 **Ten's moments** (`TenMoments`, `Services/Agent/`, 1.10; DesignKit 8.18.0's `MomentOverlay` in
 `MomentPresenter`'s own window, over sheets, the tab bar and navigation): only good news. The

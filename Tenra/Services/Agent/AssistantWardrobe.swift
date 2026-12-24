@@ -18,8 +18,39 @@
 //  deleted goal does not lock it again). The holidays and the crown day dress Ten whatever is open;
 //  the wardrobe shows the rest dim, with a lock and what opens it.
 //
+//  A new thing is one entry of `catalogue` with its name and its line in Localizable.strings
+//  (`assistant.wardrobe.<raw value>` and `….line`); how it is drawn, where it sits and what Ten does
+//  in it is DesignKit's (CreatureAccessory.traits).
+//
+//  Ten's looks (DesignKit's CreatureBody) are chosen here too: the Drop, the Slime and the Spark
+//  from the start, the Aquarium for a first goal or 7 days with records.
+//
 
 import SwiftUI
+
+/// A thing of the wardrobe and all there is to it in Tenra.
+struct WardrobeThing {
+    let accessory: CreatureAccessory
+    /// What opens it.
+    let opens: AssistantWardrobe.Requirement
+    /// What Ten daydreams of in it, SF Symbols.
+    var pictures: [String] = []
+    /// What Ten says about it, if it is alive.
+    var companion: TenCompanion?
+
+    init(_ accessory: CreatureAccessory, _ opens: AssistantWardrobe.Requirement, pictures: [String] = [],
+         companion: TenCompanion? = nil) {
+        self.accessory = accessory
+        self.opens = opens
+        self.pictures = pictures
+        self.companion = companion
+    }
+
+    var nameKey: String { "assistant.wardrobe.\(accessory.rawValue)" }
+    /// What Ten says when it puts it on, and now and then when tapped in it, with the movement the
+    /// thing brings.
+    var line: TenLine { TenLine("\(nameKey).line", accessory.habit.map { CreatureGesture.habit($0) }) }
+}
 
 enum AssistantWardrobe {
     /// The person's choice: raw values of `CreatureAccessory` joined by commas, one for each place
@@ -34,15 +65,33 @@ enum AssistantWardrobe {
     static let places: [CreatureAccessory.Place] = [.head, .face, .neck, .back, .beside]
 
     /// What the wardrobe offers, in the order of its cards. A list of its own, not DesignKit's
-    /// `allCases`: a thing DesignKit adds joins the wardrobe with its name, its condition and its
-    /// strings.
-    static let things: [CreatureAccessory] = [
-        .headphones, .beanie, .partyHat, .scholarCap, .topHat, .crown, .taqiya,
-        .glasses, .sunglasses, .sleepMask, .starGlasses,
-        .scarf, .bowTie,
-        .cape,
-        .piggyBank,
+    /// `allCases`: a thing DesignKit adds joins the wardrobe with its condition and its strings.
+    static let catalogue: [WardrobeThing] = [
+        WardrobeThing(.headphones, .open, pictures: ["music.note"]),
+        WardrobeThing(.beanie, .open, pictures: ["snowflake"]),
+        WardrobeThing(.partyHat, .firstGoal, pictures: ["party.popper.fill"]),
+        WardrobeThing(.scholarCap, .questions(10), pictures: ["book.fill"]),
+        WardrobeThing(.topHat, .budgetMonth, pictures: ["theatermasks.fill"]),
+        WardrobeThing(.crown, .goalReached, pictures: ["crown.fill"]),
+        WardrobeThing(.taqiya, .nauryz, pictures: ["sun.max.fill"]),
+        WardrobeThing(.glasses, .open, pictures: ["book.fill"]),
+        WardrobeThing(.sunglasses, .streak(7), pictures: ["beach.umbrella.fill"]),
+        WardrobeThing(.sleepMask, .streak(30), pictures: ["bed.double.fill"]),
+        WardrobeThing(.starGlasses, .streak(100), pictures: ["music.mic"]),
+        WardrobeThing(.scarf, .winter, pictures: ["snowflake"]),
+        WardrobeThing(.bowTie, .records(5), pictures: ["theatermasks.fill"]),
+        WardrobeThing(.cape, .records(50), pictures: ["bolt.fill"]),
+        WardrobeThing(.piggyBank, .firstBudget, pictures: ["banknote.fill"], companion: .piggy),
     ]
+
+    static let things: [CreatureAccessory] = catalogue.map(\.accessory)
+
+    static func entry(_ accessory: CreatureAccessory) -> WardrobeThing? {
+        catalogue.first { $0.accessory == accessory }
+    }
+
+    /// Ten's line about a thing.
+    static func line(_ accessory: CreatureAccessory) -> TenLine? { entry(accessory)?.line }
 
     static func things(in place: CreatureAccessory.Place) -> [CreatureAccessory] {
         things.filter { $0.place == place }
@@ -51,6 +100,8 @@ enum AssistantWardrobe {
     /// What opens an accessory.
     enum Requirement: Equatable {
         case open
+        /// A first goal, or so many days with a record, in a row or not.
+        case goalOrDays(Int)
         case streak(Int)
         /// Records of the person's own: no imports, no payments of a series.
         case records(Int)
@@ -64,24 +115,9 @@ enum AssistantWardrobe {
         case nauryz
     }
 
+    /// A thing that is not in the catalogue is never offered and never open.
     static func requirement(_ accessory: CreatureAccessory) -> Requirement {
-        switch accessory {
-        case .glasses, .headphones, .beanie: .open
-        case .scarf: .winter
-        case .bowTie: .records(5)
-        case .cape: .records(50)
-        case .piggyBank: .firstBudget
-        case .topHat: .budgetMonth
-        case .scholarCap: .questions(10)
-        case .sunglasses: .streak(7)
-        case .sleepMask: .streak(30)
-        case .starGlasses: .streak(100)
-        case .partyHat: .firstGoal
-        case .crown: .goalReached
-        case .taqiya: .nauryz
-        // Not among `things`: never offered, never open.
-        default: .goalReached
-        }
+        entry(accessory)?.opens ?? .goalReached
     }
 
     /// What the person has earned, as far as the wardrobe counts it. What a caller does not know
@@ -90,6 +126,8 @@ enum AssistantWardrobe {
         var bestStreak = 0
         var records = 0
         var questions = 0
+        /// Days on which the person recorded something.
+        var recordDays = 0
         var hasGoal = false
         var hasReachedGoal = false
         var hasBudget = false
@@ -100,23 +138,37 @@ enum AssistantWardrobe {
     static func unlocked(remembered: Set<String>, earned: Earned, at date: Date, calendar: Calendar = .current,
                          region: String? = Locale.current.region?.identifier) -> Set<String> {
         var open = remembered
-        for accessory in things {
-            let met: Bool
-            switch requirement(accessory) {
-            case .open: met = true
-            case .streak(let days): met = earned.bestStreak >= days
-            case .records(let count): met = earned.records >= count
-            case .questions(let count): met = earned.questions >= count
-            case .firstGoal: met = earned.hasGoal
-            case .goalReached: met = earned.hasReachedGoal
-            case .firstBudget: met = earned.hasBudget
-            case .budgetMonth: met = earned.hasBudgetMonth
-            case .winter: met = isWinter(at: date, region: region, calendar: calendar)
-            case .nauryz: met = holiday(at: date, calendar: calendar) == .taqiya
-            }
-            if met { open.insert(accessory.rawValue) }
+        for accessory in things where isMet(requirement(accessory), earned: earned, at: date, calendar: calendar, region: region) {
+            open.insert(accessory.rawValue)
         }
         return open
+    }
+
+    private static func isMet(_ requirement: Requirement, earned: Earned, at date: Date, calendar: Calendar, region: String?) -> Bool {
+        switch requirement {
+        case .open: true
+        case .goalOrDays(let days): earned.hasGoal || max(earned.recordDays, earned.bestStreak) >= days
+        case .streak(let days): earned.bestStreak >= days
+        case .records(let count): earned.records >= count
+        case .questions(let count): earned.questions >= count
+        case .firstGoal: earned.hasGoal
+        case .goalReached: earned.hasReachedGoal
+        case .firstBudget: earned.hasBudget
+        case .budgetMonth: earned.hasBudgetMonth
+        case .winter: isWinter(at: date, region: region, calendar: calendar)
+        case .nauryz: holiday(at: date, calendar: calendar) == .taqiya
+        }
+    }
+
+    /// Days on which the person added a record of their own (a statement read in one day is one day).
+    static func recordDays(_ transactions: [Transaction], calendar: Calendar = .current) -> Int {
+        var days = Set<Int>()
+        // The zone of today for every record: a day more or less near midnight changes nothing here.
+        let shift = TimeInterval(calendar.timeZone.secondsFromGMT())
+        for transaction in transactions where transaction.recurringSeriesId == nil && transaction.type != .depositInterestAccrual {
+            days.insert(Int(((transaction.createdAt + shift) / 86_400).rounded(.down)))
+        }
+        return days.count
     }
 
     /// Where winter is in June, July and August.
@@ -138,10 +190,13 @@ enum AssistantWardrobe {
         open.sorted().joined(separator: ",")
     }
 
-    /// What opens a locked accessory, for its tile.
-    static func condition(_ accessory: CreatureAccessory) -> String {
-        switch requirement(accessory) {
+    /// What opens a locked thing or look, for its tile.
+    static func condition(_ accessory: CreatureAccessory) -> String { condition(requirement(accessory)) }
+
+    static func condition(_ requirement: Requirement) -> String {
+        switch requirement {
         case .open: ""
+        case .goalOrDays: String(localized: "ten.look.aquarium.lock")
         case .streak(7): String(localized: "assistant.wardrobe.lock.streak7")
         case .streak(30): String(localized: "assistant.wardrobe.lock.streak30")
         case .streak: String(localized: "assistant.wardrobe.lock.streak100")
@@ -186,25 +241,10 @@ enum AssistantWardrobe {
 
     /// The accessory's name; "Nothing" for none.
     static func name(_ accessory: CreatureAccessory?) -> String {
-        switch accessory {
-        case .none: String(localized: "assistant.wardrobe.none")
-        case .partyHat: String(localized: "assistant.wardrobe.partyHat")
-        case .crown: String(localized: "assistant.wardrobe.crown")
-        case .beanie: String(localized: "assistant.wardrobe.beanie")
-        case .taqiya: String(localized: "assistant.wardrobe.taqiya")
-        case .headphones: String(localized: "assistant.wardrobe.headphones")
-        case .glasses: String(localized: "assistant.wardrobe.glasses")
-        case .sunglasses: String(localized: "assistant.wardrobe.sunglasses")
-        case .sleepMask: String(localized: "assistant.wardrobe.sleepMask")
-        case .topHat: String(localized: "assistant.wardrobe.topHat")
-        case .scholarCap: String(localized: "assistant.wardrobe.scholarCap")
-        case .starGlasses: String(localized: "assistant.wardrobe.starGlasses")
-        case .scarf: String(localized: "assistant.wardrobe.scarf")
-        case .bowTie: String(localized: "assistant.wardrobe.bowTie")
-        case .cape: String(localized: "assistant.wardrobe.cape")
-        case .piggyBank: String(localized: "assistant.wardrobe.piggyBank")
-        default: ""
-        }
+        guard let accessory else { return String(localized: "assistant.wardrobe.none") }
+        guard let key = entry(accessory)?.nameKey else { return "" }
+        let value = String.LocalizationValue(key)
+        return String(localized: value)
     }
 
     /// What opened, in Ten's moment: what he has on, then, of two for one place, the one that waits
@@ -232,6 +272,47 @@ enum AssistantWardrobe {
         case .neck: String(localized: "assistant.wardrobe.place.neck")
         case .back: String(localized: "assistant.wardrobe.place.back")
         case .beside: String(localized: "assistant.wardrobe.place.beside")
+        }
+    }
+
+    // MARK: - Looks
+
+    /// The looks, in the order of their cards.
+    static let looks: [CreatureBody] = [.drop, .slime, .spark, .aquarium]
+    /// How a look is kept among what opened (`unlockedKey`, the seen ones too).
+    static func storedName(_ look: CreatureBody) -> String { "look.\(look.rawValue)" }
+
+    static func requirement(_ look: CreatureBody) -> Requirement {
+        switch look {
+        case .aquarium: .goalOrDays(7)
+        case .drop, .slime, .spark, .particles: .open
+        }
+    }
+
+    /// The looks open now, given what was opened before, by their stored names.
+    static func openLooks(remembered: Set<String>, earned: Earned) -> Set<String> {
+        Set(looks.filter {
+            remembered.contains(storedName($0))
+                || isMet(requirement($0), earned: earned, at: .distantPast, calendar: .current, region: nil)
+        }.map(storedName))
+    }
+
+    static func name(_ look: CreatureBody) -> String {
+        switch look {
+        case .drop, .particles: String(localized: "ten.look.drop")
+        case .slime: String(localized: "ten.look.slime")
+        case .aquarium: String(localized: "ten.look.aquarium")
+        case .spark: String(localized: "ten.look.spark")
+        }
+    }
+
+    /// What Ten is like in a look, in a line.
+    static func about(_ look: CreatureBody) -> String {
+        switch look {
+        case .drop, .particles: String(localized: "ten.look.drop.about")
+        case .slime: String(localized: "ten.look.slime.about")
+        case .aquarium: String(localized: "ten.look.aquarium.about")
+        case .spark: String(localized: "ten.look.spark.about")
         }
     }
 }
