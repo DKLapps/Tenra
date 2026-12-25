@@ -388,8 +388,10 @@ The steps are in [release.md](release.md); for this version:
 - **Store pictures** (step 6): the frames in the store show Ten as the old ball and the glass cards. To be
   taken again in all 14 sets and put on 1.13 (`push-version-screenshots`).
 - **The owner's yes** (step 8) for the version and the build that carries all of it.
-- **Timing**: the featuring nomination promises an update in the last week of December, for the window
-  29.12-19.01 ([plan-growth.md](plan-growth.md) §3).
+- **Timing**: the featuring nomination names 1.13 and the window 05.01-26.01.2027
+  ([plan-growth.md](plan-growth.md) §3). If the version comes out before 5 January, the nomination's start
+  and its words "planned for January 2027" have to change; a new sending to Apple waits for the
+  owner's own yes.
 
 **App Review notes**, in English, set from this block by `asc.py review-notes --version 1.13 --apply`:
 
