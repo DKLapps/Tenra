@@ -1,7 +1,10 @@
 # Tenra 1.13: What's New and the checklist
 
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
-**The next version is 1.13**: build 116 in TestFlight since 24.12 (main `a56500a`, adds PR 254, 270 and 271: Ten as a drop of glass with solid things to wear, lighter grey cards, no lifetime purchase from Ten, DesignKit 9.21.0; 115 from `062bce3` on 23.12, PR 245, 250, 258-261, 263 and 265: the grey fill, the white currency step, repeating income, the failed Pro payment; 114 never built, no runner; 113 from `f5b3616`, PR 248: onboarding text on an opaque plate, no accent glow under it, DesignKit 9.13.0; 112 from `ec773ee`, PR 244, first-day analytics and the first-entry reminder; 110 from `4be9c5e` on 21.12, onboarding without the paywall; 109 from `69bd172` on 20.12, 108 from `8f4450b` on 19.12), not submitted.
+**The next version is 1.13**, not submitted. On 2026-12-25 the owner chose to put everything that was
+kept for a later version into it ("Давай все выкатим в 1.13"), so build 116 (24.12, `a56500a`) is
+superseded: the build that goes is the one named in «Before 1.13 goes». Builds 108 to 116:
+[promotion-plan.md](promotion-plan.md) §1.
 
 The steps of a release, the same for every version: [release.md](release.md). Here is only what is
 particular to 1.13: What's New in 14 blocks, what the version brings, its phone checks and what is
@@ -11,210 +14,224 @@ still open before it can go.
 
 ```
 What's new in Tenra:
-• Ten is now a drop of glass, with soft light inside that changes with the mood. The glasses, hats and headphones have real shape and move along.
+• Ten is now a drop of glass, with soft light inside that changes with the mood. In Ten's wardrobe you choose the look: Drop, Slime or Spark, each with a character of its own. The Aquarium opens for a first goal or 7 days with records.
+• Ten wears several things at once: seven new ones came to the glasses, hats and headphones, from a scarf to a cape. The piggy bank is alive: pet it, or put money towards a goal and it catches a coin.
+• Your accounts are now a stack of cards in their banks' colours. In a transfer, tap an account to change it, or swap the two with one button.
+• A category with a budget shows how the period is going: what is left and how much a day. A new Upcoming payments screen lists subscriptions, loans and planned expenses day by day.
 • Points of one store you combined now show as one merchant in the Wallet merchants list, with each point inside. The list has a search.
 • A merchant's screen lets you pick the period: this month, this year or all time.
 • Repeating income, like a salary, is now saved as income. If earlier ones were saved as expenses, Home offers a list to fix them.
 • Turning a repeat off or resuming a subscription no longer adds or drops payments.
 • More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one.
 • Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
-• A category with a budget shows how the period is going: what is left and how much a day. A new Upcoming payments screen lists subscriptions, loans and planned expenses day by day.
-• Your accounts are now a stack of cards in their banks' colours. In a transfer, tap an account to change it, or swap the two with one button.
 ```
 
 ## ru
 
 ```
 Что нового в Tenra:
-• Тэн стал каплей стекла: внутри мягкий свет под его настроение, а очки, шапки и наушники теперь объёмные и двигаются вместе с ним.
+• Тэн стал каплей стекла: внутри мягкий свет под его настроение. В гардеробе Тэна можно выбрать облик: Капля, Слайм или Искра, у каждого свой характер. Аквариум откроется за первую цель или 7 дней с записями.
+• Тэн носит несколько вещей сразу: к очкам, шапкам и наушникам добавились семь новых, от шарфа до плаща. А свинка-копилка ожила: её можно погладить, а когда вы пополняете цель, она ловит монетку.
+• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
+• В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход. Если прежний записан расходом, на главной появится список, где это можно исправить.
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
-• В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
-• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
 ```
 
 ## en-GB
 
 ```
 Что нового в Tenra:
-• Тэн стал каплей стекла: внутри мягкий свет под его настроение, а очки, шапки и наушники теперь объёмные и двигаются вместе с ним.
+• Тэн стал каплей стекла: внутри мягкий свет под его настроение. В гардеробе Тэна можно выбрать облик: Капля, Слайм или Искра, у каждого свой характер. Аквариум откроется за первую цель или 7 дней с записями.
+• Тэн носит несколько вещей сразу: к очкам, шапкам и наушникам добавились семь новых, от шарфа до плаща. А свинка-копилка ожила: её можно погладить, а когда вы пополняете цель, она ловит монетку.
+• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
+• В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход. Если прежний записан расходом, на главной появится список, где это можно исправить.
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
-• В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
-• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
 ```
 
 ## de-DE
 
 ```
 Neu in Tenra:
-• Ten ist jetzt ein Tropfen aus Glas, mit sanftem Licht im Inneren, das zur Stimmung passt. Brillen, Mützen und Kopfhörer sind plastisch und bewegen sich mit.
+• Ten ist jetzt ein Tropfen aus Glas, mit sanftem Licht im Inneren, das zur Stimmung passt. In Tens Garderobe wählst du das Aussehen: Tropfen, Slime oder Funke, jedes mit eigenem Charakter. Das Aquarium gibt es für ein erstes Ziel oder 7 Tage mit Einträgen.
+• Ten trägt mehrere Dinge auf einmal: Zu Brillen, Mützen und Kopfhörern kommen sieben neue, vom Schal bis zum Umhang. Das Sparschwein ist lebendig: Streichle es, oder zahle auf ein Ziel ein, dann fängt es eine Münze.
+• Deine Konten sind jetzt ein Stapel Karten in den Farben ihrer Banken. Beim Umbuchen änderst du ein Konto mit einem Tipp oder tauschst beide mit einer Taste.
+• Eine Kategorie mit Budget zeigt, wie der Zeitraum läuft: was übrig ist und wie viel pro Tag. Der neue Bildschirm „Anstehende Zahlungen“ listet Abos, Kredite und geplante Ausgaben Tag für Tag.
 • Filialen eines Geschäfts, die du zusammengelegt hast, erscheinen in der Liste der Wallet-Händler jetzt als ein Händler, die Filialen darin. Die Liste hat eine Suche.
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
 • Wiederkehrende Einnahmen wie ein Gehalt werden jetzt als Einnahme gespeichert. Wurden frühere als Ausgabe gespeichert, zeigt der Startbildschirm eine Liste zum Korrigieren.
 • Wenn du eine Wiederholung ausschaltest oder ein Abo fortsetzt, kommen keine Zahlungen mehr dazu und es fehlen keine.
 • Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen und der Vergleich mit denselben Tagen des Vormonats.
 • Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
-• Eine Kategorie mit Budget zeigt, wie der Zeitraum läuft: was übrig ist und wie viel pro Tag. Der neue Bildschirm „Anstehende Zahlungen“ listet Abos, Kredite und geplante Ausgaben Tag für Tag.
-• Deine Konten sind jetzt ein Stapel Karten in den Farben ihrer Banken. Beim Umbuchen änderst du ein Konto mit einem Tipp oder tauschst beide mit einer Taste.
 ```
 
 ## es-ES
 
 ```
 Novedades de Tenra:
-• Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su ánimo. Las gafas, los gorros y los auriculares tienen volumen y se mueven con él.
+• Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su humor. En el armario de Ten eliges el aspecto: Gota, Slime o Chispa, cada uno con su carácter. El Acuario se abre con una primera meta o 7 días con registros.
+• Ten lleva varias cosas a la vez: a las gafas, los gorros y los auriculares se suman siete nuevas, de la bufanda a la capa. La hucha está viva: acaríciala, o aporta dinero a una meta y atrapará una moneda.
+• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
+• Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día a día.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos. Si los anteriores se guardaron como gastos, en Inicio verás una lista para corregirlos.
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
-• Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día a día.
-• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
 ```
 
 ## es-MX
 
 ```
 Novedades de Tenra:
-• Ten ahora es una gota de cristal, con una luz suave adentro que cambia con su ánimo. Los lentes, los gorros y los audífonos tienen volumen y se mueven con él.
+• Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su humor. En el armario de Ten eliges el aspecto: Gota, Slime o Chispa, cada uno con su carácter. El Acuario se abre con una primera meta o 7 días con registros.
+• Ten lleva varias cosas a la vez: a los lentes, los gorros y los audífonos se suman siete nuevas, de la bufanda a la capa. La alcancía de cochinito está viva: acaríciala, o aporta dinero a una meta y atrapará una moneda.
+• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
+• Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día por día.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos. Si los anteriores se guardaron como gastos, en Inicio verás una lista para corregirlos.
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
-• Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día por día.
-• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
 ```
 
 ## fr-FR
 
 ```
 Nouveautés de Tenra :
-• Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Lunettes, bonnets et casque ont du volume et bougent avec lui.
+• Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Dans sa garde-robe, choisissez son apparence : Goutte, Slime ou Étincelle, chacune avec son caractère. L’Aquarium s’ouvre avec un premier objectif ou 7 jours avec des saisies.
+• Ten porte plusieurs choses à la fois : sept nouveautés rejoignent les lunettes, les bonnets et le casque, de l’écharpe à la cape. La tirelire est vivante : caressez-la, ou versez de l’argent sur un objectif et elle attrape une pièce.
+• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
+• Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les crédits et les dépenses prévues jour par jour.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus. Si d’anciens ont été enregistrés comme dépenses, l’accueil propose une liste pour les corriger.
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
-• Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les crédits et les dépenses prévues jour par jour.
-• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
 ```
 
 ## fr-CA
 
 ```
 Nouveautés de Tenra :
-• Ten est maintenant une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Lunettes, tuques et casque d’écoute ont du volume et bougent avec lui.
+• Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Dans sa garde-robe, choisissez son apparence : Goutte, Slime ou Étincelle, chacune avec son caractère. L’Aquarium s’ouvre avec un premier objectif ou 7 jours avec des saisies.
+• Ten porte plusieurs choses à la fois : sept nouveautés rejoignent les lunettes, les bonnets et le casque, de l’écharpe à la cape. La tirelire est vivante : caressez-la, ou versez de l’argent sur un objectif et elle attrape une pièce.
+• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
+• Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les prêts et les dépenses prévues jour par jour.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus. Si d’anciens ont été enregistrés comme dépenses, l’accueil propose une liste pour les corriger.
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
-• Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les prêts et les dépenses prévues jour par jour.
-• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
 ```
 
 ## tr
 
 ```
 Tenra'da yenilikler:
-• Ten artık bir cam damlası: içinde ruh haline göre değişen yumuşak bir ışık var. Gözlükler, şapkalar ve kulaklık artık hacimli ve onunla birlikte hareket ediyor.
+• Ten artık bir cam damlası: içinde ruh haline göre değişen yumuşak bir ışık var. Ten'in gardırobunda görünümünü seçin: Damla, Slime ya da Kıvılcım, her birinin kendi karakteri var. Akvaryum ilk hedefle ya da kayıt yapılan 7 günle açılır.
+• Ten aynı anda birkaç şey giyebiliyor: gözlük, şapka ve kulaklığa atkıdan pelerine yedi yeni parça eklendi. Kumbara canlandı: onu okşayın ya da bir hedefe para ekleyin, bozuk parayı yakalasın.
+• Hesaplarınız artık bankalarının renklerinde bir kart destesi. Transferde bir hesabı değiştirmek için ona dokunun ya da tek düğmeyle ikisinin yerini değiştirin.
+• Bütçesi olan bir kategori dönemin nasıl gittiğini gösterir: ne kadar kaldı ve günde ne kadar. Yeni Yaklaşan ödemeler ekranı abonelikleri, kredileri ve planlanan harcamaları gün gün listeler.
 • Birleştirdiğiniz bir mağazanın şubeleri artık Wallet satıcıları listesinde tek satıcı olarak görünüyor, şubeler içinde. Listeye arama eklendi.
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
 • Maaş gibi tekrarlanan gelirler artık gelir olarak kaydediliyor. Eskiler gider olarak kaydedildiyse ana ekranda düzeltmek için bir liste çıkar.
 • Bir tekrarı kapatınca ya da aboneliği sürdürünce artık fazladan ödeme eklenmiyor, ödeme de kaybolmuyor.
 • Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı ve geçen ayın aynı günleriyle karşılaştırma.
 • Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
-• Bütçesi olan bir kategori dönemin nasıl gittiğini gösterir: ne kadar kaldı ve günde ne kadar. Yeni Yaklaşan ödemeler ekranı abonelikleri, kredileri ve planlanan harcamaları gün gün listeler.
-• Hesapların artık bankalarının renklerinde bir kart destesi. Aktarımda bir hesabı değiştirmek için dokun ya da ikisini tek düğmeyle yer değiştir.
 ```
 
 ## pt-BR
 
 ```
 Novidades no Tenra:
-• O Ten agora é uma gota de vidro, com uma luz suave por dentro que muda com o humor. Óculos, gorros e fones têm volume e se movem com ele.
+• O Ten agora é uma gota de vidro, com uma luz suave por dentro que muda com o humor. No guarda-roupa do Ten você escolhe o visual: Gota, Slime ou Faísca, cada um com seu jeito. O Aquário abre com uma primeira meta ou 7 dias com registros.
+• O Ten usa várias coisas ao mesmo tempo: aos óculos, gorros e fones se juntam sete novas, do cachecol à capa. O cofrinho ganhou vida: faça carinho nele ou guarde dinheiro em uma meta e ele pega uma moeda.
+• Suas contas agora são uma pilha de cartões nas cores dos bancos. Na transferência, toque em uma conta para trocá-la ou inverta as duas com um botão.
+• Uma categoria com orçamento mostra como vai o período: quanto resta e quanto por dia. A nova tela Próximos pagamentos lista assinaturas, empréstimos e gastos planejados dia a dia.
 • Os pontos de venda de uma loja que você juntou agora aparecem como um só estabelecimento na lista de estabelecimentos do Wallet, com cada ponto dentro. A lista ganhou busca.
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
 • Receitas recorrentes, como o salário, agora são salvas como receita. Se as anteriores foram salvas como despesa, a tela inicial mostra uma lista para corrigir.
 • Desligar uma repetição ou retomar uma assinatura não cria nem apaga mais pagamentos.
 • Números mais exatos: o total anual de uma categoria, a saúde financeira e a comparação com os mesmos dias do mês anterior.
 • Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
-• Uma categoria com orçamento mostra como vai o período: quanto resta e quanto por dia. A nova tela Próximos pagamentos lista assinaturas, empréstimos e gastos planejados dia a dia.
-• Suas contas agora são uma pilha de cartões nas cores dos bancos. Na transferência, toque em uma conta para trocá-la ou inverta as duas com um botão.
 ```
 
 ## it
 
 ```
 Novità in Tenra:
-• Ten ora è una goccia di vetro, con una luce morbida all’interno che cambia con il suo umore. Occhiali, cappelli e cuffie hanno volume e si muovono con lui.
+• Ten ora è una goccia di vetro, con una luce morbida all’interno che cambia con il suo umore. Nel guardaroba di Ten scegli l’aspetto: Goccia, Slime o Scintilla, ognuno con il suo carattere. L’Acquario si apre con un primo obiettivo o 7 giorni con registrazioni.
+• Ten indossa più cose insieme: a occhiali, cappelli e cuffie se ne aggiungono sette nuove, dalla sciarpa al mantello. Il salvadanaio è vivo: accarezzalo, oppure versa su un obiettivo e prenderà al volo una moneta.
+• I tuoi conti ora sono una pila di carte nei colori delle loro banche. In un trasferimento tocca un conto per cambiarlo, o scambia i due con un pulsante.
+• Una categoria con un budget mostra come va il periodo: quanto resta e quanto al giorno. La nuova schermata Prossimi pagamenti elenca abbonamenti, prestiti e spese pianificate giorno per giorno.
 • I punti vendita di un negozio che hai unito ora appaiono come un solo esercente nell’elenco degli esercenti di Wallet, con ogni punto all’interno. L’elenco ha la ricerca.
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
 • Le entrate ricorrenti, come lo stipendio, ora vengono salvate come entrate. Se quelle passate erano salvate come spese, nella Home trovi un elenco per correggerle.
 • Disattivare una ripetizione o riprendere un abbonamento non aggiunge né toglie più pagamenti.
 • Numeri più precisi: il totale annuale di una categoria, la salute finanziaria e il confronto con gli stessi giorni del mese scorso.
 • Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
-• Una categoria con un budget mostra come va il periodo: quanto resta e quanto al giorno. La nuova schermata Prossimi pagamenti elenca abbonamenti, prestiti e spese pianificate giorno per giorno.
-• I tuoi conti ora sono una pila di carte nei colori delle loro banche. In un trasferimento tocca un conto per cambiarlo, o scambia i due con un pulsante.
 ```
 
 ## uk
 
 ```
 Що нового в Tenra:
-• Тен став краплею скла: усередині м’яке світло під його настрій, а окуляри, шапки й навушники тепер об’ємні та рухаються разом із ним.
+• Тен став краплею скла: усередині м’яке світло під його настрій. У гардеробі Тена можна вибрати образ: Крапля, Слайм або Іскра, у кожного свій характер. Акваріум відкриється за першу ціль або 7 днів із записами.
+• Тен носить кілька речей одразу: до окулярів, шапок і навушників додалися сім нових, від шарфа до плаща. А свинка-скарбничка ожила: її можна погладити, а коли ви поповнюєте ціль, вона ловить монетку.
+• Рахунки тепер виглядають стосом карток у кольорах своїх банків. У переказі рахунок змінюється дотиком, а кнопка між рахунками міняє їх місцями.
+• У категорії з бюджетом видно, як іде період: скільки залишилося і скільки можна витрачати на день. Новий екран «Найближчі платежі» показує підписки, кредити та заплановані витрати по днях.
 • Точки одного магазину, які ви об’єднали, тепер видно одним продавцем у списку продавців Wallet, а точки всередині. У списку з’явився пошук.
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
 • Регулярний дохід, наприклад зарплата, тепер зберігається як дохід. Якщо попередній записано витратою, на головній з’явиться список, де це можна виправити.
 • Коли ви вимикаєте повтор або поновлюєте підписку, зайві платежі більше не з’являються, а потрібні не зникають.
 • Точніші числа: сума категорії за рік, оцінка фінансового здоров’я та порівняння місяця з тими самими днями минулого.
 • Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
-• У категорії з бюджетом видно, як іде період: скільки залишилося і скільки можна витрачати на день. Новий екран «Найближчі платежі» показує підписки, кредити та заплановані витрати по днях.
-• Рахунки тепер виглядають стосом карток у кольорах своїх банків. У переказі рахунок змінюється дотиком, а кнопка між рахунками міняє їх місцями.
 ```
 
 ## ja
 
 ```
 Tenraの新機能:
-• Tenがガラスのしずくになりました。中のやわらかな光が気分に合わせて変わります。メガネ、帽子、ヘッドホンも立体になり、Tenと一緒に動きます。
+• Tenがガラスのしずくになりました。中のやわらかな光が気分に合わせて変わります。Tenのワードローブで「しずく」「スライム」「スパーク」からすがたを選べて、性格もそれぞれ違います。「アクアリウム」は最初の目標か、記録した日が7日になると開きます。
+• Tenは一度にいくつも身につけられます。メガネ、帽子、ヘッドホンに加え、マフラーからマントまで7つの新アイテムが登場しました。ブタの貯金箱も動きだしました。なでたり、目標にお金を入れるとコインをキャッチします。
+• 口座が銀行の色のカードの束になりました。振替では口座をタップして変更でき、ボタン一つで入れ替えられます。
+• 予算のあるカテゴリで、期間の進み具合がわかります: 残りの金額と1日あたりの金額。新しい「今後の支払い」画面には、サブスク、ローン、予定している支出が日ごとに並びます。
 • まとめた同じお店の店舗が、Walletの加盟店リストで1つの加盟店として表示され、各店舗はその中に並びます。リストで検索もできます。
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
 • 給与などの繰り返しの収入が、収入として保存されるようになりました。以前の収入が支出として保存されていた場合は、ホームのリストから修正できます。
 • 繰り返しをオフにしたり、サブスクリプションを再開したりしても、支払いが増えたり消えたりしなくなりました。
 • 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較。
 • カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
-• 予算のあるカテゴリで、期間の進み具合がわかります: 残りの金額と1日あたりの金額。新しい「今後の支払い」画面には、サブスク、ローン、予定している支出が日ごとに並びます。
-• 口座が銀行の色のカードの束になりました。振替では口座をタップして変更でき、ボタン一つで入れ替えられます。
 ```
 
 ## ko
 
 ```
 Tenra의 새로운 기능:
-• Ten이 유리 물방울이 되었습니다. 안쪽의 부드러운 빛이 기분에 따라 바뀝니다. 안경, 모자, 헤드폰도 입체가 되어 Ten과 함께 움직입니다.
+• Ten이 유리 물방울이 되었습니다. 안쪽의 부드러운 빛이 기분에 따라 바뀝니다. Ten의 옷장에서 물방울, 슬라임, 불꽃 중 모습을 고를 수 있고 성격도 저마다 다릅니다. 어항은 첫 목표를 만들거나 7일 동안 기록하면 열립니다.
+• Ten이 여러 아이템을 한꺼번에 착용합니다. 안경, 모자, 헤드폰에 목도리부터 망토까지 일곱 가지가 새로 더해졌습니다. 돼지 저금통도 살아났습니다. 쓰다듬어 보세요. 목표에 돈을 넣으면 동전을 받아 냅니다.
+• 계좌가 은행 색상의 카드 묶음으로 바뀌었습니다. 이체할 때 계좌를 탭해 변경하거나 버튼 하나로 서로 바꿀 수 있습니다.
+• 예산이 있는 카테고리에서 기간이 어떻게 진행되는지 볼 수 있습니다: 남은 금액과 하루에 쓸 수 있는 금액. 새로운 예정된 결제 화면은 구독, 대출, 예정된 지출을 날짜별로 보여 줍니다.
 • 하나로 합친 매장의 지점들이 이제 Wallet 가맹점 목록에 하나의 가맹점으로 표시되고, 지점은 그 안에 있습니다. 목록에서 검색할 수 있습니다.
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
 • 급여처럼 반복되는 수입이 이제 수입으로 저장됩니다. 이전 수입이 지출로 저장되었다면 홈의 목록에서 바로잡을 수 있습니다.
 • 반복을 끄거나 구독을 다시 시작해도 결제가 더 생기거나 사라지지 않습니다.
 • 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교.
 • 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
-• 예산이 있는 카테고리에서 기간이 어떻게 진행되는지 볼 수 있습니다: 남은 금액과 하루에 쓸 수 있는 금액. 새로운 예정된 결제 화면은 구독, 대출, 예정된 지출을 날짜별로 보여 줍니다.
-• 계좌가 은행 색상의 카드 묶음으로 바뀌었습니다. 이체할 때 계좌를 탭해 변경하거나 버튼 하나로 서로 바꿀 수 있습니다.
 ```
 
 ## In this version (since build 106)
@@ -275,7 +292,35 @@ Tenra의 새로운 기능:
   account is left with are under the amount ([domains/accounts.md](domains/accounts.md)). The
   transfer screen is the same one an account's card on Home opens; Home itself is as it was.
 
+- **Four looks for Ten, each a character** (the owner, 2026-12-25,
+  [decisions/2026-12-25-ten-looks-have-characters.md](decisions/2026-12-25-ten-looks-have-characters.md)): the
+  Drop, the Slime, the Spark, and the Aquarium for a first goal or 7 days with records. Ten greets,
+  thinks and moves in its own way in each ([domains/assistant.md](domains/assistant.md) §9).
+- **Ten's wardrobe**: seven new things in five places, an outfit of several, and a moment "Wear it"
+  when something opens. The records and the streak a person has from 1.12 count, so an update can open
+  several things at once: one moment tells of all of them (`updateFrom112` in
+  `TenWardrobeStoreTests`).
+- **The piggy bank is alive** (it opens with a first budget): it lives beside Ten, can be petted, and catches a
+  coin when a goal has grown since Ten's home was last open.
+- **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
+  are kept in UserDefaults and in the backup's `ten.json`.
+
 ## Phone checks
+
+**First, what no build had before this one** (never opened on a real iPhone):
+
+1. **Update over 1.12 from the App Store**, not a clean install: balances, history and Ten's old thing are in
+   place; one moment tells what opened.
+2. **Ten's looks**: the hanger on Ten's home › «Облик»: change the look and watch the tab's icon, the
+   chat, an empty list and a moment follow. How smooth the Slime and the Aquarium are, alone and
+   with the piggy beside them; the same with Reduce Motion on.
+3. **The piggy**: pet it, wait for a sneeze; put money towards a goal and open Ten's home.
+4. **Accounts and a transfer**: Finances › Accounts: the stack of cards, a tap opens the account; a transfer:
+   change either account by a tap, swap them, a ready amount, another currency; save and check both balances.
+5. **Budget pace, upcoming payments, talking to Ten**: the three points below.
+
+The rest:
+
 
 - **Accounts** (Finances › Accounts): each card in its logo's colour with readable text; pull down and
   let go, the cards fan and return, also after the page scrolls; a tap opens the account and back
@@ -333,29 +378,41 @@ Tenra의 새로운 기능:
 
 The steps are in [release.md](release.md); for this version:
 
-- **Server** (step 2): deployed on 2026-12-22 from `7f796ed`, the last change of `server/assistant`
-  in `main` (Actions run 51073916696): the first-day counters and the paywall's `ready` step 1.13 sends,
-  counters in a Durable Object, regular payments drafted only for money that goes out. Nothing
-  is waiting to be deployed.
-- **Build** (step 3): 116 from `a56500a`; it carries everything merged so far: PR 254, the share
-  sheet and VoiceOver in the app's language, the lighter cards and the new Ten.
-- **Phone checks** (step 4): the list above, not done yet on 116.
-- **Texts** (step 5): What's New is written. The App Review notes are not; without their block
-  `review-notes` stops. New to tell the reviewer: onboarding is currency, account and categories with
-  no paywall in it, repeating income and the repair list on Home, the reminder the day after install.
-- **The owner's yes** (step 8) for the version and the build that carries all of it (116).
-- **Timing**: the featuring nomination promises an update in the last week of December, for the window
-  29.12-19.01 ([plan-growth.md](plan-growth.md) §3).
+- **Server** (step 2): deployed on 2026-12-24 from `9e11f9e` (Actions run 51626147227), the last change of
+  `server/assistant` in `main`: it takes the `moment: wardrobe` count. Nothing after it adds a value;
+  nothing is waiting to be deployed.
+- **Build** (step 3): not cut yet: from `main` once the accounts and the transfer (PR 278) are in it and CI is
+  green. 116 does not go: it has none of what was merged after 24.12.
+- **Phone checks** (step 4): the list above, not done yet.
+- **Texts** (step 5): What's New is above, the App Review notes below.
+- **Store pictures** (step 6): the frames in the store show Ten as the old ball and the glass cards. To be
+  taken again in all 14 sets and put on 1.13 (`push-version-screenshots`).
+- **The owner's yes** (step 8) for the version and the build that carries all of it.
+- **Timing**: the featuring nomination names 1.13 and the window 05.01-26.01.2027
+  ([plan-growth.md](plan-growth.md) §3). If the version comes out before 5 January, the nomination's start
+  and its words "planned for January 2027" have to change; a new sending to Apple waits for the
+  owner's own yes.
 
-## Merged for 1.14
+**App Review notes**, in English, set from this block by `asc.py review-notes --version 1.13 --apply`:
 
-Not in 1.13; goes into What's New when 1.14 is cut, after 1.13 is out.
+```
+New in 1.13:
 
-- **Ten's wardrobe**: seven new things in five places, an outfit of several.
-- **Four looks for Ten**, each a character: the Drop, the Slime, the Spark, and the Aquarium for a
-  first goal or 7 days with records. Ten greets, thinks and moves in its own way in each.
-- **The piggy bank is alive**: it lives beside Ten, can be petted, and catches a coin when a goal grows.
+Ten, the in-app assistant, has a new look. The hanger button at the top right of Ten's screen (the last tab) opens Ten's wardrobe: three looks and several things to wear are open from the start, the rest open as the app is used (for example a first savings goal opens the Aquarium look, a first category budget opens the piggy bank). Nothing in the wardrobe is sold and nothing in it needs Tenra Pro.
 
-Phone checks: change the look and watch the tab's icon, the chat, an empty list and a moment follow;
-pet the piggy, wait for a sneeze; put money towards a goal and open Ten's home; the same with Reduce
-Motion on; how smooth the Slime and the Aquarium are with the piggy beside them.
+Accounts (Finances, Accounts) are shown as a stack of cards. In a transfer, a tap on an account picks another one and the button between them swaps the two.
+
+A category with a budget shows how its current period is going. Finances has a card "Upcoming payments" once there is a subscription, a loan or a planned expense; it opens the list by day.
+
+Onboarding is now currency, account and categories, with no paywall in it. A card "Try Tenra Pro free" may show on Home after three records, only for people who never had Tenra Pro; its button opens the same paywall as Settings, and the close button removes it for good.
+
+Repeating income is now saved as income. Someone who has earlier repeating income saved as expenses by an older version sees a card on Home with a list to correct; nothing changes until they confirm.
+
+If notifications are allowed and nothing was recorded on the first day, one local reminder comes the day after install.
+
+The assistant answers through Claude by Anthropic only after the person turns cloud answers on in the consent screen shown before the first question (Settings > Assistant has the same switch and screen). Nothing Ten prepares is saved until the person taps Save on its card.
+
+Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Personal debts, loans, deposits and assets are Pro only; goals are free.
+
+Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id. No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
+```

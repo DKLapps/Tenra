@@ -162,11 +162,61 @@ struct TenWardrobeStoreTests {
         #expect(TenWardrobeStore(defaults: defaults).chosen == [.headphones])
     }
 
-    @Test("A single accessory chosen before 1.14 is still worn")
+    @Test("A single accessory chosen before 1.13 is still worn")
     func oldChoice() {
         let defaults = defaults()
         defaults.set("sunglasses", forKey: AssistantWardrobe.choiceKey)
         #expect(TenWardrobeStore(defaults: defaults).chosen == [.sunglasses])
+    }
+
+    /// The keys are written out on purpose: they are what a phone with 1.12 has on it.
+    @Test("An update from 1.12 keeps what Ten wore and earned, and counts the records already there")
+    func updateFrom112() throws {
+        let defaults = defaults()
+        defaults.set("sunglasses", forKey: "assistant.accessory")
+        defaults.set("2026-12-20", forKey: "assistant.crownDay")
+        defaults.set("beanie,glasses,headphones,partyHat,sunglasses", forKey: "assistant.wardrobe.unlocked")
+        defaults.set("beanie,glasses,headphones,partyHat,sunglasses", forKey: "assistant.wardrobe.seen")
+        defaults.set(Data(#"{"lastDay":"2026-12-24","count":9,"best":12,"dayOff":""}"#.utf8), forKey: "ten.recordStreak")
+
+        let store = TenWardrobeStore(defaults: defaults)
+        var told: [[CreatureAccessory]] = []
+        store.onOpened = { told.append($0) }
+        #expect(store.look == .drop)
+        #expect(store.chosen == [.sunglasses])
+        #expect(store.crownDay == "2026-12-20")
+        #expect(store.streak.best == 12)
+        #expect(!store.hasUnseen)
+
+        store.seedRecords { 120 }
+        let known = AssistantWardrobe.Earned(recordDays: 40, hasGoal: true, hasBudget: true)
+        store.refreshUnlocks(known, at: noon(2026, 12, 25), calendar: utc, region: "KZ")
+        store.refreshUnlocks(known, at: noon(2026, 12, 25), calendar: utc, region: "KZ")
+        // What the new version opens is told once; what 1.12 had opened is not news again.
+        #expect(told.count == 1)
+        #expect(Set(told.flatMap { $0 }) == [.scarf, .bowTie, .cape, .piggyBank])
+        #expect(store.isOpen(.aquarium))
+        #expect(store.chosen == [.sunglasses])
+
+        // The next launch reads the same.
+        let again = TenWardrobeStore(defaults: defaults)
+        #expect(again.unlocked == store.unlocked)
+        #expect(again.records == 120)
+        #expect(again.streak == store.streak)
+        #expect(again.chosen == [.sunglasses])
+    }
+
+    @Test("A backup made by 1.12 restores into this version")
+    func backupFrom112() {
+        let store = TenWardrobeStore(defaults: defaults())
+        store.merge(backup: Data(#"""
+        {"choice":"sunglasses","crownDay":"2026-12-20","unlocked":["glasses","sunglasses"],"seen":["glasses","sunglasses"],
+         "streak":{"lastDay":"2026-12-24","count":9,"best":12,"dayOff":""}}
+        """#.utf8))
+        #expect(store.chosen == [.sunglasses])
+        #expect(store.unlocked.isSuperset(of: ["glasses", "sunglasses"]))
+        #expect(store.streak.best == 12)
+        #expect(store.look == .drop)
     }
 
     @Test("Records are counted from what was there, once, then one by one")
