@@ -229,7 +229,7 @@ final class TenWardrobeStore {
         refreshUnlocks(at: now, calendar: calendar)
     }
 
-    /// The records made before the wardrobe counted them (1.14), once: an install that has been
+    /// The records made before the wardrobe counted them (1.13), once: an install that has been
     /// used for a while does not start from nothing.
     func seedRecords(_ count: () -> Int) {
         guard !hasCountedRecords else { return }
@@ -278,14 +278,14 @@ final class TenWardrobeStore {
 
     /// What a backup keeps of the wardrobe.
     nonisolated struct Snapshot: Codable, Equatable, Sendable {
-        /// Raw values joined by commas; one alone in a backup made before 1.14.
+        /// Raw values joined by commas; one alone in a backup made before 1.13.
         var choice: String
         var crownDay: String
         var unlocked: [String]
         var streak: TenRecordStreak
         /// nil in a backup made before the hanger's dot.
         var seen: [String]? = nil
-        /// nil in a backup made before 1.14.
+        /// nil in a backup made before 1.13.
         var records: Int? = nil
         var questions: Int? = nil
         /// nil in a backup made before the looks, or while none was chosen.

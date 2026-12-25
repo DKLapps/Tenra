@@ -106,7 +106,7 @@ struct AssistantCharacterTests {
         #expect(Set(outfit("glasses", day(2026, 3, 21))) == [.taqiya, .glasses])
         #expect(Set(outfit("beanie,glasses", crownDay: "2026-10-15", plain)) == [.crown, .glasses])
         #expect(outfit("", plain).isEmpty)
-        // One thing alone, as stored before 1.14; a name this version does not know is left out.
+        // One thing alone, as stored before 1.13; a name this version does not know is left out.
         #expect(outfit("glasses", plain) == [.glasses])
         #expect(outfit("glasses,jetpack", plain) == [.glasses])
         // Two in one place: the later one.

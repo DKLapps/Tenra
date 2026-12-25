@@ -760,7 +760,7 @@ drag turns it. The tab, the toolbar and the menus show its still glyph, a drop w
 spending, no em dashes, in all 12 languages. Open work on quests, rewards and holidays:
 [plan-ten-gamification.md](../plan-ten-gamification.md).
 
-**Looks** (1.14, [decision](../decisions/2026-12-25-ten-looks-have-characters.md)): the Drop, the
+**Looks** (since 1.13, [decision](../decisions/2026-12-25-ten-looks-have-characters.md)): the Drop, the
 Slime, the Spark and the Aquarium (DesignKit's `CreatureBody`), chosen in the wardrobe beside the
 things and kept in `TenWardrobeStore.look` (key `ten.look`, in the backup too). The Aquarium opens for
 a first goal or 7 days with a record (`AssistantWardrobe.recordDays`, days of `createdAt`, the

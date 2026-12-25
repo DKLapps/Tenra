@@ -61,7 +61,7 @@ struct WardrobeThing {
 
 enum AssistantWardrobe {
     /// The person's choice: raw values of `CreatureAccessory` joined by commas, one for each place
-    /// (one alone until 1.14), empty for nothing.
+    /// (one alone until 1.13), empty for nothing.
     static let choiceKey = "assistant.accessory"
     /// The day Ten last celebrated with the person, `yyyy-MM-dd` (AssistantChatter.dayKey).
     static let crownDayKey = "assistant.crownDay"
