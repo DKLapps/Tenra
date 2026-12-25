@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "Add transaction";
-"account.detail.actions.transfer" = "Transfer";
 "account.detail.totalIncome" = "Total income";
 "account.detail.totalExpense" = "Total expense";
-"account.detail.transactionCount" = "Transactions";
 "accounts.type" = "Type";
-"accounts.currency" = "Currency";
-"accounts.type.deposit" = "Deposit";
-"accounts.type.loan" = "Loan";
-"accounts.type.regular" = "Account";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "Add transaction";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Recurring payment";
 "upcomingPayments.loanPayment" = "Payment %1$lld of %2$lld";
 "common.stop" = "Stop";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Record";
+"account.action.transfer" = "Transfer";
+"account.action.topUp" = "Top up";
+"accounts.total" = "In all accounts";
+"accounts.total.counted" = "In accounts counted in the balance";
+"transfer.pickFrom" = "Transfer from";
+"transfer.pickTo" = "Transfer to";
+"transfer.chooseAccount" = "Choose account";
+"transfer.remaining" = "Left in %1$@: %2$@";
+"transfer.all" = "All";
+"transfer.swap" = "Swap accounts";
+"avatar.status.online" = "Online";
+"avatar.status.busy" = "Do not disturb";
+"avatar.status.offline" = "Offline";

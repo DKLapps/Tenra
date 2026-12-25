@@ -13,6 +13,8 @@ struct EntityDetailScaffold<Hero: View, CustomSections: View, MenuContent: View,
     let hero: Hero
     let primaryAction: ActionConfig?
     let secondaryAction: ActionConfig?
+    /// A third action, for the screens that have one (an account's top-up).
+    let tertiaryAction: ActionConfig?
     let infoRows: [InfoRowConfig]
     let customSections: CustomSections
     let transactions: [Transaction]
@@ -48,6 +50,7 @@ struct EntityDetailScaffold<Hero: View, CustomSections: View, MenuContent: View,
         navigationCurrency: String? = nil,
         primaryAction: ActionConfig? = nil,
         secondaryAction: ActionConfig? = nil,
+        tertiaryAction: ActionConfig? = nil,
         infoRows: [InfoRowConfig] = [],
         transactions: [Transaction] = [],
         historyCurrency: String? = nil,
@@ -70,6 +73,7 @@ struct EntityDetailScaffold<Hero: View, CustomSections: View, MenuContent: View,
         self.navigationCurrency = navigationCurrency
         self.primaryAction = primaryAction
         self.secondaryAction = secondaryAction
+        self.tertiaryAction = tertiaryAction
         self.infoRows = infoRows
         self.hero = hero()
         self.customSections = customSections()
@@ -95,7 +99,7 @@ struct EntityDetailScaffold<Hero: View, CustomSections: View, MenuContent: View,
                     // fading, as the screen scrolls.
                     .scrollHero()
 
-                if primaryAction != nil || secondaryAction != nil {
+                if primaryAction != nil || secondaryAction != nil || tertiaryAction != nil {
                     actionsBar.screenPadding()
                 }
 
@@ -187,6 +191,15 @@ struct EntityDetailScaffold<Hero: View, CustomSections: View, MenuContent: View,
                         action: secondaryAction.action
                     )
                 }
+                if let tertiaryAction {
+                    DSButton(
+                        tertiaryAction.title,
+                        systemImage: tertiaryAction.systemImage,
+                        iconPlacement: .top,
+                        role: tertiaryAction.role == .destructive ? .destructive : .normal,
+                        action: tertiaryAction.action
+                    )
+                }
             }
         }
     }
@@ -249,6 +262,7 @@ extension EntityDetailScaffold where CustomSections == EmptyView, HistoryOverlay
         navigationCurrency: String? = nil,
         primaryAction: ActionConfig? = nil,
         secondaryAction: ActionConfig? = nil,
+        tertiaryAction: ActionConfig? = nil,
         infoRows: [InfoRowConfig] = [],
         transactions: [Transaction] = [],
         historyCurrency: String? = nil,
@@ -270,6 +284,7 @@ extension EntityDetailScaffold where CustomSections == EmptyView, HistoryOverlay
             navigationCurrency: navigationCurrency,
             primaryAction: primaryAction,
             secondaryAction: secondaryAction,
+            tertiaryAction: tertiaryAction,
             infoRows: infoRows,
             transactions: transactions,
             historyCurrency: historyCurrency,
@@ -295,6 +310,7 @@ extension EntityDetailScaffold where CustomSections == EmptyView {
         navigationCurrency: String? = nil,
         primaryAction: ActionConfig? = nil,
         secondaryAction: ActionConfig? = nil,
+        tertiaryAction: ActionConfig? = nil,
         infoRows: [InfoRowConfig] = [],
         transactions: [Transaction] = [],
         historyCurrency: String? = nil,
@@ -317,6 +333,7 @@ extension EntityDetailScaffold where CustomSections == EmptyView {
             navigationCurrency: navigationCurrency,
             primaryAction: primaryAction,
             secondaryAction: secondaryAction,
+            tertiaryAction: tertiaryAction,
             infoRows: infoRows,
             transactions: transactions,
             historyCurrency: historyCurrency,
@@ -342,6 +359,7 @@ extension EntityDetailScaffold where HistoryOverlay == EmptyView {
         navigationCurrency: String? = nil,
         primaryAction: ActionConfig? = nil,
         secondaryAction: ActionConfig? = nil,
+        tertiaryAction: ActionConfig? = nil,
         infoRows: [InfoRowConfig] = [],
         transactions: [Transaction] = [],
         historyCurrency: String? = nil,
@@ -364,6 +382,7 @@ extension EntityDetailScaffold where HistoryOverlay == EmptyView {
             navigationCurrency: navigationCurrency,
             primaryAction: primaryAction,
             secondaryAction: secondaryAction,
+            tertiaryAction: tertiaryAction,
             infoRows: infoRows,
             transactions: transactions,
             historyCurrency: historyCurrency,

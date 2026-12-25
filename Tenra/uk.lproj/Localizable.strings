@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "Додати операцію";
-"account.detail.actions.transfer" = "Переказ";
 "account.detail.totalIncome" = "Загальний дохід";
 "account.detail.totalExpense" = "Загальні витрати";
-"account.detail.transactionCount" = "Операції";
 "accounts.type" = "Тип";
-"accounts.currency" = "Валюта";
-"accounts.type.deposit" = "Депозит";
-"accounts.type.loan" = "Кредит";
-"accounts.type.regular" = "Рахунок";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "Додати операцію";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Повторюваний платіж";
 "upcomingPayments.loanPayment" = "Платіж %1$lld із %2$lld";
 "common.stop" = "Зупинити";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Записати";
+"account.action.transfer" = "Переказати";
+"account.action.topUp" = "Поповнити";
+"accounts.total" = "На всіх рахунках";
+"accounts.total.counted" = "На рахунках, що входять до балансу";
+"transfer.pickFrom" = "Звідки переказати";
+"transfer.pickTo" = "Куди переказати";
+"transfer.chooseAccount" = "Виберіть рахунок";
+"transfer.remaining" = "На %1$@ залишиться %2$@";
+"transfer.all" = "Усе";
+"transfer.swap" = "Поміняти рахунки місцями";
+"avatar.status.online" = "У мережі";
+"avatar.status.busy" = "Не турбувати";
+"avatar.status.offline" = "Не в мережі";

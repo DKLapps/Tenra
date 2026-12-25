@@ -58,15 +58,7 @@ final class AccountActionViewModel {
         accountsViewModel.accounts.filter { !$0.isLoan }
     }
 
-    /// Source picker accounts. Shows every transferable account (no cross-filter against
-    /// the target). Cross-filtering mutated this list whenever the target changed, which
-    /// re-laid out the source carousel and visibly scrolled it; the same-account case is
-    /// caught by the save-time guard instead. Includes deposits in either role.
-    var availableSourceAccounts: [Account] {
-        transferableAccounts
-    }
-
-    /// Target picker accounts (same reasoning as `availableSourceAccounts`).
+    /// The accounts a top-up can go to.
     var availableTargetAccounts: [Account] {
         transferableAccounts
     }
@@ -151,8 +143,7 @@ final class AccountActionViewModel {
     }
 
     /// Source picker changed (user tap/scroll). Keeps the amount currency in sync and, for
-    /// transfers, re-suggests the target for the new source — the carousels no longer
-    /// cross-filter (that caused scroll jumps), so equality is prevented here instead.
+    /// transfers, re-suggests the target for the new source.
     func handleSourceSelectionChange() {
         updateCurrencyForPrimaryAccount()
         guard selectedAction == .transfer,
@@ -180,8 +171,60 @@ final class AccountActionViewModel {
         selectedSourceAccountId = neighborAccountId(of: target)
     }
 
+    // MARK: - Transfer ends (the route card and its picker)
+
+    /// Which end of a transfer is being picked.
+    enum TransferEnd: String, Identifiable {
+        case source, target
+        var id: String { rawValue }
+    }
+
+    /// The accounts to pick an end from, in the user's order, without the other end's.
+    func pickableAccounts(for end: TransferEnd) -> [Account] {
+        let other = end == .source ? selectedTargetAccountId : selectedSourceAccountId
+        return transferableAccounts.sortedByOrder().filter { $0.id != other }
+    }
+
+    func pick(_ accountId: String, for end: TransferEnd) {
+        switch end {
+        case .source:
+            guard accountId != selectedSourceAccountId else { return }
+            selectedSourceAccountId = accountId
+            handleSourceSelectionChange()
+        case .target:
+            selectedTargetAccountId = accountId
+            handleTargetSelectionChange()
+        }
+    }
+
+    /// Turns the transfer around. Both ends are the user's choice from then on.
+    func swapTransferEnds() {
+        guard selectedAction == .transfer,
+              let source = selectedSourceAccountId, let target = selectedTargetAccountId else { return }
+        selectedSourceAccountId = target
+        selectedTargetAccountId = source
+        userPickedTarget = true
+        updateCurrencyForPrimaryAccount()
+    }
+
+    /// The typed amount; 0 while it is empty.
+    var amountValue: Double {
+        Double(AmountInputFormatting.cleanAmountString(amountText)) ?? 0
+    }
+
+    /// What `balance` of the source account becomes after the transfer, in its currency. Nil
+    /// without a rate for the currency the amount is typed in.
+    func remainingBalance(
+        from balance: Double,
+        convert: (Double, String, String) -> Double? = { CurrencyConverter.convertSync(amount: $0, from: $1, to: $2) }
+    ) -> Double? {
+        guard let source = accountsViewModel.accounts.first(where: { $0.id == selectedSourceAccountId }),
+              let amount = convert(amountValue, selectedCurrency, source.currency) else { return nil }
+        return balance - amount
+    }
+
     /// Default counterpart for a transfer out of `sourceId`: the account the user
-    /// actually transfers to, learned from their history. Falls back to the carousel
+    /// actually transfers to, learned from their history. Falls back to the list's
     /// neighbor for accounts with no transfer history (new users, first transfer).
     private func defaultTargetAccountId(for sourceId: String) -> String? {
         if let learned = accountsViewModel.suggestedTransferTarget(forSource: sourceId),

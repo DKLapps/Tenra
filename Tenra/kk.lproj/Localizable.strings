@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "Операция қосу";
-"account.detail.actions.transfer" = "Аударым";
 "account.detail.totalIncome" = "Барлық кіріс";
 "account.detail.totalExpense" = "Барлық шығыс";
-"account.detail.transactionCount" = "Операциялар";
 "accounts.type" = "Түрі";
-"accounts.currency" = "Валюта";
-"accounts.type.deposit" = "Депозит";
-"accounts.type.loan" = "Несие";
-"accounts.type.regular" = "Шот";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "Операция қосу";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "Қайталанатын төлем";
 "upcomingPayments.loanPayment" = "%2$lld төлемнің %1$lld-төлемі";
 "common.stop" = "Тоқтату";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "Жазу";
+"account.action.transfer" = "Аудару";
+"account.action.topUp" = "Толтыру";
+"accounts.total" = "Барлық шоттарда";
+"accounts.total.counted" = "Балансқа кіретін шоттарда";
+"transfer.pickFrom" = "Қайдан аудару";
+"transfer.pickTo" = "Қайда аудару";
+"transfer.chooseAccount" = "Шотты таңдаңыз";
+"transfer.remaining" = "%1$@ шотында қалады: %2$@";
+"transfer.all" = "Барлығы";
+"transfer.swap" = "Шоттардың орнын ауыстыру";
+"avatar.status.online" = "Желіде";
+"avatar.status.busy" = "Мазаламаңыз";
+"avatar.status.offline" = "Желіде емес";

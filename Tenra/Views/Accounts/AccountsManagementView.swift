@@ -35,6 +35,8 @@ struct AccountsManagementView: View {
     @State private var mode: CardListMode = .browsing
     @State private var selection: Set<String> = []
     @State private var showingBulkDeleteDialog = false
+    /// What the accounts counted in the balance hold together; nil until it is first summed.
+    @State private var total: Double?
 
     @Namespace private var accountNamespace
 
@@ -85,16 +87,71 @@ struct AccountsManagementView: View {
 
     // MARK: - List
 
-    /// A card per account (DesignKit 8.0.0's `CardList`): a tap opens it, a long press shows
-    /// Edit and Delete; the toolbar selects several to delete and changes the order by dragging.
+    /// The accounts as a stack of cards in their logos' colours: a tap opens one, a pull down
+    /// fans them, a long press shows Edit and Delete. Selecting several to delete and changing
+    /// the order (the toolbar) need every row whole: there it is a `CardList`.
     private func accountsList(coordinator: BalanceCoordinator) -> some View {
         ScrollView {
-            // A tap anywhere on a card opens it (DesignKit 8.5.0's `onOpen`), its padding too.
-            CardList(sortedAccounts, mode: mode, selection: $selection, onMove: moveAccount, onOpen: { navigatingAccount = $0 }) { account in
-                accountCard(account, coordinator: coordinator)
+            Group {
+                if mode == .browsing {
+                    VStack(alignment: .leading, spacing: AppSpacing.lg) {
+                        totalHeader
+                        accountsStack(coordinator: coordinator)
+                    }
+                    .transition(.opacity)
+                } else {
+                    // A tap anywhere on a card opens it (DesignKit 8.5.0's `onOpen`), its padding too.
+                    CardList(sortedAccounts, mode: mode, selection: $selection, onMove: moveAccount, onOpen: { navigatingAccount = $0 }) { account in
+                        accountCard(account, coordinator: coordinator)
+                    }
+                    .transition(.opacity)
+                }
             }
+            .animation(AppAnimation.smooth, value: mode == .browsing)
             .screenPadding()
             .padding(.vertical, AppSpacing.md)
+        }
+        .task(id: totalKey(coordinator)) {
+            total = await AccountsTotal.sum(of: countedAccounts, balances: coordinator.balances, in: baseCurrency)
+        }
+    }
+
+    // MARK: - Total
+
+    /// The accounts the Finances card sums: without the ones left out of the balance.
+    private var countedAccounts: [Account] { sortedAccounts.filter(\.includeInBalance) }
+
+    /// Reading the balances here keeps the total current.
+    private func totalKey(_ coordinator: BalanceCoordinator) -> String {
+        let parts = countedAccounts.map { "\($0.id):\($0.currency):\(coordinator.balances[$0.id] ?? 0)" }
+        return "\(baseCurrency)|\(transactionStore.currencyRatesVersion)|\(parts.joined(separator: ","))"
+    }
+
+    private var totalHeader: some View {
+        VStack(alignment: .leading, spacing: AppSpacing.xxs) {
+            Text(countedAccounts.count == sortedAccounts.count
+                 ? String(localized: "accounts.total")
+                 : String(localized: "accounts.total.counted"))
+                .font(AppTypography.bodySmall)
+                .foregroundStyle(AppColors.Text.secondary)
+            RedactableAmount(amount: total ?? 0, currency: baseCurrency, isLoading: total == nil)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Stack
+
+    private func accountsStack(coordinator: BalanceCoordinator) -> some View {
+        let accounts = sortedAccounts
+        return CardStack(accounts, onOpen: { navigatingAccount = $0 }) { account in
+            AccountWalletCard(
+                account: account,
+                balance: coordinator.balances[account.id] ?? 0,
+                layout: account.id == accounts.last?.id ? .whole : .covered
+            )
+            .matchedTransitionSource(id: account.id, in: accountNamespace)
+            .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: AppRadius.xl, style: .continuous))
+            .contextMenu { accountMenu(account) }
         }
     }
 
@@ -108,18 +165,20 @@ struct AccountsManagementView: View {
             transitionSourceID: account.id,
             transitionNamespace: accountNamespace
         )
-        .contextMenu {
-            Button {
-                editingAccount = account
-            } label: {
-                Label(String(localized: "button.edit"), symbol: "pencil")
-            }
+        .contextMenu { accountMenu(account) }
+    }
 
-            Button(role: .destructive) {
-                confirmDelete(account)
-            } label: {
-                Label(String(localized: "button.delete"), symbol: "trash")
-            }
+    @ViewBuilder private func accountMenu(_ account: Account) -> some View {
+        Button {
+            editingAccount = account
+        } label: {
+            Label(String(localized: "button.edit"), symbol: "pencil")
+        }
+
+        Button(role: .destructive) {
+            confirmDelete(account)
+        } label: {
+            Label(String(localized: "button.delete"), symbol: "trash")
         }
     }
 
@@ -142,7 +201,7 @@ struct AccountsManagementView: View {
             } else {
                 // balanceCoordinator not yet initialized — the cards' skeleton in place of the list
                 ScrollView {
-                    CardListSkeleton(count: 4)
+                    CardStackSkeleton(count: min(sortedAccounts.count, 4))
                         .screenPadding()
                         .padding(.vertical, AppSpacing.md)
                 }

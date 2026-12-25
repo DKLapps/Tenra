@@ -1302,15 +1302,9 @@
 
 // MARK: - Account Detail View
 "account.detail.actions.addTransaction" = "取引を追加";
-"account.detail.actions.transfer" = "振替";
 "account.detail.totalIncome" = "収入の合計";
 "account.detail.totalExpense" = "支出の合計";
-"account.detail.transactionCount" = "取引数";
 "accounts.type" = "種類";
-"accounts.currency" = "通貨";
-"accounts.type.deposit" = "預金";
-"accounts.type.loan" = "ローン";
-"accounts.type.regular" = "口座";
 
 // Category Detail
 "category.detail.actions.addTransaction" = "取引を追加";
@@ -2749,3 +2743,19 @@
 "upcomingPayments.recurring" = "繰り返しの支払い";
 "upcomingPayments.loanPayment" = "%2$lld回中%1$lld回目の返済";
 "common.stop" = "停止";
+
+/* Accounts as cards, an account's actions, the transfer's accounts */
+"account.action.record" = "記録";
+"account.action.transfer" = "振替";
+"account.action.topUp" = "入金";
+"accounts.total" = "すべての口座の合計";
+"accounts.total.counted" = "残高に含む口座の合計";
+"transfer.pickFrom" = "振替元";
+"transfer.pickTo" = "振替先";
+"transfer.chooseAccount" = "口座を選択";
+"transfer.remaining" = "%1$@の残り: %2$@";
+"transfer.all" = "全額";
+"transfer.swap" = "口座を入れ替える";
+"avatar.status.online" = "オンライン";
+"avatar.status.busy" = "おやすみモード";
+"avatar.status.offline" = "オフライン";
