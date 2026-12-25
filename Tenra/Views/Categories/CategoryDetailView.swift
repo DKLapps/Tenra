@@ -38,6 +38,8 @@ struct CategoryDetailView: View {
     @State private var accountsById: [String: Account] = [:]
     /// The last 24 months for the chart (CategoryMonthHistory), computed off the main actor.
     @State private var months: [CategoryMonthHistory.Month] = []
+    /// How the current budget period goes; nil without a budget.
+    @State private var budgetPace: BudgetPace?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(TimeFilterManager.self) private var timeFilterManager
@@ -65,7 +67,8 @@ struct CategoryDetailView: View {
             ratesVersion: transactionStore.currencyRatesVersion,
             filterHash: timeFilterManager.currentFilter.hashValue,
             categoryId: category.id,
-            budgetAmount: liveCategory.budgetAmount ?? -1
+            budgetAmount: liveCategory.budgetAmount ?? -1,
+            day: Calendar.current.startOfDay(for: Date())
         )
     }
 
@@ -76,10 +79,13 @@ struct CategoryDetailView: View {
         let filterHash: Int
         let categoryId: String
         let budgetAmount: Double
+        /// The budget's pace runs through today.
+        let day: Date
     }
 
     private func refreshData() async {
         let name = liveCategory.name
+        budgetPace = CategoryBudgetService(store: transactionStore).budgetPace(for: liveCategory)
 
         // O(1) lookup via maintained index — no full-array scan.
         let bucket = transactionStore.transactionsByCategoryName[name] ?? []
@@ -145,7 +151,10 @@ struct CategoryDetailView: View {
                     progress: budgetProgress()
                 )
             },
-            customSections: { monthlyChart(baseCurrency: baseCurrency) },
+            customSections: {
+                budgetPaceCard(baseCurrency: baseCurrency)
+                monthlyChart(baseCurrency: baseCurrency)
+            },
             toolbarMenu: { toolbarMenu }
         )
         .heroAccentGlow(icon: liveCategory.iconSource, tint: .monochrome(liveCategory.color))
@@ -209,6 +218,34 @@ struct CategoryDetailView: View {
         .task(id: transactionStore.accountsMutationVersion) {
             accountsById = Dictionary(uniqueKeysWithValues: transactionStore.accounts.map { ($0.id, $0) })
         }
+    }
+
+    // MARK: - Budget pace
+
+    /// The budget's current period (its own, whatever period the screen shows): what is left,
+    /// the line of it against the even pace, how much a day remains (DesignKit's
+    /// `SpendPaceChart`, 9.17.0). Hidden without a budget.
+    @ViewBuilder
+    private func budgetPaceCard(baseCurrency: String) -> some View {
+        if let budgetPace {
+            SpendPaceChart(
+                spent: budgetPace.spentByDay,
+                limit: budgetPace.limit,
+                days: budgetPace.days,
+                currency: baseCurrency,
+                title: paceTitle(budgetPace)
+            )
+            .screenPadding()
+        }
+    }
+
+    /// "Budget, 1 Dec – 31 Dec": the period in the person's date format.
+    private func paceTitle(_ pace: BudgetPace) -> String {
+        let budget = String(localized: "category.detail.budget", defaultValue: "Budget")
+        guard let last = Calendar.current.date(byAdding: .day, value: pace.days - 1, to: pace.start) else { return budget }
+        let from = DateFormatters.day(pace.start, includeYear: false, abbreviated: true)
+        let to = DateFormatters.day(last, includeYear: false, abbreviated: true)
+        return "\(budget), \(from) – \(to)"
     }
 
     // MARK: - Monthly chart

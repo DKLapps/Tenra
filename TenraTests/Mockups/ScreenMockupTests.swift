@@ -841,6 +841,67 @@ struct ScreenMockupTests {
         }
     }
 
+    /// The budget's pace on a category, "Upcoming payments", its card in Finances (the DesignKit
+    /// components' round, 2026-12-24).
+    @Test func paceAndUpcomingPayments() async throws {
+        let coordinator = try await demoCoordinator()
+        let store = coordinator.transactionStore
+        let currency = coordinator.settingsViewModel.settings.baseCurrency
+        let account = try #require(store.accounts.first)
+        let today = Calendar.current.startOfDay(for: Date())
+        func key(_ offset: Int) -> String {
+            DateFormatters.dateFormatter.string(from: Calendar.current.date(byAdding: .day, value: offset, to: today) ?? today)
+        }
+        var category = try #require(store.categories.first { $0.name == "Groceries" })
+        category.budgetAmount = 90_000
+        coordinator.categoriesViewModel.updateCategory(category)
+        for (index, subscription) in [("Netflix", "netflix.com", 4_990.0), ("Spotify", "spotify.com", 2_490.0), ("iCloud", "icloud.com", 1_290.0)].enumerated() {
+            try await store.createSeries(RecurringSeries(
+                amount: Decimal(subscription.2), currency: currency, category: "Fun", description: subscription.0,
+                accountId: account.id, frequency: .monthly, startDate: key(index * 2 + 1),
+                kind: .subscription, iconSource: .brandService(subscription.1), status: .active
+            ))
+        }
+        store.addAccount(Account(
+            id: "mockup-loan", name: "Car loan", currency: currency, iconSource: .brandService("halykbank.kz"),
+            loanInfo: LoanInfo(
+                bankName: "Halyk Bank", loanType: .annuity, originalPrincipal: 5_000_000, remainingPrincipal: 3_500_000,
+                interestRateAnnual: 18.5, termMonths: 48, startDate: "2025-10-01",
+                paymentDay: Calendar.current.component(.day, from: today), paymentsMade: 13
+            ),
+            initialBalance: 3_500_000
+        ))
+        try await render("budget-pace", height: 1500) {
+            NavigationStack {
+                CategoryDetailView(
+                    transactionStore: store,
+                    transactionsViewModel: coordinator.transactionsViewModel,
+                    categoriesViewModel: coordinator.categoriesViewModel,
+                    accountsViewModel: coordinator.accountsViewModel,
+                    category: category
+                )
+            }
+            .environment(coordinator)
+            .environment(store)
+            .environment(TimeFilterManager())
+            .environment(PremiumManager.shared)
+        }
+        try await render("upcoming-payments", height: 874) {
+            NavigationStack { UpcomingPaymentsView() }
+                .environment(coordinator)
+                .environment(store)
+                .environment(TimeFilterManager())
+                .environment(PremiumManager.shared)
+        }
+        try await render("upcoming-finances", height: 1500) {
+            FinancesView()
+                .environment(coordinator)
+                .environment(store)
+                .environment(TimeFilterManager())
+                .environment(PremiumManager.shared)
+        }
+    }
+
     /// A wallpaper of one colour.
     private static func plain(_ color: UIColor) -> UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: 402, height: 874)).image { context in

@@ -2643,3 +2643,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "前回 %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "残り";
+"spendPace.over" = "超過";
+"spendPace.ofLimit" = "予算";
+"spendPace.onTrack" = "予定どおり";
+"spendPace.tooFast" = "支出のペースが速すぎます";
+"spendPace.overLimit" = "上限を超えました";
+"spendPace.perDay" = "1日あたり";
+"upcoming.today" = "今日";
+"upcoming.tomorrow" = "明日";
+"upcoming.paid" = "支払い済み";
+"upcoming.hasPayments" = "支払いあり";
+"voiceConversation.listening" = "聞いています";
+"voiceConversation.thinking" = "考えています";
+"voiceConversation.speaking" = "話しています";
+"upcomingPayments.title" = "今後の支払い";
+"upcomingPayments.all" = "今後の支払いをすべて見る";
+"upcomingPayments.untilMonthEnd" = "月末まで";
+"upcomingPayments.nextWeek" = "今後7日間";
+"upcomingPayments.empty" = "予定されている支払いはありません";
+"upcomingPayments.includes" = "サブスク、ローンの返済、予定している支出がここに表示されます。";
+"upcomingPayments.subscription" = "サブスク";
+"upcomingPayments.recurring" = "繰り返しの支払い";
+"upcomingPayments.loanPayment" = "%2$lld回中%1$lld回目の返済";
+"common.stop" = "停止";

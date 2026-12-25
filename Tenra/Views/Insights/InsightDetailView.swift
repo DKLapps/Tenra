@@ -29,6 +29,8 @@ struct InsightDetailView<CategoryDestination: View>: View {
 
     /// The savings rate's subtitle carries the saved amount: "••••" while amounts are hidden.
     @Environment(\.amountsHidden) private var amountsHidden
+    /// "For today" opens every payment ahead, past its own horizon too.
+    @State private var showingUpcomingPayments = false
 
     // MARK: - Init (with drill-down)
     init(
@@ -87,6 +89,9 @@ struct InsightDetailView<CategoryDestination: View>: View {
         }
         .navigationTitle(screenTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $showingUpcomingPayments) {
+            UpcomingPaymentsView()
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 // "For today" offers its own questions (will the money last, where to save).
@@ -467,6 +472,16 @@ struct InsightDetailView<CategoryDestination: View>: View {
         case .dailyAllowance(let detail):
             if !detail.payments.isEmpty {
                 InsightAllowancePaymentsList(items: detail.payments, currency: currency)
+                DSButton(
+                    String(localized: "upcomingPayments.all"),
+                    systemImage: "calendar",
+                    appearance: .secondary,
+                    fullWidth: true
+                ) {
+                    showingUpcomingPayments = true
+                }
+                .accessibilityIdentifier("allowance.upcomingPayments")
+                .screenPadding()
             }
         case .weekdayPattern:
             // Rendered with its chart in chartSection (SpendingByDaySection).

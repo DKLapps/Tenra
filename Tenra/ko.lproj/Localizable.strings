@@ -2643,3 +2643,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "이전 %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "남음";
+"spendPace.over" = "초과";
+"spendPace.ofLimit" = "예산";
+"spendPace.onTrack" = "계획대로";
+"spendPace.tooFast" = "지출이 너무 빨라요";
+"spendPace.overLimit" = "한도를 넘었어요";
+"spendPace.perDay" = "하루";
+"upcoming.today" = "오늘";
+"upcoming.tomorrow" = "내일";
+"upcoming.paid" = "결제 완료";
+"upcoming.hasPayments" = "결제 예정";
+"voiceConversation.listening" = "듣고 있어요";
+"voiceConversation.thinking" = "생각하고 있어요";
+"voiceConversation.speaking" = "말하고 있어요";
+"upcomingPayments.title" = "예정된 결제";
+"upcomingPayments.all" = "예정된 결제 모두 보기";
+"upcomingPayments.untilMonthEnd" = "월말까지";
+"upcomingPayments.nextWeek" = "앞으로 7일";
+"upcomingPayments.empty" = "예정된 결제가 없어요";
+"upcomingPayments.includes" = "구독, 대출 상환, 예정된 지출이 여기에 표시돼요.";
+"upcomingPayments.subscription" = "구독";
+"upcomingPayments.recurring" = "반복 결제";
+"upcomingPayments.loanPayment" = "%2$lld회 중 %1$lld회차 상환";
+"common.stop" = "중지";

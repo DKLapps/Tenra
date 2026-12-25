@@ -14,6 +14,17 @@
 
 import Foundation
 
+/// The current budget period day by day (`CategoryBudgetService.budgetPace(for:)`).
+struct BudgetPace: Equatable {
+    /// The period's first day.
+    let start: Date
+    /// Days in the period.
+    let days: Int
+    /// The total spent by the end of each day so far, today last, in the base currency.
+    let spentByDay: [Double]
+    let limit: Double
+}
+
 /// Service responsible for budget calculations and period management.
 struct CategoryBudgetService {
 
@@ -83,6 +94,49 @@ struct CategoryBudgetService {
         case .monthly: return monthlyPeriod(resetDay: category.budgetResetDay, now: now).start
         case .yearly:  return Calendar.current.dateInterval(of: .year, for: now)?.start ?? now
         }
+    }
+
+    // MARK: - Pace
+
+    /// How the current budget period goes, for DesignKit's `SpendPaceChart` on the category's
+    /// screen: the running total at the end of each day from the period's start through today,
+    /// and the period's length. The last total equals `calculateSpent`. A bucket read per day
+    /// so far: ≤31, or ≤366 for a yearly budget (dictionary reads, no transactions).
+    /// `nil` without a budget and for an income category.
+    func budgetPace(for category: CustomCategory, now: Date = Date()) -> BudgetPace? {
+        guard let limit = category.budgetAmount, limit > 0,
+              category.type == .expense, let store else { return nil }
+        let cal = Calendar.current
+        let start: Date
+        let end: Date?
+        switch category.budgetPeriod {
+        case .weekly:
+            start = Self.weeklyPeriod(now: now).start
+            end = cal.date(byAdding: .day, value: 7, to: start)
+        case .monthly:
+            start = monthlyPeriod(resetDay: category.budgetResetDay, now: now).start
+            end = cal.date(byAdding: .month, value: 1, to: start)
+        case .yearly:
+            start = cal.dateInterval(of: .year, for: now)?.start ?? now
+            end = cal.date(byAdding: .year, value: 1, to: start)
+        }
+        var spentByDay: [Double] = []
+        var running = 0.0
+        var cursor = cal.startOfDay(for: start)
+        while cursor <= now {
+            let comps = cal.dateComponents([.year, .month, .day], from: cursor)
+            running += readBucket(
+                category: category.name,
+                y: Int16(comps.year ?? 0), m: Int16(comps.month ?? 0), d: Int16(comps.day ?? 0),
+                store: store
+            )
+            spentByDay.append(running)
+            guard let next = cal.date(byAdding: .day, value: 1, to: cursor) else { break }
+            cursor = next
+        }
+        let length = end.flatMap { cal.dateComponents([.day], from: cal.startOfDay(for: start), to: $0).day } ?? 0
+        // A reset day a short month lacks can put today past the computed length: today counts.
+        return BudgetPace(start: start, days: max(length, spentByDay.count), spentByDay: spentByDay, limit: limit)
     }
 
     // MARK: - Private — period boundaries
