@@ -385,8 +385,10 @@ The steps are in [release.md](release.md); for this version:
   not go: it has none of what was merged after 24.12.
 - **Phone checks** (step 4): the list above, not done yet.
 - **Texts** (step 5): What's New is above, the App Review notes below.
-- **Store pictures** (step 6): the frames in the store show Ten as the old ball and the glass cards. To be
-  taken again in all 14 sets and put on 1.13 (`push-version-screenshots`).
+- **Store pictures** (step 6): taken again on 2026-12-25 in all 14 sets, with Ten as the drop, the grey
+  cards, the accounts as cards; the header and the search art too (`screenshots/art/`). They go on the
+  version with `push-version-screenshots`, on the custom pages with `push-custom-pages` and
+  `push-creatives --version 1.13 --pages`, before the submission.
 - **The owner's yes** (step 8) for the version and the build that carries all of it.
 - **Timing**: the featuring nomination names 1.13 and the window 05.01-26.01.2027
   ([plan-growth.md](plan-growth.md) §3). If the version comes out before 5 January, the nomination's start
