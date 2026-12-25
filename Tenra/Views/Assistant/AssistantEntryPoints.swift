@@ -131,10 +131,22 @@ enum AssistantSetupQuestions {
     }
 }
 
-/// The creature's glyph at the sizes of a bar button and a menu row (DesignKit 4.7.0), drawn once.
+/// The creature's glyph at the sizes of a bar button and a menu row (DesignKit 4.7.0), drawn once for
+/// each look.
+@MainActor
 private enum AskAssistantGlyph {
-    static let toolbar = CreatureGlyph.templateImage(size: AppIconSize.lg)
-    static let menu = CreatureGlyph.templateImage(size: AppIconSize.md)
+    private static var drawn: [String: UIImage] = [:]
+
+    static func toolbar(_ look: CreatureBody) -> UIImage { image(AppIconSize.lg, look) }
+    static func menu(_ look: CreatureBody) -> UIImage { image(AppIconSize.md, look) }
+
+    private static func image(_ size: CGFloat, _ look: CreatureBody) -> UIImage {
+        let key = "\(look.rawValue)-\(size)"
+        if let image = drawn[key] { return image }
+        let image = CreatureGlyph.templateImage(size: size, body: look)
+        drawn[key] = image
+        return image
+    }
 }
 
 /// "Ask Ten" in a screen's toolbar: the creature's glyph. Not where the cloud does not answer
@@ -153,7 +165,7 @@ struct AskAssistantToolbarButton: View {
                 Label {
                     Text(String(localized: "assistant.ask"))
                 } icon: {
-                    Image(uiImage: AskAssistantGlyph.toolbar)
+                    Image(uiImage: AskAssistantGlyph.toolbar(coordinator.tenWardrobe.look))
                 }
             }
         }
@@ -174,7 +186,7 @@ struct AskAssistantMenuItem: View {
                 Label {
                     Text(String(localized: "assistant.ask"))
                 } icon: {
-                    Image(uiImage: AskAssistantGlyph.menu)
+                    Image(uiImage: AskAssistantGlyph.menu(coordinator.tenWardrobe.look))
                 }
             }
             Divider()

@@ -318,3 +318,16 @@ The steps are in [release.md](release.md); for this version:
 - **The owner's yes** (step 8) for the version and the build that carries all of it (116).
 - **Timing**: the featuring nomination promises an update in the last week of December, for the window
   29.12-19.01 ([plan-growth.md](plan-growth.md) §3).
+
+## Merged for 1.14
+
+Not in 1.13; goes into What's New when 1.14 is cut, after 1.13 is out.
+
+- **Ten's wardrobe**: seven new things in five places, an outfit of several.
+- **Four looks for Ten**, each a character: the Drop, the Slime, the Spark, and the Aquarium for a
+  first goal or 7 days with records. Ten greets, thinks and moves in its own way in each.
+- **The piggy bank is alive**: it lives beside Ten, can be petted, and catches a coin when a goal grows.
+
+Phone checks: change the look and watch the tab's icon, the chat, an empty list and a moment follow;
+pet the piggy, wait for a sneeze; put money towards a goal and open Ten's home; the same with Reduce
+Motion on; how smooth the Slime and the Aquarium are with the piggy beside them.

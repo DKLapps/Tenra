@@ -93,6 +93,15 @@ final class GoalStore {
         return accountBalance(accountId) != nil
     }
 
+    /// What each goal has, by its id, where no exchange rate stands between: its contributions, or a
+    /// linked account in the goal's own currency (TenSavings).
+    var exactlySaved: [String: Double] {
+        goals.reduce(into: [:]) { saved, goal in
+            if let accountId = goal.linkedAccountId, let balance = accountBalance(accountId), balance.currency != goal.currency { return }
+            saved[goal.id] = self.saved(for: goal)
+        }
+    }
+
     func status(for goal: SavingsGoal, today: Date = Date()) -> GoalProgress.Status {
         GoalProgress.status(target: goal.targetAmount, saved: saved(for: goal), deadline: goal.deadline, today: today)
     }

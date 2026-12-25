@@ -89,7 +89,7 @@ struct MainTabView: View {
             }
         } label: {
             if assistantTakesActionTab {
-                CreatureTabLabel(title: String(localized: "tab.assistant"))
+                CreatureTabLabel(title: String(localized: "tab.assistant"), body: coordinator.tenWardrobe.look)
             } else {
                 PlusTabLabel(isExpanded: tabBarMode == .expanded)
             }
@@ -170,6 +170,9 @@ struct MainTabView: View {
         // scroll down and re-expands on scroll up, on every tab.
         .tabBarMinimizeBehavior(.onScrollDown)
         .environment(tabBarVisibility)
+        // Ten in the look the person chose, on every screen (TenWardrobeStore); what is outside
+        // these views reads DesignKitTheme.creature.
+        .creatureBody(coordinator.tenWardrobe.look)
         .onChange(of: selectedTab) { _, new in
             handleTabSelection(new)
             if let screen = UsageScreen(tab: new) {

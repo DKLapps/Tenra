@@ -30,12 +30,14 @@ enum TenMomentEvent: Equatable, Sendable {
     case firstCapture
     /// Things opened in Ten's wardrobe, all that opened together (TenWardrobeStore.onOpened).
     case wardrobe([CreatureAccessory])
+    /// A look opened in the wardrobe (TenWardrobeStore.onLookOpened).
+    case look(CreatureBody)
 
     /// Celebrates what the person just did (always shown) rather than something noticed.
     var isOwnAction: Bool {
         switch self {
         case .goalReached, .debtSettled, .loanPaidOff, .assetSold: true
-        case .budgetMonth, .firstCapture, .wardrobe: false
+        case .budgetMonth, .firstCapture, .wardrobe, .look: false
         }
     }
 }
@@ -55,6 +57,14 @@ struct TenMoment: Equatable {
     var opened: [CreatureAccessory] {
         if case .wardrobe(let things) = event { things } else { [] }
     }
+
+    /// The look that opened, shown in the moment.
+    var look: CreatureBody? {
+        if case .look(let look) = event { look } else { nil }
+    }
+
+    /// News of the wardrobe, not something the person did well.
+    var isWardrobeNews: Bool { !opened.isEmpty || look != nil }
 
     /// The catalog (§6.4) in words.
     static func make(_ event: TenMomentEvent, key: String) -> TenMoment {
@@ -101,6 +111,12 @@ struct TenMoment: Equatable {
                       message: AssistantWardrobe.announcement(things),
                       line: String(localized: "moment.wardrobe.line"),
                       mood: .happy, gesture: .hop, celebrates: false)
+        case .look(let look):
+            TenMoment(key: key, event: event,
+                      title: String(localized: "moment.look.title"),
+                      message: AssistantWardrobe.name(look) + "\n" + AssistantWardrobe.about(look),
+                      line: TenCharacter.of(look).hello[0].text,
+                      mood: .happy, gesture: TenCharacter.of(look).hello[0].gesture ?? .wave, celebrates: false)
         }
     }
 }
@@ -203,6 +219,8 @@ final class TenMoments {
     var outfit: () -> [CreatureAccessory] = { [] }
     /// Puts on what just opened ("Wear it").
     var wear: ([CreatureAccessory]) -> Void = { _ in }
+    /// Puts Ten in the look that just opened ("Try it on").
+    var chooseLook: (CreatureBody) -> Void = { _ in }
 
     private static let storageKey = "tenMoments.shown.v1"
 
@@ -303,7 +321,7 @@ final class TenMoments {
                 guard let self else { return }
                 // A celebrated moment is a good one to ask for a rating, once the last is closed.
                 // Something new to wear is not one.
-                if self.queue.isEmpty, moment.opened.isEmpty { RatingPromptService.shared.recordSuccessMoment() }
+                if self.queue.isEmpty, !moment.isWardrobeNews { RatingPromptService.shared.recordSuccessMoment() }
                 self.showNext(after: TenMomentRules.pause)
             }
             if shownNow {
@@ -324,13 +342,21 @@ final class TenMoments {
         let shared = TenMoments.shared
         let opened = moment.opened
         let outfit = shared.outfit()
+        let primary: MomentAction?
+        if let look = moment.look {
+            primary = MomentAction(String(localized: "moment.look.wear")) { shared.chooseLook(look) }
+        } else if !opened.isEmpty {
+            primary = MomentAction(String(localized: "moment.wardrobe.wear")) { shared.wear(opened) }
+        } else {
+            primary = nil
+        }
         return MomentPresenter.shared.present(onDismissed: closed) {
             MomentOverlay(
                 title: moment.title,
                 message: moment.message,
                 celebrates: moment.celebrates,
-                primary: opened.isEmpty ? nil : MomentAction(String(localized: "moment.wardrobe.wear")) { shared.wear(opened) },
-                dismissTitle: String(localized: opened.isEmpty ? "moment.dismiss" : "moment.wardrobe.later")
+                primary: primary,
+                dismissTitle: String(localized: primary == nil ? "moment.dismiss" : "moment.wardrobe.later")
             ) {
                 TenMomentHero(moment: moment, accessories: CreatureAccessory.outfit(outfit + opened), chats: chats)
             }
@@ -353,6 +379,7 @@ struct TenMomentHero: View {
             accessories: accessories
         )
         .creatureGesture(moment.gesture, trigger: gestures)
+        .creatureBody(moment.look ?? DesignKitTheme.creature)
         .frame(width: TenMomentMetrics.hero, height: TenMomentMetrics.hero)
         // One element with the moment's title after it (MomentOverlay): Ten's line first.
         .accessibilityLabel(moment.line)

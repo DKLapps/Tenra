@@ -380,6 +380,25 @@ struct ScreenMockupTests {
         }
     }
 
+    /// The Aquarium opened: Ten in it, "Try it on" keeps it.
+    @Test func tenMomentLook() async throws {
+        let moment = TenMoment.make(.look(.aquarium), key: "mockup")
+        try await render("ten-moment-look") {
+            ZStack {
+                AppColors.Background.page
+                MomentOverlay(
+                    title: moment.title,
+                    message: moment.message,
+                    celebrates: moment.celebrates,
+                    primary: MomentAction(String(localized: "moment.look.wear")) {},
+                    dismissTitle: String(localized: "moment.wardrobe.later")
+                ) {
+                    TenMomentHero(moment: moment, accessories: [.piggyBank], chats: true)
+                }
+            }
+        }
+    }
+
     // MARK: - Ten's wardrobe (TenWardrobeStore, docs/plan-ten-gamification.md §7)
 
     /// A row of things for each place, Ten in all of it at once.
@@ -393,13 +412,16 @@ struct ScreenMockupTests {
         store.choose(.piggyBank, for: .beside)
         // The scarf in winter and the piggy bank are new; the bow tie, worn, is not.
         store.markSeen(in: .head)
-        let cards: [(name: String, place: CreatureAccessory.Place, tryingOn: CreatureAccessory?)] = [
-            ("head", .head, nil), ("neck", .neck, nil), ("locked-cape", .back, .cape), ("locked-stars", .face, .starGlasses),
+        let cards: [(name: String, shelf: WardrobePicker.Shelf, tryingOn: WardrobePicker.Option?)] = [
+            ("head", .place(.head), nil), ("neck", .place(.neck), nil), ("beside", .place(.beside), nil),
+            ("locked-cape", .place(.back), .thing(.cape)), ("locked-stars", .place(.face), .thing(.starGlasses)),
+            ("look", .looks, nil), ("look-slime", .looks, .look(.slime)), ("look-spark", .looks, .look(.spark)),
+            ("look-aquarium", .looks, .look(.aquarium)),
         ]
         for card in cards {
             try await render("ten-wardrobe-\(card.name)") {
                 NavigationStack {
-                    WardrobePicker(wardrobe: store, place: card.place, tryingOn: card.tryingOn)
+                    WardrobePicker(wardrobe: store, shelf: card.shelf, tryingOn: card.tryingOn)
                         .background(AppColors.Background.baseAlt)
                         .navigationTitle(String(localized: "assistant.wardrobe.title"))
                         .navigationBarTitleDisplayMode(.inline)

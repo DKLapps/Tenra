@@ -210,7 +210,7 @@ struct TenWardrobeStoreTests {
         store.choose(.glasses, for: .face)
         store.wear([.partyHat, .piggyBank, .crown])
         #expect(Set(store.chosen) == [.partyHat, .piggyBank, .glasses])
-        #expect(!store.hasUnseen)
+        #expect(store.unseen.isEmpty)
     }
 
     @Test("Of two opened for one place one goes on, the other stays news; a place looked at is seen")
@@ -311,6 +311,105 @@ struct TenRecordWiringTests {
         try await store.addBatch([Self.expense(id: "c1")])
         store.isImporting = false
         #expect(own.isEmpty)
+    }
+}
+
+@MainActor
+@Suite("Ten's looks")
+struct TenLookTests {
+
+    private func defaults() -> UserDefaults {
+        UserDefaults(suiteName: "tests.\(UUID().uuidString)")!
+    }
+
+    @Test("Three looks are open from the start; the Drop until one is chosen")
+    func openFromStart() {
+        let defaults = defaults()
+        let store = TenWardrobeStore(defaults: defaults)
+        #expect(store.look == .drop)
+        #expect(TenWardrobeStore.storedLook(defaults) == nil)
+        #expect(AssistantWardrobe.looks.filter { store.isOpen($0) } == [.drop, .slime, .spark])
+        var told: [CreatureBody] = []
+        store.onLook = { told.append($0) }
+        store.choose(.spark)
+        store.choose(.spark)
+        store.choose(.aquarium)
+        #expect(store.look == .spark)
+        #expect(told == [.spark])
+        #expect(TenWardrobeStore.storedLook(defaults) == .spark)
+        #expect(TenWardrobeStore(defaults: defaults).look == .spark)
+        // An open look is never news.
+        #expect(!store.hasUnseen)
+    }
+
+    @Test("A first goal or 7 days with records opens the Aquarium, told once, and it stays open")
+    func aquarium() {
+        let defaults = defaults()
+        let store = TenWardrobeStore(defaults: defaults)
+        var opened: [CreatureBody] = []
+        store.onLookOpened = { opened.append($0) }
+        store.refreshUnlocks(.init(recordDays: 6), at: noon(2026, 10, 10), calendar: utc, region: "KZ")
+        #expect(!store.isOpen(.aquarium))
+        #expect(store.progress(.aquarium)?.done == 6)
+        #expect(store.progress(.aquarium)?.of == 7)
+        #expect(store.progress(.slime) == nil)
+        store.refreshUnlocks(.init(recordDays: 7), at: noon(2026, 10, 10), calendar: utc, region: "KZ")
+        store.refreshUnlocks(at: noon(2026, 10, 11), calendar: utc, region: "KZ")
+        #expect(opened == [.aquarium])
+        #expect(store.unseenLooks == [.aquarium])
+        #expect(store.hasUnseen)
+        // Shown with the looks, not with a place's things.
+        store.markSeen(in: .head)
+        #expect(store.hasUnseen)
+        store.markLooksSeen()
+        #expect(!store.hasUnseen)
+        #expect(TenWardrobeStore(defaults: defaults).isOpen(.aquarium))
+
+        let withGoal = TenWardrobeStore(defaults: self.defaults())
+        withGoal.refreshUnlocks(.init(hasGoal: true), at: noon(2026, 10, 10), calendar: utc, region: "KZ")
+        #expect(withGoal.isOpen(.aquarium))
+        #expect(!withGoal.unseen.contains { AssistantWardrobe.name($0).isEmpty })
+    }
+
+    @Test("Days with a record: one for each day, a series' payments left out")
+    func recordDays() {
+        func made(_ day: Int, hour: Double = 0, seriesId: String? = nil) -> Transaction {
+            Transaction(id: UUID().uuidString, date: "2026-10-10", description: "", amount: 1, currency: "KZT",
+                        type: .expense, category: "Food", recurringSeriesId: seriesId,
+                        createdAt: noon(2026, 10, day).timeIntervalSince1970 + hour * 3600 + 0.004)
+        }
+        #expect(AssistantWardrobe.recordDays([], calendar: utc) == 0)
+        #expect(AssistantWardrobe.recordDays([made(1), made(1), made(3), made(4, seriesId: "s")], calendar: utc) == 2)
+        // Rows of an imported table stand at the midnight of their own dates.
+        let rows = (1...9).map { made($0, hour: -12) }
+        #expect(AssistantWardrobe.recordDays(rows + [made(3)], calendar: utc) == 1)
+    }
+
+    @Test("A backup keeps the look; a restored one is worn unless another was chosen here")
+    func backup() throws {
+        let made = TenWardrobeStore(defaults: defaults())
+        made.refreshUnlocks(.init(hasGoal: true), at: noon(2026, 10, 10), calendar: utc)
+        made.choose(.aquarium)
+        let data = try #require(made.backupData())
+
+        let phone = TenWardrobeStore(defaults: defaults())
+        var told: [CreatureBody] = []
+        phone.onLook = { told.append($0) }
+        phone.merge(backup: data)
+        #expect(phone.look == .aquarium)
+        #expect(told == [.aquarium])
+        #expect(phone.isOpen(.aquarium))
+
+        let other = TenWardrobeStore(defaults: defaults())
+        other.choose(.slime)
+        other.merge(backup: data)
+        #expect(other.look == .slime)
+        #expect(other.isOpen(.aquarium))
+
+        // Made before the looks.
+        let old = try JSONEncoder().encode(TenWardrobeStore.Snapshot(choice: "", crownDay: "", unlocked: [], streak: TenRecordStreak()))
+        phone.merge(backup: old)
+        #expect(phone.look == .aquarium)
     }
 }
 

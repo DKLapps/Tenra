@@ -2,8 +2,9 @@
 //  AssistantCharacterTests.swift
 //  TenraTests
 //
-//  Ten as a character: what opens its accessories and what it daydreams of. The record streak
-//  and the wardrobe's state: TenWardrobeStoreTests.
+//  Ten as a character: what opens its accessories, what it says and does in each look and in each
+//  thing, what it daydreams of, the coin for the piggy bank. The record streak and the wardrobe's
+//  state: TenWardrobeStoreTests.
 //
 
 import Testing
@@ -112,7 +113,117 @@ struct AssistantCharacterTests {
         #expect(outfit("scarf,bowTie", plain) == [.bowTie])
     }
 
+    // MARK: What Ten says
+
+    /// Every line of the characters, of the things and of who is beside Ten.
+    private var allLines: [TenLine] {
+        var lines = AssistantWardrobe.looks.flatMap { TenCharacter.of($0).lines }
+        for thing in AssistantWardrobe.catalogue {
+            // No look of its own: the line for most of them.
+            lines.append(thing.line(in: .particles))
+            lines += thing.ownLines.map { thing.line(in: $0) }
+            lines += thing.companion?.lines ?? []
+        }
+        return lines
+    }
+
+    @Test("Every line, look and thing has its words in every language")
+    func words() throws {
+        let keys = allLines.map(\.key) + AssistantWardrobe.catalogue.map(\.nameKey) + [
+            "ten.look.place", "ten.look.footer", "ten.look.aquarium.lock", "ten.piggy.hint", "moment.look.title", "moment.look.wear",
+        ] + AssistantWardrobe.looks.flatMap { ["ten.look.\($0.rawValue)", "ten.look.\($0.rawValue).about"] }
+        #expect(Set(keys).count == keys.count)
+        let languages = Bundle.main.localizations.filter { $0 != "Base" }
+        #expect(languages.count >= 12)
+        for language in languages {
+            let path = try #require(Bundle.main.path(forResource: language, ofType: "lproj"))
+            let bundle = try #require(Bundle(path: path))
+            for key in keys {
+                let text = bundle.localizedString(forKey: key, value: nil, table: nil)
+                #expect(text != key && !text.isEmpty, "\(key) in \(language)")
+                #expect(!text.contains("—"), "\(key) in \(language)")
+            }
+        }
+    }
+
+    @Test("A look says and does only what its body can; the looks share no line")
+    func characters() {
+        for look in AssistantWardrobe.looks {
+            let character = TenCharacter.of(look)
+            #expect(character.hello.count >= 2 && character.taps.count >= 3 && character.thoughts.count >= 3)
+            for line in character.lines {
+                if case .habit(let habit) = line.gesture { #expect(habit.body == nil || habit.body == look, "\(line.key)") }
+            }
+            #expect(!AssistantWardrobe.name(look).isEmpty && !AssistantWardrobe.about(look).isEmpty)
+        }
+        // A thing goes with every look.
+        for thing in AssistantWardrobe.catalogue {
+            if let habit = thing.accessory.habit { #expect(habit.body == nil, "\(thing.accessory)") }
+        }
+        // But a flame is not cold in a hat, and the Aquarium had company before the piggy.
+        #expect(AssistantWardrobe.line(.beanie, in: .spark)?.key == "assistant.wardrobe.beanie.line.spark")
+        #expect(AssistantWardrobe.line(.beanie, in: .slime)?.key == "assistant.wardrobe.beanie.line")
+        #expect(AssistantWardrobe.line(.piggyBank, in: .aquarium)?.key == "assistant.wardrobe.piggyBank.line.aquarium")
+    }
+
+    @Test("The greeting takes turns by the day; late at night it is a whisper with no gesture")
+    func greetings() {
+        func hello(_ day: Int, hour: Int) -> TenLine {
+            let date = calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+            return AssistantChatter.greeting(at: date, look: .spark, calendar: calendar)
+        }
+        let week = (1...3).map { hello($0, hour: 9).key }
+        #expect(Set(week) == ["assistant.chatter.morning", "ten.spark.hello.1", "ten.spark.hello.2"])
+        #expect(hello(1, hour: 9) == hello(1, hour: 9))
+        #expect(Set((1...2).map { hello($0, hour: 23).key }) == ["assistant.chatter.night", "ten.spark.night"])
+        #expect(hello(1, hour: 23).gesture == nil && hello(2, hour: 23).gesture == nil)
+    }
+
+    @Test("Lines for taps: the look's, a plain one and those of what Ten wears, none twice in a row")
+    func taps() {
+        let lines = AssistantChatter.tapLines(look: .slime, wearing: [.topHat, .piggyBank])
+        #expect(lines.prefix(3).map(\.key) == ["ten.slime.tap.1", "assistant.chatter.tickles", "assistant.wardrobe.topHat.line"])
+        #expect(Set(lines.map(\.key)).count == lines.count)
+        #expect(lines.count == 3 + 4 + 2)
+        for turn in 0..<20 {
+            #expect(AssistantChatter.line(turn, of: lines) != AssistantChatter.line(turn + 1, of: lines))
+        }
+        #expect(!AssistantChatter.tapLines(look: .drop, wearing: []).contains { $0.key.contains("slime") })
+    }
+
+    @Test("Thoughts start from another line each day")
+    func thoughts() {
+        let today = AssistantChatter.thoughts(look: .aquarium, at: day(2026, 10, 15), calendar: calendar)
+        let tomorrow = AssistantChatter.thoughts(look: .aquarium, at: day(2026, 10, 16), calendar: calendar)
+        #expect(Set(today) == Set(tomorrow))
+        #expect(today.first != tomorrow.first)
+    }
+
+    // MARK: The coin
+
+    @Test("Money put towards a goal is told once; a new goal, a smaller one or the first visit is not")
+    func savings() {
+        let defaults = UserDefaults(suiteName: "tests.\(UUID().uuidString)")!
+        #expect(!TenSavings.noteVisit(["a": 100], defaults: defaults))
+        #expect(!TenSavings.noteVisit(["a": 100], defaults: defaults))
+        #expect(TenSavings.noteVisit(["a": 150], defaults: defaults))
+        #expect(!TenSavings.noteVisit(["a": 150], defaults: defaults))
+        #expect(!TenSavings.noteVisit(["a": 150, "b": 70], defaults: defaults))
+        #expect(!TenSavings.noteVisit(["a": 120, "b": 70], defaults: defaults))
+        #expect(TenSavings.noteVisit(["a": 110, "b": 71], defaults: defaults))
+    }
+
     // MARK: Daydreams
+
+    @Test("What the look and the things bring comes before the neutral pictures")
+    func daydreamsOfTheCharacter() {
+        let pictures = AssistantDaydreams.pictures(look: .aquarium, wearing: [.headphones])
+        #expect(pictures.first == "fish.fill")
+        #expect(pictures.last == "music.note")
+        let symbols = AssistantDaydreams.symbols(payments: [], goals: [], spendingRising: false, debtDueDates: [],
+                                                 character: pictures, now: day(2026, 10, 15), exists: { $0 != "water.waves" })
+        #expect(symbols == ["fish.fill", "music.note"] + AssistantDaydreams.neutral)
+    }
 
     @Test("The person's own things come first, the neutral ones after")
     func daydreams() {

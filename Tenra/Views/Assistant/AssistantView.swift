@@ -70,13 +70,16 @@ struct AssistantView: View {
     @AppStorage(AssistantChatter.enabledKey) private var chatterOn = true
     @AppStorage(AssistantChatter.greetedDayKey) private var greetedDay = ""
     @State private var daydreams = AssistantDaydreams.neutral
+    @State private var thoughts: [String] = []
     @State private var speech: CreatureSpeech?
     @State private var gesture: CreatureGesture = .wave
     @State private var gestureCount = 0
     @State private var taps: [Date] = []
     @State private var tapCount = 0
-    @State private var tapLineTurn = 0
-    @State private var lastTapLine = Date.distantPast
+    /// Which line comes next; a visit starts anywhere, so not always with the same one.
+    @State private var tapLineTurn = Int.random(in: 0..<60)
+    @State private var companionTurn = Int.random(in: 0..<60)
+    @State private var lastLine = Date.distantPast
 
     /// What the chips over the field open.
     enum HomeMode: Equatable {
@@ -258,18 +261,22 @@ struct AssistantView: View {
                 // left alone and, while "Ten chats" is on, daydreams of what is on the person's
                 // mind (AssistantDaydreams).
                 .creatureAmbience(CreatureAmbience(dozesAfter: AssistantMetrics.dozesAfter,
-                                                   daydreams: chatterOn ? daydreams : []))
+                                                   daydreams: chatterOn ? daydreams : [],
+                                                   thoughts: chatterOn ? thoughts : []))
+                // Tapped, or something happened to the piggy bank beside it.
+                .onCreatureEvent { react(to: $0) }
                 // Its eyes look to the side the phone dips to (DesignKit 5.3.0).
                 .creatureFollowsTilt()
                 .task { await refreshDaydreams() }
                 .frame(width: AssistantMetrics.heroMascot, height: AssistantMetrics.heroMascot)
                 // Room over Ten for its words.
                 .padding(.top, AssistantMetrics.speechRoom)
-                .simultaneousGesture(TapGesture().onEnded { tappedTen() })
                 // A moment after the screen settles, and once the chats are known.
                 .task {
                     try? await Task.sleep(for: AssistantMetrics.greetingDelay)
-                    greet()
+                    guard !Task.isCancelled else { return }
+                    let greeted = greet()
+                    await dropCoin(after: greeted ? AssistantMetrics.coinAfterGreeting : .zero)
                 }
                 // The card under the greeting reads the insights, which are computed when
                 // Analytics shows: here too, when this screen comes first.
@@ -449,24 +456,76 @@ struct AssistantView: View {
             $0.type == .spendingSpike || $0.type == .categoryTrend
         }
         let due = debts.debts.compactMap { $0.isSettled ? nil : $0.dueDate }
-        daydreams = AssistantDaydreams.symbols(payments: payments, goals: goalItems, spendingRising: rising,
-                                               debtDueDates: due, now: .now)
+        let wardrobe = coordinator.tenWardrobe
+        daydreams = AssistantDaydreams.symbols(
+            payments: payments, goals: goalItems, spendingRising: rising, debtDueDates: due,
+            character: AssistantDaydreams.pictures(look: wardrobe.look, wearing: wardrobe.outfit()), now: .now
+        )
+        thoughts = AssistantChatter.thoughts(look: wardrobe.look, at: .now)
     }
 
-    /// Once a day: the greeting for the hour and a wave, or, while there are no chats, a hint
-    /// pointing at the ready-made questions under Ten.
-    private func greet() {
+    /// Says a line with what Ten does with it; a turn tells the same words apart.
+    private func say(_ line: TenLine, turn: Int) {
+        lastLine = .now
+        speech = CreatureSpeech(line.text, emotion: .joy, id: "line-\(turn)")
+        if let gesture = line.gesture { play(gesture) }
+    }
+
+    /// Once a day: the greeting of the hour or of Ten's look, or, while there are no chats, a hint
+    /// pointing at the ready-made questions under Ten. True when it greeted.
+    private func greet() -> Bool {
         let today = AssistantChatter.dayKey(.now)
-        guard greetedDay != today else { return }
+        guard greetedDay != today else { return false }
         greetedDay = today
+        lastLine = .now
         if chats.isEmpty {
             speech = AssistantChatter.askMe
             play(.point(.down))
         } else {
-            let (line, wave) = AssistantChatter.greeting(at: .now)
-            speech = line
-            if let wave { play(wave) }
+            let line = AssistantChatter.greeting(at: .now, look: coordinator.tenWardrobe.look)
+            speech = AssistantChatter.speech(greeting: line, at: .now)
+            if let gesture = line.gesture { play(gesture) }
         }
+        return true
+    }
+
+    /// A coin for money put towards a goal since the home was last open (TenSavings): into the piggy
+    /// bank beside Ten, else Ten shows it.
+    private func dropCoin(after pause: Duration) async {
+        // Before the balances are read every goal would seem to grow.
+        guard coordinator.isFullyInitialized else { return }
+        await coordinator.goalStore.load()
+        try? await Task.sleep(for: pause)
+        // Left before the coin: the next visit still has it.
+        guard !Task.isCancelled, coordinator.goalStore.isLoaded,
+              TenSavings.noteVisit(coordinator.goalStore.exactlySaved) else { return }
+        let sign = Formatting.currencySymbol(for: coordinator.transactionsViewModel.appSettings.baseCurrency)
+        // The coin holds one character ("₸", "$"), not "R$" or "CHF".
+        play(.coin(sign.count == 1 ? sign : "+"))
+    }
+
+    /// What happened to Ten or to who is beside it.
+    private func react(to event: CreatureEvent) {
+        switch event {
+        case .tapped:
+            tappedTen()
+        case .petted(let thing):
+            guard Date.now.timeIntervalSince(lastLine) >= AssistantChatter.tapLineGap else { return }
+            tell(AssistantWardrobe.entry(thing)?.companion?.petted)
+        case .sneezed(let thing):
+            // Not over a line being said.
+            guard Date.now.timeIntervalSince(lastLine) >= AssistantChatter.quietGap else { return }
+            tell(AssistantWardrobe.entry(thing)?.companion?.sneezed)
+        case .caughtCoin(let thing):
+            tell(AssistantWardrobe.entry(thing)?.companion?.caughtCoin)
+        }
+    }
+
+    /// One of these lines, by turns.
+    private func tell(_ lines: [TenLine]?) {
+        guard let lines, !lines.isEmpty else { return }
+        companionTurn += 1
+        say(AssistantChatter.line(companionTurn, of: lines), turn: 1000 + companionTurn)
     }
 
     /// A line about every other tap, two seconds apart at least; three quick taps make Ten dizzy.
@@ -476,15 +535,16 @@ struct AssistantView: View {
         if taps.count >= 3 {
             taps = []
             tapLineTurn += 1
-            speech = AssistantChatter.dizzy(tapLineTurn)
-            lastTapLine = now
+            speech = AssistantChatter.dizzy(tapLineTurn, look: coordinator.tenWardrobe.look)
+            lastLine = now
             return
         }
         tapCount += 1
-        guard tapCount.isMultiple(of: 2), now.timeIntervalSince(lastTapLine) >= AssistantChatter.tapLineGap else { return }
-        lastTapLine = now
-        speech = AssistantChatter.tapLine(tapLineTurn)
+        guard tapCount.isMultiple(of: 2), now.timeIntervalSince(lastLine) >= AssistantChatter.tapLineGap else { return }
         tapLineTurn += 1
+        let wardrobe = coordinator.tenWardrobe
+        let lines = AssistantChatter.tapLines(look: wardrobe.look, wearing: wardrobe.outfit())
+        say(AssistantChatter.line(tapLineTurn, of: lines), turn: tapLineTurn)
     }
 
     /// The chat open last, then the other latest chats.
@@ -678,6 +738,8 @@ enum AssistantMetrics {
     static let speechRoom: CGFloat = 48
     /// How long the home waits before Ten greets.
     static let greetingDelay: Duration = .seconds(0.8)
+    /// The coin for money put aside, once the greeting has been read.
+    static let coinAfterGreeting: Duration = .seconds(4)
     /// Seconds left alone on the home before Ten dozes off (a tap wakes it).
     static let dozesAfter: Double = 45
     /// Words beside Ten in a chat: from the middle of the navigation bar to the screen's edge.
