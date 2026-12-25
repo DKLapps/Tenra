@@ -381,8 +381,8 @@ The steps are in [release.md](release.md); for this version:
 - **Server** (step 2): deployed on 2026-12-24 from `9e11f9e` (Actions run 51626147227), the last change of
   `server/assistant` in `main`: it takes the `moment: wardrobe` count. Nothing after it adds a value;
   nothing is waiting to be deployed.
-- **Build** (step 3): not cut yet: from `main` once the accounts and the transfer (PR 278) are in it and CI is
-  green. 116 does not go: it has none of what was merged after 24.12.
+- **Build** (step 3): 117 from `e869729` (2026-12-25, DesignKit 9.26.0), with everything above. 116 does
+  not go: it has none of what was merged after 24.12.
 - **Phone checks** (step 4): the list above, not done yet.
 - **Texts** (step 5): What's New is above, the App Review notes below.
 - **Store pictures** (step 6): the frames in the store show Ten as the old ball and the glass cards. To be

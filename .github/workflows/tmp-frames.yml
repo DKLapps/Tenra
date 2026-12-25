@@ -1,0 +1,26 @@
+# Temporary: brings the frames of two Screenshots runs to this branch. Never merged.
+name: Frames from artifacts
+on:
+  push:
+    branches: [claude/tenra-1-13-release-sc0fpv]
+    paths: [".github/workflows/tmp-frames.yml"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  bring:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: raw-screenshots, run-id: "51785419552", github-token: "${{ github.token }}", path: /tmp/second }
+      - uses: actions/download-artifact@v4
+        with: { name: raw-screenshots, run-id: "51771874946", github-token: "${{ github.token }}", path: /tmp/first }
+      - run: |
+          for l in ru fr-CA tr pt-BR it uk ja ko; do
+            n=$(find /tmp/second/$l -maxdepth 1 -name '*.png' ! -name '90-debug-*' | wc -l); echo "$l $n"; test "$n" = 21
+            find /tmp/second/$l -maxdepth 1 -name '*.png' ! -name '90-debug-*' -exec cp {} screenshots/raw/$l/ \;
+          done
+          ls /tmp/first/art; cp /tmp/first/art/ten-happy-dark.png /tmp/first/art/ten-happy-light.png screenshots/art/ten/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots && git commit -m "screenshots: 1.13's raw frames of the other eight languages, Ten for the header" && git push
