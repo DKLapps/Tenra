@@ -2723,3 +2723,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "було %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "залишилось";
+"spendPace.over" = "понад ліміт";
+"spendPace.ofLimit" = "із";
+"spendPace.onTrack" = "За планом";
+"spendPace.tooFast" = "Витрати йдуть надто швидко";
+"spendPace.overLimit" = "Ліміт перевищено";
+"spendPace.perDay" = "на день";
+"upcoming.today" = "Сьогодні";
+"upcoming.tomorrow" = "Завтра";
+"upcoming.paid" = "Сплачено";
+"upcoming.hasPayments" = "Є платежі";
+"voiceConversation.listening" = "Слухаю";
+"voiceConversation.thinking" = "Думаю";
+"voiceConversation.speaking" = "Відповідаю";
+"upcomingPayments.title" = "Найближчі платежі";
+"upcomingPayments.all" = "Усі найближчі платежі";
+"upcomingPayments.untilMonthEnd" = "До кінця місяця";
+"upcomingPayments.nextWeek" = "Найближчі 7 днів";
+"upcomingPayments.empty" = "Платежів попереду немає";
+"upcomingPayments.includes" = "Тут з’являться підписки, платежі за кредитами та заплановані витрати.";
+"upcomingPayments.subscription" = "Підписка";
+"upcomingPayments.recurring" = "Повторюваний платіж";
+"upcomingPayments.loanPayment" = "Платіж %1$lld із %2$lld";
+"common.stop" = "Зупинити";

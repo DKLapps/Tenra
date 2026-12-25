@@ -306,5 +306,37 @@
 			<string>%lld suscripciones</string>
 		</dict>
 	</dict>
+	<key>spendPace.daysLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>queda %lld día</string>
+			<key>other</key>
+			<string>quedan %lld días</string>
+		</dict>
+	</dict>
+	<key>upcomingPayments.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld pago</string>
+			<key>other</key>
+			<string>%lld pagos</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

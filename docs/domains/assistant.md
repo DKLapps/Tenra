@@ -488,8 +488,8 @@ once every store has loaded), and
   (`AssistantViewModel.dayStarts`, the dates of §5); a new chat has none. Reply text is selectable. Ten's follow-up
   questions sit in one scrolling row above the composer.
 - **Composer** (DesignKit's `MessageComposer`): the paperclip opens the attachment menu, the
-  microphone (while the field is empty) opens `AssistantVoiceSheet` (`EdgeGlow`, live
-  transcription in `AnimatedTranscriptionText`); what was said is sent as a message. Voice follows
+  microphone (while the field is empty) opens `AssistantVoiceSheet` (DesignKit's
+  `VoiceConversation`: Ten in what he wears in the middle, following the voice, the words under him); what was said is sent as a message. Voice follows
   the app's language or the setting (`VoiceRecognitionLanguage`, [voice.md](voice.md)).
 - **Ready questions** on the home are plain questions to the model (`AssistantView`); without the
   network or quota there is no answer, only the error with "Retry".

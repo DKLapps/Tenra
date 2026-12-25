@@ -3,13 +3,12 @@
 //  Tenra
 //
 //  Speaking to the assistant (docs/domains/assistant.md §7, "voice in the chat"): the
-//  composer's microphone opens this sheet, which listens with the voice screen's own pieces
-//  (the edge glow, the "Speak..." prompt, the orb that stops it) and shows the words as they
-//  are recognized. Stopped, by the orb or after five seconds without new words, it shows what
-//  it heard: "Ask Ten" sends it as a question (the reply drafts what was said, with its confirm
-//  card), "Say it again" starts over. Nothing is sent before that tap, so a misheard phrase
-//  costs no answer. Ten sits in the title, listening to the voice as it records (DesignKit
-//  `.listening` with the voice level), glad once it heard something.
+//  composer's microphone opens this sheet. While it listens it is DesignKit's
+//  `VoiceConversation`: Ten in the middle in what he wears, swelling with the voice, the words
+//  under him as they are recognized, the orb that stops it. Stopped, by the orb or after five
+//  seconds without new words, Ten stays with what he heard: "Ask Ten" sends it as a question
+//  (the reply drafts what was said, with its confirm card), "Say it again" starts over. Nothing
+//  is sent before that tap, so a misheard phrase costs no answer.
 //
 
 import SwiftUI
@@ -20,10 +19,13 @@ struct AssistantVoiceSheet: View {
     let onSend: (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppCoordinator.self) private var coordinator
     @State private var voiceService = VoiceInputService()
     @State private var silenceTimer: Task<Void, Never>?
+    @State private var startTask: Task<Void, Never>?
+    /// From the sheet's appearance (or "Say it again") until the microphone is open, so the
+    /// moment before it does not read as "nothing heard".
+    @State private var isStarting = !AssistantVoiceSheet.isScreenshotDemo
     @State private var showingPermissionAlert = false
     @State private var isPermissionDenied = false
     @State private var permissionMessage = ""
@@ -53,23 +55,31 @@ struct AssistantVoiceSheet: View {
         return voiceService.getFinalText().trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// The microphone is open, or being opened (the sheet starts on its own).
+    private var isListening: Bool {
+        isStarting || voiceService.isRecording || demoRecording
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
-                if voiceService.isRecording || demoRecording {
-                    VoiceLevelGlow(voiceService: voiceService, followsVoice: !Self.isScreenshotDemo)
-                        .ignoresSafeArea()
-                        .transition(.opacity.animation(AppAnimation.gentleSpring))
-                }
-                VStack(spacing: 0) {
-                    transcript
-                        .padding(.top, AppSpacing.xl)
-                        .screenPadding()
-                    Spacer(minLength: AppSpacing.lg)
-                    controls
+                if isListening {
+                    ListeningConversation(
+                        voiceService: voiceService,
+                        words: demoPhrase ?? voiceService.transcribedText,
+                        accessories: coordinator.tenWardrobe.outfit(),
+                        followsVoice: !Self.isScreenshotDemo,
+                        onStop: stop
+                    )
+                    // On the stop button too: the UI tests find it by this.
+                    .accessibilityIdentifier("assistant.voice.orb")
+                    .transition(.opacity)
+                } else {
+                    result
+                        .transition(.opacity)
                 }
             }
-            .animation(AppAnimation.gentleSpring, value: voiceService.isRecording)
+            .animation(AppAnimation.gentleSpring, value: isListening)
             .navigationTitle(String(localized: "tab.assistant"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -78,14 +88,6 @@ struct AssistantVoiceSheet: View {
                         voiceService.stopRecording()
                         dismiss()
                     }
-                }
-                ToolbarItem(placement: .principal) {
-                    ListeningTen(
-                        voiceService: voiceService,
-                        isRecording: voiceService.isRecording || demoRecording,
-                        heardSomething: !voiceService.transcribedText.isEmpty || demoPhrase != nil,
-                        followsVoice: !Self.isScreenshotDemo
-                    )
                 }
             }
         }
@@ -121,96 +123,94 @@ struct AssistantVoiceSheet: View {
         }
         .onDisappear {
             silenceTimer?.cancel()
+            startTask?.cancel()
             // Unconditional: a start still bringing the audio up is cancelled too
             // (VoiceInputService.startToken).
             voiceService.stopRecording()
         }
     }
 
-    // MARK: - Pieces
+    // MARK: - What was heard
 
-    @ViewBuilder
-    private var transcript: some View {
-        Group {
-            if let demoPhrase {
-                AnimatedTranscriptionText(text: demoPhrase, entities: [], font: AppTypography.h1, alignment: .leading)
-            } else if voiceService.transcribedText.isEmpty {
-                if voiceService.isRecording {
-                    ListeningPrompt()
-                } else {
-                    Text(String(localized: "voice.emptyText"))
-                        .font(AppTypography.h3)
-                        .foregroundStyle(AppColors.Text.secondary)
-                }
-            } else {
-                AnimatedTranscriptionText(
-                    text: voiceService.transcribedText,
-                    entities: [],
-                    font: AppTypography.h1,
-                    alignment: .leading
+    /// Ten with what he heard, and what to do with it.
+    private var result: some View {
+        ScrollView {
+            VStack(spacing: AppSpacing.xl) {
+                ParticleCreature(
+                    mood: heard.isEmpty ? .idle : .happy,
+                    accessories: coordinator.tenWardrobe.outfit()
                 )
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
+                .frame(width: VoiceConversationMetrics.creatureSize, height: VoiceConversationMetrics.creatureSize)
+                .accessibilityHidden(true)
 
-    @ViewBuilder
-    private var controls: some View {
-        if voiceService.isRecording || demoRecording {
-            // The orb's frame leaves room for its glow and takes that room back vertically.
-            HStack {
-                Spacer()
-                VoiceStopOrb(voiceService: voiceService, followsVoice: !Self.isScreenshotDemo) {
-                    HapticManager.play(.tap)
-                    if demoRecording {
-                        demoRecording = false
-                        return
-                    }
-                    silenceTimer?.cancel()
-                    voiceService.stopRecording()
-                }
-                .accessibilityIdentifier("assistant.voice.orb")
-                Spacer()
-            }
-            .padding(.vertical, -AppSpacing.xl)
-            .padding(.bottom, AppSpacing.xl)
-        } else {
-            VStack(spacing: AppSpacing.sm) {
-                if !voiceService.transcribedText.isEmpty || demoPhrase != nil {
-                    DSButton(String(localized: "assistant.voice.send"), systemImage: "arrow.up", fullWidth: true) {
-                        let text = heard
-                        guard !text.isEmpty else { return }
-                        HapticManager.light()
-                        onSend(text)
-                        dismiss()
-                    }
-                    .accessibilityIdentifier("assistant.voice.send")
-                }
-                DSButton(String(localized: "assistant.voice.again"), systemImage: "mic.fill", appearance: .flat, fullWidth: true) {
-                    voiceService.transcribedText = ""
-                    start()
-                }
+                Text(heard.isEmpty ? String(localized: "voice.emptyText") : heard)
+                    .font(heard.isEmpty ? AppTypography.h3 : AppTypography.h2)
+                    .foregroundStyle(heard.isEmpty ? AppColors.Text.secondary : AppColors.Text.primary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
             }
             .screenPadding()
-            .padding(.bottom, AppSpacing.xl)
-            // Under Reduce Motion the controls fade in instead of sliding up.
-            .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+            .padding(.vertical, AppSpacing.xl)
         }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) { controls }
+    }
+
+    private var controls: some View {
+        VStack(spacing: AppSpacing.sm) {
+            if !heard.isEmpty {
+                DSButton(String(localized: "assistant.voice.send"), systemImage: "arrow.up", fullWidth: true) {
+                    let text = heard
+                    guard !text.isEmpty else { return }
+                    HapticManager.light()
+                    onSend(text)
+                    dismiss()
+                }
+                .accessibilityIdentifier("assistant.voice.send")
+            }
+            DSButton(String(localized: "assistant.voice.again"), systemImage: "mic.fill", appearance: .flat, fullWidth: true) {
+                voiceService.transcribedText = ""
+                start()
+            }
+        }
+        .screenPadding()
+        .padding(.bottom, AppSpacing.xl)
     }
 
     // MARK: - Recording
 
+    private func stop() {
+        HapticManager.play(.tap)
+        if demoRecording {
+            demoRecording = false
+            return
+        }
+        silenceTimer?.cancel()
+        // Stopped before the microphone opened: it must not open afterwards.
+        startTask?.cancel()
+        isStarting = false
+        voiceService.stopRecording()
+    }
+
     private func start() {
-        Task {
+        startTask?.cancel()
+        isStarting = true
+        startTask = Task {
+            // A cancelled start leaves the state to whoever cancelled it.
+            defer { if !Task.isCancelled { isStarting = false } }
             try? await Task.sleep(for: .milliseconds(VoiceInputConstants.autoStartDelayMs))
+            guard !Task.isCancelled else { return }
             guard await voiceService.requestAuthorization() else {
+                guard !Task.isCancelled else { return }
                 isPermissionDenied = true
                 showingPermissionAlert = true
                 return
             }
+            guard !Task.isCancelled else { return }
             do {
                 try await voiceService.startRecording()
             } catch {
+                guard !Task.isCancelled else { return }
                 permissionMessage = error.localizedDescription
                 showingPermissionAlert = true
             }
@@ -218,25 +218,24 @@ struct AssistantVoiceSheet: View {
     }
 }
 
-/// Ten in the voice sheet's title: listening while it records, its swarm following the voice
-/// level; glad once it heard something, at rest otherwise. A view of its own, as the level
-/// changes dozens of times a second. The title it stands in for stays for VoiceOver.
-private struct ListeningTen: View {
+/// The listening screen, following the voice. A view of its own, as the level changes about 47
+/// times a second: only this redraws, not the sheet.
+private struct ListeningConversation: View {
     let voiceService: VoiceInputService
-    let isRecording: Bool
-    let heardSomething: Bool
-    /// Off for the screenshots, where the level stays at zero: the swarm ripples on its own.
+    let words: String
+    let accessories: [CreatureAccessory]
+    /// Off for the screenshots, where the level stays at zero: Ten then breathes on his own.
     let followsVoice: Bool
+    let onStop: () -> Void
 
     var body: some View {
-        ParticleCreature(
-            mood: isRecording ? .listening : (heardSomething ? .happy : .idle),
-            style: .compact,
-            level: isRecording && followsVoice ? voiceService.audioLevel : nil
+        VoiceConversation(
+            phase: .listening,
+            level: followsVoice ? voiceService.audioLevel : nil,
+            words: words,
+            creatureAccessories: accessories,
+            stopLabel: String(localized: "voice.stopRecording"),
+            onStop: onStop
         )
-        .frame(width: AppIconSize.xl, height: AppIconSize.xl)
-        .accessibilityElement()
-        .accessibilityLabel(String(localized: "tab.assistant"))
-        .accessibilityAddTraits(.isHeader)
     }
 }

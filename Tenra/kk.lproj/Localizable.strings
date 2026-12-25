@@ -2723,3 +2723,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "бұрын %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "қалды";
+"spendPace.over" = "артық";
+"spendPace.ofLimit" = "барлығы";
+"spendPace.onTrack" = "Жоспар бойынша";
+"spendPace.tooFast" = "Ақша тым тез жұмсалуда";
+"spendPace.overLimit" = "Лимит асып кетті";
+"spendPace.perDay" = "күніне";
+"upcoming.today" = "Бүгін";
+"upcoming.tomorrow" = "Ертең";
+"upcoming.paid" = "Төленді";
+"upcoming.hasPayments" = "Төлемдер бар";
+"voiceConversation.listening" = "Тыңдап тұрмын";
+"voiceConversation.thinking" = "Ойланып жатырмын";
+"voiceConversation.speaking" = "Сөйлеп тұрмын";
+"upcomingPayments.title" = "Алдағы төлемдер";
+"upcomingPayments.all" = "Барлық алдағы төлемдер";
+"upcomingPayments.untilMonthEnd" = "Ай соңына дейін";
+"upcomingPayments.nextWeek" = "Алдағы 7 күн";
+"upcomingPayments.empty" = "Алдағы төлемдер жоқ";
+"upcomingPayments.includes" = "Мұнда жазылымдар, несие төлемдері және жоспарланған шығындар көрінеді.";
+"upcomingPayments.subscription" = "Жазылым";
+"upcomingPayments.recurring" = "Қайталанатын төлем";
+"upcomingPayments.loanPayment" = "%2$lld төлемнің %1$lld-төлемі";
+"common.stop" = "Тоқтату";

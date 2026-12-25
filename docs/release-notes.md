@@ -18,6 +18,7 @@ What's new in Tenra:
 • Turning a repeat off or resuming a subscription no longer adds or drops payments.
 • More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one.
 • Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
+• A category with a budget shows how the period is going: what is left and how much a day. A new Upcoming payments screen lists subscriptions, loans and planned expenses day by day.
 ```
 
 ## ru
@@ -31,6 +32,7 @@ What's new in Tenra:
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
+• В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 ```
 
 ## en-GB
@@ -44,6 +46,7 @@ What's new in Tenra:
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
+• В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 ```
 
 ## de-DE
@@ -57,6 +60,7 @@ Neu in Tenra:
 • Wenn du eine Wiederholung ausschaltest oder ein Abo fortsetzt, kommen keine Zahlungen mehr dazu und es fehlen keine.
 • Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen und der Vergleich mit denselben Tagen des Vormonats.
 • Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
+• Eine Kategorie mit Budget zeigt, wie der Zeitraum läuft: was übrig ist und wie viel pro Tag. Der neue Bildschirm „Anstehende Zahlungen“ listet Abos, Kredite und geplante Ausgaben Tag für Tag.
 ```
 
 ## es-ES
@@ -70,6 +74,7 @@ Novedades de Tenra:
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
+• Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día a día.
 ```
 
 ## es-MX
@@ -83,6 +88,7 @@ Novedades de Tenra:
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
 • Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
+• Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día por día.
 ```
 
 ## fr-FR
@@ -96,6 +102,7 @@ Nouveautés de Tenra :
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
+• Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les crédits et les dépenses prévues jour par jour.
 ```
 
 ## fr-CA
@@ -109,6 +116,7 @@ Nouveautés de Tenra :
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
+• Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les prêts et les dépenses prévues jour par jour.
 ```
 
 ## tr
@@ -122,6 +130,7 @@ Tenra'da yenilikler:
 • Bir tekrarı kapatınca ya da aboneliği sürdürünce artık fazladan ödeme eklenmiyor, ödeme de kaybolmuyor.
 • Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı ve geçen ayın aynı günleriyle karşılaştırma.
 • Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
+• Bütçesi olan bir kategori dönemin nasıl gittiğini gösterir: ne kadar kaldı ve günde ne kadar. Yeni Yaklaşan ödemeler ekranı abonelikleri, kredileri ve planlanan harcamaları gün gün listeler.
 ```
 
 ## pt-BR
@@ -135,6 +144,7 @@ Novidades no Tenra:
 • Desligar uma repetição ou retomar uma assinatura não cria nem apaga mais pagamentos.
 • Números mais exatos: o total anual de uma categoria, a saúde financeira e a comparação com os mesmos dias do mês anterior.
 • Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
+• Uma categoria com orçamento mostra como vai o período: quanto resta e quanto por dia. A nova tela Próximos pagamentos lista assinaturas, empréstimos e gastos planejados dia a dia.
 ```
 
 ## it
@@ -148,6 +158,7 @@ Novità in Tenra:
 • Disattivare una ripetizione o riprendere un abbonamento non aggiunge né toglie più pagamenti.
 • Numeri più precisi: il totale annuale di una categoria, la salute finanziaria e il confronto con gli stessi giorni del mese scorso.
 • Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
+• Una categoria con un budget mostra come va il periodo: quanto resta e quanto al giorno. La nuova schermata Prossimi pagamenti elenca abbonamenti, prestiti e spese pianificate giorno per giorno.
 ```
 
 ## uk
@@ -161,6 +172,7 @@ Novità in Tenra:
 • Коли ви вимикаєте повтор або поновлюєте підписку, зайві платежі більше не з’являються, а потрібні не зникають.
 • Точніші числа: сума категорії за рік, оцінка фінансового здоров’я та порівняння місяця з тими самими днями минулого.
 • Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
+• У категорії з бюджетом видно, як іде період: скільки залишилося і скільки можна витрачати на день. Новий екран «Найближчі платежі» показує підписки, кредити та заплановані витрати по днях.
 ```
 
 ## ja
@@ -174,6 +186,7 @@ Tenraの新機能:
 • 繰り返しをオフにしたり、サブスクリプションを再開したりしても、支払いが増えたり消えたりしなくなりました。
 • 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較。
 • カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
+• 予算のあるカテゴリで、期間の進み具合がわかります: 残りの金額と1日あたりの金額。新しい「今後の支払い」画面には、サブスク、ローン、予定している支出が日ごとに並びます。
 ```
 
 ## ko
@@ -187,6 +200,7 @@ Tenra의 새로운 기능:
 • 반복을 끄거나 구독을 다시 시작해도 결제가 더 생기거나 사라지지 않습니다.
 • 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교.
 • 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
+• 예산이 있는 카테고리에서 기간이 어떻게 진행되는지 볼 수 있습니다: 남은 금액과 하루에 쓸 수 있는 금액. 새로운 예정된 결제 화면은 구독, 대출, 예정된 지출을 날짜별로 보여 줍니다.
 ```
 
 ## In this version (since build 106)
@@ -234,7 +248,23 @@ Tenra의 새로운 기능:
   and has a button to the add form ([domains/assistant.md](domains/assistant.md) §10). Two
   countries only, so not in What's New.
 
+- **Budget pace, upcoming payments, talking to Ten** (the owner's approval of the mockups,
+  2026-12-24; after build 116): a category with a budget shows its current period
+  (`SpendPaceChart`); Finances and "For today" open "Upcoming payments"
+  ([domains/recurring.md](domains/recurring.md)); while the chat's microphone listens, Ten is in
+  the middle of the screen with the words under him. Home is as it was.
+
 ## Phone checks
+
+- **Budget pace**: a category with a monthly budget: the card says what is left, how much a day and
+  how many days; the amount spent agrees with the ring when the period is this month. The same with
+  a weekly budget. A category without a budget has no card.
+- **Upcoming payments** (Finances, and Analytics › «На сегодня» › «Все ближайшие платежи»): each
+  payment once, on its day; the total adds up; a tap opens the subscription, the loan or the
+  category, back returns to the list. Without payments the card is not in Finances.
+- **Talking to Ten** (the microphone in the chat): Ten follows the voice, the words come under him;
+  the orb stops, then «Спросить Тэна» sends and «Сказать заново» listens again; closing the sheet
+  turns the microphone off (no orange dot).
 
 - **Ten, a drop** (new in this build, light and dark): Home's button, the chat's header, the voice screen
   and the wardrobe. Drag a finger over Ten, tap, pull and let go: the glass bends, the face

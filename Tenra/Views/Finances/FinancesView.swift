@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  Tab-level hub for managing financial entities: accounts, deposits, assets,
-//  subscriptions, loans, goals, debts, categories, and subcategories. Each card navigates
+//  upcoming payments, subscriptions, loans, goals, debts, categories, and subcategories. Each card navigates
 //  to the existing list/management view for that entity.
 //
 
@@ -16,6 +16,7 @@ enum FinancesDestination: Hashable {
     case deposits
     case assets
     case assetDetail(String) // asset id
+    case upcomingPayments
     case subscriptions
     case loans
     case loanDetail(String) // accountId
@@ -34,6 +35,8 @@ struct FinancesView: View {
     @Environment(TimeFilterManager.self) private var timeFilterManager
 
     @State private var navigationPath = NavigationPath()
+    /// What will be charged soon; the card shows only while there is something.
+    @State private var upcoming: UpcomingPaymentsPlan.Value?
 
     private var transactionsViewModel: TransactionsViewModel { coordinator.transactionsViewModel }
     private var accountsViewModel: AccountsViewModel { coordinator.accountsViewModel }
@@ -55,6 +58,10 @@ struct FinancesView: View {
                         .contentReveal(isReady: coordinator.isFastPathDone, delay: 0.05)
                     assetsCard
                         .contentReveal(isReady: coordinator.isFullyInitialized && coordinator.assetStore.isLoaded, delay: 0.10)
+                    if let upcoming, !upcoming.items.isEmpty {
+                        upcomingPaymentsCard(upcoming)
+                            .transition(.opacity)
+                    }
                     subscriptionsCard
                         .contentReveal(isReady: coordinator.isFullyInitialized, delay: 0.15)
                     loansCard
@@ -72,6 +79,12 @@ struct FinancesView: View {
             }
             // A new date or amount format rebuilds the root, not the stack (TabViews).
             .id(coordinator.formatSettings.version)
+            .task(id: UpcomingPaymentsTrigger(coordinator: coordinator)) {
+                guard coordinator.isFullyInitialized, !transactionStore.isImporting else { return }
+                let computed = await UpcomingPaymentsPlan.value(store: transactionStore)
+                guard !Task.isCancelled else { return }
+                withAnimation(AppAnimation.smooth) { upcoming = computed ?? upcoming }
+            }
             .navigationTitle(String(localized: "finances.title"))
             .navigationBarTitleDisplayMode(.large)
             .navigationDestination(for: FinancesDestination.self) { destination in
@@ -93,6 +106,9 @@ struct FinancesView: View {
                     AssetsListView(assetStore: coordinator.assetStore)
                 case .assetDetail(let assetId):
                     AssetDetailView(assetStore: coordinator.assetStore, assetId: assetId)
+                        .environment(timeFilterManager)
+                case .upcomingPayments:
+                    UpcomingPaymentsView()
                         .environment(timeFilterManager)
                 case .subscriptions:
                     SubscriptionsListView(
@@ -210,6 +226,15 @@ struct FinancesView: View {
         }
         .buttonStyle(.bounce)
         .accessibilityIdentifier("finances.assetsCard")
+        .screenPadding()
+    }
+
+    private func upcomingPaymentsCard(_ plan: UpcomingPaymentsPlan.Value) -> some View {
+        NavigationLink(value: FinancesDestination.upcomingPayments) {
+            UpcomingPaymentsCardView(plan: plan)
+        }
+        .buttonStyle(.bounce)
+        .accessibilityIdentifier("finances.upcomingPaymentsCard")
         .screenPadding()
     }
 

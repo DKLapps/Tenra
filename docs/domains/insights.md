@@ -52,7 +52,8 @@ Under the grid, **For today** (`DailyAllowanceLink`, docs/domains/intents.md §F
 only insight not built by `InsightsService`. Its figure is Ten's forecast, which runs on the main
 actor, so the view builds an `Insight` of type `.dailyAllowance` with
 `.dailyAllowance(DailyAllowanceDetail)` itself and shows it with the feed's `InsightsCardView`
-and `InsightDetailView` (formula card, then `InsightAllowancePaymentsList`), never in the feed,
+and `InsightDetailView` (formula card, then `InsightAllowancePaymentsList` and a button to "Upcoming
+payments", [recurring.md](recurring.md)), never in the feed,
 the urgent strip or the signals.
 
 ## Balances are in each account's currency

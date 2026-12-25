@@ -2723,3 +2723,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "avant %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "restants";
+"spendPace.over" = "en trop";
+"spendPace.ofLimit" = "sur";
+"spendPace.onTrack" = "Dans les temps";
+"spendPace.tooFast" = "Dépenses trop rapides";
+"spendPace.overLimit" = "Limite dépassée";
+"spendPace.perDay" = "par jour";
+"upcoming.today" = "Aujourd’hui";
+"upcoming.tomorrow" = "Demain";
+"upcoming.paid" = "Payé";
+"upcoming.hasPayments" = "Paiements prévus";
+"voiceConversation.listening" = "J’écoute";
+"voiceConversation.thinking" = "Je réfléchis";
+"voiceConversation.speaking" = "Je parle";
+"upcomingPayments.title" = "Paiements à venir";
+"upcomingPayments.all" = "Tous les paiements à venir";
+"upcomingPayments.untilMonthEnd" = "Jusqu’à la fin du mois";
+"upcomingPayments.nextWeek" = "7 prochains jours";
+"upcomingPayments.empty" = "Aucun paiement à venir";
+"upcomingPayments.includes" = "Les abonnements, les échéances de crédit et les dépenses prévues s’affichent ici.";
+"upcomingPayments.subscription" = "Abonnement";
+"upcomingPayments.recurring" = "Paiement récurrent";
+"upcomingPayments.loanPayment" = "Échéance %1$lld sur %2$lld";
+"common.stop" = "Arrêter";

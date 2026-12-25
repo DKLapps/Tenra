@@ -47,6 +47,18 @@ never when it is picked, and the transaction itself stays (also a planned one). 
 reminders of a stopped series are removed by their ids (`cancelNotifications(for:)`), never by
 listing the pending ones, which waits for iOS's notification service.
 
+## Upcoming payments
+
+[`UpcomingPaymentsView`](../../Tenra/Views/Finances/UpcomingPaymentsView.swift) (a card in Finances,
+hidden while nothing is due, and a button under "For today"'s payments): what will be charged until
+the end of the month, or in the next seven days when fewer are left (`UpcomingPaymentsPlan.horizon`).
+[`UpcomingPaymentsPlan`](../../Tenra/Services/Recurring/UpcomingPaymentsPlan.swift) does not compute
+payments: they are `FinanceToolkit.forecast`'s outflows, the same ones "For today" sets aside and Ten
+counts (expense series, loans' unpaid rest and next payments, planned expenses), each once, in the
+base currency. The one difference: every account counts here, not only `countsForToday`. A charge
+due today is already recorded, so it is not on the list. A tap opens the subscription, the loan, or
+the category of a recurring or planned expense. Pinned by `UpcomingPaymentsPlanTests`.
+
 ## Income saved as an expense before 1.13
 
 Until 1.13 the generator wrote every occurrence as an expense, a salary included. The records are

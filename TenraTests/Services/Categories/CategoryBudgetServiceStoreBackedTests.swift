@@ -79,6 +79,48 @@ struct CategoryBudgetServiceTests {
         #expect(progress?.budgetAmount == 50_000)
     }
 
+    // MARK: - Pace
+
+    private static func food(period: CustomCategory.BudgetPeriod, resetDay: Int = 1, budget: Double? = 50_000) -> CustomCategory {
+        CustomCategory(
+            id: "id-food", name: "Food", iconSource: .sfSymbol("fork.knife"), colorHex: "#FF0000",
+            type: .expense, budgetAmount: budget, budgetPeriod: period, budgetResetDay: resetDay
+        )
+    }
+
+    private static func noon(_ key: String) -> Date {
+        FastDateParser.date(from: key)!.addingTimeInterval(12 * 3600)
+    }
+
+    @Test("the pace is a running total per day from the reset day through today")
+    func paceFromTheResetDay() throws {
+        let store = Self.makeStore()
+        store.seedCategoryAggregates(from: [
+            Self.aggregate(category: "Food", year: 2026, month: 10, day: 9, total: 700),   // the period before
+            Self.aggregate(category: "Food", year: 2026, month: 10, day: 10, total: 1_000),
+            Self.aggregate(category: "Food", year: 2026, month: 10, day: 12, total: 500),
+        ])
+        let pace = try #require(CategoryBudgetService(store: store).budgetPace(for: Self.food(period: .monthly, resetDay: 10), now: Self.noon("2026-10-13")))
+        #expect(FastDateParser.string(from: pace.start) == "2026-10-10")
+        #expect(pace.days == 31)
+        #expect(pace.spentByDay == [1_000, 1_000, 1_500, 1_500])
+        #expect(pace.limit == 50_000)
+    }
+
+    @Test("a week is seven days, a year its own length; no budget has no pace")
+    func paceLengths() throws {
+        let store = Self.makeStore()
+        let service = CategoryBudgetService(store: store)
+        let now = Self.noon("2026-10-14")
+        let week = try #require(service.budgetPace(for: Self.food(period: .weekly), now: now))
+        #expect(week.days == 7)
+        #expect((1...7).contains(week.spentByDay.count))
+        let year = try #require(service.budgetPace(for: Self.food(period: .yearly), now: now))
+        #expect(year.days == 365)
+        #expect(year.spentByDay.count == 287)
+        #expect(service.budgetPace(for: Self.food(period: .monthly, budget: nil), now: now) == nil)
+    }
+
     // MARK: - Yearly
 
     @Test("yearly budget reads the single yearly bucket")

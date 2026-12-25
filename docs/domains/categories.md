@@ -12,6 +12,7 @@ All consumer paths (Views, ViewModels, services that run on `@MainActor`) must h
 | Category id by case-folded name | `TransactionStore.categoryIdByName[name.lowercased()]` | O(1) |
 | All tx for a category name | `TransactionStore.transactionsByCategoryName[name]` | O(1) lookup |
 | Budget spent in current period | `CategoryBudgetService.calculateSpent(for:store:)` | O(≤31) bucket reads |
+| Budget period day by day (`SpendPaceChart` on the category screen) | `CategoryBudgetService.budgetPace(for:)`: the budget's own current period, whatever period the screen shows | one bucket read per day so far (≤31, ≤366 yearly) |
 | Period / all-time / avg6 aggregates | `CategoryAggregatesCalculator.compute(...)` | O(≤40) bucket reads |
 | Subcategory by id | `TransactionStore.subcategoryById[id]` | O(1) |
 | Subcategories for category id | `TransactionStore.subcategoryIdsByCategoryId[catId]` | O(M), M ≤ ~20 |

@@ -2723,3 +2723,29 @@
 
 /* Ten's comparison card: what a category was in the earlier period */
 "assistant.compare.was" = "önce %@";
+
+/* Budget pace, upcoming payments and talking to Ten (DesignKit components and their screens) */
+"spendPace.left" = "kaldı";
+"spendPace.over" = "fazla";
+"spendPace.ofLimit" = "toplam";
+"spendPace.onTrack" = "Yolunda";
+"spendPace.tooFast" = "Çok hızlı harcanıyor";
+"spendPace.overLimit" = "Limit aşıldı";
+"spendPace.perDay" = "günlük";
+"upcoming.today" = "Bugün";
+"upcoming.tomorrow" = "Yarın";
+"upcoming.paid" = "Ödendi";
+"upcoming.hasPayments" = "Ödeme var";
+"voiceConversation.listening" = "Dinliyor";
+"voiceConversation.thinking" = "Düşünüyor";
+"voiceConversation.speaking" = "Konuşuyor";
+"upcomingPayments.title" = "Yaklaşan ödemeler";
+"upcomingPayments.all" = "Tüm yaklaşan ödemeler";
+"upcomingPayments.untilMonthEnd" = "Ay sonuna kadar";
+"upcomingPayments.nextWeek" = "Önümüzdeki 7 gün";
+"upcomingPayments.empty" = "Yaklaşan ödeme yok";
+"upcomingPayments.includes" = "Abonelikler, kredi ödemeleri ve planlanan harcamalar burada görünür.";
+"upcomingPayments.subscription" = "Abonelik";
+"upcomingPayments.recurring" = "Tekrarlanan ödeme";
+"upcomingPayments.loanPayment" = "Ödeme %1$lld / %2$lld";
+"common.stop" = "Durdur";
