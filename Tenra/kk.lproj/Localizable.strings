@@ -2135,6 +2135,7 @@
 "assistant.wardrobe.titleNew" = "Тэннің гардеробы, жаңасы бар";
 "assistant.wardrobe.headphones.line" = "Дүңк-дүңк";
 "assistant.wardrobe.beanie.line" = "Брр… О, жылы екен";
+"assistant.wardrobe.beanie.line.spark" = "Бөрік, мықтап ұста!";
 "assistant.wardrobe.partyHat.line" = "Мен бар жерде мереке бар";
 "assistant.wardrobe.scholarCap.line" = "Ғылым дәлдікті сүйеді";
 "assistant.wardrobe.topHat.line" = "Сізге құрметім шексіз";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "Тойға дайынмын!";
 "assistant.wardrobe.cape.line" = "Кімді құтқарамыз?";
 "assistant.wardrobe.piggyBank.line" = "Енді екеуміз";
+"assistant.wardrobe.piggyBank.line.aquarium" = "Енді үшеуміз";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Келбет";
@@ -2188,7 +2190,7 @@
 "ten.aquarium.tap.3" = "Толқын келе жатыр…";
 "ten.aquarium.thought.1" = "Балық неше айналғанын санап жүр. Жаңылып та қалды";
 "ten.aquarium.thought.2" = "Балық өзінің балық екенін біле ме екен?";
-"ten.aquarium.thought.3" = "Түбіндегі тиындар әдемі жатыр";
+"ten.aquarium.thought.3" = "Түбіндегі құм әдемі жатыр";
 "ten.aquarium.dizzy" = "Ой, дауыл тұрды…";
 "ten.spark.hello.1" = "Сәлем! Ұшқын шашып тұрмын";
 "ten.spark.hello.2" = "Келдіңіз! Кеттік пе?";

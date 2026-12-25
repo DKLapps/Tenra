@@ -117,8 +117,14 @@ struct AssistantCharacterTests {
 
     /// Every line of the characters, of the things and of who is beside Ten.
     private var allLines: [TenLine] {
-        AssistantWardrobe.looks.flatMap { TenCharacter.of($0).lines }
-            + AssistantWardrobe.catalogue.flatMap { [$0.line] + ($0.companion?.lines ?? []) }
+        var lines = AssistantWardrobe.looks.flatMap { TenCharacter.of($0).lines }
+        for thing in AssistantWardrobe.catalogue {
+            // No look of its own: the line for most of them.
+            lines.append(thing.line(in: .particles))
+            lines += thing.ownLines.map { thing.line(in: $0) }
+            lines += thing.companion?.lines ?? []
+        }
+        return lines
     }
 
     @Test("Every line, look and thing has its words in every language")

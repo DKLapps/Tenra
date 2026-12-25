@@ -775,7 +775,8 @@ about the person's money (moments, empty lists, reactions to a failure) is the s
 
 **What a thing brings**: one entry of `AssistantWardrobe.catalogue` (`WardrobeThing`: what opens it,
 the pictures Ten daydreams of in it, what Ten says about it when it is alive) and two strings, its
-name `assistant.wardrobe.<raw value>` and its line `….line`, in every language; how it is drawn, where
+name `assistant.wardrobe.<raw value>` and its line `….line`, in every
+language (a look the line would be untrue in has its own, `….line.<look>`, `ownLines`); how it is drawn, where
 it sits and the movement it brings are DesignKit's (`CreatureAccessory.traits`). Ten says the line when
 the thing is tried on, and now and then when tapped in it. `AssistantCharacterTests` finds a missing
 string.

@@ -2135,6 +2135,7 @@
 "assistant.wardrobe.titleNew" = "Гардероб Тена, є нове";
 "assistant.wardrobe.headphones.line" = "Туц-туц";
 "assistant.wardrobe.beanie.line" = "Брр… О, тепло";
+"assistant.wardrobe.beanie.line.spark" = "Шапко, тримайся!";
 "assistant.wardrobe.partyHat.line" = "Де я, там і свято";
 "assistant.wardrobe.scholarCap.line" = "Наука любить точність";
 "assistant.wardrobe.topHat.line" = "Моє шанування";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "Вихід у світ!";
 "assistant.wardrobe.cape.line" = "Кого рятуємо?";
 "assistant.wardrobe.piggyBank.line" = "Тепер нас двоє";
+"assistant.wardrobe.piggyBank.line.aquarium" = "Тепер нас троє";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Образ";
@@ -2188,7 +2190,7 @@
 "ten.aquarium.tap.3" = "Хвиля пішла…";
 "ten.aquarium.thought.1" = "Рибка рахує кола. Уже збилася";
 "ten.aquarium.thought.2" = "А рибка знає, що вона рибка?";
-"ten.aquarium.thought.3" = "Монетки на дні гарно лежать";
+"ten.aquarium.thought.3" = "Пісок на дні гарно лежить";
 "ten.aquarium.dizzy" = "Ой, штормить…";
 "ten.spark.hello.1" = "Привіт! Уже іскрю";
 "ten.spark.hello.2" = "Ви тут! Гайда?";
@@ -2208,7 +2210,7 @@
 "ten.piggy.coin.1" = "Дзень! У скарбничку";
 "ten.piggy.coin.2" = "Свинка поважчала";
 "ten.look.footer" = "Образ змінюється всюди: у чаті, на Головній і на значку вкладки.";
-"ten.piggy.hint" = "Свинка жива: погладьте її. Коли на цілі додасться, у неї впаде монетка.";
+"ten.piggy.hint" = "Свинка жива, її можна погладити. Поповніть ціль, і у свинку впаде монетка.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Накопичимо на щось?";

@@ -2135,9 +2135,10 @@
 "assistant.wardrobe.titleNew" = "Ten's wardrobe, something new";
 "assistant.wardrobe.headphones.line" = "Boom, boom";
 "assistant.wardrobe.beanie.line" = "Brr… Oh, warm";
-"assistant.wardrobe.partyHat.line" = "The party’s where I am";
-"assistant.wardrobe.scholarCap.line" = "Science likes it exact";
-"assistant.wardrobe.topHat.line" = "How do you do";
+"assistant.wardrobe.beanie.line.spark" = "Hold on, hat!";
+"assistant.wardrobe.partyHat.line" = "Wherever I go, it’s a party";
+"assistant.wardrobe.scholarCap.line" = "Science loves precision";
+"assistant.wardrobe.topHat.line" = "How do you do?";
 "assistant.wardrobe.crown.line" = "Just call me Ten";
 "assistant.wardrobe.taqiya.line" = "Guests are always welcome";
 "assistant.wardrobe.glasses.line" = "Much sharper";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "Dressed for the occasion";
 "assistant.wardrobe.cape.line" = "Who needs saving?";
 "assistant.wardrobe.piggyBank.line" = "Now there are two of us";
+"assistant.wardrobe.piggyBank.line.aquarium" = "Now there are three of us";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Look";
@@ -2186,9 +2188,9 @@
 "ten.aquarium.tap.1" = "Blub";
 "ten.aquarium.tap.2" = "Fish, we’ve got company!";
 "ten.aquarium.tap.3" = "Here comes a wave…";
-"ten.aquarium.thought.1" = "The fish is counting laps. Lost count";
+"ten.aquarium.thought.1" = "The fish is counting laps. It’s lost count";
 "ten.aquarium.thought.2" = "Does the fish know it’s a fish?";
-"ten.aquarium.thought.3" = "Those coins look nice down there";
+"ten.aquarium.thought.3" = "The sand looks nice down there";
 "ten.aquarium.dizzy" = "Rough seas…";
 "ten.spark.hello.1" = "Hi! Sparking already";
 "ten.spark.hello.2" = "You’re here! Shall we go?";
@@ -2196,7 +2198,7 @@
 "ten.spark.tap.1" = "Ouch, hot!";
 "ten.spark.tap.2" = "Psshh!";
 "ten.spark.tap.3" = "Faster! Again!";
-"ten.spark.thought.1" = "A whole second sitting still";
+"ten.spark.thought.1" = "I’ve sat still for a whole second";
 "ten.spark.thought.2" = "Where to dash next?";
 "ten.spark.thought.3" = "Race you?";
 "ten.spark.dizzy" = "Seeing sparks!";
@@ -2208,7 +2210,7 @@
 "ten.piggy.coin.1" = "Clink! Into the piggy";
 "ten.piggy.coin.2" = "Piggy’s got heavier";
 "ten.look.footer" = "The look changes everywhere: in the chat, on Home and on the tab icon.";
-"ten.piggy.hint" = "The piggy is alive: pet it. When money is added to a goal, a coin drops in.";
+"ten.piggy.hint" = "The piggy is alive, so give it a pet. Add money to a goal and a coin drops in.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Shall we save for something?";

@@ -37,19 +37,26 @@ struct WardrobeThing {
     var pictures: [String] = []
     /// What Ten says about it, if it is alive.
     var companion: TenCompanion?
+    /// Looks its line would be untrue in: they have one of their own, `<line>.<look>` (a flame is not
+    /// cold, the Aquarium has the fish already).
+    var ownLines: Set<CreatureBody> = []
 
     init(_ accessory: CreatureAccessory, _ opens: AssistantWardrobe.Requirement, pictures: [String] = [],
-         companion: TenCompanion? = nil) {
+         companion: TenCompanion? = nil, ownLines: Set<CreatureBody> = []) {
         self.accessory = accessory
         self.opens = opens
         self.pictures = pictures
         self.companion = companion
+        self.ownLines = ownLines
     }
 
     var nameKey: String { "assistant.wardrobe.\(accessory.rawValue)" }
     /// What Ten says when it puts it on, and now and then when tapped in it, with the movement the
     /// thing brings.
-    var line: TenLine { TenLine("\(nameKey).line", accessory.habit.map { CreatureGesture.habit($0) }) }
+    func line(in look: CreatureBody) -> TenLine {
+        let key = "\(nameKey).line" + (ownLines.contains(look) ? ".\(look.rawValue)" : "")
+        return TenLine(key, accessory.habit.map { CreatureGesture.habit($0) })
+    }
 }
 
 enum AssistantWardrobe {
@@ -68,7 +75,7 @@ enum AssistantWardrobe {
     /// `allCases`: a thing DesignKit adds joins the wardrobe with its condition and its strings.
     static let catalogue: [WardrobeThing] = [
         WardrobeThing(.headphones, .open, pictures: ["music.note"]),
-        WardrobeThing(.beanie, .open, pictures: ["snowflake"]),
+        WardrobeThing(.beanie, .open, pictures: ["snowflake"], ownLines: [.spark]),
         WardrobeThing(.partyHat, .firstGoal, pictures: ["party.popper.fill"]),
         WardrobeThing(.scholarCap, .questions(10), pictures: ["book.fill"]),
         WardrobeThing(.topHat, .budgetMonth, pictures: ["theatermasks.fill"]),
@@ -81,7 +88,7 @@ enum AssistantWardrobe {
         WardrobeThing(.scarf, .winter, pictures: ["snowflake"]),
         WardrobeThing(.bowTie, .records(5), pictures: ["theatermasks.fill"]),
         WardrobeThing(.cape, .records(50), pictures: ["bolt.fill"]),
-        WardrobeThing(.piggyBank, .firstBudget, pictures: ["banknote.fill"], companion: .piggy),
+        WardrobeThing(.piggyBank, .firstBudget, pictures: ["banknote.fill"], companion: .piggy, ownLines: [.aquarium]),
     ]
 
     static let things: [CreatureAccessory] = catalogue.map(\.accessory)
@@ -91,7 +98,7 @@ enum AssistantWardrobe {
     }
 
     /// Ten's line about a thing.
-    static func line(_ accessory: CreatureAccessory) -> TenLine? { entry(accessory)?.line }
+    static func line(_ accessory: CreatureAccessory, in look: CreatureBody) -> TenLine? { entry(accessory)?.line(in: look) }
 
     static func things(in place: CreatureAccessory.Place) -> [CreatureAccessory] {
         things.filter { $0.place == place }

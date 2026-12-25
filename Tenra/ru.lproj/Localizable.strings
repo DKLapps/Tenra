@@ -2135,6 +2135,7 @@
 "assistant.wardrobe.titleNew" = "Гардероб Тэна, есть новое";
 "assistant.wardrobe.headphones.line" = "Туц-туц";
 "assistant.wardrobe.beanie.line" = "Брр… О, тепло";
+"assistant.wardrobe.beanie.line.spark" = "Шапка, держись!";
 "assistant.wardrobe.partyHat.line" = "Где я, там и праздник";
 "assistant.wardrobe.scholarCap.line" = "Наука любит точность";
 "assistant.wardrobe.topHat.line" = "Моё почтение";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "Выход в свет!";
 "assistant.wardrobe.cape.line" = "Кого спасаем?";
 "assistant.wardrobe.piggyBank.line" = "Теперь нас двое";
+"assistant.wardrobe.piggyBank.line.aquarium" = "Теперь нас трое";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Облик";
@@ -2188,11 +2190,11 @@
 "ten.aquarium.tap.3" = "Волна пошла…";
 "ten.aquarium.thought.1" = "Рыбка считает круги. Уже сбилась";
 "ten.aquarium.thought.2" = "А рыбка знает, что она рыбка?";
-"ten.aquarium.thought.3" = "Монетки на дне красиво лежат";
+"ten.aquarium.thought.3" = "Песок на дне красиво лежит";
 "ten.aquarium.dizzy" = "Ой, штормит…";
 "ten.spark.hello.1" = "Привет! Уже искрю";
 "ten.spark.hello.2" = "Вы тут! Погнали?";
-"ten.spark.night" = "Горю потише…";
+"ten.spark.night" = "Горю вполсилы…";
 "ten.spark.tap.1" = "Ой, горячо!";
 "ten.spark.tap.2" = "Пшш!";
 "ten.spark.tap.3" = "Быстрее! Ещё!";
@@ -2208,7 +2210,7 @@
 "ten.piggy.coin.1" = "Дзынь! В копилку";
 "ten.piggy.coin.2" = "Свинка потяжелела";
 "ten.look.footer" = "Облик меняется везде: в чате, на Главной и на значке вкладки.";
-"ten.piggy.hint" = "Свинка живая: погладьте её. Когда на цели прибавится, в неё упадёт монетка.";
+"ten.piggy.hint" = "Свинка живая, её можно погладить. Пополните цель, и в свинку упадёт монетка.";
 
 /* Ten in empty lists (DesignKit 4.13) */
 "assistant.empty.goals" = "Накопим на что-нибудь?";

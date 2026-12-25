@@ -2135,6 +2135,7 @@
 "assistant.wardrobe.titleNew" = "テンのワードローブ、新しいアイテムあり";
 "assistant.wardrobe.headphones.line" = "ズンズン";
 "assistant.wardrobe.beanie.line" = "ぶるぶる…あ、あったかい";
+"assistant.wardrobe.beanie.line.spark" = "帽子さん、しっかり！";
 "assistant.wardrobe.partyHat.line" = "わたしがいれば、そこがパーティー";
 "assistant.wardrobe.scholarCap.line" = "科学は正確に";
 "assistant.wardrobe.topHat.line" = "ごきげんよう";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "おめかし完了！";
 "assistant.wardrobe.cape.line" = "だれを助けますか？";
 "assistant.wardrobe.piggyBank.line" = "これでふたりです";
+"assistant.wardrobe.piggyBank.line.aquarium" = "これで三人組です";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "すがた";
@@ -2188,7 +2190,7 @@
 "ten.aquarium.tap.3" = "波が来ます…";
 "ten.aquarium.thought.1" = "金魚が何周したか数えてます。もう忘れたみたい";
 "ten.aquarium.thought.2" = "金魚は自分が金魚だと知ってるんでしょうか";
-"ten.aquarium.thought.3" = "底のコイン、いいながめ";
+"ten.aquarium.thought.3" = "底の砂、いいながめ";
 "ten.aquarium.dizzy" = "おっと、大しけです…";
 "ten.spark.hello.1" = "こんにちは！もう火花が出てます";
 "ten.spark.hello.2" = "待ってました！行きますか？";

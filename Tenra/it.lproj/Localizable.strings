@@ -2135,6 +2135,7 @@
 "assistant.wardrobe.titleNew" = "Il guardaroba di Ten, c'è una novità";
 "assistant.wardrobe.headphones.line" = "Tunz, tunz";
 "assistant.wardrobe.beanie.line" = "Brr… Oh, che calduccio";
+"assistant.wardrobe.beanie.line.spark" = "Tieniti forte, berretto!";
 "assistant.wardrobe.partyHat.line" = "La festa è dove sono io";
 "assistant.wardrobe.scholarCap.line" = "La scienza ama la precisione";
 "assistant.wardrobe.topHat.line" = "I miei omaggi";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "Abito delle grandi occasioni";
 "assistant.wardrobe.cape.line" = "Chi salviamo?";
 "assistant.wardrobe.piggyBank.line" = "Adesso siamo in due";
+"assistant.wardrobe.piggyBank.line.aquarium" = "Adesso siamo in tre";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Aspetto";
@@ -2188,7 +2190,7 @@
 "ten.aquarium.tap.3" = "Arriva un’onda…";
 "ten.aquarium.thought.1" = "Il pesce conta i giri. Ha perso il conto";
 "ten.aquarium.thought.2" = "Il pesce saprà di essere un pesce?";
-"ten.aquarium.thought.3" = "Belle quelle monete sul fondo";
+"ten.aquarium.thought.3" = "Bella quella sabbia sul fondo";
 "ten.aquarium.dizzy" = "Uh, mare mosso…";
 "ten.spark.hello.1" = "Ciao! Faccio già scintille";
 "ten.spark.hello.2" = "Ci sei! Si parte?";

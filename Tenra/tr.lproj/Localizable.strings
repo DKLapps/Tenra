@@ -2135,6 +2135,7 @@
 "assistant.wardrobe.titleNew" = "Ten'in gardırobu, yeni bir şey var";
 "assistant.wardrobe.headphones.line" = "Dum tıs";
 "assistant.wardrobe.beanie.line" = "Brr… Oh, sıcacık";
+"assistant.wardrobe.beanie.line.spark" = "Sıkı tutun, bere!";
 "assistant.wardrobe.partyHat.line" = "Ben neredeysem parti orada";
 "assistant.wardrobe.scholarCap.line" = "Bilim kesinlik sever";
 "assistant.wardrobe.topHat.line" = "Saygılar";
@@ -2148,6 +2149,7 @@
 "assistant.wardrobe.bowTie.line" = "Şıklık tamam!";
 "assistant.wardrobe.cape.line" = "Kimi kurtarıyoruz?";
 "assistant.wardrobe.piggyBank.line" = "Artık iki kişiyiz";
+"assistant.wardrobe.piggyBank.line.aquarium" = "Artık üç kişiyiz";
 
 /* Ten's looks, each a character (TenCharacter), and the piggy bank */
 "ten.look.place" = "Görünüm";
@@ -2188,7 +2190,7 @@
 "ten.aquarium.tap.3" = "Dalga geliyor…";
 "ten.aquarium.thought.1" = "Balık tur sayıyor. Sayıyı karıştırdı bile";
 "ten.aquarium.thought.2" = "Balık, balık olduğunu biliyor mu?";
-"ten.aquarium.thought.3" = "Dipteki paralar ne hoş duruyor";
+"ten.aquarium.thought.3" = "Dipteki kum ne hoş duruyor";
 "ten.aquarium.dizzy" = "Of, deniz dalgalı…";
 "ten.spark.hello.1" = "Merhaba! Kıvılcım saçıyorum";
 "ten.spark.hello.2" = "Geldin! Gidelim mi?";

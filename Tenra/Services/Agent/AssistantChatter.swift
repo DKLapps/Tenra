@@ -139,7 +139,7 @@ enum AssistantChatter {
     static func tapLines(look: CreatureBody, wearing things: [CreatureAccessory]) -> [TenLine] {
         let own = TenCharacter.of(look).taps
         let plain = ["tickles", "here", "help", "hehe"].map { TenLine("assistant.chatter.\($0)") }
-        let worn = things.compactMap { AssistantWardrobe.line($0) }
+        let worn = things.compactMap { AssistantWardrobe.line($0, in: look) }
         return (0..<max(own.count, plain.count, worn.count)).flatMap { k in
             [own, plain, worn].compactMap { k < $0.count ? $0[k] : nil }
         }

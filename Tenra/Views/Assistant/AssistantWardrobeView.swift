@@ -171,6 +171,20 @@ struct WardrobePicker: View {
         }
     }
 
+    private func isNew(_ option: Option) -> Bool {
+        switch option {
+        case .look(let look): newLooks.contains(look)
+        case .thing(let accessory): news.contains(accessory)
+        case .nothing: false
+        }
+    }
+
+    /// Glad in its things; among the looks in the look's own colours, as on its card.
+    private var previewMood: ParticleCreature.Mood {
+        if outfit.contains(.sleepMask) { return .asleep }
+        return shelf == .looks ? .idle : .happy
+    }
+
     private var newsNames: [String] {
         newLooks.map { AssistantWardrobe.name($0) } + news.map { AssistantWardrobe.name($0) }
     }
@@ -187,11 +201,11 @@ struct WardrobePicker: View {
         }
     }
 
-    /// Under the cards: what Ten is like in the look, how the piggy bank lives, when things open.
+    /// Under the cards: where the look shows, how the piggy bank lives, when things open.
     private var footer: String {
         switch tryingOn {
-        case .look(let look):
-            AssistantWardrobe.about(look) + "\n" + String(localized: "ten.look.footer")
+        case .look:
+            String(localized: "ten.look.footer")
         case .thing(let accessory) where AssistantWardrobe.entry(accessory)?.companion != nil && !voiceOver:
             // VoiceOver does not reach the piggy, so it is not told to pet it.
             String(localized: "ten.piggy.hint")
@@ -203,7 +217,7 @@ struct WardrobePicker: View {
     var body: some View {
         ScrollView {
             VStack(spacing: AppSpacing.lg) {
-                ParticleCreature(mood: outfit.contains(.sleepMask) ? .asleep : .happy, isInteractive: true,
+                ParticleCreature(mood: previewMood, isInteractive: true,
                                  speech: chatterOn ? speech : nil, accessories: outfit)
                     .creatureGesture(gesture, trigger: gestureCount)
                     .creatureBody(look)
@@ -230,8 +244,9 @@ struct WardrobePicker: View {
                     items: options,
                     focused: $focused,
                     chosen: worn.id,
-                    title: { $0.name },
+                    title: { $0.name + (isNew($0) ? " •" : "") },
                     condition: { condition($0) },
+                    about: { if case .look(let look) = $0 { AssistantWardrobe.about(look) } else { nil } },
                     lockedLabel: String(localized: "assistant.wardrobe.locked")
                 ) { option in
                     switch option {
@@ -304,7 +319,7 @@ struct WardrobePicker: View {
         spokenOf = focused
         switch tryingOn {
         case .look(let look): say(TenCharacter.of(look).hello[0])
-        case .thing(let accessory): AssistantWardrobe.line(accessory).map(say)
+        case .thing(let accessory): AssistantWardrobe.line(accessory, in: look).map(say)
         case .nothing: speech = nil
         }
     }
