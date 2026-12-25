@@ -22,6 +22,17 @@ struct TransferQuickAmountsTests {
         #expect(TransferQuickAmounts.amounts(in: "JPY") { _, _ in 15_100 } == [20_000, 40_000, 60_000])
     }
 
+    @Test("next to All there are two at most, and none the account cannot pay")
+    func upToBalance() {
+        func tenge(_ balance: Double) -> [Double] {
+            TransferQuickAmounts.amounts(in: "KZT", upTo: balance) { amount, _ in amount }
+        }
+        #expect(tenge(412_300) == [50_000, 100_000])
+        #expect(tenge(70_000) == [50_000])
+        #expect(tenge(50_000).isEmpty)
+        #expect(tenge(35_000).isEmpty)
+    }
+
     @Test("without a rate the amounts are still round")
     func noRate() {
         #expect(TransferQuickAmounts.amounts(in: "EUR") { _, _ in nil } == [100, 200, 300])

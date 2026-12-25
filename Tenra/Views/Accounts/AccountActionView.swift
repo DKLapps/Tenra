@@ -210,6 +210,8 @@ struct AccountActionView: View {
     private var transferHints: some View {
         if let source = accountsViewModel.accounts.first(where: { $0.id == viewModel.selectedSourceAccountId }) {
             let balance = balance(of: source)
+            // "All" is the balance, so only while the amount is typed in the account's currency.
+            let all: Double? = viewModel.selectedCurrency == source.currency && balance > 0 ? balance : nil
             VStack(spacing: AppSpacing.md) {
                 if let remaining = viewModel.remainingBalance(from: balance) {
                     Text(String(
@@ -223,11 +225,10 @@ struct AccountActionView: View {
                     .foregroundStyle(remaining < 0 ? AppColors.Text.warning : AppColors.Text.secondary)
                     .multilineTextAlignment(.center)
                 }
-                // "All" is the balance, so only while the amount is typed in the account's currency.
                 QuickAmountChips(
-                    TransferQuickAmounts.amounts(in: viewModel.selectedCurrency),
+                    TransferQuickAmounts.amounts(in: viewModel.selectedCurrency, upTo: all),
                     currency: viewModel.selectedCurrency,
-                    maximum: viewModel.selectedCurrency == source.currency && balance > 0 ? balance : nil,
+                    maximum: all,
                     selection: viewModel.amountValue
                 ) { amount in
                     descriptionFocused = false
