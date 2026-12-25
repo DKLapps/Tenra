@@ -158,8 +158,12 @@ struct AssistantCharacterTests {
         }
         // A thing goes with every look.
         for thing in AssistantWardrobe.catalogue {
-            if case .habit(let habit) = thing.line.gesture { #expect(habit.body == nil, "\(thing.accessory)") }
+            if let habit = thing.accessory.habit { #expect(habit.body == nil, "\(thing.accessory)") }
         }
+        // But a flame is not cold in a hat, and the Aquarium had company before the piggy.
+        #expect(AssistantWardrobe.line(.beanie, in: .spark)?.key == "assistant.wardrobe.beanie.line.spark")
+        #expect(AssistantWardrobe.line(.beanie, in: .slime)?.key == "assistant.wardrobe.beanie.line")
+        #expect(AssistantWardrobe.line(.piggyBank, in: .aquarium)?.key == "assistant.wardrobe.piggyBank.line.aquarium")
     }
 
     @Test("The greeting takes turns by the day; late at night it is a whisper with no gesture")
