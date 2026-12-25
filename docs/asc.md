@@ -186,7 +186,8 @@ python3 appstore/asc.py push-tier [--monthly 4.99] [--annual 24.99] [--lifetime 
 python3 appstore/asc.py nominations             # заявки на featuring и их состояние
 python3 appstore/asc.py push-nomination [--submit]
                                                 # заявка из appstore/nomination.json черновиком в ASC
-                                                # (Featuring → Nominations); --submit отправляет Apple
+                                                # (Featuring → Nominations); --submit отправляет Apple,
+                                                # а уже отправленную обновляет (кроме типа и приложения)
 python3 appstore/asc.py app-events              # события в App Store: состояние, даты, языки
 python3 appstore/asc.py push-app-event [--event NAME] [--apply] [--submit]
                                                 # события из appstore/app-events.json (или одно, в

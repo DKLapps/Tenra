@@ -1307,12 +1307,15 @@ def nominations(app: str) -> None:
 def push_nomination(app: str, submit: bool) -> None:
     """A featuring nomination from appstore/nomination.json: a draft in App Store Connect (Featuring
     → Nominations), or sent to Apple with `submit`. A nomination of the same name is updated,
-    not doubled; one already sent is left alone."""
+    not doubled; one already sent changes only with `submit`, and stays sent: Apple takes every
+    field of it but the type and the related apps."""
     wanted = json.loads(NOMINATION.read_text(encoding="utf-8"))
     attributes = {key: wanted[key] for key in ("name", "type", "description", "notes", "deviceFamilies", "locales")
                   if wanted.get(key)}
     if len(wanted["description"]) > 1000:
         sys.exit(f"The description is {len(wanted['description'])} characters; App Store Connect takes 1000.")
+    if len(wanted.get("notes", "")) > 500:
+        sys.exit(f"The notes are {len(wanted['notes'])} characters; App Store Connect takes 500.")
     attributes["publishStartDate"] = wanted["publishStartDate"] + "T00:00:00Z"
     if wanted.get("publishEndDate"):
         attributes["publishEndDate"] = wanted["publishEndDate"] + "T00:00:00Z"
@@ -1320,7 +1323,21 @@ def push_nomination(app: str, submit: bool) -> None:
     existing = open_nominations()
     same = next((n for n in existing if n["attributes"].get("name") == wanted["name"]), None)
     if same and same["attributes"].get("state") == "SUBMITTED":
-        print(f"Already sent to Apple: {wanted['name']}.")
+        if not submit:
+            print(f"Already sent to Apple: {wanted['name']}. --submit updates it there.")
+            return
+        del attributes["type"]
+        send("PATCH", f"/v1/nominations/{same['id']}", {"data": {
+            "type": "nominations", "id": same["id"], "attributes": attributes}})
+        kept = get(f"/v1/nominations/{same['id']}")["data"]["attributes"]
+        different = [key for key in ("name", "description", "notes") if kept.get(key) != attributes.get(key)]
+        different += [key for key in ("publishStartDate", "publishEndDate")
+                      if (kept.get(key) or "")[:10] != (wanted.get(key) or "")]
+        if kept.get("state") != "SUBMITTED" or different:
+            sys.exit(f"Updated, but App Store Connect answers {kept.get('state')}, "
+                     f"different from the file: {', '.join(different) or 'nothing'}.")
+        print(f"Updated at Apple: {wanted['name']} (SUBMITTED, {wanted['publishStartDate']} "
+              f"to {wanted.get('publishEndDate')}); the texts are the file's.")
         return
     related = {"relatedApps": {"data": [{"type": "apps", "id": app}]}}
     if same:
