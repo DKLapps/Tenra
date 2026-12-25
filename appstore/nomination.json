@@ -1,8 +1,8 @@
 {
   "name": "Tenra: private money tracking for the new year",
   "type": "APP_ENHANCEMENTS",
-  "publishStartDate": "2026-12-29",
-  "publishEndDate": "2027-01-19",
+  "publishStartDate": "2027-01-05",
+  "publishEndDate": "2027-01-26",
   "deviceFamilies": [
     "IPHONE"
   ],
@@ -19,6 +19,6 @@
     "ja",
     "ko"
   ],
-  "description": "Tenra is a private money tracker for iPhone by a solo developer in Kazakhstan. It keeps every account in one place without a bank login: records stay on the device, the backup goes to the person's own iCloud Drive.\n\nPayments record themselves. An Apple Pay payment becomes an expense through a Shortcuts automation, and on iOS 27 Tenra reads bank push notifications the same way, so cards of any bank are covered. A purchase can also be spoken, typed, scanned from a receipt or imported from a PDF statement.\n\nBeyond expenses: deposits with daily interest, loans with a payment schedule, subscriptions, goals, debts, homes and cars with net worth, several currencies. Ten, the assistant, answers questions about the person's money.\n\nNative to iOS 26 and 27: Liquid Glass, App Intents and Siri, Home and Lock Screen widgets, a Control Center control. 12 languages, Kazakh among them.\n\nJanuary is when people decide to take control of their money. Tenra lets them start without a bank password.",
-  "notes": "An update is planned for the last week of December. Daily tracking, budgets, subscriptions, goals, analytics and Apple Pay capture are free; Tenra Pro adds deposits, loans, assets, voice, statement import and the assistant without a limit, with a 14-day trial on the annual plan. No ads, no tracking across apps, no analytics SDK."
+  "description": "Tenra is a private money tracker for iPhone by a solo developer in Kazakhstan. There is no bank login and no account to create: records are kept on the device, and backups can go to the person's own iCloud Drive.\n\nPayments can record themselves. After a short setup in Shortcuts, an Apple Pay payment in a store becomes an expense, and on iOS 27 a bank's notification can be recorded the same way.\n\nNew in 1.13: Ten, the in-app assistant, has four looks, each with its own character, and a piggy bank that comes alive. A budget shows how much is left per day, and upcoming subscriptions, loans and planned expenses are listed day by day.\n\nAlso inside: deposits, goals, debts, homes and cars, several currencies. Native to iOS 26 and 27: Liquid Glass controls, App Intents and Siri, Home and Lock Screen widgets, a Control Center control. 12 languages, Kazakh among them.\n\nJanuary is when people decide to take control of their money. Tenra lets them start without a bank password.",
+  "notes": "Version 1.13 is planned for January 2027. Free: daily tracking, budgets, subscriptions, goals, analytics, Apple Pay capture. Tenra Pro adds deposits, loans, debts, assets and more accounts; its annual plan has a 14-day trial. No ads, no tracking across apps. Usage statistics (our server and PostHog, under a random ID) hold no names or amounts, are on by default and can be turned off in Settings. The assistant's cloud answers, by Claude from Anthropic, start only after consent."
 }
