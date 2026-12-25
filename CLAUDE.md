@@ -177,7 +177,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 ---
 
 <!-- designkit:agents:start -->
-<!-- From DesignKit 9.22.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
+<!-- From DesignKit 9.24.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
 
 ## DesignKit for an app's agent
 
