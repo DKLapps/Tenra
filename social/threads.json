@@ -176,6 +176,13 @@
       "replyToId": "18662143615050069",
       "text": "Да, так и устроено. Трата хранит исходную валюту и сумму в валюте карты, а курс берётся на день траты. Если загрузить выписку банка, останется точная сумма списания из неё (импорт выписок в Tenra Pro, валюты бесплатно).",
       "approved": false
+    },
+    {
+      "id": "r-20261226-2",
+      "replyTo": "https://www.threads.com/@devn_az/post/DhYeEbEgGOI",
+      "byHand": true,
+      "text": "We're building Tenra, a money app that tries to do the typing for you: say an expense out loud, or let a bank notification turn into a record by itself. Deposits, loans and your home sit next to spending in one net worth.\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
+      "approved": false
     }
   ]
 }
