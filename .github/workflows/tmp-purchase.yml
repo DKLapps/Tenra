@@ -42,10 +42,21 @@ jobs:
       - name: Build for testing
         run: |
           set -o pipefail
+          python3 - <<'EOF'
+          import json
+          p = "TenraUITests/PurchaseCheck.storekit"
+          d = json.load(open(p)); d["version"] = {"major": 3, "minor": 0}; json.dump(d, open(p, "w"))
+          p = "TenraUITests/TmpPurchaseCheckTests.swift"
+          t = open(p).read()
+          t = t.replace("        tap(app.buttons[\"settings.pro.subscribe\"], 20)\n", "        print(\"SESSION: \\(store)\")\n        tap(app.buttons[\"settings.pro.subscribe\"], 20)\n")
+          open(p, "w").write(t)
+          EOF
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.id }}" -b > /dev/null
           xcodebuild build-for-testing \
             -scheme Tenra \
             -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD (SUCCEEDED|FAILED)" || true
           grep -aq "TEST BUILD SUCCEEDED" build.log
 
@@ -56,8 +67,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/shots"
           TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots" xcodebuild test-without-building \
             -scheme Tenra -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath "$RUNNER_TEMP/dd" \
-            -only-testing:TenraUITests/TmpPurchaseCheckTests -parallel-testing-enabled NO > purchase.log 2>&1 || true
-          grep -aE "Test [Cc]ase .* (passed|failed)|error:|PAYWALL|BUY:|TRANSACTIONS|ALERTS|AFTER|TEST (SUCCEEDED|FAILED|EXECUTE)" purchase.log | cut -c1-3000
+            -only-testing:TenraUITests/TmpPurchaseCheckTests -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO > purchase.log 2>&1 || true
+          grep -aE "Test [Cc]ase .* (passed|failed)|error:|SESSION|PAYWALL TEXTS|BUY:|TRANSACTIONS|ALERTS|AFTER|TEST (SUCCEEDED|FAILED|EXECUTE)" purchase.log | cut -c1-900
+          find "$RUNNER_TEMP/dd" -name "PurchaseCheck.storekit" | head
+          xcrun simctl spawn "$SIM" log show --last 6m --style compact --predicate 'eventMessage CONTAINS[c] "RevenueCat" OR eventMessage CONTAINS[c] "StoreKitTest" OR (process == "storekitd" AND messageType == error)' 2>/dev/null | grep -aviE "anonymous" | tail -40 | cut -c1-300
 
       - uses: actions/upload-artifact@v4
         with:
