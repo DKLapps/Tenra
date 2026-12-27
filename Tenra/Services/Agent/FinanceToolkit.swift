@@ -376,12 +376,7 @@ final class FinanceToolkit: AgentToolExecuting {
         for category in store.categories where category.type == .expense && category.budgetAmount != nil {
             guard let progress = service.budgetProgress(for: category) else { continue }
             let start = service.budgetPeriodStart(for: category)
-            let component: Calendar.Component = switch category.budgetPeriod {
-            case .weekly: .weekOfYear
-            case .monthly: .month
-            case .yearly: .year
-            }
-            let end = calendar.date(byAdding: component, value: 1, to: start)
+            let end = service.budgetPeriodEnd(for: category)
             let daysLeft = end.flatMap { calendar.dateComponents([.day], from: today, to: $0).day }.map { max(0, $0) }
             rows.append([
                 "category_id": .string(category.id),

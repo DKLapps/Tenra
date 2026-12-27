@@ -631,13 +631,7 @@ private struct AssistantBudgetsList: View {
 
     private func daysRemaining(_ category: CustomCategory, service: CategoryBudgetService) -> Int {
         let calendar = Calendar.current
-        let start = service.budgetPeriodStart(for: category)
-        let component: Calendar.Component = switch category.budgetPeriod {
-        case .weekly: .weekOfYear
-        case .monthly: .month
-        case .yearly: .year
-        }
-        guard let end = calendar.date(byAdding: component, value: 1, to: start) else { return 0 }
+        guard let end = service.budgetPeriodEnd(for: category) else { return 0 }
         return max(0, calendar.dateComponents([.day], from: calendar.startOfDay(for: Date()), to: end).day ?? 0)
     }
 }
