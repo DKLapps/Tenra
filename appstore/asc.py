@@ -95,6 +95,9 @@
     python3 appstore/asc.py iap-prices [--product tenra.pro.lifetime] [--territory KAZ,USA]
                                                     a one-time purchase's base territory, manual
                                                     prices and what the storefronts charge
+    python3 appstore/asc.py release-date --version 1.7 [--on 2027-01-05T09:00+05:00 | --at-once] [--apply]
+                                                    when an approved version goes out: not before
+                                                    that hour, or as soon as Apple approves it
     python3 appstore/asc.py review-notes --version 1.7 [--apply]
                                                     the App Review notes from docs/release-notes.md
     python3 appstore/asc.py prepare-review --version 1.7 [--build N] [--submit]
@@ -497,6 +500,36 @@ def prepare_version(app: str, version: str, number: str | None, minutes: int) ->
     if not number:
         return
     select_build(app, version_id, version, number, minutes)
+
+
+def release_date(app: str, version: str, moment: str | None, at_once: bool, apply: bool) -> None:
+    """When the version goes to the App Store once Apple approves it: `--on` a full hour with its
+    offset (it waits for that hour even when approved earlier; approved later, it goes out then),
+    or `--at-once`. Without either it shows what is set, without --apply what would change."""
+    record = store_version(app, version)
+    attributes = record["attributes"]
+    print(f"Version {version} ({attributes.get('appVersionState')}): {attributes.get('releaseType')} "
+          f"{attributes.get('earliestReleaseDate') or ''}".rstrip())
+    if moment and at_once:
+        sys.exit("Either --on or --at-once.")
+    if moment:
+        when = datetime.fromisoformat(moment)
+        if when.tzinfo is None or when.minute or when.second:
+            sys.exit("--on takes a full hour with an offset, e.g. 2027-01-05T09:00+05:00.")
+        if when <= datetime.now(timezone.utc):
+            sys.exit(f"{moment} has passed.")
+        wanted = {"releaseType": "SCHEDULED", "earliestReleaseDate": when.isoformat(timespec="seconds")}
+    elif at_once:
+        wanted = {"releaseType": "AFTER_APPROVAL", "earliestReleaseDate": None}
+    else:
+        return
+    print(f"Wanted: {wanted['releaseType']} {wanted['earliestReleaseDate'] or ''}".rstrip())
+    if not apply:
+        print("Nothing changed: add --apply.")
+        return
+    changed = send("PATCH", f"/v1/appStoreVersions/{record['id']}", {"data": {
+        "type": "appStoreVersions", "id": record["id"], "attributes": wanted}})["data"]["attributes"]
+    print(f"Set: {changed.get('releaseType')} {changed.get('earliestReleaseDate') or ''}".rstrip())
 
 
 def select_build(app: str, version_id: str, version: str, number: str, minutes: int) -> None:
@@ -2492,6 +2525,11 @@ def main(argv: list[str]) -> None:
         if not version:
             sys.exit("review-notes needs --version X.Y")
         review_notes(app, version, "--apply" in args)
+    elif command == "release-date":
+        version = option("--version")
+        if not version:
+            sys.exit("release-date needs --version X.Y [--on 2027-01-05T09:00+05:00 | --at-once] [--apply]")
+        release_date(app, version, option("--on"), "--at-once" in args, "--apply" in args)
     elif command == "prepare-review":
         version = option("--version")
         if not version:

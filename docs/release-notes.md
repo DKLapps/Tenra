@@ -381,8 +381,11 @@ The steps are in [release.md](release.md); for this version:
 - **Server** (step 2): deployed on 2026-12-24 from `9e11f9e` (Actions run 51626147227), the last change of
   `server/assistant` in `main`: it takes the `moment: wardrobe` count. Nothing after it adds a value;
   nothing is waiting to be deployed.
-- **Build** (step 3): 117 from `e869729` (2026-12-25, DesignKit 9.26.0), with everything above. 116 does
-  not go: it has none of what was merged after 24.12.
+- **Build** (step 3): 118 from `f1cb879` (2026-12-27, DesignKit 9.27.0), with everything above and the
+  fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st (PR 282; 1.12 has
+  that crash too, so 1.13 has to be out before the end of January). 117 does not go: it lacks the fix.
+- **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
+  (`release-date --on`, before the submission), or as soon as Apple approves it.
 - **Phone checks** (step 4): the list above, not done yet.
 - **Texts** (step 5): What's New is above, the App Review notes below.
 - **Store pictures** (step 6): taken again on 2026-12-25 in all 14 sets, with Ten as the drop, the grey
