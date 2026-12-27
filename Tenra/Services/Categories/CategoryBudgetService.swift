@@ -96,6 +96,16 @@ struct CategoryBudgetService {
         }
     }
 
+    /// The day the next budget period starts.
+    func budgetPeriodEnd(for category: CustomCategory, now: Date = Date()) -> Date? {
+        let cal = Calendar.current
+        switch category.budgetPeriod {
+        case .weekly:  return cal.date(byAdding: .day, value: 7, to: Self.weeklyPeriod(now: now).start)
+        case .monthly: return Self.monthlyBounds(resetDay: category.budgetResetDay, now: now).end
+        case .yearly:  return cal.dateInterval(of: .year, for: now)?.end
+        }
+    }
+
     // MARK: - Pace
 
     /// How the current budget period goes, for DesignKit's `SpendPaceChart` on the category's
@@ -114,8 +124,9 @@ struct CategoryBudgetService {
             start = Self.weeklyPeriod(now: now).start
             end = cal.date(byAdding: .day, value: 7, to: start)
         case .monthly:
-            start = monthlyPeriod(resetDay: category.budgetResetDay, now: now).start
-            end = cal.date(byAdding: .month, value: 1, to: start)
+            let month = Self.monthlyBounds(resetDay: category.budgetResetDay, now: now)
+            start = month.start
+            end = month.end
         case .yearly:
             start = cal.dateInterval(of: .year, for: now)?.start ?? now
             end = cal.date(byAdding: .year, value: 1, to: start)
@@ -135,7 +146,6 @@ struct CategoryBudgetService {
             cursor = next
         }
         let length = end.flatMap { cal.dateComponents([.day], from: cal.startOfDay(for: start), to: $0).day } ?? 0
-        // A reset day a short month lacks can put today past the computed length: today counts.
         return BudgetPace(start: start, days: max(length, spentByDay.count), spentByDay: spentByDay, limit: limit)
     }
 
@@ -147,19 +157,24 @@ struct CategoryBudgetService {
     }
 
     private func monthlyPeriod(resetDay: Int, now: Date) -> DateInterval {
-        let cal = Calendar.current
-        let comps = cal.dateComponents([.year, .month], from: now)
-        var startComps = comps
-        startComps.day = resetDay
-        let candidate = cal.date(from: startComps) ?? now
-        let start: Date
-        if candidate > now {
-            // Reset day hasn't happened this month yet — period started last month.
-            start = cal.date(byAdding: .month, value: -1, to: candidate) ?? candidate
-        } else {
-            start = candidate
+        DateInterval(start: Self.monthlyBounds(resetDay: resetDay, now: now).start, end: now)
+    }
+
+    /// The monthly period `now` falls in: its first day, never after `now`, and the first day of
+    /// the next one. A month without the reset day resets on its last day (31 → 28 February).
+    /// `Calendar.date(from:)` turns 31 February into 3 March instead, which on 1 and 2 February
+    /// put the start after `now`, and `DateInterval` traps on that.
+    nonisolated static func monthlyBounds(
+        resetDay: Int, now: Date, calendar cal: Calendar = .current
+    ) -> (start: Date, end: Date) {
+        let thisMonth = cal.dateInterval(of: .month, for: now)?.start ?? cal.startOfDay(for: now)
+        func reset(monthsAway: Int) -> Date {
+            let month = cal.date(byAdding: .month, value: monthsAway, to: thisMonth) ?? thisMonth
+            let days = cal.range(of: .day, in: .month, for: month)?.count ?? 28
+            return cal.date(byAdding: .day, value: min(max(resetDay, 1), days) - 1, to: month) ?? month
         }
-        return DateInterval(start: start, end: now)
+        let current = reset(monthsAway: 0)
+        return current > now ? (reset(monthsAway: -1), current) : (current, reset(monthsAway: 1))
     }
 
     // MARK: - Private — bucket reads
@@ -296,16 +311,7 @@ extension CategoryBudgetService {
         case .weekly:
             return AppCalendar.current.dateInterval(of: .weekOfYear, for: now)?.start ?? now
         case .monthly:
-            let comps = cal.dateComponents([.year, .month], from: now)
-            var startComps = comps
-            startComps.day = category.budgetResetDay
-            if let resetDate = cal.date(from: startComps) {
-                if resetDate > now {
-                    return cal.date(byAdding: .month, value: -1, to: resetDate) ?? resetDate
-                }
-                return resetDate
-            }
-            return now
+            return monthlyBounds(resetDay: category.budgetResetDay, now: now, calendar: cal).start
         case .yearly:
             return cal.dateInterval(of: .year, for: now)?.start ?? now
         }

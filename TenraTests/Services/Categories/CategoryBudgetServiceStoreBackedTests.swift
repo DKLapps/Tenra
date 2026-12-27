@@ -121,6 +121,49 @@ struct CategoryBudgetServiceTests {
         #expect(service.budgetPace(for: Self.food(period: .monthly, budget: nil), now: now) == nil)
     }
 
+    // MARK: - A reset day the month does not have
+
+    @Test("every reset day has a period on every day of the year, and no day is left out")
+    func monthlyBoundsHoldEveryDay() {
+        let calendar = Calendar.current
+        for resetDay in 1...31 {
+            var day = Self.noon("2027-01-01")
+            var previous: (start: Date, end: Date)?
+            for _ in 0..<790 {  // through February 2028, 29 days long
+                let bounds = CategoryBudgetService.monthlyBounds(resetDay: resetDay, now: day)
+                #expect(bounds.start <= day && day < bounds.end, "reset \(resetDay) on \(FastDateParser.string(from: day))")
+                if let previous, previous.start != bounds.start {
+                    #expect(bounds.start == previous.end, "reset \(resetDay) on \(FastDateParser.string(from: day))")
+                }
+                previous = bounds
+                day = calendar.date(byAdding: .day, value: 1, to: day)!
+            }
+        }
+    }
+
+    @Test("a month without the reset day resets on its last day", arguments: [
+        (31, "2027-02-01", "2027-01-31", "2027-02-28"),  // crashed: the start came out as 3 February
+        (31, "2027-02-02", "2027-01-31", "2027-02-28"),
+        (30, "2027-02-01", "2027-01-30", "2027-02-28"),
+        (29, "2027-02-01", "2027-01-29", "2027-02-28"),
+        (31, "2027-02-28", "2027-02-28", "2027-03-31"),
+        (31, "2027-04-29", "2027-03-31", "2027-04-30"),
+    ])
+    func shortMonths(resetDay: Int, today: String, start: String, end: String) throws {
+        let store = Self.makeStore()
+        store.seedCategoryAggregates(from: [
+            Self.aggregate(category: "Food", year: 2027, month: 1, day: 31, total: 1_000)
+        ])
+        let pace = try #require(CategoryBudgetService(store: store).budgetPace(
+            for: Self.food(period: .monthly, resetDay: resetDay), now: Self.noon(today)
+        ))
+        #expect(FastDateParser.string(from: pace.start) == start)
+        let bounds = CategoryBudgetService.monthlyBounds(resetDay: resetDay, now: Self.noon(today))
+        #expect(FastDateParser.string(from: bounds.end) == end)
+        #expect(pace.days >= pace.spentByDay.count)
+        if start <= "2027-01-31" { #expect(pace.spentByDay.last == 1_000) }
+    }
+
     // MARK: - Yearly
 
     @Test("yearly budget reads the single yearly bucket")
