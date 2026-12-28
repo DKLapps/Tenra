@@ -76,10 +76,10 @@ jobs:
               -scheme Tenra \
               -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
               -derivedDataPath "$RUNNER_TEMP/dd" \
-              -only-testing:TenraTests/ScreenMockupTests \
+              '-only-testing:TenraTests/ScreenMockupTests/transferForm()' -only-testing:TenraTests/AccountActionViewModelTests -only-testing:TenraTests/TransactionCurrencyEditTests \
               -parallel-testing-enabled NO \
               -testLanguage "$LANG_CODE" \
-              2>&1 | tee "render-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
+              2>&1 | tee "render-$LANG_CODE.log" | grep -aE "Test [Cc]ase|✔|✘|recorded an issue|error:|\*\* TEST" || true
           done
           ls -R "$RUNNER_TEMP/mockups"
 
