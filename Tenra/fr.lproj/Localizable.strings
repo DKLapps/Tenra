@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Alimenter";
 "accounts.total" = "Sur tous les comptes";
 "accounts.total.counted" = "Sur les comptes inclus dans le solde";
-"transfer.pickFrom" = "Virer depuis";
-"transfer.pickTo" = "Virer vers";
-"transfer.chooseAccount" = "Choisir un compte";
 "transfer.remaining" = "Restera sur %1$@ : %2$@";
-"transfer.all" = "Tout";
 "transfer.swap" = "Inverser les comptes";
 "avatar.status.online" = "En ligne";
 "avatar.status.busy" = "Ne pas déranger";

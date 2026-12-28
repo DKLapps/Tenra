@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Пополнить";
 "accounts.total" = "На всех счетах";
 "accounts.total.counted" = "На счетах, которые входят в баланс";
-"transfer.pickFrom" = "Откуда перевести";
-"transfer.pickTo" = "Куда перевести";
-"transfer.chooseAccount" = "Выберите счёт";
 "transfer.remaining" = "На %1$@ останется %2$@";
-"transfer.all" = "Всё";
 "transfer.swap" = "Поменять счета местами";
 "avatar.status.online" = "В сети";
 "avatar.status.busy" = "Не беспокоить";

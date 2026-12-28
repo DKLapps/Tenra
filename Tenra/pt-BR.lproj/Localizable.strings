@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Depositar";
 "accounts.total" = "Em todas as contas";
 "accounts.total.counted" = "Nas contas incluídas no saldo";
-"transfer.pickFrom" = "Transferir de";
-"transfer.pickTo" = "Transferir para";
-"transfer.chooseAccount" = "Escolha a conta";
 "transfer.remaining" = "Restará em %1$@: %2$@";
-"transfer.all" = "Tudo";
 "transfer.swap" = "Trocar as contas";
 "avatar.status.online" = "Online";
 "avatar.status.busy" = "Não perturbe";

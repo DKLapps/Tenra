@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Толтыру";
 "accounts.total" = "Барлық шоттарда";
 "accounts.total.counted" = "Балансқа кіретін шоттарда";
-"transfer.pickFrom" = "Қайдан аудару";
-"transfer.pickTo" = "Қайда аудару";
-"transfer.chooseAccount" = "Шотты таңдаңыз";
 "transfer.remaining" = "%1$@ шотында қалады: %2$@";
-"transfer.all" = "Барлығы";
 "transfer.swap" = "Шоттардың орнын ауыстыру";
 "avatar.status.online" = "Желіде";
 "avatar.status.busy" = "Мазаламаңыз";

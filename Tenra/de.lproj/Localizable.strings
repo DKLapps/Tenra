@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Einzahlen";
 "accounts.total" = "Auf allen Konten";
 "accounts.total.counted" = "Auf Konten, die zum Saldo zählen";
-"transfer.pickFrom" = "Umbuchen von";
-"transfer.pickTo" = "Umbuchen auf";
-"transfer.chooseAccount" = "Konto wählen";
 "transfer.remaining" = "Übrig auf %1$@: %2$@";
-"transfer.all" = "Alles";
 "transfer.swap" = "Konten tauschen";
 "avatar.status.online" = "Online";
 "avatar.status.busy" = "Nicht stören";

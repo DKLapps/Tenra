@@ -26,6 +26,8 @@ struct AmountInputView: View {
     /// dismisses the system keyboard from a sibling text field).
     var onCalculatorTap: (() -> Void)? = nil
     var onAmountChange: ((String) -> Void)? = nil
+    /// `.trailing`: the chip beside the amount (DesignKit 9.28.0), for a form over the keypad.
+    var currencyPlacement: CurrencyAmountInput.CurrencyPlacement = .below
 
     @State private var showingCustomize = false
 
@@ -42,7 +44,8 @@ struct AmountInputView: View {
             calculatorModel: calculatorModel,
             onCalculatorTap: onCalculatorTap,
             onAmountChange: onAmountChange,
-            onCustomizeCurrencies: { showingCustomize = true }
+            onCustomizeCurrencies: { showingCustomize = true },
+            currencyPlacement: currencyPlacement
         )
         .quickAccessCurrencySheet(isPresented: $showingCustomize, appSettings: appSettings,
                                   accountCurrencies: accountCurrencies)
