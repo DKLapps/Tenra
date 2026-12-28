@@ -58,7 +58,14 @@ final class AccountActionViewModel {
         accountsViewModel.accounts.filter { !$0.isLoan }
     }
 
-    /// The accounts a top-up can go to.
+    /// The source carousel's accounts: every transferable one, the target's included. Filtering the
+    /// other end out changed the list with every pick and scrolled the carousel by itself; the
+    /// same account at both ends is nudged apart instead (`handleSourceSelectionChange()`).
+    var availableSourceAccounts: [Account] {
+        transferableAccounts
+    }
+
+    /// The accounts a transfer or a top-up can go to (whole, as `availableSourceAccounts`).
     var availableTargetAccounts: [Account] {
         transferableAccounts
     }
@@ -163,48 +170,40 @@ final class AccountActionViewModel {
 
     /// Target picker changed. For transfers, nudges the source off the target if they clash.
     func handleTargetSelectionChange() {
-        updateCurrencyForPrimaryAccount()
-        guard selectedAction == .transfer else { return }
+        guard selectedAction == .transfer else {
+            updateCurrencyForPrimaryAccount()
+            return
+        }
         userPickedTarget = true
         guard let target = selectedTargetAccountId,
               target == selectedSourceAccountId else { return }
         selectedSourceAccountId = neighborAccountId(of: target)
+        followSourceCurrencyIfNothingTyped()
     }
 
-    // MARK: - Transfer ends (the route card and its picker)
+    // MARK: - Transfer ends
 
-    /// Which end of a transfer is being picked.
-    enum TransferEnd: String, Identifiable {
+    /// The two sides of a transfer; a top-up has only the target.
+    enum TransferEnd {
         case source, target
-        var id: String { rawValue }
     }
 
-    /// The accounts to pick an end from, in the user's order, without the other end's.
-    func pickableAccounts(for end: TransferEnd) -> [Account] {
-        let other = end == .source ? selectedTargetAccountId : selectedSourceAccountId
-        return transferableAccounts.sortedByOrder().filter { $0.id != other }
+    var canSwapTransferEnds: Bool {
+        selectedAction == .transfer && selectedSourceAccountId != nil && selectedTargetAccountId != nil
     }
 
-    func pick(_ accountId: String, for end: TransferEnd) {
-        switch end {
-        case .source:
-            guard accountId != selectedSourceAccountId else { return }
-            selectedSourceAccountId = accountId
-            handleSourceSelectionChange()
-        case .target:
-            selectedTargetAccountId = accountId
-            handleTargetSelectionChange()
-        }
-    }
-
-    /// Turns the transfer around. Both ends are the user's choice from then on.
+    /// Turns the transfer around. Both ends are the user's choice from then on. A typed amount
+    /// keeps its currency: 10 000 ₸ must not become 10 000 $ (`saveTransfer` converts it for
+    /// both accounts).
     func swapTransferEnds() {
-        guard selectedAction == .transfer,
-              let source = selectedSourceAccountId, let target = selectedTargetAccountId else { return }
-        selectedSourceAccountId = target
-        selectedTargetAccountId = source
+        guard canSwapTransferEnds else { return }
+        (selectedSourceAccountId, selectedTargetAccountId) = (selectedTargetAccountId, selectedSourceAccountId)
         userPickedTarget = true
-        updateCurrencyForPrimaryAccount()
+        followSourceCurrencyIfNothingTyped()
+    }
+
+    private func followSourceCurrencyIfNothingTyped() {
+        if amountValue == 0 { updateCurrencyForPrimaryAccount() }
     }
 
     /// The typed amount; 0 while it is empty.
@@ -212,15 +211,32 @@ final class AccountActionViewModel {
         Double(AmountInputFormatting.cleanAmountString(amountText)) ?? 0
     }
 
-    /// What `balance` of the source account becomes after the transfer, in its currency. Nil
-    /// without a rate for the currency the amount is typed in.
-    func remainingBalance(
+    /// The currency of the "≈" line: the credited account's, or for a transfer typed in that very
+    /// currency (it was turned around) the debited one's.
+    var equivalentCurrency: String? {
+        let target = currency(of: selectedTargetAccountId)
+        guard selectedAction == .transfer, target == selectedCurrency else { return target }
+        return currency(of: selectedSourceAccountId) ?? target
+    }
+
+    private func currency(of accountId: String?) -> String? {
+        accountsViewModel.accounts.first { $0.id == accountId }?.currency
+    }
+
+    /// What `account`'s balance becomes at that end, in its own currency. Nil with nothing typed
+    /// and without a rate for the currency the amount is in.
+    func balanceAfter(
+        _ end: TransferEnd,
+        of account: Account,
         from balance: Double,
         convert: (Double, String, String) -> Double? = { CurrencyConverter.convertSync(amount: $0, from: $1, to: $2) }
     ) -> Double? {
-        guard let source = accountsViewModel.accounts.first(where: { $0.id == selectedSourceAccountId }),
-              let amount = convert(amountValue, selectedCurrency, source.currency) else { return nil }
-        return balance - amount
+        guard amountValue > 0 else { return nil }
+        let amount = selectedCurrency == account.currency
+            ? amountValue
+            : convert(amountValue, selectedCurrency, account.currency)
+        guard let amount else { return nil }
+        return end == .source ? balance - amount : balance + amount
     }
 
     /// Default counterpart for a transfer out of `sourceId`: the account the user

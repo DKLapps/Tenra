@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Top up";
 "accounts.total" = "In all accounts";
 "accounts.total.counted" = "In accounts counted in the balance";
-"transfer.pickFrom" = "Transfer from";
-"transfer.pickTo" = "Transfer to";
-"transfer.chooseAccount" = "Choose account";
 "transfer.remaining" = "Left in %1$@: %2$@";
-"transfer.all" = "All";
 "transfer.swap" = "Swap accounts";
 "avatar.status.online" = "Online";
 "avatar.status.busy" = "Do not disturb";

@@ -296,4 +296,40 @@ struct TransactionCurrencyEditTests {
         #expect(graph.balance.balances["a1"] == -5_000)
         #expect(graph.balance.balances["usd"] == 10)
     }
+
+    @Test("a transfer turned around after typing goes the other way, the same money in both currencies")
+    func swappedTransferIsSavedTurnedAround() async throws {
+        let graph = await makeGraph()
+        let source = try #require(graph.accounts.accounts.first { $0.id == "a1" })
+        let action = AccountActionViewModel(
+            account: source,
+            accountsViewModel: graph.accounts,
+            transactionsViewModel: graph.transactions,
+            categoriesViewModel: graph.categories,
+            defaultAction: .transfer
+        )
+        action.selectedTargetAccountId = "usd"
+        action.handleTargetSelectionChange()
+        action.amountText = "10000"
+        action.swapTransferEnds()
+        let usd = try #require(graph.accounts.accounts.first { $0.id == "usd" })
+        // What the cards promise is what is saved.
+        let promisedSource = action.balanceAfter(.source, of: usd, from: 0)
+        let promisedTarget = action.balanceAfter(.target, of: source, from: 0)
+
+        await action.saveTransaction(date: Date(), transactionStore: graph.store)
+
+        #expect(!action.showingError, "error: \(action.errorMessage)")
+        let saved = try #require(graph.store.transactions.first)
+        #expect(saved.accountId == "usd")
+        #expect(saved.targetAccountId == "a1")
+        #expect(saved.amount == 10_000)
+        #expect(saved.currency == "KZT")
+        #expect(saved.convertedAmount == 20)
+        #expect(saved.targetAmount == 10_000)
+        #expect(graph.balance.balances["usd"] == -20)
+        #expect(graph.balance.balances["a1"] == 10_000)
+        #expect(promisedSource == -20)
+        #expect(promisedTarget == 10_000)
+    }
 }

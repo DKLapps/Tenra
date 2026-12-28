@@ -17,6 +17,9 @@ struct AccountSelectorView: View {
     let emptyStateMessage: String?
     let warningMessage: String?
     let balanceCoordinator: BalanceCoordinator
+    /// What the selected account's balance becomes (the account and its balance now), shown on its
+    /// card after an arrow; nil leaves the balance alone.
+    let newBalance: (Account, Double) -> Double?
 
     init(
         accounts: [Account],
@@ -24,7 +27,8 @@ struct AccountSelectorView: View {
         onSelectionChange: ((String?) -> Void)? = nil,
         emptyStateMessage: String? = nil,
         warningMessage: String? = nil,
-        balanceCoordinator: BalanceCoordinator
+        balanceCoordinator: BalanceCoordinator,
+        newBalance: @escaping (Account, Double) -> Double? = { _, _ in nil }
     ) {
         self.accounts = accounts
         self._selectedAccountId = selectedAccountId
@@ -32,6 +36,7 @@ struct AccountSelectorView: View {
         self.emptyStateMessage = emptyStateMessage
         self.warningMessage = warningMessage
         self.balanceCoordinator = balanceCoordinator
+        self.newBalance = newBalance
     }
 
     var body: some View {
@@ -54,7 +59,8 @@ struct AccountSelectorView: View {
                         account: account,
                         isSelected: isSelected,
                         onTap: select,
-                        balanceCoordinator: balanceCoordinator
+                        balanceCoordinator: balanceCoordinator,
+                        newBalance: { newBalance(account, $0) }
                     )
                 }
             }
