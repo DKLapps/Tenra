@@ -155,6 +155,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 
 - Read the code and the matching doc before editing; follow the existing patterns, no abstractions or features nobody asked for. Observation, not Combine. Unsure about a business requirement: ask the owner.
 - Commits: short, descriptive, conventional where it fits, with the co-author line.
+- After merging changes the user can see, start the TestFlight build ([docs/asc.md](docs/asc.md)): it does not start by itself.
 - A growth task (release prep, ASO or metadata, App Store Connect or RevenueCat analytics) also updates [docs/promotion-plan.md](docs/promotion-plan.md) (§1, §6, §7), the single source of truth for growth.
 - An iOS 27 API goes inside `#if compiler(>=6.4)` with `if #available(iOS 27, *)` and the iOS 26 path in `#else` ([docs/testing.md](docs/testing.md) «iOS 27 APIs»).
 
