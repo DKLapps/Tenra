@@ -102,8 +102,7 @@ final class SwipeProbeTests: XCTestCase {
         stay()
         XCTAssertTrue(isOpen(), "\(name) stays after Остаться")
         expect(outcome(name, "typed cross", isOpen: isOpen) { app.buttons[close].firstMatch.tap() }, "ASKED", "\(name) typed, ✕")
-        let buttons = app.alerts.firstMatch.buttons
-        (buttons["Закрыть"].exists ? buttons["Закрыть"] : app.buttons["Закрыть"].firstMatch).tap()
+        app.alerts.firstMatch.buttons["Закрыть"].tap()
         sleep(1)
         log(name, "after Закрыть: " + (isOpen() ? "stays" : "CLOSED"))
         XCTAssertFalse(isOpen(), "\(name) closes on Закрыть")
@@ -111,10 +110,8 @@ final class SwipeProbeTests: XCTestCase {
         open()
         type()
         _ = outcome(name, "typed down again", isOpen: isOpen) { sheetDown() }
-        let own = app.buttons.matching(NSPredicate(format: "label == %@", "Закрыть"))
-        log(name, "buttons Закрыть: \(own.count)")
         tree("\(name)-question")
-        own.element(boundBy: max(0, own.count - 1)).tap()
+        app.alerts.firstMatch.buttons["Закрыть"].tap()
         sleep(1)
         log(name, "after the swipe's Закрыть: " + (isOpen() ? "stays" : "CLOSED"))
         XCTAssertFalse(isOpen(), "\(name) closes on the swipe's Закрыть")
