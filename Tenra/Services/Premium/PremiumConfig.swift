@@ -41,7 +41,20 @@ enum PremiumConfig {
 
     /// Maximum number of accounts a free (non-Pro) user can create.
     /// The daily logging loop stays free; scale + depth is Pro. See strategy doc §3.
-    static let freeAccountLimit = 3
+    nonisolated static let freeAccountLimit = 3
+
+    /// The rest of what the free plan holds (`FreeLimit`, `FreeUsage`): every section is open,
+    /// Pro lifts how many (owner's decision, 2026-12-29).
+    enum Free {
+        nonisolated static let deposits = 1
+        nonisolated static let loans = 1
+        nonisolated static let debts = 3
+        nonisolated static let assets = 1
+        /// Records said by voice; they are read on the phone, so they spend none of Ten's answers.
+        nonisolated static let voiceRecordsPerMonth = 10
+        /// Statement or CSV files. A statement given to Ten spends one of his answers instead.
+        nonisolated static let imports = 1
+    }
 
     /// The AI assistant's free allowance (docs/promotion-plan.md §2, domains/assistant.md §11):
     /// enough to get hooked in the first week, then a taste every month. An action is one

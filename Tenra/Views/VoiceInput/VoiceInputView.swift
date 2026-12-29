@@ -19,6 +19,9 @@ struct VoiceInputView: View {
     let categoriesViewModel: CategoriesViewModel
     let accountsViewModel: AccountsViewModel
     var embeddedInTab: Bool = false
+    /// Once after each save, however many operations it held. False stops there: the free
+    /// records are used up, the microphone does not start again.
+    var onSaved: () -> Bool = { true }
 
     @State private var showingPermissionAlert = false
     @State private var isPermissionDenied = false
@@ -563,6 +566,7 @@ struct VoiceInputView: View {
                 withAnimation(AppAnimation.gentleSpring) {
                     livePreviews = []
                 }
+                guard onSaved() else { return }
                 try? await voiceService.startRecording()
             } catch {
                 // Say why instead of only buzzing: nothing was saved.

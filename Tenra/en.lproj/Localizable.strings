@@ -1436,10 +1436,16 @@
 
 // MARK: - Premium
 "premium.unlock" = "Unlock Pro";
-"premium.locked.voice.title" = "Voice input is a Pro feature";
-"premium.locked.voice.message" = "Add transactions by voice: just say the amount and category, Tenra fills in the rest.";
-"premium.locked.import.title" = "Statement import is a Pro feature";
-"premium.locked.import.message" = "Import PDF bank statements and CSV files automatically instead of typing each transaction.";
+"premium.locked.voice.title" = "Free voice records are used up";
+"premium.locked.voice.message" = "10 a month are free. With Tenra Pro there is no limit.";
+"premium.locked.import.title" = "The free import is used";
+"premium.locked.import.message" = "One file is free. With Tenra Pro import as many as you like.";
+"free.limit.accounts" = "More accounts";
+"free.limit.deposits" = "More deposits";
+"free.limit.loans" = "More loans";
+"free.limit.debts" = "More debts";
+"free.limit.assets" = "More assets";
+"free.limit.hint" = "Free: %lld. Everything you have already added stays.";
 "paywall.unavailable.title" = "Purchases are temporarily unavailable";
 "paywall.unavailable.message" = "Tenra Pro can't be bought right now. Please try again later.";
 "paywall.unavailable.offline" = "Check your internet connection and try again.";

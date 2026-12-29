@@ -72,6 +72,9 @@ nonisolated struct AgentContextSnapshot: Sendable, Equatable {
         let isPro: Bool
         /// Regular accounts a free user may keep (PremiumConfig.freeAccountLimit).
         let freeAccountLimit: Int
+        /// The other sections' places on the free plan ("deposits 0 of 1 free, ..."); nil leaves
+        /// them out of the line.
+        var freePlaces: String?
         /// The Wallet or a bank notification automation has recorded a payment.
         let capturing: Bool
         /// Captured payments with a guess nobody looked at (the To review screen).
@@ -172,12 +175,13 @@ nonisolated enum AgentContextBuilder {
             lines.append([
                 "state: plan \(state.isPro ? "pro" : "free")",
                 state.isPro ? "regular accounts \(regular)" : "regular accounts \(regular) of \(state.freeAccountLimit) free",
+                state.isPro ? nil : state.freePlaces,
                 "auto_capture \(onOff(state.capturing))",
                 "backups automatic \(onOff(state.automaticBackups)), icloud \(onOff(state.iCloudBackups)), last \(last)",
                 "spending_reminder \(onOff(state.spendingReminder))",
                 "budgets \(state.budgets)",
                 "on_review \(state.onReview)",
-            ].joined(separator: "; "))
+            ].compactMap { $0 }.joined(separator: "; "))
         }
         // What this version changes in what is already saved (plan-ten-agent stage 2), and the
         // terms it reads: the prompt uses draft_transaction_edit, draft_transaction_delete,

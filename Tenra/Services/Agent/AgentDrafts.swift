@@ -549,7 +549,7 @@ extension AgentDraftBook.Writer {
 extension AgentDraftBook.Writer {
     /// Saves a goal, money towards it, a debt, a repayment, an asset or its valuation through
     /// GoalStore, DebtStore and AssetStore. What the draft tools checked is checked again here,
-    /// since time passes before Save: a new debt or asset still needs Tenra Pro, and a repayment
+    /// since time passes before Save: a new debt or asset still fits the free plan or Pro, and a repayment
     /// still fits in what is left (two drafts for the same debt, or a repayment added by hand
     /// since).
     static func savePlan(
@@ -570,7 +570,7 @@ extension AgentDraftBook.Writer {
             return .goalContribution(goalId: goalId, contributionId: contribution.id)
         case .debt(let debt):
             guard let debts else { throw AgentDraftError.planGone }
-            guard isPro() else { throw AgentDraftError.needsPro }
+            guard FreeLimit.debts.allowsAnother(kept: debts.openCount, isPro: isPro()) else { throw AgentDraftError.needsPro }
             await debts.add(debt)
             return .debt(debt.id)
         case .debtRepayment(let debtId, let repayment):
@@ -582,7 +582,7 @@ extension AgentDraftBook.Writer {
             return .debtRepayment(debtId: debtId, repaymentId: repayment.id)
         case .asset(let asset):
             guard let assets else { throw AgentDraftError.planGone }
-            guard isPro() else { throw AgentDraftError.needsPro }
+            guard FreeLimit.assets.allowsAnother(kept: assets.held.count, isPro: isPro()) else { throw AgentDraftError.needsPro }
             await assets.add(asset)
             return .asset(asset.id)
         case .assetValuation(let assetId, let valuation):

@@ -187,14 +187,22 @@ struct AssetToolsTests {
         #expect(undated.error != nil)
     }
 
-    @Test func aNewAssetNeedsProAndItsValuationDoesNot() async throws {
+    @Test func aSecondAssetNeedsProAndAValuationDoesNot() async throws {
         let free = Self.make(isPro: false)
+        let first = await free.toolkit.execute(name: "draft_asset", input: ["name": "Машина", "kind": "vehicle", "value": 9_000_000])
+        #expect(first.value != nil, "\(first.error ?? "")")
+
+        // The free place is taken before the draft is saved: it needs Pro now.
+        await free.assets.add(Self.flat)
+        let draftId = try #require(first.value?["draft_id"]?.stringValue)
+        await free.book.save(draftId)
+        #expect(free.book.states[draftId] == .failed)
+        #expect(free.assets.held.count == 1)
+
         let refused = await free.toolkit.execute(name: "draft_asset", input: ["name": "Машина", "kind": "vehicle", "value": 9_000_000])
         #expect(refused.error?.contains("Tenra Pro") == true)
-        #expect(free.book.drafts.isEmpty)
 
-        // An asset kept after Pro ended stays open to value.
-        await free.assets.add(Self.flat)
+        // What is kept stays open to value.
         let output = await free.toolkit.execute(name: "draft_asset_valuation", input: ["asset": "a_flat", "value": 72_000_000])
         #expect(output.value != nil)
     }

@@ -273,6 +273,7 @@ class AppCoordinator {
                 let state = AgentContextSnapshot.AppState(
                     isPro: PremiumManager.shared.isPro,
                     freeAccountLimit: PremiumConfig.freeAccountLimit,
+                    freePlaces: Self.freePlaces(Self.kept(accounts: store.accounts, debts: debts, assets: assets)),
                     capturing: WalletCaptureStore.shared.hasEverCaptured,
                     onReview: WalletCaptureStore.shared.toReview.count,
                     automaticBackups: backups.automaticBackupsEnabled,
@@ -289,7 +290,9 @@ class AppCoordinator {
             access: AssistantViewModel.Access(
                 isPro: { PremiumManager.shared.isPro },
                 loadUsage: { usage.load() },
-                saveUsage: { usage.save($0) }
+                saveUsage: { usage.save($0) },
+                freeVoiceLeft: { FreeUsageStore.shared.voiceLeft() },
+                spendFreeVoice: { FreeUsageStore.shared.spendVoice() }
             ),
             drafts: drafts,
             describeDraft: { toolkit.describe($0) },
@@ -316,6 +319,30 @@ class AppCoordinator {
 
     func consumePendingSubscription() {
         pendingSubscriptionSeriesId = nil
+    }
+
+    /// How many of each section the free plan counts are kept now (`FreeLimit`). What is not
+    /// loaded yet is left out: its zero would read as "none".
+    static func kept(accounts: [Account], debts: DebtStore?, assets: AssetStore?) -> [FreeLimit: Int] {
+        var kept: [FreeLimit: Int] = [:]
+        if !accounts.isEmpty {
+            kept[.accounts] = accounts.count { !$0.isDeposit && !$0.isLoan }
+            kept[.deposits] = accounts.count { $0.isDeposit }
+            kept[.loans] = accounts.count { $0.isLoan && !$0.isPaidOffLoan }
+        }
+        if let debts, debts.isLoaded { kept[.debts] = debts.openCount }
+        if let assets, assets.isLoaded { kept[.assets] = assets.held.count }
+        return kept
+    }
+
+    /// The free plan's places for Ten's context: "deposits 0 of 1 free, loans 1 of 1 free". The
+    /// regular accounts have their own words in the line.
+    static func freePlaces(_ kept: [FreeLimit: Int]) -> String? {
+        let places = FreeLimit.allCases.compactMap { limit -> String? in
+            guard limit != .accounts, let count = kept[limit] else { return nil }
+            return "\(limit.rawValue) \(count) of \(limit.count) free"
+        }
+        return places.isEmpty ? nil : places.joined(separator: ", ")
     }
 
     /// A URL the app was opened with: Tenra's own (`tenra://`, from a widget or Control Center)
@@ -660,7 +687,9 @@ class AppCoordinator {
         // Where the person is, on every usage event (UsageEvents, plan-sales §4): no
         // identifier, only these labels.
         let usageStore = transactionStore
-        UsageEvents.shared.traits = { [weak usageStore] in
+        let usageDebts = debtStore
+        let usageAssets = assetStore
+        UsageEvents.shared.traits = { [weak usageStore, weak usageDebts, weak usageAssets] in
             let premium = PremiumManager.shared
             let plan = premium.isFounder ? "founder" : premium.proStatus?.isTrial == true ? "trial" : premium.isPro ? "pro" : "free"
             return UsageTraits(
@@ -668,7 +697,8 @@ class AppCoordinator {
                 entries: usageStore?.transactions.count ?? 0,
                 reminder: SpendingReminder.isEnabled(),
                 capture: WalletCaptureStore.shared.firstCaptureAt != nil,
-                onboarding: UserDefaults.standard.string(forKey: "activation.onboarding") ?? "none"
+                onboarding: UserDefaults.standard.string(forKey: "activation.onboarding") ?? "none",
+                kept: Self.kept(accounts: usageStore?.accounts ?? [], debts: usageDebts, assets: usageAssets)
             )
         }
 

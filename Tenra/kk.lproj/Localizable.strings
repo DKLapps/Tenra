@@ -1436,10 +1436,16 @@
 
 // MARK: - Premium
 "premium.unlock" = "Pro-ны ашу";
-"premium.locked.voice.title" = "Дауыспен енгізу: Pro мүмкіндігі";
-"premium.locked.voice.message" = "Операцияларды дауыспен қосыңыз: соманы және санатты айтсаңыз болды, қалғанын Tenra толтырады.";
-"premium.locked.import.title" = "Үзінді көшірмелерді импорттау: Pro мүмкіндігі";
-"premium.locked.import.message" = "Әр операцияны қолмен енгізудің орнына банктің PDF үзінді көшірмелері мен CSV файлдарын автоматты түрде импорттаңыз.";
+"premium.locked.voice.title" = "Тегін дауыстық жазбалар бітті";
+"premium.locked.voice.message" = "Айына 10 жазба тегін. Tenra Pro-да шектеу жоқ.";
+"premium.locked.import.title" = "Тегін импорт пайдаланылды";
+"premium.locked.import.message" = "Бір файл тегін. Tenra Pro-мен қалағаныңызша.";
+"free.limit.accounts" = "Тағы шоттар";
+"free.limit.deposits" = "Тағы депозиттер";
+"free.limit.loans" = "Тағы несиелер";
+"free.limit.debts" = "Тағы қарыздар";
+"free.limit.assets" = "Тағы активтер";
+"free.limit.hint" = "Тегін: %lld. Қосып қойғандарыңыздың бәрі қалады.";
 "paywall.unavailable.title" = "Сатып алу уақытша қолжетімсіз";
 "paywall.unavailable.message" = "Қазір Tenra Pro сатып алу мүмкін емес. Кейінірек қайталап көріңіз.";
 "paywall.unavailable.offline" = "Интернет байланысын тексеріп, қайталап көріңіз.";

@@ -136,13 +136,14 @@ final class ProductAnalytics {
     // MARK: - Events
 
     /// An event `UsageEvents` queued for Tenra's server, mirrored with the person's state;
-    /// `extra` is what only PostHog gets (`entry_type` on `entry`).
-    func mirror(_ event: UsageEvent, extra: [String: String] = [:]) {
+    /// `extra` is what only PostHog gets (`entry_type` on `entry`), `kept` how many accounts,
+    /// deposits, loans, debts and assets the person keeps.
+    func mirror(_ event: UsageEvent, extra: [String: String] = [:], kept: [FreeLimit: Int] = [:]) {
         guard isConfigured, UsageEvents.shared.isEnabled else { return }
         PostHogSDK.shared.capture(
             event.name,
             properties: Self.eventProperties(event, extra: extra),
-            userProperties: Self.personProperties(event),
+            userProperties: Self.personProperties(event, kept: kept),
             userPropertiesSetOnce: ["install_week": event.cohort]
         )
     }
@@ -185,8 +186,8 @@ final class ProductAnalytics {
         return properties
     }
 
-    nonisolated static func personProperties(_ event: UsageEvent) -> [String: Any] {
-        [
+    nonisolated static func personProperties(_ event: UsageEvent, kept: [FreeLimit: Int] = [:]) -> [String: Any] {
+        var properties: [String: Any] = [
             "plan": event.plan,
             "entries": event.entries,
             "reminder": event.reminder,
@@ -194,6 +195,8 @@ final class ProductAnalytics {
             "onboarding": event.onboarding,
             "app_language": event.lang,
         ]
+        for (limit, count) in kept { properties["kept_\(limit.rawValue)"] = UsageEvents.keptBucket(count) }
+        return properties
     }
 
     /// A type name, an error domain or a reason from code: ASCII letters, digits and `._-:`,

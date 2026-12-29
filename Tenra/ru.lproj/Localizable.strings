@@ -1436,10 +1436,16 @@
 
 // MARK: - Premium
 "premium.unlock" = "Разблокировать Pro";
-"premium.locked.voice.title" = "Голосовой ввод: функция Pro";
-"premium.locked.voice.message" = "Добавляйте операции голосом: просто назовите сумму и категорию, Tenra заполнит остальное.";
-"premium.locked.import.title" = "Импорт выписок: функция Pro";
-"premium.locked.import.message" = "Импортируйте PDF-выписки банков и CSV-файлы автоматически, не вводя каждую операцию вручную.";
+"premium.locked.voice.title" = "Бесплатные записи голосом закончились";
+"premium.locked.voice.message" = "10 в месяц бесплатно. С Tenra Pro без лимита.";
+"premium.locked.import.title" = "Бесплатный импорт использован";
+"premium.locked.import.message" = "Один файл бесплатно. С Tenra Pro сколько угодно.";
+"free.limit.accounts" = "Ещё счета";
+"free.limit.deposits" = "Ещё депозиты";
+"free.limit.loans" = "Ещё кредиты";
+"free.limit.debts" = "Ещё долги";
+"free.limit.assets" = "Ещё активы";
+"free.limit.hint" = "Бесплатно: %lld. Всё уже добавленное останется.";
 "paywall.unavailable.title" = "Покупки временно недоступны";
 "paywall.unavailable.message" = "Сейчас Tenra Pro нельзя купить. Попробуйте позже.";
 "paywall.unavailable.offline" = "Проверьте подключение к интернету и попробуйте снова.";

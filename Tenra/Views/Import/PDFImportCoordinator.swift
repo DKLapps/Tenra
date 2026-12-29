@@ -277,6 +277,7 @@ struct PDFImportCoordinator: View {
                 transferEligibleIds = review.transferEligibleIds
                 parsedTransactions = review.transactions
                 showingTransactionPreview = true
+                if !PremiumManager.shared.isPro { FreeUsageStore.shared.spendImport() }
             }
         } catch {
             ProductAnalytics.shared.error(.statementImport, error)

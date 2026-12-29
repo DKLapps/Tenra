@@ -662,6 +662,32 @@ struct AssistantViewModelTests {
         #expect(model.allowance?.remaining == PremiumConfig.Assistant.trialActions - 1)
     }
 
+    @Test func aSpokenRecordTakesAFreeVoiceRecordBeforeAnAnswer() async {
+        let usage = UsageBox()
+        var voiceLeft = 1
+        var access = usage.access(now: Self.now)
+        access.freeVoiceLeft = { voiceLeft }
+        access.spendFreeVoice = { voiceLeft -= 1 }
+        let model = AssistantViewModel(
+            conversation: AgentConversation(transport: ScriptedTransport([]), toolkit: FakeToolkit()),
+            context: { "" },
+            access: access,
+            drafts: Self.book(),
+            fastPath: Self.coffeeFastPath
+        )
+
+        // A typed record takes neither.
+        await model.send("кофе 1500")
+        #expect(voiceLeft == 1)
+        await model.send("кофе 900", spoken: true)
+        #expect(voiceLeft == 0)
+        #expect(usage.usage.trialUsed == 0)
+        // No free voice record left: the next one takes one of Ten's answers.
+        await model.send("кофе 900", spoken: true)
+        #expect(voiceLeft == 0)
+        #expect(usage.usage.trialUsed == 1)
+    }
+
     @Test func aSpokenRecordWithNoFreeAnswersLeftOffersPro() async {
         let usage = UsageBox(AssistantUsage(firstUse: Self.now, trialUsed: PremiumConfig.Assistant.trialActions))
         let book = Self.book()

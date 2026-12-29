@@ -32,7 +32,7 @@ the model's merchant too and sets `ReceiptDraft.isRecipient`. A fee line ("ко�
 
 **"Open in Tenra"** (`CFBundleDocumentTypes`, `AppCoordinator.pendingAttachment`): where the
 assistant runs, it attaches the file; elsewhere `MainTabView` opens the action tab's Import page and
-`OCRTab` hands the PDF to `PDFImportCoordinator(incomingFile:)` (behind Tenra Pro, as the tab is).
+`OCRTab` hands the PDF to `PDFImportCoordinator(incomingFile:)` (one file is free, then Tenra Pro, as the tab is: [premium.md](premium.md), Free limits).
 Either way the copy in Documents/Inbox is deleted once read (`DocumentImportService.discardCopy`).
 A CSV opened without the assistant is not taken yet.
 

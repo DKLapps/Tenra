@@ -390,9 +390,9 @@ struct AssetDetailView: View {
                 )
             }
         }
-        .paywallSheet(isPresented: $showingEstimatePaywall, source: .assetEstimate) {
+        .paywallSheet(isPresented: $showingEstimatePaywall, source: .assetEstimate, onUnlocked: {
             showingEstimate = true
-        }
+        })
         .sheet(item: $editingValuation) { valuation in
             AssetValuationEditView(valuation: valuation, currency: asset.currency) { updated in
                 Task { await assetStore.updateValuation(updated, in: asset.id) }

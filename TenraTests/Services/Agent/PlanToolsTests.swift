@@ -221,13 +221,27 @@ struct PlanToolsTests {
         #expect(setup.goals.goal(id: "g_trip")?.contributions.isEmpty == true)
     }
 
-    @Test func aNewDebtNeedsPro() async throws {
+    /// Fills the free plan's open debts.
+    private static func fillFreeDebts(_ debts: DebtStore) async {
+        for index in 0..<FreeLimit.debts.count {
+            await debts.add(PersonalDebt(id: "d_\(index)", direction: .iOwe, person: "P\(index)", amount: 100, currency: "KZT"))
+        }
+    }
+
+    @Test func aDebtPastTheFreeOnesNeedsPro() async throws {
         let free = Self.make(isPro: false)
+        await Self.fillFreeDebts(free.debts)
         let refused = await free.toolkit.execute(name: "draft_debt", input: [
             "direction": "owed_to_me", "person": "Ерлан", "amount": 30_000, "currency": .null, "date": .null, "due_date": "2026-10-30", "note": .null,
         ])
         #expect(refused.error?.contains("Tenra Pro") == true)
         #expect(free.book.drafts.isEmpty)
+        // One place given back, one more debt.
+        await free.debts.delete(id: "d_0")
+        let allowed = await free.toolkit.execute(name: "draft_debt", input: [
+            "direction": "owed_to_me", "person": "Ерлан", "amount": 30_000, "currency": .null, "date": .null, "due_date": .null, "note": .null,
+        ])
+        #expect(allowed.value != nil, "\(allowed.error ?? "")")
 
         let pro = Self.make()
         let output = await pro.toolkit.execute(name: "draft_debt", input: [
@@ -285,6 +299,7 @@ struct PlanToolsTests {
     @Test func aDebtDraftNeedsProStillAtSave() async throws {
         let pro = ProFlag()
         let setup = Self.make(pro: pro)
+        await Self.fillFreeDebts(setup.debts)
         let output = await setup.toolkit.execute(name: "draft_debt", input: [
             "direction": "owed_to_me", "person": "Ерлан", "amount": 30_000, "currency": .null, "date": .null, "due_date": .null, "note": .null,
         ])
@@ -295,7 +310,7 @@ struct PlanToolsTests {
         await setup.book.save(draftId)
 
         #expect(setup.book.states[draftId] == .failed)
-        #expect(setup.debts.debts.isEmpty)
+        #expect(setup.debts.openCount == FreeLimit.debts.count)
     }
 
     @Test func describeNamesWhatAPlanDraftWrites() {

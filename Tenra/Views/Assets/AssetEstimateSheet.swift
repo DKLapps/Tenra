@@ -56,9 +56,9 @@ struct AssetEstimateSheet: View {
                 }
             }
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .assetEstimate) {
+        .paywallSheet(isPresented: $showingPaywall, source: .assetEstimate, onUnlocked: {
             model.edit()
-        }
+        })
         .confirmsUnsavedChanges(hasUnsavedInput, request: $isClosing)
         .onChange(of: model.phase) { _, phase in
             // The search saves the characteristics into the asset first.

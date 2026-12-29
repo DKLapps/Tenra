@@ -1436,10 +1436,16 @@
 
 // MARK: - Premium
 "premium.unlock" = "Proにアップグレード";
-"premium.locked.voice.title" = "音声入力はProの機能です";
-"premium.locked.voice.message" = "音声で取引を追加。金額とカテゴリを話すだけで、残りはTenraが入力します。";
-"premium.locked.import.title" = "明細の取り込みはProの機能です";
-"premium.locked.import.message" = "取引を1件ずつ入力する代わりに、銀行のPDF明細やCSVファイルを自動で取り込めます。";
+"premium.locked.voice.title" = "無料の音声記録を使い切りました";
+"premium.locked.voice.message" = "毎月10件まで無料です。Tenra Pro なら無制限です。";
+"premium.locked.import.title" = "無料のインポートは使用済みです";
+"premium.locked.import.message" = "1ファイルまで無料です。Tenra Pro なら何件でも取り込めます。";
+"free.limit.accounts" = "口座をもっと追加";
+"free.limit.deposits" = "預金をもっと追加";
+"free.limit.loans" = "ローンをもっと追加";
+"free.limit.debts" = "貸し借りをもっと追加";
+"free.limit.assets" = "資産をもっと追加";
+"free.limit.hint" = "無料枠: %lld件。追加済みのものはそのまま残ります。";
 "paywall.unavailable.title" = "現在、購入できません";
 "paywall.unavailable.message" = "現在Tenra Proを購入できません。しばらくしてからもう一度お試しください。";
 "paywall.unavailable.offline" = "インターネット接続を確認して、もう一度お試しください。";

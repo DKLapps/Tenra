@@ -78,16 +78,19 @@ struct FinancesTab: View {
 /// Full-screen voice recording tab.
 /// VoiceInputView is embedded directly — no button trigger needed.
 /// After recognition completes, pushes to VoiceInputConfirmationView.
+/// Without Pro it opens while this month's free voice records last (`FreeUsageStore`).
 struct VoiceTab: View {
     @Environment(AppCoordinator.self) private var coordinator
     @Environment(PremiumManager.self) private var premium
 
     @State private var voiceService = VoiceInputService()
     @State private var parser: VoiceInputParser? = nil
+    /// Nil until the tab opens and reads it.
+    @State private var freeLeft: Int?
 
     var body: some View {
         NavigationStack {
-            if !premium.isPro {
+            if !premium.isPro, freeLeft == 0 {
                 PremiumLockedView(
                     icon: "mic.fill",
                     title: String(localized: "premium.locked.voice.title"),
@@ -107,7 +110,14 @@ struct VoiceTab: View {
                 transactionsViewModel: coordinator.transactionsViewModel,
                 categoriesViewModel: coordinator.categoriesViewModel,
                 accountsViewModel: coordinator.accountsViewModel,
-                embeddedInTab: true
+                embeddedInTab: true,
+                onSaved: {
+                    guard !premium.isPro else { return true }
+                    FreeUsageStore.shared.spendVoice()
+                    let left = FreeUsageStore.shared.voiceLeft()
+                    freeLeft = left
+                    return left > 0
+                }
             )
             .task {
                 if parser == nil {
@@ -123,6 +133,7 @@ struct VoiceTab: View {
             }
         }
         .softScrollEdges()
+        .onAppear { freeLeft = FreeUsageStore.shared.voiceLeft() }
     }
 }
 
@@ -157,10 +168,12 @@ struct AssistantTab: View {
 struct OCRTab: View {
     @Environment(AppCoordinator.self) private var coordinator
     @Environment(PremiumManager.self) private var premium
+    /// Read when the tab opens (nil until then): the file being imported now keeps its screens.
+    @State private var freeLeft: Int?
 
     var body: some View {
         NavigationStack {
-            if !premium.isPro {
+            if !premium.isPro, freeLeft == 0 {
                 PremiumLockedView(
                     icon: "doc.viewfinder",
                     title: String(localized: "premium.locked.import.title"),
@@ -204,6 +217,7 @@ struct OCRTab: View {
             }
         }
         .softScrollEdges()
+        .onAppear { freeLeft = FreeUsageStore.shared.importsLeft }
     }
 
     /// A PDF opened in Tenra from another app while the assistant cannot take it (MainTabView

@@ -14,7 +14,7 @@
 //      Button {
 //          if premium.isPro { doGatedThing() } else { showPaywall = true }
 //      } label: { ... }
-//      .paywallSheet(isPresented: $showPaywall, source: .assetAdd)
+//      .paywallSheet(isPresented: $showPaywall, source: .assetAdd, onUnlocked: { doGatedThing() })
 //
 //  `source` names the gate for RevenueCat's `paywall_source` attribute (PremiumManager) and
 //  picks the gate's placement: a placement set up in the RevenueCat dashboard under the same
@@ -237,11 +237,16 @@ private struct PaywallSheetContent: View {
 
 extension View {
     /// Presents the RevenueCat paywall when `isPresented` becomes true.
+    ///
+    /// ⚠️ `onUnlocked` stays the last parameter, and call sites name it: a trailing closure binds
+    /// to the last one in Swift 5. While `onDismiss` was last (1.12), every gate ran its
+    /// "unlocked" step when the paywall was closed, so a closed paywall opened the Pro form.
+    /// Pinned by `PaywallSheetClosureTests`.
     func paywallSheet(
         isPresented: Binding<Bool>,
         source: PaywallSource,
-        onUnlocked: (() -> Void)? = nil,
-        onDismiss: (() -> Void)? = nil
+        onDismiss: (() -> Void)? = nil,
+        onUnlocked: (() -> Void)? = nil
     ) -> some View {
         modifier(PaywallSheet(isPresented: isPresented, source: source, onUnlocked: onUnlocked, onDismiss: onDismiss))
     }

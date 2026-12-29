@@ -134,6 +134,8 @@ final class ImportFlowCoordinator {
 
         importResult = result
         currentStep = .result
+        // The free plan's file is spent once it brought something in.
+        if result.importedCount > 0, !PremiumManager.shared.isPro { FreeUsageStore.shared.spendImport() }
         RatingPromptService.shared.recordTransactionAdded(count: result.importedCount)
 
 

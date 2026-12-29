@@ -72,11 +72,11 @@ struct LoansListView: View {
         }
     }
 
-    /// Loans are a Pro feature (amortization + payment tracking): every add path routes
-    /// non-Pro users to the paywall.
+    /// The free plan holds one loan still being paid (`FreeLimit`); past it every add path goes
+    /// to the paywall.
     private func addLoan() {
         HapticManager.light()
-        if premium.isPro {
+        if FreeLimit.loans.allowsAnother(kept: loansViewModel.activeLoans.count, isPro: premium.isPro) {
             showingAddLoan = true
         } else {
             showingPaywall = true
@@ -145,6 +145,11 @@ struct LoansListView: View {
                         }
                         .screenPadding()
 
+                        if mode == .browsing {
+                            FreeLimitRow(.loans, kept: loansViewModel.activeLoans.count, action: addLoan)
+                                .screenPadding()
+                        }
+
                         if !filteredClosedLoans.isEmpty {
                             closedLoansSection
                         }
@@ -212,10 +217,10 @@ struct LoansListView: View {
             try? await Task.sleep(for: .milliseconds(450))
             addLoan()
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .loanAdd) {
+        .paywallSheet(isPresented: $showingPaywall, source: .loanAdd, onUnlocked: {
             // After unlocking Pro, continue straight into the add-loan flow.
             showingAddLoan = true
-        }
+        })
         .sheet(isPresented: $showingAddLoan) {
             LoanEditView(
                 loansViewModel: loansViewModel,

@@ -124,11 +124,11 @@ private struct AssistantAttachmentSources: ViewModifier {
             guard takesHandedOverFiles, wanted, coordinator.consumePendingStatementPick() else { return }
             source = .file
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .importStatement) {
+        .paywallSheet(isPresented: $showingPaywall, source: .importStatement, onUnlocked: {
             guard let url = csvAwaitingPro else { return }
             csvAwaitingPro = nil
             importCSV(url)
-        }
+        })
         .onChange(of: showingPaywall) { _, shown in
             // Closed without Pro: the copy of the file goes.
             guard !shown, !premium.isPro, let url = csvAwaitingPro else { return }
@@ -140,7 +140,8 @@ private struct AssistantAttachmentSources: ViewModifier {
     /// A picked or handed-over file: a CSV into its import flow, a PDF read as a statement.
     private func openFile(_ url: URL) {
         if UTType(filenameExtension: url.pathExtension)?.conforms(to: .commaSeparatedText) == true {
-            guard premium.isPro else {
+            // The first file is free, then CSV import is Pro.
+            guard premium.isPro || FreeUsageStore.shared.importsLeft > 0 else {
                 csvAwaitingPro = url
                 // Once the file picker's sheet is gone: a sheet asked for while another is
                 // closing never shows.

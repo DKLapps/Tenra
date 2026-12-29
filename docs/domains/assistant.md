@@ -146,7 +146,8 @@ Rules:
   screen's path (Undo deletes the series and what it created). An expense or income is edited on
   the card before saving: the voice form opens, `makeDraft` parses it again (`AgentDraftEditor`),
   `AgentDraftBook.replace` swaps it, and the next question tells the model in `<draft_status>`.
-  `draft_debt` and `draft_asset` are Pro (without Pro Ten offers a fact instead); valuing an asset
+  `draft_debt` and `draft_asset` are free while the free plan has a place (`FreeLimit`; past it Ten
+  offers a fact instead); valuing an asset
   already kept is not. `draft_asset_valuation` takes a value, or an area and a price per unit from
   listings that the phone multiplies (Ten knows no market prices and does no arithmetic); its
   valuation is `source: .assistant`, as `draft_asset`'s value of today.
@@ -159,7 +160,8 @@ Rules:
   ([currency.md](currency.md)); Ten says a bank's own buy and sell rates differ.
 - Sweeps over 19k transactions run off the main actor on a snapshot (red flag 9), or use
   `TransactionStore`'s O(1) indexes. The agent keeps no caches of its own (red flag 12).
-- Pro limits are checked in the tool.
+- Pro limits are checked in the tool. The context's `state:` line says how many free places are
+  taken (`deposits 0 of 1 free, …`) without Pro.
 - Text from statements and notes (merchant names, comments) is marked as data in results: it is a
   prompt-injection input, and writing needs a confirmation anyway.
 
@@ -853,7 +855,9 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 
 - **Free allowance** (`PremiumConfig.Assistant`, counted in Keychain by `AssistantUsageStore`, so
   it survives a reinstall; `AssistantAllowance`): 30 actions in the first 7 days, then 10 a month,
-  reset on the 1st. An action is a spoken entry, an attachment, or a reply with analysis or a plan.
+  reset on the 1st. An action is a spoken entry past the month's free voice records
+  (`FreeUsageStore`, 10; [premium.md](premium.md), Free limits), an attachment, or a reply with
+  analysis or a plan.
   A typed entry the phone's parser understands ("coffee 1500") is free (one whose category it
   only guessed goes to the model while an action is left, §3); so are the Home notices
   (looking into one is an action) and the Analytics tab. `AssistantViewModel.Access` checks before

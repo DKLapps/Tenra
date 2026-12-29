@@ -145,7 +145,10 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `UsageEvents.expectEntry` just before the save, valid for a minute and once), which only
   PostHog gets: the server's `entry` keeps its empty value. `entry_form` carries `entry_source`
   (`grid`, `quick` for a widget's category, `category`, `asset`), PostHog only as well. Person properties on each: `plan`, `entries` (a range), `reminder`,
-  `auto_capture`, `onboarding`, `app_language`; `install_week` set once. The SDK adds
+  `auto_capture`, `onboarding`, `app_language`, and since 1.13 how many accounts, deposits, loans,
+  open debts and assets are kept (`kept_accounts`, `kept_deposits`, `kept_loans`, `kept_debts`,
+  `kept_assets`: "0" to "4", then "5+"; PostHog only, left out until the data is loaded);
+  `install_week` set once. The SDK adds
   `Application Installed / Opened / Backgrounded` and the app version, OS and device model.
 - **Errors**: `app_error` with `area` (`AppErrorArea`: `transaction_add`, `transaction_edit`,
   `statement_import`, `receipt_scan`, `csv_import`, `backup_auto`, `backup_manual`,

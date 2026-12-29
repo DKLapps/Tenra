@@ -36,7 +36,8 @@ final class FinanceToolkit: AgentToolExecuting {
     /// `estimate_asset_value` asks the server (POST /v1/valuation); without it the tool is not
     /// available.
     let valuation: AgentValuationTransport?
-    /// Debts and assets are Tenra Pro: `draft_debt` and `draft_asset` ask before filing one.
+    /// Debts and assets past the free limits are Tenra Pro: `draft_debt` and `draft_asset` ask
+    /// before filing one (`FreeLimit`).
     let isPro: () -> Bool
     /// The payments the Wallet and bank automations saved, with what is still on review.
     let captures: WalletCaptureStore
@@ -56,7 +57,7 @@ final class FinanceToolkit: AgentToolExecuting {
     ///   - goals, debts, assets: the savings goals, personal debts and assets; without them
     ///     their tools answer "not available".
     ///   - valuation: the server's valuation from listings (`estimate_asset_value`).
-    ///   - isPro: whether the person has Tenra Pro (new debts and assets need it).
+    ///   - isPro: whether the person has Tenra Pro (debts and assets past the free limits need it).
     ///   - learned: the accounts the person confirmed per category in the voice flow.
     ///   - suggestAccount: the account the history suggests for a category (by name), as the
     ///     add-expense screen ranks them.

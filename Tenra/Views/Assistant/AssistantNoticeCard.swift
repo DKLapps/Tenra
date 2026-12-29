@@ -107,10 +107,10 @@ struct AssistantNoticesSection: View {
                 Task { await coordinator.assetStore.add(asset) }
             }
         }
-        // Adding an asset is Tenra Pro: after unlocking it, the form opens.
-        .paywallSheet(isPresented: $showingAssetPaywall, source: .assetAdd) {
+        // Past the free assets adding one is Tenra Pro: after unlocking it, the form opens.
+        .paywallSheet(isPresented: $showingAssetPaywall, source: .assetAdd, onUnlocked: {
             assetLoanId = paywallLoanId
-        }
+        })
         .fullScreenCover(item: $reviewYear) { reference in
             YearReviewScreen(year: reference.id)
         }
@@ -152,7 +152,7 @@ struct AssistantNoticesSection: View {
                         reviewYear = notice.subjectId.flatMap(Int.init).map(YearReference.init)
                     } else if notice.kind == .loanAsset {
                         inbox.markRead(notice.id)
-                        if PremiumManager.shared.isPro {
+                        if FreeLimit.assets.allowsAnother(kept: coordinator.assetStore.held.count, isPro: PremiumManager.shared.isPro) {
                             assetLoanId = notice.subjectId
                         } else {
                             paywallLoanId = notice.subjectId

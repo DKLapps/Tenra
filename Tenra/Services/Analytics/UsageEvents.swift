@@ -457,6 +457,9 @@ struct UsageTraits: Equatable, Sendable {
     var reminder = false
     var capture = false
     var onboarding = "none"
+    /// How many accounts, deposits, loans, debts and assets are kept (`FreeLimit`): PostHog's
+    /// person only, in ranges; Tenra's server never sees it.
+    var kept: [FreeLimit: Int] = [:]
 }
 
 /// One event as the server reads it (`UsageEventWire` in server/assistant/src/events.ts).
@@ -741,6 +744,11 @@ final class UsageEvents {
         }
     }
 
+    /// How many of a section are kept, for PostHog: "0" to "4", "5+".
+    nonisolated static func keptBucket(_ count: Int) -> String {
+        count >= 5 ? "5+" : String(max(0, count))
+    }
+
     /// The app's language as the server accepts it: `ru`, `pt-BR`; anything else by its first two letters.
     nonisolated static func languageCode(_ raw: String?) -> String {
         guard let raw, !raw.isEmpty else { return "en" }
@@ -836,7 +844,7 @@ final class UsageEvents {
         buffer.append(Queued(id: nextID, event: event))
         nextID += 1
         // PostHog sees the same events, by person (ProductAnalytics; off without its key).
-        if self === Self.shared { ProductAnalytics.shared.mirror(event, extra: posthog) }
+        if self === Self.shared { ProductAnalytics.shared.mirror(event, extra: posthog, kept: person.kept) }
         if buffer.count > Self.bufferLimit { buffer.removeFirst(buffer.count - Self.bufferLimit) }
         saveBuffer()
     }
