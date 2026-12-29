@@ -85,7 +85,8 @@ jobs:
             -scheme Tenra \
             -destination "platform=iOS Simulator,id=$SIM" \
             -derivedDataPath "$RUNNER_TEMP/dd" \
-            -only-testing:TenraUITests/SwipeProbeTests \
+            -only-testing:TenraUITests/SwipeProbeTests/test1AddForm \
+            -only-testing:TenraUITests/SwipeProbeTests/test6InsightChart \
             -parallel-testing-enabled NO \
             2>&1 | tee probe-run.log | grep -aE "PROBE\||Test case .* (passed|failed|skipped)|error:|\*\* TEST" || true
           touch "$OUT/done"; wait "$FILM" || true

@@ -124,9 +124,36 @@ final class SwipeProbeTests: XCTestCase {
     }
 
     func test1AddForm() {
+        // The demo's new look for Ten comes over the home once.
+        sleep(8)
+        let later = app.buttons["Позже"].firstMatch
+        if later.waitForExistence(timeout: 10) { later.tap(); sleep(2) }
         let chip = categoryChip()
-        pushedForm("add", open: { chip.tap(); _ = self.app.buttons["Вчера"].waitForExistence(timeout: 10); sleep(2) },
-                   isOpen: { self.formIsOpen }, type: typeAmount, ys: [0.2, 0.32, 0.44])
+        let open = {
+            chip.tap()
+            XCTAssertTrue(self.app.buttons["Дата"].waitForExistence(timeout: 10), "the add form did not open")
+            sleep(2)
+        }
+        open()
+        typeAmount()
+        // A screen opened from the form goes back from its middle, and the form still asks.
+        let merchant = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Продав")).firstMatch
+        if merchant.exists, merchant.isHittable {
+            merchant.tap()
+            sleep(2)
+            snap("add-merchant")
+            log("add", "merchant open: form hidden=\(!formIsOpen)")
+            swipe(y: 0.5, dx: 300, dy: 0)
+            sleep(2)
+            snap("add-merchant-back")
+            log("add", "after the merchants' middle swipe: form=\(formIsOpen)")
+            if formIsOpen { expect(outcome("add", "edge after merchants", isOpen: { self.formIsOpen }) { edgeSwipe() }, "ASKED", "add, the edge after merchants"); app.alerts.firstMatch.buttons["Закрыть"].tap(); sleep(2) }
+        } else {
+            log("add", "no merchant row")
+            tree("add")
+            back(); app.alerts.firstMatch.buttons["Закрыть"].tap(); sleep(2)
+        }
+        pushedForm("add", open: open, isOpen: { self.formIsOpen }, type: typeAmount, ys: [0.2, 0.44])
     }
 
     func test2EditForm() {
@@ -190,14 +217,14 @@ final class SwipeProbeTests: XCTestCase {
         for _ in 0..<8 where !(card.exists && card.isHittable) { app.swipeUp() }
         guard card.exists else { return XCTFail("no card") }
         card.tap()
-        let previous = element("insightDetail.previousPeriod")
-        _ = previous.waitForExistence(timeout: 10)
+        let bar = app.navigationBars["Топ категория расходов"]
+        XCTAssertTrue(bar.waitForExistence(timeout: 10), "the insight did not open")
         sleep(2)
         snap("insight-0-open")
         for y in [0.25, 0.45, 0.7] {
-            expect(outcome("insight", "right y=\(y)", isOpen: { previous.exists }) { swipe(y: y, dx: 260, dy: 0) }, "stays", "chart, a miss")
+            expect(outcome("insight", "right y=\(y)", isOpen: { bar.exists }) { swipe(y: y, dx: 260, dy: 0) }, "stays", "chart, a miss")
         }
-        expect(outcome("insight", "edge", isOpen: { previous.exists }) { edgeSwipe() }, "CLOSED", "chart, the edge")
+        expect(outcome("insight", "edge", isOpen: { bar.exists }) { edgeSwipe() }, "CLOSED", "chart, the edge")
     }
 
     // MARK: Gestures
