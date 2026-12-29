@@ -28,7 +28,7 @@ struct CategoryEditView: View {
     @State private var budgetAmount: String = ""
     @State private var selectedPeriod: CustomCategory.BudgetPeriod = .monthly
     @State private var resetDay: Int = 1
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private var parsedBudget: Double? {

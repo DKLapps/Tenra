@@ -127,7 +127,7 @@ struct TransactionAddCoordinatorTests {
 
     // MARK: - Closing without saving
 
-    /// What the form asks about before it closes: what was typed or picked, never what Tenra
+    /// What holds the form against a missed swipe: what was typed or picked, never what Tenra
     /// fills in by itself (the suggested account, its currency).
     @Test func onlyWhatThePersonEnteredIsUnsaved() async {
         let graph = await TransactionFlowTestGraph.make()

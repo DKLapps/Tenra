@@ -27,7 +27,7 @@ struct AccountEditView: View {
     @State private var selectedIconSource: IconSource? = nil
     @State private var includeInBalance: Bool = true
     @State private var validationError: String? = nil
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private var parsedBalance: Double {

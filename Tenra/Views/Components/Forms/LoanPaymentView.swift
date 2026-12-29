@@ -67,10 +67,8 @@ struct LoanPaymentView: View {
     @State private var showingSubcategorySearch: Bool = false
 
     @State private var validationError: String? = nil
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
-    /// The cross was tapped: the form closes, or asks first with something typed.
-    @State private var isClosing = false
 
     /// Resolves the custom-category id for the currently selected category — needed
     /// to feed `SubcategorySelectorView`.
@@ -182,7 +180,7 @@ struct LoanPaymentView: View {
             }
         }
         .softScrollEdges()
-        .confirmsUnsavedChanges(baseline.isChanged(fields), request: $isClosing)
+        .holdsUnsavedChanges(baseline.isChanged(fields))
     }
 
     // MARK: - Sections
@@ -295,7 +293,7 @@ struct LoanPaymentView: View {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button {
-                isClosing = true
+                dismiss()
             } label: {
                 Image(symbol: "xmark")
             }

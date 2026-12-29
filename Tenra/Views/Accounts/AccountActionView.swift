@@ -27,8 +27,6 @@ struct AccountActionView: View {
     @State private var screenHeight: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var descriptionFocused: Bool
-    /// The cross was tapped: the form closes, or asks first with something typed.
-    @State private var isClosing = false
 
     /// - Parameter viewModel: A form already filled in (its amount goes to the keypad); by default
     ///   an empty one for `account`.
@@ -119,8 +117,8 @@ struct AccountActionView: View {
             .softScrollEdges()
         }
         // The accounts, the categories and the keypad are swiped and tapped fast: a miss goes
-        // nowhere, and with something typed even the way back asks.
-        .confirmsUnsavedChanges(viewModel.hasUnsavedInput, request: $isClosing)
+        // nowhere, and with something typed the sheet holds under a swipe down.
+        .holdsUnsavedChanges(viewModel.hasUnsavedInput)
         .backSwipeFromEdge()
         .onChange(of: viewModel.shouldDismiss) { _, should in
             if should { dismiss() }
@@ -340,7 +338,7 @@ struct AccountActionView: View {
     private var toolbarContent: some ToolbarContent {
         if isSheet {
             ToolbarItem(placement: .cancellationAction) {
-                Button(String(localized: "button.close"), symbol: "xmark") { isClosing = true }
+                Button(String(localized: "button.close"), symbol: "xmark") { dismiss() }
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

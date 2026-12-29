@@ -94,9 +94,8 @@ struct LinkPaymentsView: View {
     @State private var candidates: [Transaction] = []
     @State private var baseline: [Transaction] = []
     @State private var selectedIds: Set<String> = []
-    /// The person ticked a payment themselves: leaving without linking asks first.
+    /// The person ticked a payment themselves: a swipe does not lose the ticks.
     @State private var pickedByHand = false
-    @State private var isClosing = false
     @State private var searchText = ""
     /// DesignKit's recent queries under the search field (3.5.0).
     @AppStorage("linkPayments.recentSearches") private var recentSearches = RecentSearches()
@@ -148,7 +147,7 @@ struct LinkPaymentsView: View {
             .toolbar {
                 if isSheet {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "button.close"), symbol: "xmark") { isClosing = true }
+                        Button(String(localized: "button.close"), symbol: "xmark") { dismiss() }
                     }
                 }
                 ToolbarItem(placement: .principal) {
@@ -162,7 +161,7 @@ struct LinkPaymentsView: View {
                 }
             }
             .toolbar(.hidden, for: .tabBar)
-            .confirmsUnsavedChanges(pickedByHand && !selectedIds.isEmpty, request: $isClosing)
+            .holdsUnsavedChanges(pickedByHand && !selectedIds.isEmpty)
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),

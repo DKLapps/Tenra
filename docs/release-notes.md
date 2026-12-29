@@ -321,8 +321,8 @@ Tenra의 새로운 기능:
 - **The piggy bank is alive** (it opens with a first budget): it lives beside Ten, can be petted, and catches a
   coin when a goal has grown since Ten's home was last open.
 - **Forms do not close by a missed swipe** (the owner's choice, 2026-12-29, after the App Store review of
-  19 Dec; DesignKit's `.confirmsUnsavedChanges`): with something typed, the swipe, ✕ and Back ask "Close
-  without saving?"; the add form, the transfer, the background's slider and the charts go back from the
+  19 Dec; DesignKit's `.holdsUnsavedChanges`): with something typed a sheet stays under a swipe down, and
+  ✕ and Back close at once, with no question (his word of 2026-12-30); the add form, the transfer, the background's slider and the charts go back from the
   screen's edge only and no longer zoom out of a card
   ([design-system.md](design-system.md) §4 Closing a form).
 - **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
@@ -345,8 +345,8 @@ Tenra의 새로운 기능:
    swipe to other accounts, type an amount, swap the accounts, one in another currency; save and check both
    balances against what the cards promised.
 5. **Forms and misses**: type an amount in a new expense and swipe sideways beside the account cards, then
-   from the left edge: only the edge asks "Close without saving?". The same with a sheet pulled down (edit an
-   operation, a new account). With nothing typed everything closes at once. Move the background's slider and
+   from the left edge: only the edge goes back, at once and with no question. Pull down a sheet with something changed (edit an
+   operation, a new account): it stays, and ✕ closes it at once. Move the background's slider and
    a chart with quick, careless swipes.
    **Free limits, without Pro**: add a first deposit, then "+" again: the paywall; close it with ✕, and no form opens. The row under the list says how many are free.
 6. **Budget pace, upcoming payments, talking to Ten**: the three points below.

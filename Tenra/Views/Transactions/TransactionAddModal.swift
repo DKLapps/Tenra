@@ -121,8 +121,8 @@ struct TransactionAddModal: View {
         // restoration on pop isn't tied to this view's safe-area teardown.
         .toolbar(.hidden, for: .tabBar)
         // The account cards, the chips and the keypad are all swiped or tapped fast: a miss goes
-        // nowhere, and with something typed even the way back asks.
-        .confirmsUnsavedChanges(coordinator.hasUnsavedInput)
+        // nowhere, and only the edge and the back button go back.
+        .holdsUnsavedChanges(coordinator.hasUnsavedInput)
         .backSwipeFromEdge()
         .onAppear {
             tabBarVisibility?.isHidden = true

@@ -244,7 +244,7 @@ struct SubcategoryEditView: View {
     let onCancel: () -> Void
     
     @State private var name: String = ""
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<String>()
     
     var body: some View {

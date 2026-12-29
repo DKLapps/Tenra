@@ -2762,9 +2762,3 @@
 "avatar.status.online" = "온라인";
 "avatar.status.busy" = "방해금지";
 "avatar.status.offline" = "오프라인";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "저장하지 않고 닫을까요?";
-"unsavedChanges.message" = "변경 내용이 사라집니다.";
-"unsavedChanges.close" = "닫기";
-"unsavedChanges.stay" = "계속 편집";

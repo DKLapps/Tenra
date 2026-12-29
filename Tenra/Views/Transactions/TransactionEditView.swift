@@ -21,8 +21,6 @@ struct TransactionEditView: View {
     /// Set by the picker once linked: the edit screen closes after the picker has (the expense
     /// may have merged into the planned charge and be gone).
     @State private var linkedToSubscription = false
-    /// The cross was tapped: the form closes, or asks first with something typed.
-    @State private var isClosing = false
 
     // MARK: - Environment
 
@@ -266,7 +264,7 @@ struct TransactionEditView: View {
             }
         }
         .softScrollEdges()
-        .confirmsUnsavedChanges(coordinator.hasUnsavedChanges, request: $isClosing)
+        .holdsUnsavedChanges(coordinator.hasUnsavedChanges)
     }
 
     // MARK: - Toolbar
@@ -275,7 +273,7 @@ struct TransactionEditView: View {
         Group {
             ToolbarItem(placement: .cancellationAction) {
                 Button {
-                    isClosing = true
+                    dismiss()
                 } label: {
                     Image(symbol: "xmark")
                 }
