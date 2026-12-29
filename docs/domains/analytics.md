@@ -21,7 +21,7 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   is a milestone, skipped ones included (✕ in onboarding passes the rest of its steps), so these
   counts only fall along the path and the report's drop-off and retention bases add up to the
   installs. The onboarding step `capture` is no longer reached since 1.13: onboarding ends on
-  `categories` (currency, account, categories, then Home). Own entries count the person's own records only (`TransactionStore.onOwnRecords` and
+  `categories` (currency, account, categories, the trial offer, then Home). Own entries count the person's own records only (`TransactionStore.onOwnRecords` and
   `SpendingReminderPlan.isUserRecord`: no statement's rows, no series payments), kept in
   `usage.ownEntries`.
 - **Counters**: opens (cold or warm), own records, the paywall's steps by gate and plan, Ten's

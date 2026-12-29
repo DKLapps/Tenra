@@ -263,10 +263,13 @@ Tenra의 새로운 기능:
   buttons and a smaller cross; the big icon buttons are glass circles with the title under them.
   Since DesignKit 9.20.0 (the owner, 2026-12-23) the grey is lighter in both themes, and Home's
   cards over a gradient or a wallpaper let more of it through.
-- **Shorter onboarding, no paywall in it** (the owner, 2026-12-21, [decisions/2026-12-21-onboarding-without-paywall.md](decisions/2026-12-21-onboarding-without-paywall.md)):
-  currency, account, categories, then Home with the spotlight on the category grid. The first
-  expense step and the trial paywall left onboarding; Ten's trial card on Home comes from three
-  records (was ten, or a week with three). New installs only, so not in What's New.
+- **Shorter onboarding, the trial offer straight after the categories** (the owner, 2026-12-29,
+  [decisions/2026-12-29-trial-offer-ends-onboarding.md](decisions/2026-12-29-trial-offer-ends-onboarding.md)):
+  currency, account, categories, the trial paywall, then Home with the spotlight on the category
+  grid. The first expense step and the notification question left onboarding (builds 110 to 119
+  had no paywall in it either); Ten's trial card on Home comes from three records (was ten, or a
+  week with three), a day after the onboarding offer at the earliest. New installs only, so not
+  in What's New.
 - **A reminder the day after install for someone who recorded nothing** (the owner's approval of
   the funnel plan, 2026-12-21, [domains/insights.md](domains/insights.md) §Signal notifications):
   once, at the hour Tenra was used (10:00 to 20:00), on the permission already given; any record
@@ -348,9 +351,10 @@ The rest:
   Ten hops, laughs and is pulled. With «Уменьшение движения» on, Ten stands still.
 
 - **Onboarding** (delete the app, install the TestFlight build): welcome → currency → account →
-  categories; «Начать» opens Home at once, no paywall, the spotlight on the categories. ✕ on any
-  step also opens Home. After three records Ten's trial card shows under the history; «Попробовать
-  бесплатно» opens the paywall with prices.
+  categories; «Начать» opens the paywall with prices and «Попробовать 2 недели бесплатно», with no
+  notification question before it; closing it opens Home once, the spotlight on the categories.
+  ✕ on any step opens Home with no paywall. A day later, after three records, Ten's trial card
+  shows under the history; «Попробовать бесплатно» opens the same paywall.
 - **First-entry reminder**: on a fresh install finish onboarding, record nothing, send Tenra to
   the background; the next day at that hour (10:00 to 20:00) a notification from Ten comes; a tap
   opens Home with the category grid lit. With one record made before, nothing comes.
@@ -413,7 +417,7 @@ Accounts (Finances, Accounts) are shown as a stack of cards. In a transfer, a bu
 
 A category with a budget shows how its current period is going. Finances has a card "Upcoming payments" once there is a subscription, a loan or a planned expense; it opens the list by day.
 
-Onboarding is now currency, account and categories, with no paywall in it. A card "Try Tenra Pro free" may show on Home after three records, only for people who never had Tenra Pro; its button opens the same paywall as Settings, and the close button removes it for good.
+Onboarding is now currency, account and categories. After the last step the Tenra Pro paywall with its free trial shows once; the close button at its top right opens the app, which works without a subscription. A card "Try Tenra Pro free" may show on Home a day later, after three records, only for people who never had Tenra Pro; its button opens the same paywall as Settings, and the close button removes it for good.
 
 Repeating income is now saved as income. Someone who has earlier repeating income saved as expenses by an older version sees a card on Home with a list to correct; nothing changes until they confirm.
 
