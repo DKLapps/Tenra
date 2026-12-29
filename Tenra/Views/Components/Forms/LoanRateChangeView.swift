@@ -21,7 +21,7 @@ struct LoanRateChangeView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [rateText, effectiveFromDate, noteText]
+        [FormInput.number(rateText), effectiveFromDate, noteText]
     }
 
     var body: some View {

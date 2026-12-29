@@ -43,7 +43,7 @@ struct AccountEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [name, balanceText, currency, selectedIconSource, includeInBalance]
+        [name, FormInput.number(balanceText), currency, selectedIconSource, includeInBalance]
     }
 
     var body: some View {

@@ -60,6 +60,10 @@ struct AssetEstimateSheet: View {
             model.edit()
         }
         .confirmsUnsavedChanges(hasUnsavedInput, request: $isClosing)
+        .onChange(of: model.phase) { _, phase in
+            // The search saves the characteristics into the asset first.
+            if phase == .searching { opened = model.draft }
+        }
     }
 
     /// An estimate, running or found, is one of the month's few; typed characteristics are kept

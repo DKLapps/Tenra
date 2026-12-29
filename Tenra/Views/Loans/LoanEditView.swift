@@ -125,7 +125,7 @@ struct LoanEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [name, bankName, principalAmountText, currency, selectedIconSource, loanType, interestRateText,
+        [name, bankName, FormInput.number(principalAmountText), currency, selectedIconSource, loanType, FormInput.number(interestRateText),
          termMonthsText, paymentDay, startDate, defaultCategory, defaultSubcategoryId]
     }
 
@@ -271,6 +271,19 @@ struct LoanEditView: View {
 
     // MARK: - Default Tagging Section
 
+    /// Subcategories belong to one category, so another category picked in the menu clears the
+    /// subcategory. In the menu's binding, not in `onChange`: that one also heard the form fill
+    /// itself in, lost the loan's own subcategory and took it for a change.
+    private var pickedCategory: Binding<String?> {
+        Binding(
+            get: { defaultCategory },
+            set: { picked in
+                if picked != defaultCategory { defaultSubcategoryId = nil }
+                defaultCategory = picked
+            }
+        )
+    }
+
     @ViewBuilder
     private var defaultTaggingSection: some View {
         if !expensePickerCategories.isEmpty {
@@ -284,7 +297,7 @@ struct LoanEditView: View {
                 UniversalRow(
                     String(localized: "subscriptions.category", defaultValue: "Category"),
                     icon: "tag",
-                    accessory: .menu($defaultCategory, options: categoryDropdownOptions)
+                    accessory: .menu(pickedCategory, options: categoryDropdownOptions)
                 )
 
                 if defaultCategoryHasSubcategories {
@@ -293,14 +306,6 @@ struct LoanEditView: View {
                         icon: "tag.fill",
                         accessory: .menu($defaultSubcategoryId, options: subcategoryDropdownOptions)
                     )
-                }
-            }
-            .onChange(of: defaultCategory) { oldValue, newValue in
-                // Subcategory ids are scoped to a single category — clear the
-                // selection when the user switches the parent category so the
-                // dropdown's selected value isn't stale.
-                if oldValue != newValue {
-                    defaultSubcategoryId = nil
                 }
             }
         }

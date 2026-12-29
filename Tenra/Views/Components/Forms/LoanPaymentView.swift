@@ -107,7 +107,7 @@ struct LoanPaymentView: View {
     /// What the person typed or picked. Not the paying account: it has one from the start, and
     /// scrolling the cards picks another.
     private var fields: [AnyHashable] {
-        [amountText, selectedCurrency, noteText, selectedCategory, selectedSubcategoryIds]
+        [FormInput.number(amountText), selectedCurrency, noteText, selectedCategory, selectedSubcategoryIds]
     }
 
     var body: some View {
