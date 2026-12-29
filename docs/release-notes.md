@@ -306,8 +306,10 @@ Tenra의 새로운 기능:
   cards in their logos' colours with the total above it; an account's screen starts with its card
   and has three actions (record, transfer, top up) and its income and expenses side by side; a
   transfer keeps the look of 1.12, the same as a top-up's (the owner, 2026-12-28), with a button that
-  swaps the two accounts and, on the cards, what each will have after it; the currency stands beside
-  the amount, so the date buttons no longer cover the description ([domains/accounts.md](domains/accounts.md)). The
+  swaps the two accounts and, on the cards, what each will have after it. Since 2026-12-29 the
+  transfer / top-up switch is in the navigation bar, the swap button is in the middle and the amount
+  stays in the middle of the screen with its currency after it, also in a new entry and in one being
+  edited; a new entry shows on the account's card what will be left ([domains/accounts.md](domains/accounts.md)). The
   transfer screen is the same one an account's card on Home opens; Home itself is as it was.
 
 - **Four looks for Ten, each a character** (the owner, 2026-12-25,
@@ -393,6 +395,9 @@ The rest:
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
   picked. The search finds a merchant by name, by a point's name and by category.
+- **Category screens under the bars**: Analytics › the top expense category, then a category in it: scroll,
+  the rows go softly under the top bar and the tab bar, with no straight cut; the last row scrolls clear
+  of the tab bar; swipe and tap the arrows between months. The same in Settings › the Wallet automation guide.
 - **Merchant period**: the picker under the hero switches the amount, visits and average check;
   the choice stays for the next merchant. Light and dark, a large text size, English and Russian.
 

@@ -332,7 +332,6 @@
 
 // MARK: - Quick Add Transaction / Add Transaction Modal
 "quickAdd.descriptionPlaceholder" = "Descrizione (facoltativa)";
-"quickAdd.balanceAfter" = "Saldo dopo";
 
 // MARK: - Validation Errors
 "error.validation.enterAmount" = "Inserisci un importo valido";
