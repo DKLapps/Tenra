@@ -52,6 +52,8 @@ struct SettingsHomeBackgroundView: View {
         // The grouped background: the settings are FormSection cards. "None" previews this
         // colour, the home's plain one; the preview's hairline keeps its shape.
         .background(AppColors.Background.baseAlt)
+        // A miss beside the slider or the backgrounds' carousel does not close the screen.
+        .backSwipeFromEdge()
         .navigationTitle(String(localized: "settings.background"))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: selectedPhoto) { _, item in

@@ -12,7 +12,7 @@
 import SwiftUI
 
 /// The characteristics as the form edits them: each field as typed, the utilities as a set.
-struct AssetAttributesDraft: Equatable {
+struct AssetAttributesDraft: Hashable {
     typealias Field = AssetAttributes.Field
 
     var texts: [Field: String] = [:]

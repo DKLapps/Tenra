@@ -85,6 +85,8 @@ struct InsightDeepDiveView: View {
             // Reloads on every dimension the pages depend on (CLAUDE.md ⚠️ #12); paging
             // itself never reloads — every period is computed at once.
             .task(id: viewModel?.categoryDeepDiveKey) { await reload() }
+            // The periods page sideways: a swipe past the first one does not close the screen.
+            .backSwipeFromEdge()
     }
 
     @ViewBuilder

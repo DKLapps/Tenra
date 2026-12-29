@@ -75,6 +75,8 @@ struct AssetsListView: View {
             }
         }
         .animation(AppAnimation.smooth, value: assetStore.isLoaded)
+        // The chart is dragged sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .navigationTitle(String(localized: "asset.listTitle"))
         .navigationBarTitleDisplayMode(.inline)
         .cardListToolbar(

@@ -24,11 +24,19 @@ struct DebtEditView: View {
     @State private var hasDueDate = false
     @State private var dueDate = Calendar.current.date(byAdding: .month, value: 1, to: Date()) ?? Date()
     @State private var note = ""
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
+
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [direction, person, amountText, currency, date, hasDueDate, dueDate, note]
+    }
 
     var body: some View {
         EditSheetContainer(
             title: debt == nil ? String(localized: "debt.new") : String(localized: "debt.editTitle"),
             isSaveDisabled: !isValid,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: save,
             onCancel: { dismiss() }
@@ -95,7 +103,10 @@ struct DebtEditView: View {
                 .animation(AppAnimation.smooth, value: hasDueDate)
             }
         }
-        .onAppear(perform: fill)
+        .onAppear {
+            fill()
+            baseline.set(fields)
+        }
     }
 
     private var amount: Double? {

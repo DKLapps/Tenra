@@ -124,4 +124,57 @@ struct TransactionAddCoordinatorTests {
         #expect(firstSubcategoryIds == ["s1"])
         #expect(graph.store.transactions.count == 2, "plus the next occurrence, generated ahead")
     }
+
+    // MARK: - Closing without saving
+
+    /// What the form asks about before it closes: what was typed or picked, never what Tenra
+    /// fills in by itself (the suggested account, its currency).
+    @Test func onlyWhatThePersonEnteredIsUnsaved() async {
+        let graph = await TransactionFlowTestGraph.make()
+        let add = coordinator(graph)
+        #expect(!add.hasUnsavedInput)
+
+        add.formData.accountId = "a1"
+        add.updateCurrencyForSelectedAccount()
+        #expect(!add.hasUnsavedInput, "the suggested account is not the person's input")
+
+        add.formData.amountText = "0"
+        #expect(!add.hasUnsavedInput)
+        add.formData.amountText = "1500"
+        #expect(add.hasUnsavedInput)
+        add.formData.amountText = ""
+        #expect(!add.hasUnsavedInput, "a cleared amount is nothing typed")
+
+        add.formData.description = "  "
+        #expect(!add.hasUnsavedInput)
+        add.formData.description = "Lunch"
+        #expect(add.hasUnsavedInput)
+        add.formData.description = ""
+
+        add.formData.subcategoryIds = ["s1"]
+        #expect(add.hasUnsavedInput)
+        add.formData.subcategoryIds = []
+        add.formData.recurring = .frequency(.monthly)
+        #expect(add.hasUnsavedInput)
+    }
+
+    /// An asset's sale fills the form in: that is no input until the person changes it.
+    @Test func aPrefilledFormStartsUnchanged() async {
+        let graph = await TransactionFlowTestGraph.make()
+        let add = TransactionAddCoordinator(
+            category: "Food",
+            type: .expense,
+            currency: "KZT",
+            transactionsViewModel: graph.transactions,
+            categoriesViewModel: graph.categories,
+            accountsViewModel: graph.accounts,
+            transactionStore: graph.store,
+            prefill: .init(amount: 2_500_000, date: Date(), description: "Car")
+        )
+        #expect(!add.hasUnsavedInput)
+        add.formData.amountText = "2500000.00"
+        #expect(!add.hasUnsavedInput, "the same amount written another way")
+        add.formData.amountText = "2400000"
+        #expect(add.hasUnsavedInput)
+    }
 }

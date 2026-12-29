@@ -58,13 +58,15 @@ struct AssetEditView: View {
     /// repairs (plan 2.3). A row without a category is left out.
     @State private var expenseDrafts: [LinkDraft] = [LinkDraft()]
 
-    struct LinkDraft: Identifiable, Equatable {
+    struct LinkDraft: Identifiable, Hashable {
         let id = UUID()
         var categoryId = ""
         var subcategoryIds: Set<String> = []
     }
     /// Where it is and what it is like, as typed.
     @State private var attributesDraft = AssetAttributesDraft()
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// A home or a car kept in the local currency (plan A8): they are often priced in dollars, and
     /// an asset in USD has its value in the base currency follow the rate every day.
@@ -72,10 +74,23 @@ struct AssetEditView: View {
         (kind.group == .realEstate || kind == .vehicle) && currency != "USD" && baseCurrency != "USD" && asset?.isSold != true
     }
 
+    /// The icon the person picked; a kind's own follows the kind by itself.
+    private var pickedIcon: IconSource? {
+        iconSource == kind.defaultIcon ? nil : iconSource
+    }
+
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, kind, pickedIcon, valueText, currency, purchaseText,
+         purchaseDate, sharePercent, depreciationPercent, loanAccountId, includeInNetWorth, yieldOnShare, note,
+         incomeCategoryId, incomeSubcategoryIds, expenseDrafts, attributesDraft]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: asset == nil ? String(localized: "asset.new") : String(localized: "asset.editTitle"),
             isSaveDisabled: !isValid,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: save,
             onCancel: { dismiss() }
@@ -225,7 +240,10 @@ struct AssetEditView: View {
                 .animation(AppAnimation.smooth, value: sharePercent < 100)
             }
         }
-        .onAppear(perform: fill)
+        .onAppear {
+            fill()
+            baseline.set(fields)
+        }
         .onChange(of: kind) { old, new in
             // An icon the person did not pick follows the kind.
             if iconSource == nil || iconSource == old.defaultIcon {

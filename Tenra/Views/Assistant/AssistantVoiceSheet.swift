@@ -32,6 +32,7 @@ struct AssistantVoiceSheet: View {
     /// Screenshot capture (DEBUG): the Simulator recognizes no speech, so the sheet shows the
     /// demo phrase as heard while it "records", and the orb stops it.
     @State private var demoRecording = AssistantVoiceSheet.isScreenshotDemo
+    @State private var isClosing = false
 
     private static var isScreenshotDemo: Bool {
         #if DEBUG
@@ -84,14 +85,14 @@ struct AssistantVoiceSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(String(localized: "button.close"), symbol: "xmark") {
-                        voiceService.stopRecording()
-                        dismiss()
-                    }
+                    Button(String(localized: "button.close"), symbol: "xmark") { isClosing = true }
                 }
             }
         }
         .softScrollEdges()
+        // What was heard waits to be sent. While Ten still listens the sheet closes at once, and
+        // `onDisappear` closes the microphone.
+        .confirmsUnsavedChanges(!isListening && !heard.isEmpty, request: $isClosing)
         .alert(String(localized: "voice.error"), isPresented: $showingPermissionAlert) {
             Button(String(localized: "button.ok")) { dismiss() }
             if isPermissionDenied {

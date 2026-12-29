@@ -24,6 +24,8 @@ struct LoanPayAllView: View {
     @State private var paymentDate: Date = Date()
     @State private var selectedSourceAccountId: String = ""
     @State private var amountOverrides: [String: String] = [:]
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private func defaultAmount(for loan: Account) -> Decimal {
         defaultAmounts[loan.id] ?? loan.loanInfo?.monthlyPayment ?? 0
@@ -42,10 +44,16 @@ struct LoanPayAllView: View {
         activeLoans.reduce(Decimal(0)) { $0 + parsedAmount(for: $1) }
     }
 
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [paymentDate, selectedSourceAccountId, amountOverrides]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: String(localized: "loan.payAllTitle", defaultValue: "Pay All Loans"),
             isSaveDisabled: selectedSourceAccountId.isEmpty || activeLoans.isEmpty,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: { savePayAll() },
             onCancel: { dismiss() }
@@ -131,6 +139,7 @@ struct LoanPayAllView: View {
             if selectedSourceAccountId.isEmpty, let first = availableAccounts.first {
                 selectedSourceAccountId = first.id
             }
+            baseline.set(fields)
         }
     }
 

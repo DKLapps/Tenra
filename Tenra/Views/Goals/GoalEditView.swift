@@ -27,11 +27,19 @@ struct GoalEditView: View {
     /// Empty: no account, contributions are marked by hand.
     @State private var linkedAccountId = ""
     @State private var alreadySavedText = ""
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
+
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, iconSource, targetText, currency, hasDeadline, deadline, linkedAccountId, alreadySavedText]
+    }
 
     var body: some View {
         EditSheetContainer(
             title: goal == nil ? String(localized: "goal.new") : String(localized: "goal.editTitle"),
             isSaveDisabled: !isValid,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: save,
             onCancel: { dismiss() }
@@ -90,7 +98,10 @@ struct GoalEditView: View {
                 .animation(AppAnimation.smooth, value: linkedAccountId)
             }
         }
-        .onAppear(perform: fill)
+        .onAppear {
+            fill()
+            baseline.set(fields)
+        }
     }
 
     private var target: Double? {

@@ -36,7 +36,7 @@
 import SwiftUI
 
 struct AssistantChatView: View {
-    let model: AssistantViewModel
+    @Bindable var model: AssistantViewModel
     /// What Ten wears; a celebrated reply puts the crown on.
     let wardrobe: TenWardrobeStore
     /// Where "Не то" sends a report (AgentReplyReport); nil hides the button (no server, no App
@@ -48,7 +48,6 @@ struct AssistantChatView: View {
     @Environment(TimeFilterManager.self) private var timeFilterManager
     /// Optional so a preview without the tab bar's owner does not trap.
     @Environment(TabBarVisibility.self) private var tabBarVisibility: TabBarVisibility?
-    @State private var draft = ""
     @State private var showingVoice = false
     /// The answer whose "Не то" sheet is open.
     @State private var reporting: ReportedReply?
@@ -198,7 +197,7 @@ struct AssistantChatView: View {
         .safeAreaBar(edge: .bottom) {
             AssistantComposerBar(
                 model: model,
-                draft: $draft,
+                draft: $model.draft,
                 focus: $composerFocused,
                 readingAttachment: readingAttachment,
                 attachmentError: attachmentError,
@@ -208,7 +207,7 @@ struct AssistantChatView: View {
                 },
                 onVoice: { showingVoice = true },
                 onPaywall: { showingPaywall = true },
-                onSend: { send(draft) },
+                onSend: { send(model.draft) },
                 suggestions: model.suggestions,
                 onSuggestion: { send($0) }
             )
@@ -441,13 +440,13 @@ struct AssistantChatView: View {
     private func send(_ text: String, spoken: Bool = false) {
         // Busy (an answer, or a record drafted on the phone): the text stays in the field.
         guard !model.isBusy, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        if hasConsent { draft = "" }
+        if hasConsent { model.draft = "" }
         Task {
             if await model.send(text, spoken: spoken, cloudAllowed: hasConsent) {
-                draft = ""
+                model.draft = ""
             } else if hasConsent {
                 // Not taken after all: give the text back.
-                if draft.isEmpty { draft = text }
+                if model.draft.isEmpty { model.draft = text }
             } else {
                 questionAwaitingConsent = text
                 showingConsent = true

@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  Account card of the home carousel. Adapter over DesignKit's `BalanceCard`: the account,
-//  the navigation link, the zoom transition and the VoiceOver copy stay here.
+//  the navigation link and the VoiceOver copy stay here.
 //
 
 import SwiftUI
@@ -31,7 +31,6 @@ struct AccountCard: View {
             .glassEffectID("account-card-\(account.id)", in: namespace)
         }
         .buttonStyle(.bounce)
-        .matchedTransitionSource(id: account.id, in: namespace)
         .accessibilityLabel(String(format: String(localized: "accessibility.accountCard.label"), account.name, amountsHidden ? String(localized: "amount.hidden") : Formatting.formatCurrency(balance, currency: account.currency)))
         .accessibilityHint(String(localized: "accessibility.accountCard.hint"))
     }

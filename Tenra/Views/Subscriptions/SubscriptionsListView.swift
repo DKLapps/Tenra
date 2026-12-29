@@ -66,6 +66,8 @@ struct SubscriptionsListView: View {
         .task(id: candidatesKey) {
             await refreshCandidates()
         }
+        // The calendar pages sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .navigationTitle(String(localized: "subscriptions.title"))
         .navigationBarTitleDisplayMode(.large)
         .navigationDestination(for: RecurringSeries.self) { subscription in

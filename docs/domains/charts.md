@@ -117,5 +117,5 @@ generators with ready-to-draw values) in a 120×60 pt slot, with DesignKit's Can
 
 `InsightDetailView.heroChartSection` renders the hero for the same `cardVisual` payload (table above).
 Every hero gets `entranceDelay: heroEntranceDelay` (0.5 s), so its entrance animation starts after the
-zoom navigation transition settles; at 0 the hero jumps when the push completes. `.ring`, `.budgetBars`,
+push settles; at 0 the hero jumps when the push completes. `.ring`, `.budgetBars`,
 `.donut` and `.weekdayBars` have no hero: their detail screens already render full-size sections.

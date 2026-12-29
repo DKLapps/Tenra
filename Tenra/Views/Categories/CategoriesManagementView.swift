@@ -30,7 +30,6 @@ struct CategoriesManagementView: View {
     @State private var selection: Set<String> = []
     @State private var showingBulkDeleteDialog = false
 
-    @Namespace private var categoryNamespace
 
     /// Pre-computed snapshots, refreshed only when an upstream observable scalar
     /// (categories mutation version, transactions mutation version, fx rates,
@@ -121,9 +120,7 @@ struct CategoriesManagementView: View {
             isDefault: false,
             budgetProgress: budgetProgressMap[category.id],
             currency: transactionsViewModel.appSettings.baseCurrency,
-            onEdit: nil,
-            transitionSourceID: category.id,
-            transitionNamespace: categoryNamespace
+            onEdit: nil
         )
         .equatable()
         .contextMenu {
@@ -202,6 +199,8 @@ struct CategoriesManagementView: View {
                 selection.removeAll()
             }
         }
+        // A plain push, no zoom out of the row: the category's chart is dragged sideways, and a zoom
+        // closes by a swipe from anywhere.
         .navigationDestination(item: $navigatingCategory) { category in
             CategoryDetailView(
                 transactionStore: transactionStore,
@@ -210,7 +209,6 @@ struct CategoriesManagementView: View {
                 accountsViewModel: appCoordinator.accountsViewModel,
                 category: category
             )
-            .navigationTransition(.zoom(sourceID: category.id, in: categoryNamespace))
         }
         .task {
             // Ten's button: straight into the form, once.

@@ -30,16 +30,25 @@ struct DepositEditView: View {
     @State private var dayCount: DepositDayCount = .defaultForNewDeposits
     /// A deposit to take money from any time: "For today" counts it (DepositInfo.countsForToday).
     @State private var countsForToday: Bool = false
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// True when converting a regular account → deposit (account exists but has no depositInfo)
     private var isConverting: Bool {
         account != nil && account?.depositInfo == nil
     }
 
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, bankName, principalBalanceText, currency, selectedIconSource, interestRateText,
+         interestPostingDay, capitalizationEnabled, dayCount, countsForToday]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: isConverting ? String(localized: "deposit.convertTitle", defaultValue: "Convert to Deposit") : (account == nil ? String(localized: "deposit.new") : String(localized: "deposit.editTitle")),
             isSaveDisabled: name.isEmpty || bankName.isEmpty || principalBalanceText.isEmpty || interestRateText.isEmpty,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: saveDeposit,
             onCancel: { dismiss() }
@@ -149,6 +158,7 @@ struct DepositEditView: View {
                     if let day = prefill.day { interestPostingDay = day }
                 }
             }
+            baseline.set(fields)
         }
     }
 }

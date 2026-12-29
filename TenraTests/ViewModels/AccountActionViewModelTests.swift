@@ -291,4 +291,23 @@ struct AccountActionViewModelTests {
             #expect(vm.balanceAfter(.target, of: usd, from: 10) { _, _, _ in nil } == nil)
         }
     }
+
+    @Test("closing asks about a typed amount, a description or subcategories, not about the cards")
+    func unsavedInput() {
+        withTransfer { vm in
+            #expect(!vm.hasUnsavedInput)
+            vm.swapTransferEnds()
+            #expect(!vm.hasUnsavedInput)
+            vm.amountText = "500"
+            #expect(vm.hasUnsavedInput)
+            vm.amountText = ""
+            vm.descriptionText = " "
+            #expect(!vm.hasUnsavedInput)
+            vm.descriptionText = "Rent"
+            #expect(vm.hasUnsavedInput)
+            vm.descriptionText = ""
+            vm.selectedSubcategoryIds = ["s1"]
+            #expect(vm.hasUnsavedInput)
+        }
+    }
 }

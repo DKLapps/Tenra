@@ -27,6 +27,30 @@ final class TransactionAddCoordinator {
     /// The amount came filled in, in its own currency (a sale's price): an account in another
     /// currency converts it rather than taking the account's currency.
     @ObservationIgnored private let keepsCurrency: Bool
+    /// What the form opened with.
+    @ObservationIgnored private let opened: Entry
+
+    /// What the person typed or picked. Not the account, its currency or the day: the account is
+    /// Tenra's suggestion that arrives after the form opens and the cards pick by scrolling, and
+    /// the date buttons save.
+    private struct Entry: Equatable {
+        let amount: Decimal?
+        let description: String
+        let subcategoryIds: Set<String>
+        let recurring: RecurringOption
+        let linkedMerchant: String?
+
+        init(_ form: TransactionFormData) {
+            amount = FormInput.amount(form.amountText)
+            description = form.description.trimmingCharacters(in: .whitespacesAndNewlines)
+            subcategoryIds = form.subcategoryIds
+            recurring = form.recurring
+            linkedMerchant = form.linkedMerchant
+        }
+    }
+
+    /// Whether closing without saving would lose something.
+    var hasUnsavedInput: Bool { Entry(formData) != opened }
 
     // MARK: - Initialization
 
@@ -56,6 +80,7 @@ final class TransactionAddCoordinator {
             formData.description = prefill.description
         }
         self.formData = formData
+        self.opened = Entry(formData)
         self.keepsCurrency = prefill != nil
 
         self.transactionsViewModel = transactionsViewModel

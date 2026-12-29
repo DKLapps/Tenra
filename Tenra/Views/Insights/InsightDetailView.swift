@@ -87,6 +87,8 @@ struct InsightDetailView<CategoryDestination: View>: View {
                 .heroScrollEdge()
             }
         }
+        // The chart is dragged sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .navigationTitle(screenTitle)
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: $showingUpcomingPayments) {
@@ -262,9 +264,8 @@ struct InsightDetailView<CategoryDestination: View>: View {
 
     // MARK: - Hero Section (2026-07 visual refresh)
 
-    /// Delay before hero entrance animations start. The detail is pushed with a
-    /// zoom `navigationTransition`; entrance animations running DURING the
-    /// transition made the hero visibly jump the moment the push settled.
+    /// Delay before hero entrance animations start. Entrance animations running DURING the push
+    /// made the hero visibly jump the moment it settled.
     /// Delaying past the transition keeps the open buttery and choreographs
     /// the hero as a second beat.
     private static var heroEntranceDelay: Double { 0.5 }

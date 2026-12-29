@@ -6,7 +6,7 @@
 //  - P7: InsightsSummaryHeader now receives PeriodDataPoint directly (no per-render conversion)
 //  - Loading / empty state kept; sections unchanged
 //  Phase 27: Granularity picker moved to toolbar (top-left Menu)
-//  Task 2: value-based NavigationLink(value:) + zoom transition via navigationDestination(for: Insight.self)
+//  Value-based NavigationLink(value:) over navigationDestination(for: Insight.self)
 //
 
 import SwiftUI
@@ -22,7 +22,6 @@ struct InsightsView: View {
 
     // MARK: - State
 
-    @Namespace private var insightNamespace
 
     // MARK: - Body
 
@@ -57,9 +56,10 @@ struct InsightsView: View {
         .id(formatsVersion)
         .navigationTitle(String(localized: "insights.title"))
         .navigationBarTitleDisplayMode(.large)
+        // A plain push, no zoom out of the card: a zoom closes by a swipe from anywhere, and a
+        // miss beside the chart closed the screen.
         .navigationDestination(for: Insight.self) { insight in
             insightDetailView(for: insight)
-                .navigationTransition(.zoom(sourceID: insight.id, in: insightNamespace))
         }
         .navigationDestination(for: InsightsPage.self) { page in
             insightsPage(page)
@@ -196,7 +196,7 @@ struct InsightsView: View {
             }
             summaryStatsGrid
             // How much can go out a day until the next income; a link to how it is reached.
-            DailyAllowanceLink(namespace: insightNamespace)
+            DailyAllowanceLink()
             // Health score card moved into the «Важное сейчас» section (2026-07 UX pass).
         }
         .screenPadding()
@@ -400,7 +400,6 @@ struct InsightsView: View {
                     category: .spending,
                     insights: insightsViewModel.spendingInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -409,7 +408,6 @@ struct InsightsView: View {
                     category: .income,
                     insights: insightsViewModel.incomeInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -418,7 +416,6 @@ struct InsightsView: View {
                     category: .budget,
                     insights: insightsViewModel.budgetInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -427,7 +424,6 @@ struct InsightsView: View {
                     category: .recurring,
                     insights: insightsViewModel.recurringInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -436,7 +432,6 @@ struct InsightsView: View {
                     category: .cashFlow,
                     insights: insightsViewModel.cashFlowInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -445,7 +440,6 @@ struct InsightsView: View {
                     category: .wealth,
                     insights: insightsViewModel.wealthInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -454,7 +448,6 @@ struct InsightsView: View {
                     category: .savings,
                     insights: insightsViewModel.savingsInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -463,7 +456,6 @@ struct InsightsView: View {
                     category: .forecasting,
                     insights: insightsViewModel.forecastingInsights,
                     currency: insightsViewModel.baseCurrency,
-                    namespace: insightNamespace,
                     granularity: insightsViewModel.currentGranularity
                 )
                 .screenPadding()
@@ -480,7 +472,6 @@ struct InsightsView: View {
                 ForEach(filtered) { insight in
                     NavigationLink(value: insight) {
                         InsightsCardView(insight: insight)
-                            .matchedTransitionSource(id: insight.id, in: insightNamespace)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("insights.card.\(insight.id)")
@@ -495,7 +486,7 @@ struct InsightsView: View {
     /// "Важное сейчас" — health score card + cross-section critical/warning
     /// signals surfaced above the category sections. Promoted insights are
     /// excluded from their own sections (see InsightsViewModel.urgentInsights),
-    /// so card ids stay unique in the namespace.
+    /// so each card appears once.
     @ViewBuilder
     private var urgentSection: some View {
         let urgent = insightsViewModel.urgentInsights
@@ -512,7 +503,6 @@ struct InsightsView: View {
                 ForEach(urgent) { insight in
                     NavigationLink(value: insight) {
                         InsightsCardView(insight: insight)
-                            .matchedTransitionSource(id: insight.id, in: insightNamespace)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("insights.card.\(insight.id)")

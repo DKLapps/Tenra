@@ -39,6 +39,8 @@ struct SubscriptionEditView: View {
     // Propagation alert (edit mode only)
     @State private var pendingSeries: RecurringSeries? = nil
     @State private var showingPropagationAlert = false
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Scope for propagating edits to linked transactions.
     private enum PropagationScope {
@@ -66,12 +68,25 @@ struct SubscriptionEditView: View {
         )
     }
 
+    /// The account of a subscription being edited. A new one's is Tenra's suggestion, and scrolling
+    /// the cards past it picks another: nothing to ask about by itself.
+    private var pickedAccountId: String? {
+        subscription == nil ? nil : selectedAccountId
+    }
+
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [description, amountText, currency, selectedCategory, pickedAccountId,
+         selectedFrequency, startDate, selectedIconSource, reminder]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: subscription == nil ?
                 String(localized: "subscription.newTitle") :
                 String(localized: "subscription.editTitle"),
             isSaveDisabled: description.isEmpty || amountText.isEmpty || isSaving,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: saveSubscription,
             onCancel: { dismiss() }
@@ -183,6 +198,7 @@ struct SubscriptionEditView: View {
                     selectedAccountId = accountsViewModel.regularAccounts.first?.id
                 }
             }
+            baseline.set(fields)
         }
         .alert(
             String(localized: "subscription.edit.propagate.title", defaultValue: "Update linked transactions?"),

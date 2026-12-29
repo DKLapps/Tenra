@@ -19,13 +19,21 @@ struct AssetValuationEditView: View {
     @State private var valueText = ""
     @State private var date = Date()
     @State private var note = ""
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private var isSale: Bool { valuation.source == .sale }
+
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [valueText, date, note]
+    }
 
     var body: some View {
         EditSheetContainer(
             title: String(localized: "asset.valuation.editTitle"),
             isSaveDisabled: value == nil,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: save,
             onCancel: { dismiss() }
@@ -55,7 +63,10 @@ struct AssetValuationEditView: View {
                 .padding(.top, AppSpacing.md)
             }
         }
-        .onAppear(perform: fill)
+        .onAppear {
+            fill()
+            baseline.set(fields)
+        }
     }
 
     private var value: Double? {

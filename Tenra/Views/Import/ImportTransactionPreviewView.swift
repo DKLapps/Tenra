@@ -68,6 +68,9 @@ struct ImportTransactionPreviewView: View {
     /// show (WalletStatementCheck): possibly declined.
     @State private var walletMissingIds: [String] = []
     @State private var showingWalletMissing = false
+    /// The person ticked a row or set something in one: closing asks first.
+    @State private var changedByHand = false
+    @State private var isClosing = false
 
     private struct ReconciliationBase: Equatable {
         let accountId: String
@@ -143,8 +146,12 @@ struct ImportTransactionPreviewView: View {
                                     isSelected: selectedTransactions.contains(transaction.id),
                                     selectedAccountId: accountMapping[transaction.id],
                                     availableAccounts: availableAccounts(for: transaction),
-                                    onToggle: { toggle(transaction) },
+                                    onToggle: {
+                                        changedByHand = true
+                                        toggle(transaction)
+                                    },
                                     onAccountSelect: { accountId in
+                                        changedByHand = true
                                         selectAccount(accountId, for: transaction)
                                     },
                                     category: effectiveCategory(for: transaction),
@@ -159,12 +166,15 @@ struct ImportTransactionPreviewView: View {
                                     notice: notice(for: transaction),
                                     isIntelligenceSuggestion: intelligenceSuggested.contains(transaction.id),
                                     onCategorySelect: { name in
+                                        changedByHand = true
                                         selectCategory(name, for: transaction)
                                     },
                                     onSubcategorySelect: { id in
+                                        changedByHand = true
                                         selectSubcategory(id, for: transaction)
                                     },
                                     onTransferSelect: { id in
+                                        changedByHand = true
                                         selectTransfer(id, for: transaction)
                                     }
                                 )
@@ -240,10 +250,11 @@ struct ImportTransactionPreviewView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        dismiss()
+                        isClosing = true
                     } label: {
                         Image(symbol: "xmark")
                     }
+                    .accessibilityLabel(String(localized: "button.close"))
                 }
             }
             .sheet(isPresented: $showingWalletMissing) {
@@ -274,6 +285,7 @@ struct ImportTransactionPreviewView: View {
                 await suggestWithIntelligence()
             }
         }
+        .confirmsUnsavedChanges(changedByHand, request: $isClosing)
     }
 
     private var regularAccounts: [Account] { accountsViewModel.regularAccounts }

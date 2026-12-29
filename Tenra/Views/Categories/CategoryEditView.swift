@@ -28,6 +28,8 @@ struct CategoryEditView: View {
     @State private var budgetAmount: String = ""
     @State private var selectedPeriod: CustomCategory.BudgetPeriod = .monthly
     @State private var resetDay: Int = 1
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private var parsedBudget: Double? {
         guard type == .expense, !budgetAmount.isEmpty, let amount = Double(budgetAmount), amount > 0 else {
@@ -41,10 +43,16 @@ struct CategoryEditView: View {
         return categoriesViewModel.getSubcategoriesForCategory(category.id)
     }
 
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, selectedIconSource, selectedColor, budgetAmount, selectedPeriod, resetDay]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: category == nil ? String(localized: "modal.newCategory") : String(localized: "modal.editCategory"),
             isSaveDisabled: name.isEmpty,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: saveCategory,
             onCancel: onCancel
@@ -127,6 +135,7 @@ struct CategoryEditView: View {
                     budgetAmount = String(NSDecimalNumber(decimal: amount).intValue)
                 }
             }
+            baseline.set(fields)
         }
     }
 

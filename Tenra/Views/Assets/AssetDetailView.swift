@@ -108,6 +108,8 @@ struct AssetDetailView: View {
                 .navigationTitle(String(localized: "asset.listTitle"))
             }
         }
+        // The chart is dragged sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .usageFeature(.asset)
     }
 

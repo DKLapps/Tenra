@@ -191,4 +191,38 @@ struct TransactionEditCoordinatorTests {
         #expect(graph.store.transactionById["t3"]?.category == "Groceries")
         #expect(graph.store.transactionById["other"]?.category == "")
     }
+
+    // MARK: - Closing without saving
+
+    @Test func anUntouchedFormHasNothingToLose() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        let edit = editor(graph, try await add(graph, "t1"))
+        #expect(!edit.hasUnsavedChanges)
+        edit.formData.showingSubcategorySearch = true
+        edit.formData.selectedDate = Date()
+        #expect(!edit.hasUnsavedChanges, "the date buttons save the day; an open sheet is no change")
+    }
+
+    @Test func everyFieldCountsUntilItIsPutBack() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        let edit = editor(graph, try await add(graph, "t1"))
+        let opened = edit.formData
+
+        let changes: [(String, (inout EditTransactionFormData) -> Void)] = [
+            ("amount", { $0.amountText = "1600" }),
+            ("description", { $0.descriptionText = "MAGNUM 24" }),
+            ("category", { $0.selectedCategory = "Transport" }),
+            ("subcategories", { $0.selectedSubcategoryIds = ["s1"] }),
+            ("account", { $0.selectedAccountId = "a2" }),
+            ("currency", { $0.selectedCurrency = "USD" }),
+            ("repeat", { $0.recurring = .frequency(.monthly) }),
+            ("merchant", { $0.linkedMerchant = "Magnum" }),
+        ]
+        for (name, change) in changes {
+            change(&edit.formData)
+            #expect(edit.hasUnsavedChanges, "\(name)")
+            edit.formData = opened
+            #expect(!edit.hasUnsavedChanges, "\(name) put back")
+        }
+    }
 }

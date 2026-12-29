@@ -56,6 +56,10 @@ struct LoanEarlyRepaymentView: View {
     @State private var selectedSubcategoryIds: Set<String> = []
     @State private var showingSubcategorySearch: Bool = false
     @State private var validationError: String? = nil
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
+    /// The cross was tapped: the form closes, or asks first with something typed.
+    @State private var isClosing = false
 
     private var selectedCategoryId: String? {
         guard let name = selectedCategory else { return nil }
@@ -87,6 +91,12 @@ struct LoanEarlyRepaymentView: View {
         repaymentType == .reduceTerm
             ? String(localized: "loan.reduceTermHint", defaultValue: "Keep monthly payment, finish sooner")
             : String(localized: "loan.reducePaymentHint", defaultValue: "Keep term, lower monthly payment")
+    }
+
+    /// What the person typed or picked. Not the paying account: it has one from the start, and
+    /// scrolling the cards picks another.
+    private var fields: [AnyHashable] {
+        [amountText, selectedCurrency, noteText, selectedCategory, selectedSubcategoryIds, repaymentType]
     }
 
     var body: some View {
@@ -157,9 +167,13 @@ struct LoanEarlyRepaymentView: View {
                     .presentationDragIndicator(.visible)
                 }
             }
-            .onAppear(perform: applyDefaults)
+            .onAppear {
+                applyDefaults()
+                baseline.set(fields)
+            }
         }
         .softScrollEdges()
+        .confirmsUnsavedChanges(baseline.isChanged(fields), request: $isClosing)
     }
 
     // MARK: - Sections
@@ -325,7 +339,7 @@ struct LoanEarlyRepaymentView: View {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button {
-                dismiss()
+                isClosing = true
             } label: {
                 Image(symbol: "xmark")
             }

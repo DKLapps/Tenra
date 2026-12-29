@@ -34,6 +34,7 @@ struct DepositLinkInterestView: View {
                 )
             },
             options: .deposit,
+            isSheet: true,
             transactionStore: transactionStore,
             accountsViewModel: accountsViewModel,
             categoriesViewModel: categoriesViewModel

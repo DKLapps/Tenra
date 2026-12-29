@@ -244,11 +244,14 @@ struct SubcategoryEditView: View {
     let onCancel: () -> Void
     
     @State private var name: String = ""
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<String>()
     
     var body: some View {
         EditSheetContainer(
             title: subcategory == nil ? String(localized: "modal.newSubcategory") : String(localized: "modal.editSubcategory"),
             isSaveDisabled: name.trimmingCharacters(in: .whitespaces).isEmpty,
+            hasChanges: baseline.isChanged(name),
             wrapInForm: false,
             onSave: {
                 let subcategoryToSave = Subcategory(
@@ -275,6 +278,7 @@ struct SubcategoryEditView: View {
         }
         .task {
             name = subcategory?.name ?? ""
+            baseline.set(name)
         }
     }
 }

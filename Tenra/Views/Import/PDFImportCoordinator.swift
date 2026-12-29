@@ -87,6 +87,11 @@ struct PDFImportCoordinator: View {
                             statement: outcome.statement,
                             intelligenceStatus: outcome.intelligenceStatus
                         )
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(String(localized: "button.close"), symbol: "xmark") { showingDiagnostics = false }
+                            }
+                        }
                     }
                     .softScrollEdges()
                 }

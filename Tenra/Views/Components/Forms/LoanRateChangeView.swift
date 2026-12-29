@@ -16,11 +16,19 @@ struct LoanRateChangeView: View {
     @State private var rateText: String = ""
     @State private var effectiveFromDate: Date = Date()
     @State private var noteText: String = ""
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
+
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [rateText, effectiveFromDate, noteText]
+    }
 
     var body: some View {
         EditSheetContainer(
             title: String(localized: "loan.changeRateTitle", defaultValue: "Change Rate"),
             isSaveDisabled: rateText.isEmpty,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: { saveRateChange() },
             onCancel: { dismiss() }
@@ -92,6 +100,7 @@ struct LoanRateChangeView: View {
             if let loanInfo = account.loanInfo {
                 rateText = AmountInputFormatting.bindingString(for: loanInfo.interestRateAnnual)
             }
+            baseline.set(fields)
         }
     }
 

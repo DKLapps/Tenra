@@ -256,13 +256,38 @@ blur goes on under it and it stays while the list scrolls; a picker that is a fo
 debt's direction, a voice entry's type, a loan repayment's strategy, the loans filter) stays in
 the content.
 
+### Closing a form
+
+The owner's rule of 2026-12-29 (after the App Store review of 19 Dec 2026 on forms that moved under
+the finger): **no screen with something typed closes by a missed swipe.**
+
+- **Nothing typed**: the screen closes by any gesture, at once.
+- **Something typed or picked**: the swipe down, ✕, the back button and the swipe from the edge ask
+  "Close without saving?" (Close, Keep editing). A sheet over `EditSheetContainer` passes
+  `hasChanges:`; a form with a bar of its own has DesignKit's `.confirmsUnsavedChanges(_:request:)`,
+  its ✕ sets `request`. `MoneyEntrySheet` has it inside. A `dismiss()` after a save never asks.
+- **What counts as a change** is compared with what the form opened with (`FormBaseline`, or the
+  coordinator's `hasUnsavedInput` / `hasUnsavedChanges`, which have tests). What Tenra fills in by
+  itself is none: a suggested account, its currency, a kind's icon. On a new record the account
+  cards are none either: they pick by scrolling. The day is none where the date buttons save it.
+  Amounts are compared as numbers (`FormInput.amount`). A filter or a period sheet does not ask.
+- **Something dragged sideways** (the background's slider, account and category cards, a chart, a
+  pager) on a pushed screen: `.backSwipeFromEdge()`, so going back works from the edge and by the
+  button only. iOS 26 goes back by a swipe from anywhere otherwise.
+- **No zoom into such a screen**: a screen opened by `.navigationTransition(.zoom)` closes by a
+  swipe from anywhere and nothing holds it. Zoom stays for screens to look at: an account, a
+  deposit, a subscription.
+- **Every sheet has a ✕** (or its own close button); a form shown both ways takes `isSheet:`
+  (`AccountActionView`, `LinkPaymentsView`).
+- Ten's chat keeps the typed question instead of asking (`AssistantViewModel.draft`).
+
 ### Entity edit sheet (hero form)
 
 `AccountEditView`, `CategoryEditView`, `SubscriptionEditView`, `DepositEditView`, `LoanEditView`,
 `OnboardingAccountStep`.
 
 ```
-EditSheetContainer(title:, wrapInForm: false, onSave:, onCancel:)   ✕ and ✓ in the toolbar
+EditSheetContainer(title:, hasChanges:, wrapInForm: false, onSave:, onCancel:)   ✕ and ✓ in the toolbar
 └── ScrollView
     └── VStack(spacing: AppSpacing.xl)
         ├── EditableHeroSection(…)           icon (opens the picker), name, optional amount

@@ -40,6 +40,8 @@ struct LoanEditView: View {
     // uses single-select dropdowns to mirror `SubscriptionEditView`'s style.
     @State private var defaultCategory: String? = nil
     @State private var defaultSubcategoryId: String? = nil
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Resolves the active `CustomCategory.id` for the picked default category —
     /// needed to enumerate subcategory options.
@@ -121,10 +123,17 @@ struct LoanEditView: View {
         || (loanType == .annuity && interestRateText.isEmpty)
     }
 
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, bankName, principalAmountText, currency, selectedIconSource, loanType, interestRateText,
+         termMonthsText, paymentDay, startDate, defaultCategory, defaultSubcategoryId]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: title,
             isSaveDisabled: isSaveDisabled,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: saveLoan,
             onCancel: { dismiss() }
@@ -245,6 +254,7 @@ struct LoanEditView: View {
                     if let day = prefill.day { paymentDay = day }
                 }
             }
+            baseline.set(fields)
         }
     }
 
