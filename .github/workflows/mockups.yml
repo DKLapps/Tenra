@@ -21,77 +21,64 @@ concurrency:
 
 jobs:
   render:
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [xcode-27, macos-26]
+    runs-on: ${{ matrix.runner }}
     # contents: write for the branch the pictures are pushed to (last step).
     permissions:
       contents: write
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "27.0"
+          xcode-version: ${{ matrix.runner == 'xcode-27' && '27.0' || 'latest-stable' }}
 
-      # The newest iOS runtime's first iPhone, by id (same as ci.yml).
-      - name: Resolve simulator destination
-        id: sim
-        run: |
-          xcrun simctl list devices available -j > simulators.json
-          SIM=$(python3 -c '
-          import json, re
-          best = None
-          for runtime, devices in json.load(open("simulators.json"))["devices"].items():
-              m = re.search(r"iOS-(\d+)-(\d+)", runtime)
-              phones = [d for d in devices if d["name"].startswith("iPhone")]
-              if m and phones:
-                  version = (int(m.group(1)), int(m.group(2)))
-                  if best is None or version > best[0]:
-                      best = (version, phones[0])
-          if best:
-              print(best[1]["udid"], "%s, iOS %d.%d" % (best[1]["name"], *best[0]))
-          ')
-          if [ -z "$SIM" ]; then echo "::error::No iPhone simulator available"; exit 1; fi
-          echo "id=${SIM%% *}" >> "$GITHUB_OUTPUT"
-          echo "Using simulator: ${SIM#* }"
-
-      - name: Build for testing
+      - name: Probe
         run: |
           set -o pipefail
-          xcodebuild build-for-testing \
-            -scheme Tenra \
-            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
-            -derivedDataPath "$RUNNER_TEMP/dd" \
-            2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD (SUCCEEDED|FAILED)" || true
-          grep -aq "TEST BUILD SUCCEEDED" build.log
-
-      - name: Render
-        env:
-          LANGUAGES: ${{ inputs.languages || 'ru en' }}
-        run: |
-          set -o pipefail
-          for LANG_CODE in $LANGUAGES; do
-            mkdir -p "$RUNNER_TEMP/mockups/$LANG_CODE"
-            TEST_RUNNER_MOCKUP_DIR="$RUNNER_TEMP/mockups/$LANG_CODE" xcodebuild test-without-building \
-              -scheme Tenra \
-              -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
-              -derivedDataPath "$RUNNER_TEMP/dd" \
-              -only-testing:TenraTests/ScreenMockupTests \
-              -parallel-testing-enabled NO \
-              -testLanguage "$LANG_CODE" \
-              2>&1 | tee "render-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
-          done
-          ls -R "$RUNNER_TEMP/mockups"
+          mkdir -p "$RUNNER_TEMP/mockups"
+          xcrun simctl list devices available | tee "$RUNNER_TEMP/mockups/devices.txt"
+          pick() { xcrun simctl list devices available -j | python3 -c '
+          import json,re,sys
+          for r,ds in json.load(sys.stdin)["devices"].items():
+              if re.search(sys.argv[1], r):
+                  for d in ds:
+                      if d["name"] == sys.argv[2]: print(d["udid"]); sys.exit()
+          ' "$1" "$2"; }
+          if [ "${{ matrix.runner }}" = xcode-27 ]; then
+            BIG=$(pick 'iOS-27-0' 'iPhone 18 Pro Max'); SMALL=$(pick 'iOS-27-0' 'iPhone 17e')
+          else
+            BIG=$(pick 'iOS-26' 'iPhone 17 Pro Max'); SMALL=$(pick 'iOS-26' 'iPhone 17e')
+            [ -n "$SMALL" ] || SMALL=$(pick 'iOS-26' 'iPhone 17')
+          fi
+          for S in $BIG $SMALL; do xcrun simctl boot $S || true; done
+          for S in $BIG $SMALL; do xcrun simctl bootstatus $S -b >/dev/null; done
+          xcrun simctl ui $BIG appearance dark
+          xcodebuild build-for-testing -scheme Tenra -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
+          one() { S=$1; shift; TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "run-$S.log" 2>&1; }
+          T=-only-testing:TenraUITests/ScrollEdgeTests
+          one $BIG $T/testOld $T/testNew &
+          one $SMALL $T/testNew $T/testGuide &
+          wait || true
+          grep -ahE "Test [Cc]ase|error:|\*\* TEST" run-*.log || true
+          cat "$RUNNER_TEMP"/mockups/*log.txt || true
+          cp run-*.log build.log "$RUNNER_TEMP/mockups/" || true
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: mockups
+          name: mockups-${{ matrix.runner }}
           path: ${{ runner.temp }}/mockups
 
       # The same pictures on a branch of their own, mockups/<branch>: a cloud session cannot
       # download an artifact (its blob host is outside the session's network), but it reads a
       # branch's files through the GitHub API. Force-pushed each run; nothing else builds on it.
       - name: Publish to the mockups branch
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -101,7 +88,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Mockups of ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/mockups/${GITHUB_REF_NAME}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/mockups/${GITHUB_REF_NAME}-${{ matrix.runner }}"
 
       - name: Upload logs on failure
         if: failure()

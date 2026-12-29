@@ -41,7 +41,7 @@ struct BankNotificationGuideView: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         // The pages scroll under the bars with their soft edge: inside the safe area the
         // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-        .ignoresSafeArea(.container, edges: .vertical)
+        .ignoresSafeArea(.container, edges: ProcessInfo.processInfo.environment["OLD_PAGER"] == nil ? .vertical : [])
         .safeAreaBar(edge: .bottom) {
             if page < pages.count {
                 DSButton(

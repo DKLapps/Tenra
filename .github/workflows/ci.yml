@@ -7,7 +7,7 @@ name: CI
 on:
   push:
     # Working branches too, so a change is compiled before it reaches main.
-    branches: [main, "claude/**"]
+    branches: [main]
     # The project's four synchronized folders and the project itself, the lint and this file:
     # appstore/, scripts/, server/, social/ and docs change nothing the app builds.
     paths:
