@@ -843,8 +843,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/DKLapps/DesignKit";
 			requirement = {
-				kind = exactVersion;
-				version = 9.29.0;
+				kind = revision;
+				revision = 4992df68d75a8543e3f40adf304bd3922a228407;
 			};
 		};
 		E1A0B0C12FF1000100E1A0B0 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
