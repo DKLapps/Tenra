@@ -414,12 +414,13 @@ The steps are in [release.md](release.md); for this version:
 - **Server** (step 2): deployed on 2026-12-24 from `9e11f9e` (Actions run 51626147227), the last change of
   `server/assistant` in `main`: it takes the `moment: wardrobe` count. Nothing after it adds a value;
   nothing is waiting to be deployed.
-- **Build** (step 3): 120 from `6fdbe6d` (2026-12-29, DesignKit 9.28.0): 119 with the trial offer back in
+- **Build** (step 3): 121 from `6524c8d` (2026-12-29, DesignKit 9.29.0): 120 with forms that ask before
+  they close with something typed (PR 292). 120 (from `6fdbe6d`, DesignKit 9.28.0) was 119 with the trial offer back in
   onboarding, straight after the categories (PR 289). 119 (from `5e6dd6f`) was 118 with the new transfer
-  form (PR 285). 120 has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
-  (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). 118 and 119 do not
-  go: What's New and the App Review notes describe 120. The version in App Store
-  Connect has build 120, What's New and the notes below since 2026-12-29; nothing is submitted.
+  form (PR 285). 121 has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
+  (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). 118 to 120 do not
+  go. **To do before the submission:** the version in App Store Connect still has build 120; give it the newest build.
+  What's New and the notes below are there since 2026-12-29 and fit 121 as they are; nothing is submitted.
 - **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
   (`release-date --on`, before the submission), or as soon as Apple approves it.
 - **Phone checks** (step 4): the list above, not done yet.
