@@ -31,9 +31,11 @@ final class OnboardingViewModel {
 
     @ObservationIgnored private weak var coordinator: AppCoordinator?
     @ObservationIgnored private let logger = Logger(subsystem: "Tenra", category: "Onboarding")
+    /// Whether "Start" offers the trial (PremiumManager.onboardingOfferDue); tests pass their own.
+    @ObservationIgnored private let offersTrial: @MainActor () -> Bool
     /// The account and categories are saved: a second "Start" saves nothing again.
     @ObservationIgnored private var hasCommitted = false
-    /// Onboarding is over: a second tap ends it once.
+    /// Onboarding is over: a second tap, or closing the offer twice, ends it once.
     @ObservationIgnored private var hasCompleted = false
 
     // MARK: - Step state
@@ -65,15 +67,24 @@ final class OnboardingViewModel {
     /// The list of iCloud backups to restore from, over the welcome screen.
     var showingRestore = false
 
+    /// Tenra Pro's paywall over the categories step, after "Start" saved everything (the trial
+    /// offer, the owner, 2026-12-29). Onboarding ends once it closes (`trialOfferClosed`).
+    var showingTrialOffer = false
+
     /// The step indicator's symbols: Tenra's three data steps. Onboarding is the currency, the
-    /// account and the categories, then Home, whose spotlight shows how to add an expense (the
-    /// owner, 2026-12-21: no first expense and no paywall in onboarding).
+    /// account and the categories, the trial offer, then Home, whose spotlight shows how to add
+    /// an expense. Nothing else asks for attention before the offer: with the first expense and
+    /// the notification question there (1.11, 1.12) nobody started a purchase.
     static let stepSymbols = OnboardingStepIndicator.tenraSymbols
 
     // MARK: - Init
 
-    init(coordinator: AppCoordinator) {
+    init(
+        coordinator: AppCoordinator,
+        offersTrial: @escaping @MainActor () -> Bool = { PremiumManager.shared.onboardingOfferDue }
+    ) {
         self.coordinator = coordinator
+        self.offersTrial = offersTrial
     }
 
     /// Test-only convenience: builds a VM with no coordinator. The commit pipeline
@@ -84,6 +95,7 @@ final class OnboardingViewModel {
 
     private init() {
         self.coordinator = nil
+        self.offersTrial = { false }
     }
 
     // MARK: - Derived UI helpers
@@ -199,9 +211,9 @@ final class OnboardingViewModel {
 
     func finish() async {
         guard let coordinator, !isFinishing else { return }
-        // Saved already: nothing to save again.
+        // Saved already, the offer up (or just closed): nothing to save again.
         if hasCommitted {
-            complete(coordinator)
+            if !showingTrialOffer { complete(coordinator) }
             return
         }
         isFinishing = true
@@ -213,9 +225,21 @@ final class OnboardingViewModel {
         let starter = starterData(fallbackAccount: false, allCategoriesIfNone: false)
         await commit(account: starter.account, categories: starter.categories, coordinator: coordinator)
         logger.info("onboarding_step_completed step=categories selectedCount=\(self.selectedPresetCount, privacy: .public)")
-        // No paywall in onboarding (the owner, 2026-12-21): Pro is offered on Home once the app
-        // is in use (PremiumManager.trialOfferDue, TrialOfferCard), the evening reminder after
-        // the first record (SpendingReminderOfferCard).
+        // Everything is saved first, so a person who leaves on the paywall keeps it all. The
+        // evening reminder, with its permission question, is offered on Home after the first
+        // record (SpendingReminderOfferCard), never before the paywall.
+        if offersTrial() {
+            showingTrialOffer = true
+            logger.info("onboarding_trial_offer")
+            return
+        }
+        complete(coordinator)
+    }
+
+    /// The trial offer closed (✕, a swipe, a purchase or a restore): onboarding ends. Once.
+    func trialOfferClosed() {
+        showingTrialOffer = false
+        guard let coordinator, hasCommitted else { return }
         complete(coordinator)
     }
 
