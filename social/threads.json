@@ -183,6 +183,13 @@
       "byHand": true,
       "text": "We're building Tenra, a money app that tries to do the typing for you: say an expense out loud, or let a bank notification turn into a record by itself. Deposits, loans and your home sit next to spending in one net worth.\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
       "approved": true
+    },
+    {
+      "id": "r-20261229-1",
+      "replyTo": "https://www.threads.com/@maiya.tsyganenko/post/DhfQC7EjunN",
+      "byHand": true,
+      "text": "Мы делаем Tenra, и выгрузку можно забрать с собой: Tenra загружает CSV и PDF-выписки банков, а столбцы сопоставляются на одном экране. Рядом с тратами там же живут депозиты с капитализацией и кредиты с графиком. Импорт, депозиты и кредиты в Tenra Pro.\n\nhttps://apps.apple.com/app/id6761530361?pt=128728453&ct=threads",
+      "approved": false
     }
   ]
 }
