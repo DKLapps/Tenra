@@ -84,6 +84,13 @@ Period pagers inside a pushed detail page with `TabView(.page)`, never a custom 
 (`PeriodPaging`, pinned by `PeriodPagingTests`), the chevrons centred on the page's chart
 (`PeriodPagerChartBand`) and the empty page (`PeriodPagerEmptyState`).
 
+Every `TabView(.page)` whose pages scroll carries `.ignoresSafeArea(.container, edges: .vertical)`
+(the two pagers above and the Wallet and bank notification guides). The pager is a clipping
+collection view: kept inside the safe area, it cuts its pages in a straight line under the
+navigation bar and over the tab bar, no soft edge is drawn and the tab bar does not collapse on a
+scroll. The pages' own scroll views still take the bars' insets, so the first row starts under the
+bar and the last one scrolls clear of the tab bar.
+
 ## Insight mini-visuals
 
 Feed cards (`InsightsCardView.miniChart`) draw `Insight.cardVisual` (`InsightCardVisual`, set by the
