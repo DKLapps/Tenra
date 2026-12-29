@@ -332,7 +332,6 @@
 
 // MARK: - Quick Add Transaction / Add Transaction Modal
 "quickAdd.descriptionPlaceholder" = "설명 (선택)";
-"quickAdd.balanceAfter" = "거래 후 잔액";
 
 // MARK: - Validation Errors
 "error.validation.enterAmount" = "올바른 금액을 입력해요";

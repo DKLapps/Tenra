@@ -332,7 +332,6 @@
 
 // MARK: - Quick Add Transaction / Add Transaction Modal
 "quickAdd.descriptionPlaceholder" = "Açıklama (isteğe bağlı)";
-"quickAdd.balanceAfter" = "Sonraki bakiye";
 
 // MARK: - Validation Errors
 "error.validation.enterAmount" = "Geçerli bir tutar gir";

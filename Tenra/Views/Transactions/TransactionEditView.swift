@@ -106,8 +106,10 @@ struct TransactionEditView: View {
                             appSettings: coordinator.transactionsViewModel.appSettings,
                             equivalentCurrency: equivalentCurrency,
                             calculatorModel: calc,
-                            onCalculatorTap: { descriptionFocused = false }
+                            onCalculatorTap: { descriptionFocused = false },
+                            currencyPlacement: .trailing
                         )
+                        .screenPadding()
 
                         // 2. Account(s)
                         // Hidden for auto-posted interest accruals — the account is fixed
