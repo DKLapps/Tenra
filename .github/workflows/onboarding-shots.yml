@@ -19,16 +19,16 @@ concurrency:
 
 jobs:
   shots:
-    runs-on: xcode-27
+    runs-on: macos-26
     permissions:
       contents: write
-    timeout-minutes: 80
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: "27.0"
+          xcode-version: latest-stable
 
       - name: Resolve simulator destination
         id: sim
@@ -85,7 +85,7 @@ jobs:
             -scheme Tenra \
             -destination "platform=iOS Simulator,id=$SIM" \
             -derivedDataPath "$RUNNER_TEMP/dd" \
-            -only-testing:TenraUITests/SwipeProbeTests/test1AddForm \
+            -only-testing:TenraUITests/SwipeProbeTests \
             -parallel-testing-enabled NO \
             2>&1 | tee probe-run.log | grep -aE "PROBE\||Test case .* (passed|failed|skipped)|error:|\*\* TEST" || true
           touch "$OUT/done"; wait "$FILM" || true
