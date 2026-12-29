@@ -22,7 +22,7 @@ jobs:
     runs-on: xcode-27
     permissions:
       contents: write
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -67,20 +67,28 @@ jobs:
           SIM: ${{ steps.sim.outputs.id }}
         run: |
           set -o pipefail
+          python3 probe/server.py > server.log 2>&1 &
           for LANG_CODE in $LANGUAGES; do
             mkdir -p "$RUNNER_TEMP/shots/$LANG_CODE"
             # A fresh install each time: onboarding only shows on a new one.
             xcrun simctl boot "$SIM" 2>/dev/null || true
+            xcrun simctl privacy "$SIM" reset all dakacom.Tenra 2>/dev/null || true
             xcrun simctl uninstall "$SIM" dakacom.Tenra 2>/dev/null || true
-            TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots/$LANG_CODE" TEST_RUNNER_SHOT_LANGUAGE="$LANG_CODE" \
-            xcodebuild test-without-building \
-              -scheme Tenra \
-              -destination "platform=iOS Simulator,id=$SIM" \
-              -derivedDataPath "$RUNNER_TEMP/dd" \
-              -only-testing:TenraUITests/OnboardingFlowShotsTests \
-              -parallel-testing-enabled NO \
-              2>&1 | tee "shots-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed|skipped)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
+            for T in test0Warm test1Close test2Buy; do
+              xcrun simctl uninstall "$SIM" dakacom.Tenra 2>/dev/null || true
+              TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots/$LANG_CODE" TEST_RUNNER_STOREKIT_FILE="$GITHUB_WORKSPACE/Tenra/Tenra.storekit" \
+              xcodebuild test-without-building \
+                -scheme Tenra \
+                -destination "platform=iOS Simulator,id=$SIM" \
+                -derivedDataPath "$RUNNER_TEMP/dd" \
+                -only-testing:TenraUITests/PaywallProbeTests/$T \
+                -parallel-testing-enabled NO \
+                > "shots-$T.log" 2>&1 || true
+              xcrun simctl spawn "$SIM" log show --last 4m --style compact --info --debug --predicate 'process == "Tenra" AND (subsystem CONTAINS[c] "tenra" OR eventMessage CONTAINS[c] "offering" OR eventMessage CONTAINS[c] "onboarding")' 2>/dev/null | cut -c1-300 | tail -150 > "$RUNNER_TEMP/shots/log-$T.txt" || true
+            done
           done
+          cp server.log "$RUNNER_TEMP/shots/server.txt" || true
+          grep -ahE "Test Case|Test case|error:|failed" shots-*.log | tail -60 > "$RUNNER_TEMP/shots/tests.txt" || true
           ls -R "$RUNNER_TEMP/shots"
 
       - uses: actions/upload-artifact@v4

@@ -88,7 +88,10 @@ private struct PaywallSheetContent: View {
         // A check that already found products (the launch health check runs one) opens the
         // paywall at once; anything else is verified before RevenueCatUI is shown.
         let premium = PremiumManager.shared
-        let ready = premium.offeringsAvailability?.canSell == true
+        var ready = premium.offeringsAvailability?.canSell == true
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-PaywallProbeFake") { ready = true }
+        #endif
         _phase = State(initialValue: ready ? .ready : .checking)
         _offer = State(initialValue: ready ? premium.paywallOffer(for: source) : nil)
     }
@@ -127,7 +130,13 @@ private struct PaywallSheetContent: View {
     /// ("default", or `default_kk` through the Kazakh Targeting rule).
     @ViewBuilder
     private var paywallView: some View {
-        if let offer {
+        if ProcessInfo.processInfo.arguments.contains("-PaywallProbeFake") {
+            ScrollView { VStack(spacing: 24) { ForEach(0..<6) { Text("Feature \($0)").font(.title2) } }.frame(maxWidth: .infinity).padding(.top, 120) }
+                .background(Color.black.opacity(0.9))
+                .safeAreaInset(edge: .bottom) {
+                    Button("PROBE BUY") {}.buttonStyle(.borderedProminent).frame(maxWidth: .infinity).padding(.bottom, 24)
+                }
+        } else if let offer {
             PaywallView(offering: offer.offering, displayCloseButton: true)
         } else {
             PaywallView(displayCloseButton: true)

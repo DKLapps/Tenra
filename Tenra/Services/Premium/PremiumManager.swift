@@ -302,6 +302,17 @@ final class PremiumManager {
             return
         }
         guard !isConfigured else { return }
+        #if DEBUG
+        // Probe only: RevenueCat talks to a stand-in on this Mac, never to the real project.
+        if ProcessInfo.processInfo.arguments.contains("-PaywallProbe") {
+            Purchases.proxyURL = URL(string: "http://127.0.0.1:8787")
+            Purchases.logLevel = .debug
+            Purchases.configure(withAPIKey: "appl_probe")
+            isConfigured = true
+            observeCustomerInfo()
+            return
+        }
+        #endif
         guard !Self.isAutomatedRun else {
             log.notice("RevenueCat skipped: test or screenshot run. isFounder=\(self.isFounder, privacy: .public)")
             return
