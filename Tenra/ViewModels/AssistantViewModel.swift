@@ -42,6 +42,9 @@ import Observation
 
 @Observable
 final class AssistantViewModel {
+    /// The question being typed in the chat: leaving the chat by a missed swipe keeps it.
+    var draft = ""
+
     /// Who may ask how much: Pro, or the free allowance kept on the device.
     struct Access {
         var isPro: () -> Bool

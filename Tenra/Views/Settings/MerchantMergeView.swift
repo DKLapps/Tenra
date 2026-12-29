@@ -24,6 +24,7 @@ struct MerchantMergeView: View {
     @State private var hasLoaded = false
     /// The merchants picked, in the order they were picked.
     @State private var picked: [String] = []
+    @State private var isClosing = false
     @State private var searchText = ""
     /// Each merchant's name as its rows show it: the person's, else the clean bank's text.
     @State private var titles: [String: String] = [:]
@@ -76,7 +77,7 @@ struct MerchantMergeView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        dismiss()
+                        isClosing = true
                     } label: {
                         Image(symbol: "xmark")
                     }
@@ -95,6 +96,7 @@ struct MerchantMergeView: View {
             }
             .task { await load() }
         }
+        .confirmsUnsavedChanges(!picked.isEmpty, request: $isClosing)
     }
 
     private var list: some View {

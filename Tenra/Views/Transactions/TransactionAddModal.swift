@@ -120,6 +120,10 @@ struct TransactionAddModal: View {
         // keypad occupies the bottom) AND drive the stable TabView-owned flag so
         // restoration on pop isn't tied to this view's safe-area teardown.
         .toolbar(.hidden, for: .tabBar)
+        // The account cards, the chips and the keypad are all swiped or tapped fast: a miss goes
+        // nowhere, and with something typed even the way back asks.
+        .confirmsUnsavedChanges(coordinator.hasUnsavedInput)
+        .backSwipeFromEdge()
         .onAppear {
             tabBarVisibility?.isHidden = true
             if !usageOpened {

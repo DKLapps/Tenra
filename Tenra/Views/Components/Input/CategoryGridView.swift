@@ -15,7 +15,6 @@ struct CategoryGridView: View {
     let onCategoryTap: (String, TransactionType) -> Void
     /// Not `@Sendable` — forwarded to `EmptyCard.action`, which runs on MainActor.
     let emptyStateAction: (() -> Void)?
-    var sourceNamespace: Namespace.ID? = nil
 
     // MARK: - Body
 
@@ -41,8 +40,7 @@ struct CategoryGridView: View {
         ProgressRingTileGrid(
             items: categories.map(tileItem),
             currency: baseCurrency,
-            columns: gridColumns,
-            transitionNamespace: sourceNamespace
+            columns: gridColumns
         ) { item in
             guard let category = categories.first(where: { Self.tileID($0) == item.id }) else { return }
             onCategoryTap(category.name, category.type)
@@ -51,7 +49,7 @@ struct CategoryGridView: View {
         .surfaceStyle(.glass)
     }
 
-    /// The zoom-transition source id the category detail matches.
+    /// A category's id among the tiles: an expense and an income category may share a name.
     private static func tileID(_ category: CategoryDisplayData) -> String {
         "\(category.name)_\(category.type.rawValue)"
     }

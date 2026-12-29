@@ -27,6 +27,8 @@ struct AccountEditView: View {
     @State private var selectedIconSource: IconSource? = nil
     @State private var includeInBalance: Bool = true
     @State private var validationError: String? = nil
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private var parsedBalance: Double {
         if balanceText.isEmpty { return 0.0 }
@@ -39,10 +41,16 @@ struct AccountEditView: View {
         balanceText != initialBalanceText
     }
 
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, FormInput.number(balanceText), currency, selectedIconSource, includeInBalance]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: account == nil ? String(localized: "modal.newAccount") : String(localized: "modal.editAccount"),
             isSaveDisabled: name.isEmpty,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: saveAccount,
             onCancel: onCancel
@@ -114,6 +122,7 @@ struct AccountEditView: View {
                     if let amount = prefill.amount { balanceText = AmountInputFormatting.bindingString(for: amount) }
                 }
             }
+            baseline.set(fields)
         }
     }
 

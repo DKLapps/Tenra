@@ -17,12 +17,6 @@ struct CategoryRow: View, Equatable {
     /// Opens the category; nil in a `CardList(onOpen:)`, which takes the taps on the whole card.
     let onEdit: (() -> Void)?
 
-    /// Optional zoom-transition source. When both id and namespace are non-nil,
-    /// the icon (with budget ring) becomes the matched source for
-    /// `.navigationTransition(.zoom(...))` on the destination detail view.
-    var transitionSourceID: String? = nil
-    var transitionNamespace: Namespace.ID? = nil
-
     /// Equatable conformance compares the rendering-affecting inputs only —
     /// closures are intentionally ignored (their captured state changes don't
     /// alter the rendered output). With `.equatable()` applied at the call site,
@@ -33,7 +27,6 @@ struct CategoryRow: View, Equatable {
             && lhs.isDefault == rhs.isDefault
             && lhs.budgetProgress == rhs.budgetProgress
             && lhs.currency == rhs.currency
-            && lhs.transitionSourceID == rhs.transitionSourceID
     }
 
     private var categoryAccessibilityLabel: String {
@@ -75,9 +68,7 @@ struct CategoryRow: View, Equatable {
                 placeholder: category.type == .expense ? String(localized: "category.noBudgetSet") : nil
             ),
             currency: currency,
-            style: .list,
-            transitionSourceID: transitionSourceID,
-            transitionNamespace: transitionNamespace
+            style: .list
         )
         // The whole row takes the tap, the space between the name and the budget too.
         .contentShape(Rectangle())

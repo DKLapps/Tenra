@@ -154,14 +154,15 @@ struct ContentView: View {
                     categoriesViewModel: categoriesViewModel
                 )
                 .environment(timeFilterManager)
-                .navigationTransition(.zoom(sourceID: account.id, in: accountNamespace))
+                // No zoom out of the account's card: a zoom closes by a swipe from anywhere, and a
+                // miss beside the account cards lost the typed amount.
             }
             .background { homeBackground }
             .toolbar { toolbarContent }
             .sheet(isPresented: $showingTimeFilter) { timeFilterSheet }
             .sheet(isPresented: $showingAddAccount) { addAccountSheet }
             .sheet(isPresented: $showingWalletGuide) {
-                NavigationStack { WalletSetupGuideView() }
+                NavigationStack { WalletSetupGuideView(isSheet: true) }
             }
             .sheet(isPresented: $showingIncomeRepair) { IncomeRepairView() }
             .paywallSheet(isPresented: $showingTrialPaywall, source: .trialOffer)

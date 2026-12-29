@@ -13,6 +13,8 @@ struct AccountActionView: View {
     @Environment(AppCoordinator.self) private var appCoordinator
     let account: Account
     let namespace: Namespace.ID
+    /// The form is a sheet of its own (a deposit's), not a pushed screen: it has a cross.
+    private let isSheet: Bool
     @Environment(\.dismiss) var dismiss
     @Environment(TimeFilterManager.self) private var timeFilterManager
     @State private var viewModel: AccountActionViewModel
@@ -25,6 +27,8 @@ struct AccountActionView: View {
     @State private var screenHeight: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var descriptionFocused: Bool
+    /// The cross was tapped: the form closes, or asks first with something typed.
+    @State private var isClosing = false
 
     /// - Parameter viewModel: A form already filled in (its amount goes to the keypad); by default
     ///   an empty one for `account`.
@@ -35,8 +39,10 @@ struct AccountActionView: View {
         namespace: Namespace.ID,
         categoriesViewModel: CategoriesViewModel,
         defaultAction: AccountActionViewModel.ActionType? = nil,
-        viewModel: AccountActionViewModel? = nil
+        viewModel: AccountActionViewModel? = nil,
+        isSheet: Bool = false
     ) {
+        self.isSheet = isSheet
         self.transactionsViewModel = transactionsViewModel
         self.accountsViewModel = accountsViewModel
         self.account = account
@@ -104,9 +110,18 @@ struct AccountActionView: View {
                     initialAccountId: account.id
                 )
                     .environment(timeFilterManager)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(String(localized: "button.close"), symbol: "xmark") { showingAccountHistory = false }
+                        }
+                    }
             }
             .softScrollEdges()
         }
+        // The accounts, the categories and the keypad are swiped and tapped fast: a miss goes
+        // nowhere, and with something typed even the way back asks.
+        .confirmsUnsavedChanges(viewModel.hasUnsavedInput, request: $isClosing)
+        .backSwipeFromEdge()
         .onChange(of: viewModel.shouldDismiss) { _, should in
             if should { dismiss() }
         }
@@ -323,6 +338,11 @@ struct AccountActionView: View {
 
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
+        if isSheet {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(String(localized: "button.close"), symbol: "xmark") { isClosing = true }
+            }
+        }
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: {
                 showingAccountHistory = true

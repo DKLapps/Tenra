@@ -67,6 +67,10 @@ struct LoanPaymentView: View {
     @State private var showingSubcategorySearch: Bool = false
 
     @State private var validationError: String? = nil
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
+    /// The cross was tapped: the form closes, or asks first with something typed.
+    @State private var isClosing = false
 
     /// Resolves the custom-category id for the currently selected category — needed
     /// to feed `SubcategorySelectorView`.
@@ -98,6 +102,12 @@ struct LoanPaymentView: View {
             format: String(localized: "loan.scheduledPayment", defaultValue: "Scheduled: %@"),
             scheduled
         )
+    }
+
+    /// What the person typed or picked. Not the paying account: it has one from the start, and
+    /// scrolling the cards picks another.
+    private var fields: [AnyHashable] {
+        [FormInput.number(amountText), selectedCurrency, noteText, selectedCategory, selectedSubcategoryIds]
     }
 
     var body: some View {
@@ -166,9 +176,13 @@ struct LoanPaymentView: View {
                     .presentationDragIndicator(.visible)
                 }
             }
-            .onAppear(perform: applyDefaults)
+            .onAppear {
+                applyDefaults()
+                baseline.set(fields)
+            }
         }
         .softScrollEdges()
+        .confirmsUnsavedChanges(baseline.isChanged(fields), request: $isClosing)
     }
 
     // MARK: - Sections
@@ -281,7 +295,7 @@ struct LoanPaymentView: View {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
             Button {
-                dismiss()
+                isClosing = true
             } label: {
                 Image(symbol: "xmark")
             }

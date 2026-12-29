@@ -186,6 +186,8 @@ struct MerchantDetailView: View {
             toolbarMenu: { toolbarMenu }
         )
         .heroAccentGlow(icon: icon.source, tint: icon.tint)
+        // The chart is dragged sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .sheet(item: $editing) { known in
             MerchantCategoryEditView(
                 merchant: known,

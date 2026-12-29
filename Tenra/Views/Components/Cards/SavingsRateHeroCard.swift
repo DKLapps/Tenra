@@ -19,7 +19,7 @@ struct SavingsRateHeroCard: View {
     let color: Color
     /// The saved amount and the month (the insight's subtitle).
     let subtitle: String
-    /// Holds the entrance until the zoom transition into the detail has finished.
+    /// Holds the entrance until the push into the detail has finished.
     var entranceDelay: Double = 0
 
     var body: some View {

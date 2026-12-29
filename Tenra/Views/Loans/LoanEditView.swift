@@ -40,6 +40,8 @@ struct LoanEditView: View {
     // uses single-select dropdowns to mirror `SubscriptionEditView`'s style.
     @State private var defaultCategory: String? = nil
     @State private var defaultSubcategoryId: String? = nil
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Resolves the active `CustomCategory.id` for the picked default category —
     /// needed to enumerate subcategory options.
@@ -121,10 +123,17 @@ struct LoanEditView: View {
         || (loanType == .annuity && interestRateText.isEmpty)
     }
 
+    /// Everything closing without saving would lose.
+    private var fields: [AnyHashable] {
+        [name, bankName, FormInput.number(principalAmountText), currency, selectedIconSource, loanType, FormInput.number(interestRateText),
+         termMonthsText, paymentDay, startDate, defaultCategory, defaultSubcategoryId]
+    }
+
     var body: some View {
         EditSheetContainer(
             title: title,
             isSaveDisabled: isSaveDisabled,
+            hasChanges: baseline.isChanged(fields),
             wrapInForm: false,
             onSave: saveLoan,
             onCancel: { dismiss() }
@@ -245,6 +254,7 @@ struct LoanEditView: View {
                     if let day = prefill.day { paymentDay = day }
                 }
             }
+            baseline.set(fields)
         }
     }
 
@@ -261,6 +271,19 @@ struct LoanEditView: View {
 
     // MARK: - Default Tagging Section
 
+    /// Subcategories belong to one category, so another category picked in the menu clears the
+    /// subcategory. In the menu's binding, not in `onChange`: that one also heard the form fill
+    /// itself in, lost the loan's own subcategory and took it for a change.
+    private var pickedCategory: Binding<String?> {
+        Binding(
+            get: { defaultCategory },
+            set: { picked in
+                if picked != defaultCategory { defaultSubcategoryId = nil }
+                defaultCategory = picked
+            }
+        )
+    }
+
     @ViewBuilder
     private var defaultTaggingSection: some View {
         if !expensePickerCategories.isEmpty {
@@ -274,7 +297,7 @@ struct LoanEditView: View {
                 UniversalRow(
                     String(localized: "subscriptions.category", defaultValue: "Category"),
                     icon: "tag",
-                    accessory: .menu($defaultCategory, options: categoryDropdownOptions)
+                    accessory: .menu(pickedCategory, options: categoryDropdownOptions)
                 )
 
                 if defaultCategoryHasSubcategories {
@@ -283,14 +306,6 @@ struct LoanEditView: View {
                         icon: "tag.fill",
                         accessory: .menu($defaultSubcategoryId, options: subcategoryDropdownOptions)
                     )
-                }
-            }
-            .onChange(of: defaultCategory) { oldValue, newValue in
-                // Subcategory ids are scoped to a single category — clear the
-                // selection when the user switches the parent category so the
-                // dropdown's selected value isn't stale.
-                if oldValue != newValue {
-                    defaultSubcategoryId = nil
                 }
             }
         }

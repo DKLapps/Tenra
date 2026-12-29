@@ -24,9 +24,13 @@ struct AssetEstimateSheet: View {
     @Environment(PremiumManager.self) private var premium
     @State private var showingPaywall = false
     @State private var saving = false
+    @State private var isClosing = false
+    /// The characteristics the sheet opened with.
+    @State private var opened: AssetAttributesDraft
 
     init(model: AssetEstimateViewModel, onManual: @escaping () -> Void, onSaved: @escaping (Double) -> Void) {
         _model = State(initialValue: model)
+        _opened = State(initialValue: model.draft)
         self.onManual = onManual
         self.onSaved = onSaved
     }
@@ -48,14 +52,29 @@ struct AssetEstimateSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "button.close")) { dismiss() }
+                    Button(String(localized: "button.close")) { isClosing = true }
                 }
             }
         }
         .paywallSheet(isPresented: $showingPaywall, source: .assetEstimate) {
             model.edit()
         }
-        .interactiveDismissDisabled(model.phase == .searching)
+        .confirmsUnsavedChanges(hasUnsavedInput, request: $isClosing)
+        .onChange(of: model.phase) { _, phase in
+            // The search saves the characteristics into the asset first.
+            if phase == .searching { opened = model.draft }
+        }
+    }
+
+    /// An estimate, running or found, is one of the month's few; typed characteristics are kept
+    /// only once the search starts.
+    private var hasUnsavedInput: Bool {
+        switch model.phase {
+        case .result(let estimate): estimate.isSufficient && !saving
+        case .details: model.draft != opened
+        case .searching: true
+        case .failed: false
+        }
     }
 
     @ViewBuilder

@@ -68,6 +68,9 @@ struct ImportTransactionPreviewView: View {
     /// show (WalletStatementCheck): possibly declined.
     @State private var walletMissingIds: [String] = []
     @State private var showingWalletMissing = false
+    /// The person ticked a row or set something in one: closing asks first.
+    @State private var changedByHand = false
+    @State private var isClosing = false
 
     private struct ReconciliationBase: Equatable {
         let accountId: String
@@ -77,6 +80,17 @@ struct ImportTransactionPreviewView: View {
         let tenraBalanceAsOf: Double
         /// Rows before this day keep the entered balance (ImportBalanceCompensation).
         let creationDay: String?
+    }
+
+    /// The statement's account as the person picks it; the screen picks the first one by itself.
+    private var pickedStatementAccount: Binding<String> {
+        Binding(
+            get: { statementAccountId },
+            set: { id in
+                changedByHand = true
+                statementAccountId = id
+            }
+        )
     }
 
     var body: some View {
@@ -98,7 +112,7 @@ struct ImportTransactionPreviewView: View {
                                     Text(String(localized: "transactionPreview.statementAccount"))
                                         .font(AppTypography.bodySmall)
                                         .foregroundStyle(AppColors.Text.secondary)
-                                    Picker(String(localized: "transactionPreview.statementAccount"), selection: $statementAccountId) {
+                                    Picker(String(localized: "transactionPreview.statementAccount"), selection: pickedStatementAccount) {
                                         ForEach(regularAccounts) { account in
                                             Text("\(account.name) (\(Formatting.currencySymbol(for: account.currency)))").tag(account.id)
                                         }
@@ -143,8 +157,12 @@ struct ImportTransactionPreviewView: View {
                                     isSelected: selectedTransactions.contains(transaction.id),
                                     selectedAccountId: accountMapping[transaction.id],
                                     availableAccounts: availableAccounts(for: transaction),
-                                    onToggle: { toggle(transaction) },
+                                    onToggle: {
+                                        changedByHand = true
+                                        toggle(transaction)
+                                    },
                                     onAccountSelect: { accountId in
+                                        changedByHand = true
                                         selectAccount(accountId, for: transaction)
                                     },
                                     category: effectiveCategory(for: transaction),
@@ -159,12 +177,15 @@ struct ImportTransactionPreviewView: View {
                                     notice: notice(for: transaction),
                                     isIntelligenceSuggestion: intelligenceSuggested.contains(transaction.id),
                                     onCategorySelect: { name in
+                                        changedByHand = true
                                         selectCategory(name, for: transaction)
                                     },
                                     onSubcategorySelect: { id in
+                                        changedByHand = true
                                         selectSubcategory(id, for: transaction)
                                     },
                                     onTransferSelect: { id in
+                                        changedByHand = true
                                         selectTransfer(id, for: transaction)
                                     }
                                 )
@@ -186,6 +207,7 @@ struct ImportTransactionPreviewView: View {
                 // Action buttons — Select All / Deselect All
                 HStack(spacing: AppSpacing.md) {
                     Button {
+                        changedByHand = true
                         withAnimation(AppAnimation.contentSpring) {
                             // Only rows that start selected: importable, not already in
                             // Tenra, not an unresolved cash/own-account move.
@@ -202,6 +224,7 @@ struct ImportTransactionPreviewView: View {
                     .accessibilityLabel(String(localized: "bulk.selectAll"))
 
                     Button {
+                        changedByHand = true
                         withAnimation(AppAnimation.contentSpring) {
                             selectedTransactions.removeAll()
                         }
@@ -240,10 +263,11 @@ struct ImportTransactionPreviewView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        dismiss()
+                        isClosing = true
                     } label: {
                         Image(symbol: "xmark")
                     }
+                    .accessibilityLabel(String(localized: "button.close"))
                 }
             }
             .sheet(isPresented: $showingWalletMissing) {
@@ -274,6 +298,7 @@ struct ImportTransactionPreviewView: View {
                 await suggestWithIntelligence()
             }
         }
+        .confirmsUnsavedChanges(changedByHand, request: $isClosing)
     }
 
     private var regularAccounts: [Account] { accountsViewModel.regularAccounts }

@@ -48,6 +48,7 @@ struct ReceiptConfirmationView: View {
 
     /// Record the payment as the repayment of the debt the recipient matches.
     @State private var recordsRepayment: Bool
+    @State private var isClosing = false
 
     init(
         draft: ReceiptDraft,
@@ -142,7 +143,7 @@ struct ReceiptConfirmationView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        dismiss()
+                        isClosing = true
                     } label: {
                         Image(symbol: "xmark")
                     }
@@ -151,6 +152,8 @@ struct ReceiptConfirmationView: View {
             }
         }
         .softScrollEdges()
+        // The receipt itself is what closing loses: it would have to be photographed again.
+        .confirmsUnsavedChanges(true, request: $isClosing)
     }
 
     private var addButton: some View {

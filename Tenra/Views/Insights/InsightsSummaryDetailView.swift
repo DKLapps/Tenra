@@ -181,6 +181,8 @@ struct InsightsSummaryDetailView: View {
             }
             .padding(.vertical, AppSpacing.md)
         }
+        // The chart is dragged sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .navigationTitle(navigationTitleText)
         .navigationBarTitleDisplayMode(.inline)
     }

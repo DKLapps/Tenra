@@ -78,6 +78,8 @@ struct LinkPaymentsView: View {
     /// Persist the selection. Called when the user taps the primary action.
     let performLink: @Sendable ([Transaction]) async throws -> Void
     var options: Options = .subscription
+    /// The picker is a sheet of its own (a deposit's), not a pushed screen: it has a cross.
+    var isSheet = false
 
     // Dependencies
     let transactionStore: TransactionStore
@@ -92,6 +94,9 @@ struct LinkPaymentsView: View {
     @State private var candidates: [Transaction] = []
     @State private var baseline: [Transaction] = []
     @State private var selectedIds: Set<String> = []
+    /// The person ticked a payment themselves: leaving without linking asks first.
+    @State private var pickedByHand = false
+    @State private var isClosing = false
     @State private var searchText = ""
     /// DesignKit's recent queries under the search field (3.5.0).
     @AppStorage("linkPayments.recentSearches") private var recentSearches = RecentSearches()
@@ -141,6 +146,11 @@ struct LinkPaymentsView: View {
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                if isSheet {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(String(localized: "button.close"), symbol: "xmark") { isClosing = true }
+                    }
+                }
                 ToolbarItem(placement: .principal) {
                     VStack(spacing: 0) {
                         Text(title)
@@ -152,6 +162,7 @@ struct LinkPaymentsView: View {
                 }
             }
             .toolbar(.hidden, for: .tabBar)
+            .confirmsUnsavedChanges(pickedByHand && !selectedIds.isEmpty, request: $isClosing)
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
@@ -354,6 +365,7 @@ struct LinkPaymentsView: View {
                         accountsViewModel: accountsViewModel,
                         balanceCoordinator: accountsViewModel.balanceCoordinator,
                         tapAction: { tx in
+                            pickedByHand = true
                             if selectedIds.contains(tx.id) {
                                 selectedIds.remove(tx.id)
                             } else {
@@ -619,6 +631,7 @@ struct LinkPaymentsView: View {
     // MARK: - Actions
 
     private func toggleSelectAll() {
+        pickedByHand = true
         let filteredIds = cachedFilteredCandidates.map(\.id)
         if cachedAreAllFilteredSelected {
             selectedIds.subtract(filteredIds)

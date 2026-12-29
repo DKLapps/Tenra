@@ -306,6 +306,11 @@ Tenra의 새로운 기능:
   `TenWardrobeStoreTests`).
 - **The piggy bank is alive** (it opens with a first budget): it lives beside Ten, can be petted, and catches a
   coin when a goal has grown since Ten's home was last open.
+- **Forms do not close by a missed swipe** (the owner's choice, 2026-12-29, after the App Store review of
+  19 Dec; DesignKit's `.confirmsUnsavedChanges`): with something typed, the swipe, ✕ and Back ask "Close
+  without saving?"; the add form, the transfer, the background's slider and the charts go back from the
+  screen's edge only and no longer zoom out of a card
+  ([design-system.md](design-system.md) §4 Closing a form).
 - **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
   are kept in UserDefaults and in the backup's `ten.json`.
 
@@ -322,7 +327,11 @@ Tenra의 새로운 기능:
 4. **Accounts and a transfer**: Finances › Accounts: the stack of cards, a tap opens the account; a transfer:
    swipe to other accounts, type an amount, swap the accounts, one in another currency; save and check both
    balances against what the cards promised.
-5. **Budget pace, upcoming payments, talking to Ten**: the three points below.
+5. **Forms and misses**: type an amount in a new expense and swipe sideways beside the account cards, then
+   from the left edge: only the edge asks "Close without saving?". The same with a sheet pulled down (edit an
+   operation, a new account). With nothing typed everything closes at once. Move the background's slider and
+   a chart with quick, careless swipes.
+6. **Budget pace, upcoming payments, talking to Ten**: the three points below.
 
 The rest:
 

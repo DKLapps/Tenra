@@ -166,7 +166,8 @@ struct DepositDetailView: View {
                     accountsViewModel: depositsViewModel.accountsViewModel,
                     account: account,
                     namespace: depositActionNamespace,
-                    categoriesViewModel: appCoordinator.categoriesViewModel
+                    categoriesViewModel: appCoordinator.categoriesViewModel,
+                    isSheet: true
                 )
                 .environment(timeFilterManager)
             }

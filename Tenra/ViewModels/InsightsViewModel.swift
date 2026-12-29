@@ -180,8 +180,7 @@ final class InsightsViewModel {
     }
 
     /// Insights promoted to the urgent strip are excluded from their category
-    /// sections — each card must appear once (matchedTransitionSource ids are
-    /// unique per namespace) and duplicating them would lengthen the feed.
+    /// sections — each card appears once, and duplicating them would lengthen the feed.
     private var urgentIds: Set<String> { Set(urgentInsights.map(\.id)) }
 
     private func sectionInsights(_ category: InsightCategory) -> [Insight] {

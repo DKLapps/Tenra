@@ -143,6 +143,7 @@ struct AssistantFactEditor: View {
             title: fact == nil ? String(localized: "assistant.memory.new") : String(localized: "assistant.memory.edit"),
             isSaveDisabled: isEmpty || text.count > AgentMemory.maxLength,
             isSaving: isSaving,
+            hasChanges: text != (fact?.text ?? ""),
             wrapInForm: false,
             onSave: save,
             onCancel: { dismiss() }

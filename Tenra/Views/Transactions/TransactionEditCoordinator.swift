@@ -65,6 +65,37 @@ final class TransactionEditCoordinator {
     /// The link the transaction had when the form opened: only a changed one is saved.
     @ObservationIgnored private let initialLinkedMerchant: String?
 
+    /// What the form opened with.
+    @ObservationIgnored private let opened: Entry
+
+    /// What the person can change here. Not the day: the date buttons save it.
+    private struct Entry: Equatable {
+        let amount: Decimal?
+        let currency: String
+        let description: String
+        let category: String
+        let subcategoryIds: Set<String>
+        let accountId: String?
+        let targetAccountId: String?
+        let recurring: RecurringOption
+        let linkedMerchant: String?
+
+        init(_ form: EditTransactionFormData) {
+            amount = FormInput.amount(form.amountText)
+            currency = form.selectedCurrency
+            description = form.descriptionText.trimmingCharacters(in: .whitespacesAndNewlines)
+            category = form.selectedCategory
+            subcategoryIds = form.selectedSubcategoryIds
+            accountId = form.selectedAccountId
+            targetAccountId = form.selectedTargetAccountId
+            recurring = form.recurring
+            linkedMerchant = form.linkedMerchant
+        }
+    }
+
+    /// Whether closing without saving would lose something.
+    var hasUnsavedChanges: Bool { Entry(formData) != opened }
+
     // MARK: - State
 
     var formData: EditTransactionFormData
@@ -172,7 +203,7 @@ final class TransactionEditCoordinator {
         let linkedMerchant = MerchantGroupStore.shared.linkedMerchant(forTransactionId: transaction.id)
         self.initialLinkedMerchant = linkedMerchant
 
-        self.formData = EditTransactionFormData(
+        let formData = EditTransactionFormData(
             amountText: AmountInputFormatting.bindingString(for: transaction.amount),
             descriptionText: transaction.description,
             selectedCategory: transaction.category,
@@ -184,6 +215,8 @@ final class TransactionEditCoordinator {
             recurring: initialRecurring,
             linkedMerchant: linkedMerchant
         )
+        self.formData = formData
+        self.opened = Entry(formData)
     }
 
     // MARK: - Currency Sync

@@ -7,17 +7,17 @@
 //            SpendingInsightsSection, CashFlowInsightsSection, WealthInsightsSection.
 //
 //  Usage — simple section (Income, Budget, Recurring):
-//      InsightsSectionView(category: .income, insights: insights, currency: currency, namespace: ns)
+//      InsightsSectionView(category: .income, insights: insights, currency: currency)
 //
 //  Usage — section with drill-down (Spending):
-//      InsightsSectionView(category: .spending, insights: insights, currency: currency, namespace: ns)
+//      InsightsSectionView(category: .spending, insights: insights, currency: currency)
 //      onCategoryTap is handled centrally via navigationDestination in InsightsView.
 //
 //  Phase 29 (revised): Full chart removed from section view.
 //  All sections show compact mini-chart cards on the main Insights screen.
 //  Full charts appear in InsightDetailView when tapping individual insight cards.
 //
-//  Task 2: value-based NavigationLink + zoom transition via matchedTransitionSource.
+//  The cards open by value: InsightsView has the navigationDestination.
 //
 
 import SwiftUI
@@ -29,7 +29,6 @@ struct InsightsSectionView: View {
     let category: InsightCategory
     let insights: [Insight]
     let currency: String
-    var namespace: Namespace.ID
     var granularity: InsightGranularity? = nil
 
     // MARK: - Body
@@ -43,7 +42,6 @@ struct InsightsSectionView: View {
                 ForEach(insights) { insight in
                     NavigationLink(value: insight) {
                         InsightsCardView(insight: insight)
-                            .matchedTransitionSource(id: insight.id, in: namespace)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("insights.card.\(insight.id)")
@@ -56,14 +54,12 @@ struct InsightsSectionView: View {
 // MARK: - Previews
 
 #Preview("Simple — Income") {
-    @Previewable @Namespace var ns
     return NavigationStack {
         ScrollView {
             InsightsSectionView(
                 category: .income,
                 insights: [.mockIncomeGrowth()],
-                currency: "KZT",
-                namespace: ns
+                currency: "KZT"
             )
             .padding(.vertical, AppSpacing.md)
         }
@@ -71,14 +67,12 @@ struct InsightsSectionView: View {
 }
 
 #Preview("Spending — with drill-down") {
-    @Previewable @Namespace var ns
     return NavigationStack {
         ScrollView {
             InsightsSectionView(
                 category: .spending,
                 insights: [.mockTopSpending(), .mockMoM(), .mockAvgDaily()],
-                currency: "KZT",
-                namespace: ns
+                currency: "KZT"
             )
             .padding(.vertical, AppSpacing.md)
         }
@@ -86,14 +80,12 @@ struct InsightsSectionView: View {
 }
 
 #Preview("Cash Flow — compact cards only") {
-    @Previewable @Namespace var ns
     return NavigationStack {
         ScrollView {
             InsightsSectionView(
                 category: .cashFlow,
                 insights: [.mockCashFlow(), .mockProjectedBalance()],
-                currency: "KZT",
-                namespace: ns
+                currency: "KZT"
             )
             .padding(.vertical, AppSpacing.md)
         }
@@ -101,14 +93,12 @@ struct InsightsSectionView: View {
 }
 
 #Preview("Wealth — compact cards only") {
-    @Previewable @Namespace var ns
     return NavigationStack {
         ScrollView {
             InsightsSectionView(
                 category: .wealth,
                 insights: [.mockWealthBreakdown()],
-                currency: "KZT",
-                namespace: ns
+                currency: "KZT"
             )
             .padding(.vertical, AppSpacing.md)
         }

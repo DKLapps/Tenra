@@ -158,6 +158,8 @@ struct CategoryDetailView: View {
             toolbarMenu: { toolbarMenu }
         )
         .heroAccentGlow(icon: liveCategory.iconSource, tint: .monochrome(liveCategory.color))
+        // The chart is dragged sideways: a miss beside it does not close the screen.
+        .backSwipeFromEdge()
         .sheet(isPresented: $showingEdit) {
             CategoryEditView(
                 categoriesViewModel: categoriesViewModel,

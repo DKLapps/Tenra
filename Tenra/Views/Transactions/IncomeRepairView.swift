@@ -18,6 +18,7 @@ struct IncomeRepairView: View {
     @State private var picked: Set<String> = []
     @State private var isSaving = false
     @State private var errorMessage: String?
+    @State private var isClosing = false
 
     var body: some View {
         NavigationStack {
@@ -55,7 +56,7 @@ struct IncomeRepairView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        dismiss()
+                        isClosing = true
                     } label: {
                         Image(symbol: "xmark")
                     }
@@ -67,6 +68,8 @@ struct IncomeRepairView: View {
                 picked = Set(rows.map(\.id))
             }
         }
+        // Every record is ticked from the start: unticking some is what a missed swipe would lose.
+        .confirmsUnsavedChanges(picked.count != rows.count, request: $isClosing)
     }
 
     // MARK: - Rows

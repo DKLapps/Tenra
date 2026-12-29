@@ -27,6 +27,8 @@ struct AssistantReplyReportSheet: View {
             saveTitle: String(localized: "assistant.report.send"),
             isSaveDisabled: reason == nil,
             isSaving: isSending,
+            // A reason is one tap to pick again, a typed comment is not.
+            hasChanges: !comment.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             wrapInForm: false,
             onSave: send,
             onCancel: { dismiss() }

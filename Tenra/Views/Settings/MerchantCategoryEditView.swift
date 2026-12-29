@@ -33,6 +33,8 @@ struct MerchantCategoryEditView: View {
     /// What the hero showed when the sheet opened: only a change is saved.
     private let initialName: String
     private let initialIcon: IconSource?
+    private let initialCategory: String?
+    private let initialSubcategoryIds: Set<String>
     /// The name Tenra makes from the bank's text (MerchantName), or a brand's shared words.
     private let automaticName: String
     /// The brand the merchant is a point of: the name field names the brand.
@@ -51,7 +53,10 @@ struct MerchantCategoryEditView: View {
         let current = categoriesViewModel.customCategories
             .first { $0.id == merchant.categoryId && $0.type == .expense }
         _selectedCategory = State(initialValue: current?.name)
-        _selectedSubcategoryIds = State(initialValue: Set(current == nil ? [] : merchant.subcategoryIds ?? []))
+        let subcategoryIds = Set(current == nil ? [] : merchant.subcategoryIds ?? [])
+        _selectedSubcategoryIds = State(initialValue: subcategoryIds)
+        initialCategory = current?.name
+        initialSubcategoryIds = subcategoryIds
 
         let store = MerchantLogoStore.shared
         let groups = MerchantGroupStore.shared
@@ -87,10 +92,17 @@ struct MerchantCategoryEditView: View {
         expenseCategories.first { $0.name == selectedCategory }?.id
     }
 
+    /// What closing without saving would lose.
+    private var hasChanges: Bool {
+        selectedCategory != initialCategory || selectedSubcategoryIds != initialSubcategoryIds
+            || name != initialName || icon != initialIcon || showsLogo != initiallyShowsLogo
+    }
+
     var body: some View {
         EditSheetContainer(
             title: String(localized: "settings.merchants.editTitle"),
             isSaveDisabled: selectedCategoryId == nil,
+            hasChanges: hasChanges,
             wrapInForm: false,
             onSave: save,
             onCancel: { dismiss() }

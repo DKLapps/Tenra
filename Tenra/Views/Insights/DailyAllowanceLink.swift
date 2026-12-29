@@ -15,9 +15,6 @@ import SwiftUI
 struct DailyAllowanceLink: View {
     @Environment(AppCoordinator.self) private var coordinator
 
-    /// InsightsView's namespace: the card is the zoom source of its screen, like the feed's.
-    let namespace: Namespace.ID
-
     @State private var value: DailyAllowance.Value?
 
     private var store: TransactionStore { coordinator.transactionStore }
@@ -60,7 +57,6 @@ struct DailyAllowanceLink: View {
                 let allowance = makeInsight(for: value)
                 NavigationLink(value: allowance) {
                     InsightsCardView(insight: allowance)
-                        .matchedTransitionSource(id: allowance.id, in: namespace)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("insights.allowance")

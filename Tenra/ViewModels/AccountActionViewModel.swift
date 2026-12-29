@@ -30,6 +30,14 @@ final class AccountActionViewModel {
     var errorMessage: String = ""
     var shouldDismiss: Bool = false
 
+    /// Whether closing without saving would lose something: an amount, a description or the
+    /// subcategories. The accounts and the category have a choice from the start, and scrolling
+    /// the cards picks another: nothing to ask about by itself.
+    var hasUnsavedInput: Bool {
+        FormInput.amount(amountText) != nil || !selectedSubcategoryIds.isEmpty
+            || !descriptionText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     // MARK: - Dependencies
 
     @ObservationIgnored let account: Account

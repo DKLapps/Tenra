@@ -40,6 +40,10 @@ struct VoiceInputConfirmationView: View {
     @State private var amountWarning: String?
     @State private var categoryWarning: String?
     @State private var saveErrorMessage: String?
+    /// What the form opened with: closing it with something changed asks first.
+    @State private var baseline = FormBaseline<[AnyHashable]>()
+    /// The cross was tapped: the form closes, or asks first with something typed.
+    @State private var isClosing = false
 
     // Debounce tasks для предотвращения избыточных вызовов валидации
     @State private var amountValidationTask: Task<Void, Never>?
@@ -95,6 +99,18 @@ struct VoiceInputConfirmationView: View {
         _noteText = State(initialValue: parsedOperation.note.isEmpty ? originalText : parsedOperation.note)
     }
     
+    /// What the person can change here.
+    private var fields: [AnyHashable] {
+        [selectedType, selectedDate, FormInput.amount(amountText), selectedCurrency, selectedAccountId,
+         selectedCategoryName, selectedSubcategoryIds, noteText]
+    }
+
+    /// Saved from here, the whole record is what closing loses; opened to correct a record that
+    /// waits on the screen behind, only the corrections are.
+    private var hasUnsavedInput: Bool {
+        onUpdate == nil || baseline.isChanged(fields)
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -207,10 +223,11 @@ struct VoiceInputConfirmationView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        dismiss()
+                        isClosing = true
                     } label: {
                         Image(symbol: "xmark")
                     }
+                    .accessibilityLabel(String(localized: "button.close"))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -271,6 +288,7 @@ struct VoiceInputConfirmationView: View {
                         .map { $0.id })
                 }
                 validateFields()
+                baseline.set(fields)
             }
             .onChange(of: selectedAccountId) {
                 // Отменяем предыдущую задачу валидации
@@ -318,6 +336,7 @@ struct VoiceInputConfirmationView: View {
             }
         }
         .softScrollEdges()
+        .confirmsUnsavedChanges(hasUnsavedInput, request: $isClosing)
     }
 
     private var canSave: Bool {

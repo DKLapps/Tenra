@@ -24,13 +24,6 @@ struct CategoryChip: View {
     var iconName: String? = nil
     var iconColor: Color? = nil
 
-    /// Optional zoom-transition source. When set, the icon ZStack becomes the
-    /// matched source for `.navigationTransition(.zoom(sourceID:in:))` on the
-    /// destination view — the destination zooms out of the icon circle, not
-    /// the surrounding chip+totals block.
-    var transitionSourceID: String? = nil
-    var transitionNamespace: Namespace.ID? = nil
-
     // OPTIMIZATION: Use cached style data instead of recreating on every render.
     // If iconName/iconColor overrides are provided, build style data from them directly
     // (bypasses cache which may have stale data when customCategories is []).
@@ -57,8 +50,6 @@ struct CategoryChip: View {
             // Budget ring for expense categories only
             progress: type == .expense ? budgetProgress.map { LimitProgress($0) } : nil,
             isSelected: isSelected,
-            transitionSourceID: transitionSourceID,
-            transitionNamespace: transitionNamespace,
             action: onTap
         )
         // The category circles stay glass under the app's grey fill (the owner's review, 2026-12-22).

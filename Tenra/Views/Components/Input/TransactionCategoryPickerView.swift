@@ -25,7 +25,6 @@ struct TransactionCategoryPickerView: View {
 
     @Environment(TimeFilterManager.self) private var timeFilterManager
 
-    @Namespace private var categoryNamespace
     /// The open form's category came from outside (a widget), not a tap: `entry_source`.
     @State private var selectionFromOutside = false
 
@@ -61,10 +60,11 @@ struct TransactionCategoryPickerView: View {
                     selectionFromOutside = false
                     coordinator.handleCategorySelected(category, type: type)
                 },
-                emptyStateAction: coordinator.handleAddCategory,
-                sourceNamespace: categoryNamespace
+                emptyStateAction: coordinator.handleAddCategory
             )
         }
+        // A plain push, no zoom out of the category's icon: a zoom closes by a swipe from anywhere,
+        // and nothing holds it, so a miss beside the account cards lost the typed amount.
         // Push the add-transaction form into the surrounding NavigationStack instead
         // of presenting it as a sheet — this avoids the modal-on-pushed-view scroll bug
         // when the picker itself is a navigationDestination (account/category details).
@@ -105,7 +105,6 @@ struct TransactionCategoryPickerView: View {
             onDismiss: coordinator.dismissModal
         )
         .environment(timeFilterManager)
-        .navigationTransition(.zoom(sourceID: "\(category)_\(type.rawValue)", in: categoryNamespace))
     }
 
     private var categoryEditSheet: some View {

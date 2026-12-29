@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct CSVColumnMapping {
+struct CSVColumnMapping: Equatable {
     var dateColumn: String?
     var dateFormat: DateFormatType = .auto
     var typeColumn: String?
