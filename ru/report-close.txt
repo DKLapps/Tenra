@@ -1,0 +1,9 @@
+[close] paywall=true hittable=true system alert=false
+[close] closing 0: paywall=false
+[close] closing 1: paywall=false
+[close] closing 2: paywall=false
+[close] closing 3: paywall=false
+[close] closing 4: paywall=false
+[close] closing 5: paywall=false
+[close] home=true paywall=false
+[close] done

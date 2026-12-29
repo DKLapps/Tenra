@@ -1,0 +1,9 @@
+Test Case '-[TenraUITests.PaywallProbeTests test0Warm]' started.
+2026-12-29 06:57:14.403 xcodebuild[26247:76539] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[TenraUITests.PaywallProbeTests test0Warm]' passed (43.870 seconds).
+Test Case '-[TenraUITests.PaywallProbeTests test1Close]' started.
+2026-12-29 06:58:40.480 xcodebuild[29593:85620] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[TenraUITests.PaywallProbeTests test1Close]' passed (152.351 seconds).
+Test Case '-[TenraUITests.PaywallProbeTests test2Buy]' started.
+2026-12-29 07:02:07.865 xcodebuild[34075:97967] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+Test Case '-[TenraUITests.PaywallProbeTests test2Buy]' passed (103.757 seconds).

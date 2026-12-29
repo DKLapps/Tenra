@@ -1,0 +1,150 @@
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:10.902 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:11.896 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:13.013 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:13.864 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:14.870 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:16.988 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:22.315 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:27.972 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:29.886 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:30.897 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:32.052 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:32.879 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:33.882 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:35.737 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:36.101 E  Tenra[30436:16ef0] [dakacom.Tenra:diagnostics] WARN: 🍎⚠️ StoreKit 2 product request took longer than expected (32.45 seconds)
+2026-12-29 07:00:40.313 E  Tenra[30436:16ec0] [dakacom.Tenra:diagnostics] WARN: 🍎⚠️ StoreKit 2 product request took longer than expected (94.38 seconds)
+2026-12-29 07:00:40.970 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:41.095 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:50.314 I  Tenra[30436:156d3] [Tenra:AppCoordinator] onboarding_finished outcome=finished
+2026-12-29 07:00:50.314 I  Tenra[30436:156d3] [Tenra:Onboarding] onboarding_finished selectedCount=15
+2026-12-29 07:00:52.533 E  Tenra[30436:156d3] [Tenra:Performance] ⚠️ [Perf] AppCoordinator.initialize: 787ms — exceeds 100ms threshold
+2026-12-29 07:00:53.178 I  Tenra[30436:17a87] [Tenra:CurrencyConverter] prewarm fetched 340 rates from jsdelivr
+2026-12-29 07:00:53.366 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:00:55.923 I  Tenra[30436:156d3] [Tenra:RealizedAggregates] rebuilt realized aggregates off main: 0 category buckets, 0 accounts, fxStale=false
+2026-12-29 07:00:56.497 I  Tenra[30436:17a60] [Tenra:CoreDataStack] Purged persistent history older than 7 days
+2026-12-29 07:00:57.419 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:01:00.529 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:01:02.175 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:01:03.756 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:01:05.019 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
+2026-12-29 07:01:09.753 Df Tenra[30436:156d3] [com.apple.dt.xctest:Default] AX element pid: 30436, elementOrHash.elementID: 4357115648.6 (AX element pid: 30436, elementOrHash.elementID: 4357115648.6) faulted in {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GVS_P10$1ca5ff00017SceneBridgeReaderGVS_16SubscriptionViewGC7Combine18PassthroughSubjectP_Os5Never_GS1_GS1_GS1_GVS_6ZStackGVS_9TupleViewTGS1_VS_5ColorVS_30_SafeAreaRegionsIgnoringLayout_GSqGV
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType

@@ -1,0 +1,17 @@
+GET /v1/product_entitlement_mapping
+GET /v1/subscribers/$RCAnonymousID%3A4a7e7892c195485d8a8df3ae5aee7141/offerings
+GET /v1/subscribers/$RCAnonymousID%3A4a7e7892c195485d8a8df3ae5aee7141
+POST /v1/subscribers/$RCAnonymousID%3A4a7e7892c195485d8a8df3ae5aee7141/attributes
+GET /v1/subscribers/$RCAnonymousID%3A4a7e7892c195485d8a8df3ae5aee7141/health_report_availability
+GET /v1/subscribers/$RCAnonymousID%3A4a7e7892c195485d8a8df3ae5aee7141/offerings
+GET /v1/product_entitlement_mapping
+GET /v1/subscribers/$RCAnonymousID%3A99e0912400d44bf19b57d0fa4b982394/offerings
+GET /v1/subscribers/$RCAnonymousID%3A99e0912400d44bf19b57d0fa4b982394
+POST /v1/subscribers/$RCAnonymousID%3A99e0912400d44bf19b57d0fa4b982394/attributes
+GET /v1/subscribers/$RCAnonymousID%3A99e0912400d44bf19b57d0fa4b982394/health_report_availability
+GET /v1/product_entitlement_mapping
+GET /v1/subscribers/$RCAnonymousID%3A378da387398240d489b0b4a6bd54c274/offerings
+GET /v1/subscribers/$RCAnonymousID%3A378da387398240d489b0b4a6bd54c274
+POST /v1/subscribers/$RCAnonymousID%3A378da387398240d489b0b4a6bd54c274/attributes
+GET /v1/subscribers/$RCAnonymousID%3A378da387398240d489b0b4a6bd54c274/health_report_availability
+GET /v1/subscribers/$RCAnonymousID%3A378da387398240d489b0b4a6bd54c274/offerings

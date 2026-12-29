@@ -1,0 +1,2 @@
+[buy] paywall=true hittable=true system alert=false
+[buy] done

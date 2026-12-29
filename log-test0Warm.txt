@@ -1,0 +1,20 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-29 06:57:24.696 I  Tenra[28281:14022] [dakacom.Tenra:configure] INFO: ℹ️ Purchases is being configured using a proxy for RevenueCat with URL: http://127.0.0.1:8787
+2026-12-29 06:57:24.733 I  Tenra[28281:1423b] [Tenra:CoreDataStack] ✅ [CoreDataStack] Persistent store loaded: Tenra.sqlite
+2026-12-29 06:57:29.035 E  Tenra[28281:14242] [dakacom.Tenra:signing] WARN: ⚠️ Request to 'getProductEntitlementMapping' required a signature but none was provided. This will be reported as a verification failure.
+2026-12-29 06:57:29.035 E  Tenra[28281:14242] [dakacom.Tenra:signing] ERROR: 😿‼️ Request to getProductEntitlementMapping failed verification. This is likely due to a malicious user intercepting and modifying requests.
+2026-12-29 06:57:29.683 E  Tenra[28281:14240] [dakacom.Tenra:signing] WARN: ⚠️ Request to 'getOfferings(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141")' required a signature but none was provided. This will be reported as a verification failure.
+2026-12-29 06:57:29.683 E  Tenra[28281:14240] [dakacom.Tenra:signing] ERROR: 😿‼️ Request to getOfferings(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141") failed verification. This is likely due to a malicious user intercepting and modifying requests.
+2026-12-29 06:57:30.219 E  Tenra[28281:14244] [dakacom.Tenra:signing] WARN: ⚠️ Request to 'getCustomerInfo(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141")' required a signature but none was provided. This will be reported as a verification failure.
+2026-12-29 06:57:30.220 E  Tenra[28281:14244] [dakacom.Tenra:signing] ERROR: 😿‼️ Request to getCustomerInfo(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141") failed verification. This is likely due to a malicious user intercepting and modifying requests.
+2026-12-29 06:57:30.762 I  Tenra[28281:14244] [dakacom.Tenra:attribution] INFO: ℹ️ Marking attributes as synced for App User ID: $RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141:
+ attributes: ["$attConsentStatus": [SubscriberAttribute] key: $attConsentStatus value: notDetermined setTime: 2026-12-29 06:57:25 +0000]
+2026-12-29 06:57:30.855 E  Tenra[28281:14244] [dakacom.Tenra:signing] WARN: ⚠️ Request to 'appHealthReportAvailability(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141")' required a signature but none was provided. This will be reported as a verification failure.
+2026-12-29 06:57:30.856 E  Tenra[28281:14244] [dakacom.Tenra:signing] ERROR: 😿‼️ Request to appHealthReportAvailability(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141") failed verification. This is likely due to a malicious user intercepting and modifying requests.
+2026-12-29 06:57:30.862 E  Tenra[28281:14244] [dakacom.Tenra:network] ERROR: 😿‼️ Error parsing JSON The data couldn’t be read because it is missing.
+2026-12-29 06:57:30.862 E  Tenra[28281:14244] [dakacom.Tenra:network] ERROR: 😿‼️ Data received: {}
+2026-12-29 06:57:33.335 E  Tenra[28281:1423f] [dakacom.Tenra:signing] WARN: ⚠️ Request to 'getOfferings(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141")' required a signature but none was provided. This will be reported as a verification failure.
+2026-12-29 06:57:33.335 E  Tenra[28281:1423f] [dakacom.Tenra:signing] ERROR: 😿‼️ Request to getOfferings(appUserID: "$RCAnonymousID:4a7e7892c195485d8a8df3ae5aee7141") failed verification. This is likely due to a malicious user intercepting and modifying requests.
+2026-12-29 06:57:38.169 I  Tenra[28281:14022] [Tenra:Diagnostics] Launch check: database: passed, open
+2026-12-29 06:57:38.170 I  Tenra[28281:14022] [Tenra:Diagnostics] Launch check: settings: passed, none saved yet, defaults in use
+2026-12-29 06:57:38.170 I  Tenra[28281:14022] [Tenra:Diagnostics] Launch check: purchases: passed, current offering has 3 package(s)
