@@ -386,8 +386,8 @@ The steps are in [release.md](release.md); for this version:
 - **Build** (step 3): 119 from `5e6dd6f` (2026-12-29, DesignKit 9.28.0): 118 with the new transfer form
   (PR 285). It has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
   (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). 118 does not go: What's
-  New and the App Review notes describe the transfer of 119. The version in App Store Connect was prepared
-  with 118 (2026-12-27): before the submission it gets build 119 and these texts again.
+  New and the App Review notes describe the transfer of 119. The version in App Store Connect
+  has build 119 and these texts since 2026-12-29; nothing is submitted.
 - **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
   (`release-date --on`, before the submission), or as soon as Apple approves it.
 - **Phone checks** (step 4): the list above, not done yet.
