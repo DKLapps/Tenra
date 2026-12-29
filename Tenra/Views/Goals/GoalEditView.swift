@@ -32,7 +32,7 @@ struct GoalEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [name, iconSource, targetText, currency, hasDeadline, deadline, linkedAccountId, alreadySavedText]
+        [name, iconSource, FormInput.number(targetText), currency, hasDeadline, deadline, linkedAccountId, FormInput.number(alreadySavedText)]
     }
 
     var body: some View {

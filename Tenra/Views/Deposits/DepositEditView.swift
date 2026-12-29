@@ -40,7 +40,7 @@ struct DepositEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [name, bankName, principalBalanceText, currency, selectedIconSource, interestRateText,
+        [name, bankName, FormInput.number(principalBalanceText), currency, selectedIconSource, FormInput.number(interestRateText),
          interestPostingDay, capitalizationEnabled, dayCount, countsForToday]
     }
 

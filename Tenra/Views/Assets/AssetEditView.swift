@@ -81,7 +81,7 @@ struct AssetEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [name, kind, pickedIcon, valueText, currency, purchaseText,
+        [name, kind, pickedIcon, FormInput.number(valueText), currency, FormInput.number(purchaseText),
          purchaseDate, sharePercent, depreciationPercent, loanAccountId, includeInNetWorth, yieldOnShare, note,
          incomeCategoryId, incomeSubcategoryIds, expenseDrafts, attributesDraft]
     }

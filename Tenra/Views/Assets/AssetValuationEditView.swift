@@ -26,7 +26,7 @@ struct AssetValuationEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [valueText, date, note]
+        [FormInput.number(valueText), date, note]
     }
 
     var body: some View {

@@ -15,4 +15,10 @@ enum FormInput {
         guard let amount = AmountFormatter.parse(text), amount > 0 else { return nil }
         return amount
     }
+
+    /// The number typed, where zero and minus count too (a balance, a rate): nil for an empty field
+    /// and a text that is no number.
+    static func number(_ text: String) -> Decimal? {
+        AmountFormatter.parse(text)
+    }
 }

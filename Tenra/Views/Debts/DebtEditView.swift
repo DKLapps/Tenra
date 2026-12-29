@@ -29,7 +29,7 @@ struct DebtEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [direction, person, amountText, currency, date, hasDueDate, dueDate, note]
+        [direction, person, FormInput.number(amountText), currency, date, hasDueDate, dueDate, note]
     }
 
     var body: some View {

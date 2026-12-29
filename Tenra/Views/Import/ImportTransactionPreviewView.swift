@@ -82,6 +82,17 @@ struct ImportTransactionPreviewView: View {
         let creationDay: String?
     }
 
+    /// The statement's account as the person picks it; the screen picks the first one by itself.
+    private var pickedStatementAccount: Binding<String> {
+        Binding(
+            get: { statementAccountId },
+            set: { id in
+                changedByHand = true
+                statementAccountId = id
+            }
+        )
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
@@ -101,7 +112,7 @@ struct ImportTransactionPreviewView: View {
                                     Text(String(localized: "transactionPreview.statementAccount"))
                                         .font(AppTypography.bodySmall)
                                         .foregroundStyle(AppColors.Text.secondary)
-                                    Picker(String(localized: "transactionPreview.statementAccount"), selection: $statementAccountId) {
+                                    Picker(String(localized: "transactionPreview.statementAccount"), selection: pickedStatementAccount) {
                                         ForEach(regularAccounts) { account in
                                             Text("\(account.name) (\(Formatting.currencySymbol(for: account.currency)))").tag(account.id)
                                         }
@@ -196,6 +207,7 @@ struct ImportTransactionPreviewView: View {
                 // Action buttons — Select All / Deselect All
                 HStack(spacing: AppSpacing.md) {
                     Button {
+                        changedByHand = true
                         withAnimation(AppAnimation.contentSpring) {
                             // Only rows that start selected: importable, not already in
                             // Tenra, not an unresolved cash/own-account move.
@@ -212,6 +224,7 @@ struct ImportTransactionPreviewView: View {
                     .accessibilityLabel(String(localized: "bulk.selectAll"))
 
                     Button {
+                        changedByHand = true
                         withAnimation(AppAnimation.contentSpring) {
                             selectedTransactions.removeAll()
                         }

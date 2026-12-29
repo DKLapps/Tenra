@@ -90,7 +90,7 @@ struct AssistantNoticesSection: View {
         .animation(AppAnimation.smooth, value: unread.first?.id)
         // On the group, not the section: the setup message is read (gone) once its guide opens.
         .sheet(isPresented: $showingWalletGuide) {
-            NavigationStack { WalletSetupGuideView() }
+            NavigationStack { WalletSetupGuideView(isSheet: true) }
         }
         .sheet(item: Binding(
             get: { assetLoanId.map(LoanReference.init) },

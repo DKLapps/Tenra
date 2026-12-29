@@ -18,7 +18,11 @@
 import SwiftUI
 
 struct WalletSetupGuideView: View {
+    /// On a sheet it has a close button; pushed from Settings the back button is there already.
+    var isSheet = false
+
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @State private var page = 0
 
     var body: some View {
@@ -47,7 +51,14 @@ struct WalletSetupGuideView: View {
         }
         .navigationTitle(String(localized: "walletSetup.title"))
         .navigationBarTitleDisplayMode(.inline)
+        // Its pages turn sideways, so back is from the edge alone.
+        .backSwipeFromEdge()
         .toolbar {
+            if isSheet {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(String(localized: "button.close"), symbol: "xmark") { dismiss() }
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: openShortcuts) {
                     Label(String(localized: "walletSetup.openShortcuts"), symbol: "arrow.up.forward.app")

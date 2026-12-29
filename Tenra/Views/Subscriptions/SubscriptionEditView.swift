@@ -76,7 +76,7 @@ struct SubscriptionEditView: View {
 
     /// Everything closing without saving would lose.
     private var fields: [AnyHashable] {
-        [description, amountText, currency, selectedCategory, pickedAccountId,
+        [description, FormInput.number(amountText), currency, selectedCategory, pickedAccountId,
          selectedFrequency, startDate, selectedIconSource, reminder]
     }
 
