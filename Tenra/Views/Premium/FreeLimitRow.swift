@@ -32,12 +32,18 @@ struct FreeLimitRow: View {
                     title,
                     icon: "crown.fill",
                     value: "Tenra Pro",
-                    hint: String(format: String(localized: "free.limit.hint"), limit.count),
+                    hint: hint,
                     accessory: .action(action)
                 )
             }
             .accessibilityIdentifier("free.limit.row")
         }
+    }
+
+    /// How many are free; above the limit, that what is kept stays.
+    private var hint: String {
+        let free = String(format: String(localized: "free.limit.hint"), limit.count)
+        return kept > limit.count ? free + "\n" + String(localized: "free.limit.kept") : free
     }
 
     private var title: String {

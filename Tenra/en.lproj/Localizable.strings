@@ -1445,7 +1445,8 @@
 "free.limit.loans" = "More loans";
 "free.limit.debts" = "More debts";
 "free.limit.assets" = "More assets";
-"free.limit.hint" = "Free: %lld. Everything you have already added stays.";
+"free.limit.hint" = "Free: %lld";
+"free.limit.kept" = "Everything you have already added stays.";
 "paywall.unavailable.title" = "Purchases are temporarily unavailable";
 "paywall.unavailable.message" = "Tenra Pro can't be bought right now. Please try again later.";
 "paywall.unavailable.offline" = "Check your internet connection and try again.";

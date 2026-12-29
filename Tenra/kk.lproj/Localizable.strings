@@ -1445,7 +1445,8 @@
 "free.limit.loans" = "Тағы несиелер";
 "free.limit.debts" = "Тағы қарыздар";
 "free.limit.assets" = "Тағы активтер";
-"free.limit.hint" = "Тегін: %lld. Қосып қойғандарыңыздың бәрі қалады.";
+"free.limit.hint" = "Тегін: %lld";
+"free.limit.kept" = "Қосып қойғандарыңыздың бәрі қалады.";
 "paywall.unavailable.title" = "Сатып алу уақытша қолжетімсіз";
 "paywall.unavailable.message" = "Қазір Tenra Pro сатып алу мүмкін емес. Кейінірек қайталап көріңіз.";
 "paywall.unavailable.offline" = "Интернет байланысын тексеріп, қайталап көріңіз.";

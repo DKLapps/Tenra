@@ -1445,7 +1445,8 @@
 "free.limit.loans" = "Ще кредити";
 "free.limit.debts" = "Ще борги";
 "free.limit.assets" = "Ще активи";
-"free.limit.hint" = "Безкоштовно: %lld. Усе вже додане залишиться.";
+"free.limit.hint" = "Безкоштовно: %lld";
+"free.limit.kept" = "Усе вже додане залишиться.";
 "paywall.unavailable.title" = "Покупки тимчасово недоступні";
 "paywall.unavailable.message" = "Зараз Tenra Pro не можна придбати. Спробуйте пізніше.";
 "paywall.unavailable.offline" = "Перевірте підключення до інтернету й спробуйте знову.";

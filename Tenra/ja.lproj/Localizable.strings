@@ -1445,7 +1445,8 @@
 "free.limit.loans" = "ローンをもっと追加";
 "free.limit.debts" = "貸し借りをもっと追加";
 "free.limit.assets" = "資産をもっと追加";
-"free.limit.hint" = "無料枠: %lld件。追加済みのものはそのまま残ります。";
+"free.limit.hint" = "無料枠: %lld件";
+"free.limit.kept" = "追加済みのものはそのまま残ります。";
 "paywall.unavailable.title" = "現在、購入できません";
 "paywall.unavailable.message" = "現在Tenra Proを購入できません。しばらくしてからもう一度お試しください。";
 "paywall.unavailable.offline" = "インターネット接続を確認して、もう一度お試しください。";

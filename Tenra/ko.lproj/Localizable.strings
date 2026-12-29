@@ -1445,7 +1445,8 @@
 "free.limit.loans" = "대출 더 추가";
 "free.limit.debts" = "빌린 돈 더 추가";
 "free.limit.assets" = "자산 더 추가";
-"free.limit.hint" = "무료: %lld개. 이미 추가한 항목은 그대로 유지돼요.";
+"free.limit.hint" = "무료: %lld개";
+"free.limit.kept" = "이미 추가한 항목은 그대로 유지돼요.";
 "paywall.unavailable.title" = "일시적으로 구매할 수 없어요";
 "paywall.unavailable.message" = "지금은 Tenra Pro를 구매할 수 없어요. 나중에 다시 시도해 주세요.";
 "paywall.unavailable.offline" = "인터넷 연결을 확인하고 다시 시도해 주세요.";

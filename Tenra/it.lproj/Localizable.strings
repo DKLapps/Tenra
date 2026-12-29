@@ -1445,7 +1445,8 @@
 "free.limit.loans" = "Altri prestiti";
 "free.limit.debts" = "Altri debiti";
 "free.limit.assets" = "Altri beni";
-"free.limit.hint" = "Gratis: %lld. Tutto quello che hai già aggiunto resta.";
+"free.limit.hint" = "Gratis: %lld";
+"free.limit.kept" = "Tutto quello che hai già aggiunto resta.";
 "paywall.unavailable.title" = "Acquisti temporaneamente non disponibili";
 "paywall.unavailable.message" = "Al momento non è possibile acquistare Tenra Pro. Riprova più tardi.";
 "paywall.unavailable.offline" = "Controlla la connessione a Internet e riprova.";
