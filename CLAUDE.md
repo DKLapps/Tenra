@@ -155,6 +155,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 
 - Read the code and the matching doc before editing; follow the existing patterns, no abstractions or features nobody asked for. Observation, not Combine. Unsure about a business requirement: ask the owner.
 - Commits: short, descriptive, conventional where it fits, with the co-author line.
+- After merging changes the user can see, start the TestFlight build ([docs/asc.md](docs/asc.md)): it does not start by itself.
 - A growth task (release prep, ASO or metadata, App Store Connect or RevenueCat analytics) also updates [docs/promotion-plan.md](docs/promotion-plan.md) (§1, §6, §7), the single source of truth for growth.
 - An iOS 27 API goes inside `#if compiler(>=6.4)` with `if #available(iOS 27, *)` and the iOS 26 path in `#else` ([docs/testing.md](docs/testing.md) «iOS 27 APIs»).
 
@@ -177,7 +178,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 ---
 
 <!-- designkit:agents:start -->
-<!-- From DesignKit 9.29.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
+<!-- From DesignKit 9.31.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
 
 ## DesignKit for an app's agent
 
@@ -307,6 +308,8 @@ rewrites what it can and leaves `TODO(DesignKit X.0)` where `docs/migration-X.0.
 
 ### Проекты
 
+- Репозитории проектов живут в организации `DKLapps`, страницы GitHub Pages — на `dklapps.github.io`.
+  Старый адрес `dkicekeeper` в ссылках на них не используй (PRJ-1).
 - Работай в ветке `claude/…`; в `main` — только через PR с зелёным CI. Прямо в `main` пишут
   только владелец и боты своих workflow; документы и срочные починки — тоже через PR (PRJ-3).
 - Сообщения коммитов и заголовки PR — на английском (PRJ-5).
@@ -426,14 +429,17 @@ dropped), `kind` (design | plan), `created`, `updated`, `approved` (дата о�
 
 #### PR
 
-- Открыл PR — следи за ним, пока CI не зелёный и он не смержен; красный CI чини сам (SES-3).
-- CI зелёный — мержи свой PR и выкатывай сам, не спрашивая. Упал не из-за тебя — один перезапуск,
-  потом ищи причину (SES-4).
+- PR открывай сам, не присылай владельцу ссылку на сравнение веток. Открыл — следи за ним, пока CI не
+  зелёный и он не смержен; красный CI чини сам (SES-3).
+- CI зелёный — мержи свой PR и выкатывай сам, не спрашивая. Упал не из-за тебя — один перезапуск;
+  упал снова — найди причину и напиши владельцу (SES-4).
 
 #### Сначала «да» владельца
 
 - Удаление данных, изменение данных или схемы рабочей базы, рабочие переменные окружения, платные
-  тарифы, рост счёта. Спроси и скажи, что изменится, можно ли вернуть и сколько стоит (SES-5).
+  тарифы, рост счёта. Спроси и скажи, что изменится, можно ли вернуть и сколько стоит. Когда
+  спрашиваешь о росте счёта (Neon, Vercel, Cloudflare, Anthropic API), оцени, на сколько он вырастет.
+  На чтение «да» не нужно (SES-5).
 - Миграцию, которая только добавляет (таблица, необязательная колонка, индекс, новая функция), мержи
   без вопроса. Удаляет или меняет данные либо то, что в базе уже есть, — «да» до мержа (SES-5).
 - App Store: на проверку и в выпуск — только после «да» на эту версию и сборку (REL-8).
@@ -458,7 +464,9 @@ dropped), `kind` (design | plan), `created`, `updated`, `approved` (дата о�
 - Репозиторий публичный вместе с историей и логами Actions: что туда попало, опубликовано (SEC-1).
 - Секретов в репозитории нет: только имена переменных; попавший в коммит ключ отзывают (SEC-2).
 - Workflow не печатает в лог токены, ответы сервисов и личные данные (SEC-3).
-- Ключ API для облачной сессии — сетевой секрет окружения, не переменная и не чат (SEC-4).
+- Ключ API для облачной сессии — сетевой секрет окружения, не переменная и не чат. Не проси присылать
+  ключи, токены и пароли в чат. Нужен секрет — объясни владельцу, где и под каким именем его добавить
+  (SEC-4).
 - Перед пушем проверь свои коммиты: `gitleaks git . --log-opts="origin/main..HEAD" --redact`; нет
   gitleaks — просмотри `git diff origin/main...HEAD` (SEC-6).
 
@@ -467,8 +475,8 @@ dropped), `kind` (design | plan), `created`, `updated`, `approved` (дата о�
 **Выпуск** (приложения). Версия поднята (REL-2). Заметки к выпуску на всех языках проекта
 (REL-3). Сборка в TestFlight из зелёного `main` (REL-1), Xcode 27 и новее: iOS 27 SDK (REL-7).
 На проверку и в выпуск — только после «да» владельца на эту версию и сборку; в TestFlight — без
-вопроса (REL-8). Шаги владельца — списком в конце сообщения (REL-4). Подробности проекта — в его
-`docs/release.md`.
+вопроса (REL-8). Шаги владельца — списком в конце сообщения; кнопки и разделы App Store Connect
+называй по-русски, как их видит владелец (REL-4). Подробности проекта — в его `docs/release.md`.
 
 ### Дизайн-системы
 

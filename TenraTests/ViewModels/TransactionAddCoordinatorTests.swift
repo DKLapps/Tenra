@@ -58,6 +58,26 @@ struct TransactionAddCoordinatorTests {
         #expect(graph.store.transactions.isEmpty)
     }
 
+    /// What the account's card promises: an expense takes from it, an income adds, each in the
+    /// account's currency; nothing without an amount or a rate, or for a day still to come.
+    @Test func balanceAfterSaving() async throws {
+        let graph = await TransactionFlowTestGraph.make()
+        let add = coordinator(graph)
+        let kzt = Account(id: "a", name: "A", currency: "KZT")
+        let usd = Account(id: "b", name: "B", currency: "USD")
+        #expect(add.balanceAfter(of: kzt, from: 1_000) == nil)
+        add.formData.amountText = "500"
+        #expect(add.balanceAfter(of: kzt, from: 1_000) == 500)
+        // More than there is: below zero, not cut at zero.
+        #expect(add.balanceAfter(of: kzt, from: 200) == -300)
+        #expect(add.balanceAfter(of: usd, from: 10) { amount, _, _ in amount / 500 } == 9)
+        #expect(add.balanceAfter(of: usd, from: 10) { _, _, _ in nil } == nil)
+        add.formData.type = .income
+        #expect(add.balanceAfter(of: kzt, from: 1_000) == 1_500)
+        add.formData.selectedDate = try #require(Calendar.current.date(byAdding: .day, value: 1, to: Date()))
+        #expect(add.balanceAfter(of: kzt, from: 1_000) == nil)
+    }
+
     @Test func missingAccountIsRejected() async {
         let graph = await TransactionFlowTestGraph.make()
         let add = coordinator(graph)

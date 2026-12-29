@@ -140,6 +140,27 @@ final class TransactionAddCoordinator {
         return categoriesViewModel.getSubcategoriesForCategory(categoryId)
     }
 
+    /// What `account`'s balance becomes once this income or expense is saved, in the account's
+    /// currency. Nil with nothing typed, without a rate for the currency the amount is in, and for
+    /// a future date, which leaves the balance as it is until that day.
+    func balanceAfter(
+        of account: Account,
+        from balance: Double,
+        convert: (Double, String, String) -> Double? = { CurrencyConverter.convertSync(amount: $0, from: $1, to: $2) }
+    ) -> Double? {
+        guard let typed = formData.amountDouble, typed > 0,
+              Calendar.current.startOfDay(for: formData.selectedDate) <= Calendar.current.startOfDay(for: .now),
+              let amount = formData.currency == account.currency
+                  ? typed
+                  : convert(typed, formData.currency, account.currency)
+        else { return nil }
+        switch formData.type {
+        case .expense: return balance - amount
+        case .income: return balance + amount
+        default: return nil
+        }
+    }
+
     /// Update currency when account selection changes
     func updateCurrencyForSelectedAccount() {
         guard !keepsCurrency, let accountId = formData.accountId,
