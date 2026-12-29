@@ -22,7 +22,7 @@ struct ScrollEdgeMockupTests {
                     .softScrollEdges()
                 }
                 Tab("Финансы", symbol: "wallet.bifold", value: 2) { Color.clear }
-                Tab("Тэн", symbol: "face.smiling", value: 3, role: .search) { Color.clear }
+                Tab(value: 3, role: .search) { Color.clear } label: { Image(symbol: "face.smiling") }
             }
             .tabBarMinimizeBehavior(.onScrollDown)
         }

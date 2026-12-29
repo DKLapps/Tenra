@@ -55,10 +55,10 @@ jobs:
             BIG=$(pick 'iOS-26' 'iPhone 17 Pro Max'); SMALL=$(pick 'iOS-26' 'iPhone 17e')
             [ -n "$SMALL" ] || SMALL=$(pick 'iOS-26' 'iPhone 17')
           fi
+          xcodebuild build-for-testing -scheme Tenra -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
           for S in $BIG $SMALL; do xcrun simctl boot $S || true; done
           for S in $BIG $SMALL; do xcrun simctl bootstatus $S -b >/dev/null; done
           xcrun simctl ui $BIG appearance dark
-          xcodebuild build-for-testing -scheme Tenra -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
           one() { S=$1; shift; TEST_RUNNER_MOCKUP_DIR="$RUNNER_TEMP/mockups" xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "run-$S.log" 2>&1; }
           T=-only-testing:TenraTests/ScrollEdgeMockupTests
           one $BIG $T
