@@ -176,7 +176,7 @@ Novidades no Tenra:
 Novità in Tenra:
 • Ten ora è una goccia di vetro, con una luce morbida all’interno che cambia con il suo umore. Nel guardaroba di Ten scegli l’aspetto: Goccia, Slime o Scintilla, ognuno con il suo carattere. L’Acquario si apre con un primo obiettivo o 7 giorni con registrazioni.
 • Ten indossa più cose insieme: a occhiali, cappelli e cuffie se ne aggiungono sette nuove, dalla sciarpa al mantello. Il salvadanaio è vivo: accarezzalo, oppure versa su un obiettivo e prenderà al volo una moneta.
-• I tuoi conti ora sono una pila di carte nei colori delle loro banche. In un trasferimento tocca un conto per cambiarlo, o scambia i due con un pulsante.
+• I tuoi conti ora sono una pila di carte nei colori delle loro banche. In un trasferimento ogni carta mostra quanto resterà, e un pulsante scambia i due conti.
 • Una categoria con un budget mostra come va il periodo: quanto resta e quanto al giorno. La nuova schermata Prossimi pagamenti elenca abbonamenti, prestiti e spese pianificate giorno per giorno.
 • I punti vendita di un negozio che hai unito ora appaiono come un solo esercente nell’elenco degli esercenti di Wallet, con ogni punto all’interno. L’elenco ha la ricerca.
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
@@ -192,7 +192,7 @@ Novità in Tenra:
 Що нового в Tenra:
 • Тен став краплею скла: усередині м’яке світло під його настрій. У гардеробі Тена можна вибрати образ: Крапля, Слайм або Іскра, у кожного свій характер. Акваріум відкриється за першу ціль або 7 днів із записами.
 • Тен носить кілька речей одразу: до окулярів, шапок і навушників додалися сім нових, від шарфа до плаща. А свинка-скарбничка ожила: її можна погладити, а коли ви поповнюєте ціль, вона ловить монетку.
-• Рахунки тепер виглядають стосом карток у кольорах своїх банків. У переказі рахунок змінюється дотиком, а кнопка між рахунками міняє їх місцями.
+• Рахунки тепер виглядають стосом карток у кольорах своїх банків. У переказі на картці одразу видно, скільки залишиться, а одна кнопка міняє рахунки місцями.
 • У категорії з бюджетом видно, як іде період: скільки залишилося і скільки можна витрачати на день. Новий екран «Найближчі платежі» показує підписки, кредити та заплановані витрати по днях.
 • Точки одного магазину, які ви об’єднали, тепер видно одним продавцем у списку продавців Wallet, а точки всередині. У списку з’явився пошук.
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
@@ -208,7 +208,7 @@ Novità in Tenra:
 Tenraの新機能:
 • Tenがガラスのしずくになりました。中のやわらかな光が気分に合わせて変わります。Tenのワードローブで「しずく」「スライム」「スパーク」からすがたを選べて、性格もそれぞれ違います。「アクアリウム」は最初の目標か、記録した日が7日になると開きます。
 • Tenは一度にいくつも身につけられます。メガネ、帽子、ヘッドホンに加え、マフラーからマントまで7つの新アイテムが登場しました。ブタの貯金箱も動きだしました。なでたり、目標にお金を入れるとコインをキャッチします。
-• 口座が銀行の色のカードの束になりました。振替では口座をタップして変更でき、ボタン一つで入れ替えられます。
+• 口座が銀行の色のカードの束になりました。振替では残る金額が各カードに表示され、ボタン一つで二つの口座を入れ替えられます。
 • 予算のあるカテゴリで、期間の進み具合がわかります: 残りの金額と1日あたりの金額。新しい「今後の支払い」画面には、サブスク、ローン、予定している支出が日ごとに並びます。
 • まとめた同じお店の店舗が、Walletの加盟店リストで1つの加盟店として表示され、各店舗はその中に並びます。リストで検索もできます。
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
@@ -224,7 +224,7 @@ Tenraの新機能:
 Tenra의 새로운 기능:
 • Ten이 유리 물방울이 되었습니다. 안쪽의 부드러운 빛이 기분에 따라 바뀝니다. Ten의 옷장에서 물방울, 슬라임, 불꽃 중 모습을 고를 수 있고 성격도 저마다 다릅니다. 어항은 첫 목표를 만들거나 7일 동안 기록하면 열립니다.
 • Ten이 여러 아이템을 한꺼번에 착용합니다. 안경, 모자, 헤드폰에 목도리부터 망토까지 일곱 가지가 새로 더해졌습니다. 돼지 저금통도 살아났습니다. 쓰다듬어 보세요. 목표에 돈을 넣으면 동전을 받아 냅니다.
-• 계좌가 은행 색상의 카드 묶음으로 바뀌었습니다. 이체할 때 계좌를 탭해 변경하거나 버튼 하나로 서로 바꿀 수 있습니다.
+• 계좌가 은행 색상의 카드 묶음으로 바뀌었습니다. 이체할 때 카드마다 남을 금액이 보이고, 버튼 하나로 두 계좌를 서로 바꿀 수 있습니다.
 • 예산이 있는 카테고리에서 기간이 어떻게 진행되는지 볼 수 있습니다: 남은 금액과 하루에 쓸 수 있는 금액. 새로운 예정된 결제 화면은 구독, 대출, 예정된 지출을 날짜별로 보여 줍니다.
 • 하나로 합친 매장의 지점들이 이제 Wallet 가맹점 목록에 하나의 가맹점으로 표시되고, 지점은 그 안에 있습니다. 목록에서 검색할 수 있습니다.
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
