@@ -707,7 +707,7 @@
 "insights.filter.urgent" = "Маңызды";
 "insights.projectedBalance" = "Болжамды баланс";
 "insights.in30Days" = "30 күннен кейін";
-"insights.recurringAndExpenses" = "Тұрақты төлемдер + орташа шығыстар";
+"insights.recurringAndExpenses" = "Тұрақты төлемдер + кәдімгі ай";
 "insights.currentBalance" = "Ағымдағы баланс";
 "insights.cashFlowTrend" = "Ақша ағыны үрдісі";
 "insights.breakdown" = "Бөлініс";
@@ -792,10 +792,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "Қалай есептеледі";
 "insights.formula.projectedBalance.row.currentBalance" = "Ағымдағы баланс";
 "insights.formula.projectedBalance.row.recurringNet" = "Кезеңдегі тұрақты төлемдердің таза ағыны";
-"insights.formula.projectedBalance.row.avgExpenses" = "Кезеңдегі орташа тұрақты емес шығыстар";
+"insights.formula.projectedBalance.row.everydayNet" = "Қалған кірістер минус шығыстар, орташа";
 "insights.formula.projectedBalance.row.horizon" = "Болжам мерзімі";
 "insights.formula.projectedBalance.row.projected" = "Болжамды баланс";
-"insights.formula.projectedBalance.explainer" = "Ағымдағы баланс + (тұрақты төлемдердің таза ағыны − орташа тұрақты емес шығыстар), таңдалған кезеңге масштабталған. Қарапайым сызықтық болжам: соңғы 3 кезең қайталанады деп есептейді. Оны нақты болжам ретінде емес, ерте ескерту үшін пайдаланыңыз.";
+"insights.formula.projectedBalance.explainer" = "Ағымдағы баланс, оған тұрақты кірістер минус тұрақты төлемдер және қалған кірістер минус шығыстар қосылады. Қалған бөлігі соңғы 3 толық айдың орташасы бойынша алынып, таңдалған кезеңге есептеледі. Есеп осы айлар қайталанады деп алады: бұл ерте ескерту, нақты болжам емес.";
 "insights.formula.projectedBalance.rec.growing" = "Болжам өсуде: қазіргі үлгі кезең ішінде балансты арттырады.";
 "insights.formula.projectedBalance.rec.dropping" = "Болжам бойынша кезең ішінде баланс %@ азаяды. Шығысты қай санаттар арттырғанын анықтаңыз. Араласу ең көп нәтиже беретін жер осы.";
 "insights.wealth.growth.compare" = "%@ және %@";

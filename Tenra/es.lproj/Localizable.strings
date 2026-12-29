@@ -707,7 +707,7 @@
 "insights.filter.urgent" = "Importante";
 "insights.projectedBalance" = "Saldo proyectado";
 "insights.in30Days" = "en 30 días";
-"insights.recurringAndExpenses" = "Recurrentes + gastos promedio";
+"insights.recurringAndExpenses" = "Recurrentes + un mes normal";
 "insights.currentBalance" = "Saldo actual";
 "insights.cashFlowTrend" = "Tendencia del flujo de caja";
 "insights.breakdown" = "Desglose";
@@ -792,10 +792,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "Cómo se calcula";
 "insights.formula.projectedBalance.row.currentBalance" = "Saldo actual";
 "insights.formula.projectedBalance.row.recurringNet" = "Neto recurrente del periodo";
-"insights.formula.projectedBalance.row.avgExpenses" = "Gastos no recurrentes promedio del periodo";
+"insights.formula.projectedBalance.row.everydayNet" = "Otros ingresos menos otros gastos, promedio";
 "insights.formula.projectedBalance.row.horizon" = "Horizonte";
 "insights.formula.projectedBalance.row.projected" = "Saldo proyectado";
-"insights.formula.projectedBalance.explainer" = "Saldo actual + (neto recurrente − gastos no recurrentes promedio) escalado al periodo seleccionado. Proyección lineal simple: asume que los últimos 3 tramos representan lo que viene. Úsala como alerta temprana, no como pronóstico preciso.";
+"insights.formula.projectedBalance.explainer" = "Saldo actual, más ingresos recurrentes menos pagos recurrentes, más otros ingresos menos otros gastos. Esa otra parte es el promedio de los últimos 3 meses completos, ajustado al periodo seleccionado. Supone que esos meses se repiten: úsala como alerta temprana, no como pronóstico preciso.";
 "insights.formula.projectedBalance.rec.growing" = "La proyección apunta al alza: el patrón actual suma al saldo durante el periodo.";
 "insights.formula.projectedBalance.rec.dropping" = "La proyección cae %@ durante el periodo. Identifica qué categorías empujaron el gasto al alza: es ahí donde intervenir rinde más.";
 "insights.wealth.growth.compare" = "%@ vs %@";

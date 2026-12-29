@@ -8,153 +8,6 @@ import os
 
 extension InsightsService {
 
-    // MARK: - Cash Flow Insights
-
-    nonisolated func generateCashFlowInsights(
-        allTransactions: [Transaction],
-        timeFilter: TimeFilter,
-        baseCurrency: String,
-        cacheManager: TransactionCacheManager,
-        currencyService: TransactionCurrencyService,
-        snapshot: DataSnapshot
-    ) -> [Insight] {
-        // Choose number of months based on the selected filter preset:
-        // "Last Year" / "All Time" → 12 months; anything shorter → 6 months.
-        let trendMonths: Int
-        switch timeFilter.preset {
-        case .lastYear, .allTime:
-            trendMonths = 12
-        default:
-            trendMonths = 6
-        }
-
-        Self.logger.debug("💸 [Insights] CashFlow START — computing \(trendMonths)-month trend")
-
-        // Bug 1 fix: use the filter's INCLUSIVE end as anchor so historical filters produce
-        // month points within their period. timeFilter.dateRange().end is EXCLUSIVE.
-        let filterEndExclusive = timeFilter.dateRange().end
-        let calendar = Calendar.current
-        let anchorDate: Date
-        if Calendar.current.isDateInToday(filterEndExclusive) || filterEndExclusive > Date() {
-            anchorDate = Date()
-        } else {
-            anchorDate = calendar.date(byAdding: .second, value: -1, to: filterEndExclusive) ?? filterEndExclusive
-        }
-        guard let windowStart = calendar.date(byAdding: .month, value: -trendMonths, to: startOfMonth(calendar, for: anchorDate)) else {
-            Self.logger.debug("💸 [Insights] CashFlow — SKIPPED (could not compute \(trendMonths)-month window)")
-            return []
-        }
-        let windowTransactions = filterService.filterByTimeRange(allTransactions, start: windowStart, end: filterEndExclusive)
-        Self.logger.debug("💸 [Insights] CashFlow — \(trendMonths)-month window \(Self.monthYearFormatter.string(from: windowStart), privacy: .public) → \(Self.monthYearFormatter.string(from: anchorDate), privacy: .public) (anchor), transactions=\(windowTransactions.count) (was \(allTransactions.count))")
-
-        let periodData = computeMonthlyPeriodDataPoints(
-            transactions: windowTransactions,
-            months: trendMonths,
-            baseCurrency: baseCurrency,
-            cacheManager: cacheManager,
-            currencyService: currencyService,
-            anchorDate: anchorDate
-        )
-        guard periodData.count >= 2 else {
-            Self.logger.debug("💸 [Insights] CashFlow — SKIPPED (only \(periodData.count) month(s) of data, need ≥2)")
-            return []
-        }
-
-        var insights: [Insight] = []
-
-        // 1. Net cash flow trend
-        if let latest = periodData.last {
-            let avgNetFlow = periodData.reduce(0.0) { $0 + $1.netFlow } / Double(periodData.count)
-            let severity: InsightSeverity = latest.netFlow > 0 ? .positive : (latest.netFlow < 0 ? .critical : .neutral)
-            Self.logger.debug("💸 [Insights] Net cash flow — latest=\(String(format: "%.0f", latest.netFlow), privacy: .public), avg=\(String(format: "%.0f", avgNetFlow), privacy: .public), severity=\(String(describing: severity), privacy: .public)")
-
-            insights.append(Insight(
-                id: "net_cashflow",
-                type: .netCashFlow,
-                title: String(localized: "insights.netCashFlow"),
-                subtitle: latest.label,
-                metric: InsightMetric(
-                    value: latest.netFlow,
-                    formattedValue: Formatting.formatCurrencySmart(latest.netFlow, currency: baseCurrency),
-                    currency: baseCurrency,
-                    unit: nil
-                ),
-                trend: InsightTrend(
-                    direction: latest.netFlow > avgNetFlow ? .up : (latest.netFlow < avgNetFlow ? .down : .flat),
-                    changePercent: nil,
-                    changeAbsolute: latest.netFlow - avgNetFlow,
-                    comparisonPeriod: String(localized: "insights.vsAverage")
-                ),
-                severity: severity,
-                category: .cashFlow,
-                detailData: .periodTrend(periodData)
-            ))
-        }
-
-        // 2. Period records (merged best + worst — audit 2026-07: two retrospective
-        // cards collapsed into one; the detail view lists both rankings)
-        if let best = periodData.max(by: { $0.netFlow < $1.netFlow }) {
-            insights.append(Insight(
-                id: "period_records",
-                type: .bestMonth,
-                title: String(localized: "insights.periodRecords"),
-                subtitle: best.label,
-                metric: InsightMetric(
-                    value: best.netFlow,
-                    formattedValue: Formatting.formatCurrencySmart(best.netFlow, currency: baseCurrency),
-                    currency: baseCurrency,
-                    unit: nil
-                ),
-                trend: nil,
-                severity: .neutral,
-                category: .cashFlow,
-                detailData: .periodTrend(periodData)
-            ))
-        }
-
-        // 3. Projected balance (30 days ahead) — show recurring impact delta
-        // Loans are liabilities — exclude from "current balance" so projections stay truthful.
-        let currentBalance = snapshot.accounts.filter { !$0.isLoan && $0.includeInBalance }.reduce(0.0) { $0 + Self.baseBalance(of: $1, balanceFor: snapshot.balanceFor, baseCurrency: baseCurrency) }
-        let recurringNet = monthlyRecurringNet(baseCurrency: baseCurrency, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories)
-        let projectedBalance = currentBalance + recurringNet
-
-        let accountCount = snapshot.accounts.count
-        Self.logger.debug("💸 [Insights] Projected balance — accounts=\(accountCount), currentBalance=\(String(format: "%.0f", currentBalance), privacy: .public), recurringNet=\(String(format: "%+.0f", recurringNet), privacy: .public), projected=\(String(format: "%.0f", projectedBalance), privacy: .public) \(baseCurrency, privacy: .public)")
-
-        let projectedMetricFormatted: String
-        if recurringNet >= 0 {
-            projectedMetricFormatted = "+" + Formatting.formatCurrencySmart(recurringNet, currency: baseCurrency)
-        } else {
-            projectedMetricFormatted = Formatting.formatCurrencySmart(recurringNet, currency: baseCurrency)
-        }
-
-        insights.append(Insight(
-            id: "projected_balance",
-            type: .projectedBalance,
-            title: String(localized: "insights.projectedBalance"),
-            subtitle: String(localized: "insights.in30Days"),
-            metric: InsightMetric(
-                value: recurringNet,
-                formattedValue: projectedMetricFormatted,
-                currency: baseCurrency,
-                unit: String(localized: "insights.perMonth")
-            ),
-            trend: InsightTrend(
-                direction: recurringNet >= 0 ? .up : .down,
-                changePercent: currentBalance > 0 ? (recurringNet / currentBalance) * 100 : nil,
-                changeAbsolute: recurringNet,
-                comparisonPeriod: String(localized: "insights.currentBalance") + ": "
-                    + Formatting.formatCurrencySmart(currentBalance, currency: baseCurrency)
-            ),
-            severity: projectedBalance >= 0 ? .positive : .critical,
-            category: .cashFlow,
-            detailData: nil
-        ))
-
-        Self.logger.debug("💸 [Insights] CashFlow END — \(insights.count) insights generated")
-        return insights
-    }
-
     // MARK: - Cash Flow from Period Points
 
     nonisolated func generateCashFlowInsightsFromPeriodPoints(
@@ -226,19 +79,19 @@ extension InsightsService {
             ))
         }
 
-        // 4. Projected balance — recurring delta + average expenses scaled to granularity period.
-        // Loans are liabilities — exclude from "current balance" so projections stay truthful.
+        // 4. Projected balance: what the active series and an ordinary month leave, scaled to the
+        // granularity's period. Without a full month of history, without any income (someone who
+        // only records spending), or without a rate for one of the currencies, there is nothing
+        // honest to project: no card, so no notification either.
+        let rates = RateSnapshot()
+        guard let recurring = Self.monthlyRecurring(
+            baseCurrency: baseCurrency, recurringSeries: snapshot.recurringSeries,
+            categories: snapshot.categories, rates: rates
+        ), let everyday = Self.everydayMonth(
+            transactions: allTransactions, baseCurrency: baseCurrency, rates: rates
+        ), recurring.income + everyday.income > 0 else { return insights }
+        // Loans are liabilities: left out of "current balance" so projections stay truthful.
         let currentBalance = snapshot.accounts.filter { !$0.isLoan && $0.includeInBalance }.reduce(0.0) { $0 + Self.baseBalance(of: $1, balanceFor: snapshot.balanceFor, baseCurrency: baseCurrency) }
-        let recurringNet = monthlyRecurringNet(baseCurrency: baseCurrency, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories)
-
-        // Average expenses of the last 3 buckets. A bucket is one period of this granularity
-        // (a week, a quarter, a year), so the average is already per period: only the monthly
-        // recurring net is scaled by the period factor below.
-        let avgPeriodExpenses: Double = {
-            let recentPoints = Array(periodPoints.suffix(3))
-            guard !recentPoints.isEmpty else { return 0 }
-            return recentPoints.reduce(0.0) { $0 + $1.expenses } / Double(recentPoints.count)
-        }()
 
         let projectedPeriodMultiplier: Double
         let projectedPeriodUnit: String
@@ -256,15 +109,18 @@ extension InsightsService {
             projectedPeriodMultiplier = 1.0
             projectedPeriodUnit       = String(localized: "insights.perMonth")
         }
-        let periodRecurringNet    = recurringNet * projectedPeriodMultiplier
-        let periodAvgExpenses     = avgPeriodExpenses
-        let projectedNetChange    = periodRecurringNet - periodAvgExpenses
+        let periodRecurringNet    = (recurring.income - recurring.expenses) * projectedPeriodMultiplier
+        let periodEverydayNet     = (everyday.income - everyday.expenses) * projectedPeriodMultiplier
+        let projectedNetChange    = periodRecurringNet + periodEverydayNet
         let projectedBalance      = currentBalance + projectedNetChange
         let projectedMetricFormatted = projectedNetChange >= 0
             ? "+" + Formatting.formatCurrencySmart(projectedNetChange, currency: baseCurrency)
             : Formatting.formatCurrencySmart(projectedNetChange, currency: baseCurrency)
 
-        let pbSeverity: InsightSeverity = projectedBalance >= 0 ? .positive : .critical
+        // Critical (and pushed, InsightSignalKind) only when the money runs out because it falls.
+        let pbSeverity: InsightSeverity = projectedNetChange >= 0
+            ? .positive
+            : (projectedBalance >= 0 ? .neutral : .critical)
         let pbRecommendation: String
         if projectedNetChange >= 0 {
             pbRecommendation = String(localized: "insights.formula.projectedBalance.rec.growing")
@@ -287,7 +143,7 @@ extension InsightsService {
             formulaRows: [
                 InsightFormulaRow(id: "currentBalance", labelKey: "insights.formula.projectedBalance.row.currentBalance", value: currentBalance, kind: .currency),
                 InsightFormulaRow(id: "recurringNet", labelKey: "insights.formula.projectedBalance.row.recurringNet", value: periodRecurringNet, kind: .currency),
-                InsightFormulaRow(id: "avgExpenses", labelKey: "insights.formula.projectedBalance.row.avgExpenses", value: periodAvgExpenses, kind: .currency),
+                InsightFormulaRow(id: "everydayNet", labelKey: "insights.formula.projectedBalance.row.everydayNet", value: periodEverydayNet, kind: .currency),
                 InsightFormulaRow(id: "horizon", labelKey: "insights.formula.projectedBalance.row.horizon", value: projectedPeriodMultiplier, kind: .rawText(granularity.displayName)),
                 InsightFormulaRow(id: "projected", labelKey: "insights.formula.projectedBalance.row.projected", value: projectedBalance, kind: .currency, isEmphasised: true)
             ],
@@ -342,5 +198,80 @@ extension InsightsService {
         ))
 
         return insights
+    }
+
+    // MARK: - Projection Parts
+
+    /// Income and expenses of a month, in the base currency.
+    struct MonthTotals: Equatable, Sendable {
+        var income = 0.0
+        var expenses = 0.0
+    }
+
+    /// How many full calendar months an ordinary month is averaged over.
+    nonisolated static let everydayMonths = 3
+
+    /// An ordinary month besides the recurring series: the rows without `recurringSeriesId`,
+    /// averaged over the last `everydayMonths` full calendar months that have records. The month
+    /// under way is left out (its salary may still be to come), and so is the month of the first
+    /// record unless it starts on day 1. The series' own rows are left out because
+    /// `monthlyRecurring` counts them.
+    ///
+    /// Nil without one full month, or when a row's currency has no rate.
+    nonisolated static func everydayMonth(
+        transactions: [Transaction],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> MonthTotals? {
+        guard let thisMonth = calendar.dateInterval(of: .month, for: now)?.start,
+              let firstDay = transactions.lazy.map(\.date).filter({ !$0.isEmpty }).min() else { return nil }
+        // Stored days sort as text, so the walk parses no dates. bounds[n] starts the month n back.
+        let bounds = (0...everydayMonths).compactMap { back in
+            calendar.date(byAdding: .month, value: -back, to: thisMonth).map(FastDateParser.string(from:))
+        }
+        guard bounds.count == everydayMonths + 1 else { return nil }
+
+        var monthsWithRecords = Set<Int>()
+        var totals = MonthTotals()
+        for tx in transactions where tx.date < bounds[0] && tx.date >= bounds[everydayMonths] {
+            let bucket = moneyBucket(tx.type)
+            guard bucket != .none,
+                  let back = (1...everydayMonths).first(where: { tx.date >= bounds[$0] }),
+                  firstDay <= bounds[back] else { continue }
+            // A month whose rows all come from series still counts as a month.
+            monthsWithRecords.insert(back)
+            guard tx.recurringSeriesId == nil else { continue }
+            let resolved = resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates)
+            guard !resolved.usedStaleFallback else { return nil }
+            if bucket == .income { totals.income += resolved.amount } else { totals.expenses += resolved.amount }
+        }
+        guard !monthsWithRecords.isEmpty else { return nil }
+        let months = Double(monthsWithRecords.count)
+        return MonthTotals(income: totals.income / months, expenses: totals.expenses / months)
+    }
+
+    /// Income and payments of the active series in a month, each in the base currency. Nil when a
+    /// series' currency has no rate: its amount as it is would count 5 000 tenge as 5 000 dollars.
+    nonisolated static func monthlyRecurring(
+        baseCurrency: String,
+        recurringSeries: [RecurringSeries],
+        categories: [CustomCategory],
+        rates: RateSnapshot
+    ) -> MonthTotals? {
+        let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        var totals = MonthTotals()
+        for series in recurringSeries where series.isActive && series.targetAccountId == nil {
+            guard let monthly = rates.convert(
+                monthlyAmount(of: series), from: series.currency, to: baseCurrency
+            ) else { return nil }
+            if incomeCategories.contains(series.category) {
+                totals.income += monthly
+            } else {
+                totals.expenses += monthly
+            }
+        }
+        return totals
     }
 }
