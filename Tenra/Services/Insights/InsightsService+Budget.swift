@@ -31,8 +31,6 @@ extension InsightsService {
 
         Self.logger.debug("💼 [Insights] Budget START — \(categoriesWithBudget.count) categories with budget")
 
-        let calendar = Calendar.current
-        let now = Date()
         // One rate table for every category's walk (CLAUDE.md red flag 15).
         let rates = RateSnapshot()
         var budgetItems: [BudgetInsightItem] = []
@@ -53,28 +51,13 @@ extension InsightsService {
                 continue
             }
 
-            let periodStart = CategoryBudgetService.legacyBudgetPeriodStart(for: category)
-            let daysElapsed = max(1, calendar.dateComponents([.day], from: periodStart, to: now).day ?? 1)
-
-            let totalDays: Int
-            switch category.budgetPeriod {
-            case .weekly:  totalDays = 7
-            case .monthly: totalDays = calendar.range(of: .day, in: .month, for: now)?.count ?? 30
-            case .yearly:  totalDays = calendar.range(of: .day, in: .year,  for: now)?.count ?? 365
-            }
-
-            let daysRemaining = max(0, totalDays - daysElapsed)
-            // Extrapolating "projected spend" from only a day or two of data produces
-            // false alarms (a category at 7 % of budget on day 2 "projects" an overspend).
-            // Require at least a quarter of the period (min 7 days) elapsed before we
-            // trust the run-rate; until then, project the actual spend with no extrapolation.
-            let minDaysForProjection = max(7, totalDays / 4)
-            let projectedSpend: Double
-            if daysElapsed >= minDaysForProjection && totalDays > 0 {
-                projectedSpend = (progress.spent / Double(daysElapsed)) * Double(totalDays)
-            } else {
-                projectedSpend = progress.spent
-            }
+            let days = CategoryBudgetService.periodDays(for: category)
+            // Today is still to be lived, so it is among the days left, as on Ten's budget rows.
+            let daysRemaining = days.total - days.elapsed + 1
+            let projectedSpend = CategoryBudgetService.projectedSpent(
+                for: category, spent: progress.spent, transactions: transactions,
+                baseCurrency: baseCurrency, rates: rates
+            )
             let color = Color(hex: category.colorHex)
 
             if progress.isOverBudget { overBudgetCount += 1 }
@@ -102,7 +85,8 @@ extension InsightsService {
         for item in budgetItems {
             if item.isOverBudget {
                 overBudgetItems.append(item)
-            } else if item.projectedSpend > item.budgetAmount {
+            } else if item.projectedSpend - item.budgetAmount > 0.01 {
+                // Past a rounding of the pace: spending exactly on budget is not a risk.
                 projectedOverspendItems.append(item)
             } else if item.percentage < 80 {
                 // Include 0 %-spent budgets — an untouched budget has the most headroom,

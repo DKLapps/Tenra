@@ -301,12 +301,11 @@ extension CategoryBudgetService {
         return spent
     }
 
-    nonisolated static func legacyBudgetPeriodStart(for category: CustomCategory) -> Date {
+    nonisolated static func legacyBudgetPeriodStart(for category: CustomCategory, now: Date = Date()) -> Date {
         // NB: do NOT short-circuit to `now` when budgetStartDate is nil (legacy data can
         // have a budget without a stored start date). The period is derived from the
         // reset day / calendar like the store path, so the two agree.
         let cal = Calendar.current
-        let now = Date()
         switch category.budgetPeriod {
         case .weekly:
             return AppCalendar.current.dateInterval(of: .weekOfYear, for: now)?.start ?? now
@@ -315,5 +314,77 @@ extension CategoryBudgetService {
         case .yearly:
             return cal.dateInterval(of: .year, for: now)?.start ?? now
         }
+    }
+
+    // MARK: - Projection (Insights only)
+
+    /// Days a budget's period has, and how many have passed with today. The period is the budget's
+    /// own: a month from its reset day, not the calendar's.
+    nonisolated static func periodDays(
+        for category: CustomCategory, now: Date = Date()
+    ) -> (elapsed: Int, total: Int) {
+        let cal = Calendar.current
+        let start = cal.startOfDay(for: legacyBudgetPeriodStart(for: category, now: now))
+        let end: Date?
+        switch category.budgetPeriod {
+        case .weekly:  end = cal.date(byAdding: .day, value: 7, to: start)
+        case .monthly: end = monthlyBounds(resetDay: category.budgetResetDay, now: now, calendar: cal).end
+        case .yearly:  end = cal.date(byAdding: .year, value: 1, to: start)
+        }
+        let elapsed = (cal.dateComponents([.day], from: start, to: cal.startOfDay(for: now)).day ?? 0) + 1
+        let total = end.flatMap { cal.dateComponents([.day], from: start, to: $0).day } ?? elapsed
+        return (elapsed, max(total, elapsed))
+    }
+
+    /// Different days with everyday spending a projection needs: fewer say nothing of a pace.
+    nonisolated static let projectionMinSpendingDays = 4
+
+    /// What the category will have spent by the end of its budget's period: `spent` so far, the
+    /// payments already planned in the rest of it, and its everyday pace for the days left.
+    ///
+    /// Everyday leaves out what does not come again in the period: a series' own rows (the next
+    /// one is planned), and a payment larger than all the others together, such as rent recorded
+    /// by hand. The pace counts only after a quarter of the period (at least 7 days), and with
+    /// spending on `projectionMinSpendingDays` days: rent paid on the 1st used to be spread over
+    /// the month and "projected" four times the budget.
+    nonisolated static func projectedSpent(
+        for category: CustomCategory,
+        spent: Double,
+        transactions: [Transaction],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        now: Date = Date()
+    ) -> Double {
+        let cal = Calendar.current
+        let days = periodDays(for: category, now: now)
+        let start = cal.startOfDay(for: legacyBudgetPeriodStart(for: category, now: now))
+        guard days.elapsed < days.total,
+              let end = cal.date(byAdding: .day, value: days.total, to: start) else { return spent }
+
+        var planned = 0.0
+        var amounts: [Double] = []
+        var spendingDays = Set<String>()
+        for tx in transactions where tx.category == category.name && tx.type == .expense {
+            guard let day = FastDateParser.date(from: tx.date), day >= start, day < end else { continue }
+            let amount = CategoryBudgetCurrency.toBase(
+                amount: tx.amount, from: tx.currency, base: baseCurrency, rates: rates
+            ).amount
+            if day > now {
+                planned += amount
+            } else if tx.recurringSeriesId == nil {
+                amounts.append(amount)
+                spendingDays.insert(tx.date)
+            }
+        }
+
+        guard days.elapsed >= max(7, days.total / 4),
+              spendingDays.count >= projectionMinSpendingDays else { return spent + planned }
+        amounts.sort()
+        var everyday = amounts.reduce(0, +)
+        while let largest = amounts.last, largest > everyday - largest {
+            everyday -= largest
+            amounts.removeLast()
+        }
+        return spent + planned + everyday / Double(days.elapsed) * Double(days.total - days.elapsed)
     }
 }

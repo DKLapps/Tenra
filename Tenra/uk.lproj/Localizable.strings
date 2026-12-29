@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Важливе";
 "insights.projectedBalance" = "Прогнозований баланс";
 "insights.in30Days" = "за 30 днів";
-"insights.recurringAndExpenses" = "Регулярні + середні витрати";
+"insights.recurringAndExpenses" = "Регулярні та звичайний місяць";
 "insights.currentBalance" = "Поточний баланс";
 "insights.cashFlowTrend" = "Динаміка грошового потоку";
 "insights.breakdown" = "Розподіл";
@@ -790,11 +790,11 @@
 "insights.formula.projectedBalance.heroLabel" = "Орієнтовний баланс на кінець періоду";
 "insights.formula.projectedBalance.formulaHeader" = "Як це обчислюється";
 "insights.formula.projectedBalance.row.currentBalance" = "Поточний баланс";
-"insights.formula.projectedBalance.row.recurringNet" = "Чисті регулярні за період";
-"insights.formula.projectedBalance.row.avgExpenses" = "Середні нерегулярні витрати за період";
+"insights.formula.projectedBalance.row.recurringNet" = "Регулярні доходи мінус платежі за період";
+"insights.formula.projectedBalance.row.everydayNet" = "Інші доходи мінус витрати, у середньому";
 "insights.formula.projectedBalance.row.horizon" = "Горизонт";
 "insights.formula.projectedBalance.row.projected" = "Прогнозований баланс";
-"insights.formula.projectedBalance.explainer" = "Поточний баланс + (чисті регулярні − середні нерегулярні витрати), масштабовані до вибраного періоду. Це проста лінійна проєкція, яка припускає, що останні 3 інтервали відображають те, що буде далі. Використовуйте для раннього попередження, а не як точний прогноз.";
+"insights.formula.projectedBalance.explainer" = "Поточний баланс плюс регулярні доходи мінус регулярні платежі, плюс інші доходи мінус витрати. Інше береться в середньому за останні 3 повні місяці й перераховується на вибраний період. Розрахунок припускає, що ці місяці повторяться: це раннє попередження, а не точний прогноз.";
 "insights.formula.projectedBalance.rec.growing" = "Прогноз спрямований угору: поточний шаблон додає до балансу за період.";
 "insights.formula.projectedBalance.rec.dropping" = "Прогноз падає на %@ за період. Визначте, які категорії підняли витрати: саме там втручання дає найбільший ефект.";
 "insights.wealth.growth.compare" = "%@ проти %@";

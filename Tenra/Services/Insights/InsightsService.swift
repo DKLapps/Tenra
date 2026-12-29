@@ -10,7 +10,7 @@
 //    InsightsService+Income.swift     — generateIncomeInsights
 //    InsightsService+Budget.swift     — generateBudgetInsights
 //    InsightsService+Recurring.swift  — generateRecurringInsights, generateSubscriptionGrowth
-//    InsightsService+CashFlow.swift   — generateCashFlowInsights, generateCashFlowInsightsFromPeriodPoints
+//    InsightsService+CashFlow.swift   — generateCashFlowInsightsFromPeriodPoints, everydayMonth, monthlyRecurring
 //    InsightsService+Wealth.swift     — generateWealthInsights, generateAccountDormancy
 //    InsightsService+Savings.swift    — generateSavingsInsights
 //    InsightsService+Forecasting.swift— generateForecastingInsights, generateIncomeSourceBreakdown
@@ -1456,15 +1456,7 @@ nonisolated final class InsightsService {
     /// instance method (legacy callers) and as the seed for `PreAggregatedData`'s
     /// pre-computed cache. Pure function — no `self` access — safe from any thread.
     nonisolated static func computeSeriesMonthlyEquivalent(_ series: RecurringSeries, baseCurrency: String) -> Double {
-        let amount = NSDecimalNumber(decimal: series.amount).doubleValue
-        let rawMonthly: Double
-        switch series.frequency {
-        case .daily:     rawMonthly = amount * 30
-        case .weekly:    rawMonthly = amount * 4.33
-        case .monthly:   rawMonthly = amount
-        case .quarterly: rawMonthly = amount / 3
-        case .yearly:    rawMonthly = amount / 12
-        }
+        let rawMonthly = monthlyAmount(of: series)
         if series.currency != baseCurrency,
            let converted = CurrencyConverter.convertSync(amount: rawMonthly, from: series.currency, to: baseCurrency) {
             return converted
@@ -1472,26 +1464,15 @@ nonisolated final class InsightsService {
         return rawMonthly
     }
 
-    /// Shared monthly recurring net calculation.
-    /// Takes snapshot params instead of accessing transactionStore directly.
-    nonisolated func monthlyRecurringNet(
-        baseCurrency: String,
-        recurringSeries: [RecurringSeries],
-        categories: [CustomCategory]
-    ) -> Double {
-        let activeSeries = recurringSeries.filter { $0.isActive }
-        return activeSeries.reduce(0.0) { total, series in
-            let amount = NSDecimalNumber(decimal: series.amount).doubleValue
-            let monthly: Double
-            switch series.frequency {
-            case .daily:     monthly = amount * 30
-            case .weekly:    monthly = amount * 4.33
-            case .monthly:   monthly = amount
-            case .quarterly: monthly = amount / 3
-            case .yearly:    monthly = amount / 12
-            }
-            let isIncome = categories.first { $0.name == series.category }?.type == .income
-            return total + (isIncome ? monthly : -monthly)
+    /// A series' amount in a month, in the series' own currency.
+    nonisolated static func monthlyAmount(of series: RecurringSeries) -> Double {
+        let amount = NSDecimalNumber(decimal: series.amount).doubleValue
+        switch series.frequency {
+        case .daily:     return amount * 30
+        case .weekly:    return amount * 4.33
+        case .monthly:   return amount
+        case .quarterly: return amount / 3
+        case .yearly:    return amount / 12
         }
     }
 }
