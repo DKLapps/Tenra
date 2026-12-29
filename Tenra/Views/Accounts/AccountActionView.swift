@@ -17,98 +17,52 @@ struct AccountActionView: View {
     @Environment(TimeFilterManager.self) private var timeFilterManager
     @State private var viewModel: AccountActionViewModel
     @State private var showingAccountHistory = false
-    @State private var calc = CalculatorInputModel()
+    @State private var calc: CalculatorInputModel
     @State private var showingSubcategorySearch = false
     @State private var showingAddIncomeCategory = false
-    /// The end of the transfer whose account is being picked.
-    @State private var pickingEnd: AccountActionViewModel.TransferEnd?
-    @Environment(\.amountsHidden) private var amountsHidden
+    /// The screen's whole height, the safe areas included: on a shorter iPhone the form is set
+    /// closer and the keys lower, so the date buttons don't cover the description.
+    @State private var screenHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var descriptionFocused: Bool
 
+    /// - Parameter viewModel: A form already filled in (its amount goes to the keypad); by default
+    ///   an empty one for `account`.
     init(
         transactionsViewModel: TransactionsViewModel,
         accountsViewModel: AccountsViewModel,
         account: Account,
         namespace: Namespace.ID,
         categoriesViewModel: CategoriesViewModel,
-        defaultAction: AccountActionViewModel.ActionType? = nil
+        defaultAction: AccountActionViewModel.ActionType? = nil,
+        viewModel: AccountActionViewModel? = nil
     ) {
         self.transactionsViewModel = transactionsViewModel
         self.accountsViewModel = accountsViewModel
         self.account = account
         self.namespace = namespace
         self.categoriesViewModel = categoriesViewModel
-        _viewModel = State(initialValue: AccountActionViewModel(
+        let viewModel = viewModel ?? AccountActionViewModel(
             account: account,
             accountsViewModel: accountsViewModel,
             transactionsViewModel: transactionsViewModel,
             categoriesViewModel: categoriesViewModel,
             defaultAction: defaultAction
-        ))
+        )
+        _viewModel = State(initialValue: viewModel)
+        _calc = State(initialValue: CalculatorInputModel(seed: viewModel.amountText))
     }
 
     var body: some View {
         @Bindable var viewModel = viewModel
-        ScrollView {
-            VStack(spacing: AppSpacing.lg) {
-                Color.clear
-                    .frame(height: 0)
-                    .glassEffectID("account-card-\(account.id)", in: namespace)
-
-                switch viewModel.selectedAction {
-                case .transfer:
-                    transferRoute
-                case .income:
-                    categorySection
-                    subcategorySection
-                    toSection
+        ScrollViewReader { scroll in
+            form
+                .onChange(of: calc.amountText) { _, newValue in
+                    viewModel.amountText = newValue
+                    // Where the form is taller than what the keypad leaves (a small iPhone, large text),
+                    // the amount being typed comes into view; one already in view does not move.
+                    withAnimation(AppAnimation.contentSpring) { scroll.scrollTo(Self.amountID) }
                 }
-
-                AmountInputView(
-                    amount: $viewModel.amountText,
-                    selectedCurrency: $viewModel.selectedCurrency,
-                    errorMessage: viewModel.showingError ? viewModel.errorMessage : nil,
-                    baseCurrency: transactionsViewModel.appSettings.baseCurrency,
-                    accountCurrencies: Set(accountsViewModel.accounts.map(\.currency)),
-                    appSettings: transactionsViewModel.appSettings,
-                    // The account credited: a top-up's account, a transfer's target.
-                    equivalentCurrency: accountsViewModel.accounts
-                        .first { $0.id == viewModel.selectedTargetAccountId }?.currency,
-                    calculatorModel: calc,
-                    onCalculatorTap: { descriptionFocused = false }
-                )
-
-                if viewModel.selectedAction == .transfer {
-                    transferHints
-                }
-
-                FormTextField(
-                    text: $viewModel.descriptionText,
-                    placeholder: String(localized: "transactionForm.descriptionPlaceholder"),
-                    style: .multiline(min: 2, max: 6),
-                    externalFocus: $descriptionFocused
-                )
-                .screenPadding()
-            }
-        }
-        // Named: built with Xcode 27 the edge as it comes is hard (DesignKit 5.1.0).
-        .scrollEdgeEffectStyle(.soft, for: .top)
-        .safeAreaBar(edge: .top) { topBar }
-        .navigationTitle(viewModel.navigationTitleText)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar { toolbarContent }
-        .dateButtonsSafeArea(selectedDate: $viewModel.selectedDate, onSave: { date in
-            Task { await viewModel.saveTransaction(date: date, transactionStore: transactionStore) }
-        })
-        .toolbar(.hidden, for: .tabBar)
-        .safeAreaInset(edge: .bottom) {
-            if !descriptionFocused {
-                CalculatorKeypad(model: calc)
-                    .background(AppColors.Background.page)
-            }
-        }
-        .onChange(of: calc.amountText) { _, newValue in
-            viewModel.amountText = newValue
         }
         .sheet(isPresented: $showingSubcategorySearch) {
             if let categoryId = viewModel.selectedCategoryId {
@@ -120,17 +74,6 @@ struct AccountActionView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
-        }
-        .sheet(item: $pickingEnd) { end in
-            TransferAccountPickerView(
-                end: end,
-                accounts: viewModel.pickableAccounts(for: end),
-                selectedAccountId: end == .source ? viewModel.selectedSourceAccountId : viewModel.selectedTargetAccountId,
-                balanceCoordinator: accountsViewModel.balanceCoordinator,
-                onSelect: { viewModel.pick($0.id, for: end) }
-            )
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showingAddIncomeCategory) {
             CategoryEditView(
@@ -174,91 +117,115 @@ struct AccountActionView: View {
         }
     }
 
+    private var form: some View {
+        @Bindable var viewModel = viewModel
+        return ScrollView {
+            VStack(spacing: AppSpacing.sm) {
+                VStack(spacing: isTight ? AppSpacing.sm : AppSpacing.lg) {
+                    fromSection
+                    subcategorySection
+                    toSection
+                }
+                .padding(.top, isTight ? 0 : AppSpacing.sm)
+
+                AmountInputView(
+                    amount: $viewModel.amountText,
+                    selectedCurrency: $viewModel.selectedCurrency,
+                    errorMessage: viewModel.showingError ? viewModel.errorMessage : nil,
+                    baseCurrency: transactionsViewModel.appSettings.baseCurrency,
+                    accountCurrencies: Set(accountsViewModel.accounts.map(\.currency)),
+                    appSettings: transactionsViewModel.appSettings,
+                    equivalentCurrency: viewModel.equivalentCurrency,
+                    calculatorModel: calc,
+                    onCalculatorTap: { descriptionFocused = false },
+                    // Beside the amount: under it the chip pushed the description below the date buttons.
+                    currencyPlacement: .trailing
+                )
+                .screenPadding()
+                .id(Self.amountID)
+
+                FormTextField(
+                    text: $viewModel.descriptionText,
+                    placeholder: String(localized: "transactionForm.descriptionPlaceholder"),
+                    style: .multiline(min: 1, max: 6),
+                    externalFocus: $descriptionFocused
+                )
+                .screenPadding()
+            }
+            .background(alignment: .top) {
+                Color.clear
+                    .frame(height: 0)
+                    .glassEffectID("account-card-\(account.id)", in: namespace)
+            }
+        }
+        // Named: built with Xcode 27 the edge as it comes is hard (DesignKit 5.1.0).
+        .scrollEdgeEffectStyle(.soft, for: .top)
+        .safeAreaBar(edge: .top) { topBar }
+        .navigationTitle(viewModel.navigationTitleText)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { toolbarContent }
+        .toolbar(.hidden, for: .tabBar)
+        .safeAreaInset(edge: .bottom, spacing: 0) { entryBar }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            // The keyboard counts as a safe area, so the sum stays the screen's height with it up.
+            proxy.size.height + proxy.safeAreaInsets.top + proxy.safeAreaInsets.bottom
+        } action: { screenHeight = $0 }
+    }
+
     // MARK: - Sections
 
-    /// The transfer's two accounts: a tap on one picks another, the button between them turns
-    /// the transfer around.
-    private var transferRoute: some View {
-        TransferRoute(
-            from: endpoint(viewModel.selectedSourceAccountId),
-            to: endpoint(viewModel.selectedTargetAccountId),
-            onSwap: viewModel.selectedTargetAccountId == nil ? nil : { viewModel.swapTransferEnds() },
-            onSelectFrom: { pickingEnd = .source },
-            onSelectTo: { pickingEnd = .target }
-        )
-        .screenPadding()
-    }
+    /// Below this height (every iPhone but the Pro Max) the form is compact.
+    private static let roomyHeight: CGFloat = 940
 
-    private func endpoint(_ accountId: String?) -> TransferRoute.Endpoint {
-        guard let account = accountsViewModel.accounts.first(where: { $0.id == accountId }) else {
-            return .init(title: String(localized: "transfer.chooseAccount"), iconSource: .sfSymbol("creditcard.fill"))
-        }
-        return .init(
-            title: account.name,
-            iconSource: account.iconSource ?? .sfSymbol("creditcard.fill"),
-            amount: balance(of: account),
-            currency: account.currency
-        )
-    }
+    private var isCompact: Bool { screenHeight > 0 && screenHeight < Self.roomyHeight }
 
-    private func balance(of account: Account) -> Double {
-        accountsViewModel.balanceCoordinator?.balances[account.id] ?? 0
-    }
+    /// The sections closer together: on a shorter iPhone, and in a top-up, which has a row of
+    /// subcategories more.
+    private var isTight: Bool { isCompact || viewModel.selectedAction == .income }
 
-    /// Under the amount: what the source account is left with, and the ready amounts.
+    private static let amountID = "amount"
+
+    /// A long account name on one line: on two it makes every card of its carousel's row taller, and
+    /// pushes the description under the date buttons.
+    private var nameLines: Int { dynamicTypeSize.isAccessibilitySize ? 2 : 1 }
+
+    /// Where the money comes from: an account for a transfer, an income category for a top-up.
     @ViewBuilder
-    private var transferHints: some View {
-        if let source = accountsViewModel.accounts.first(where: { $0.id == viewModel.selectedSourceAccountId }) {
-            let balance = balance(of: source)
-            // "All" is the balance, so only while the amount is typed in the account's currency.
-            let all: Double? = viewModel.selectedCurrency == source.currency && balance > 0 ? balance : nil
-            VStack(spacing: AppSpacing.md) {
-                if let remaining = viewModel.remainingBalance(from: balance) {
-                    Text(String(
-                        format: String(localized: "transfer.remaining"),
-                        source.name,
-                        amountsHidden
-                            ? Formatting.hiddenAmount(currency: source.currency)
-                            : Formatting.formatCurrencySmart(remaining, currency: source.currency)
-                    ))
-                    .font(AppTypography.bodySmall)
-                    .foregroundStyle(remaining < 0 ? AppColors.Text.warning : AppColors.Text.secondary)
-                    .multilineTextAlignment(.center)
-                }
-                QuickAmountChips(
-                    TransferQuickAmounts.amounts(in: viewModel.selectedCurrency, upTo: all),
-                    currency: viewModel.selectedCurrency,
-                    maximum: all,
-                    selection: viewModel.amountValue
-                ) { amount in
-                    descriptionFocused = false
-                    calc.seed(String(format: "%.2f", amount))
-                }
-            }
-            .screenPadding()
-        }
-    }
-
-    /// A top-up's income category.
-    @ViewBuilder
-    private var categorySection: some View {
+    private var fromSection: some View {
         @Bindable var viewModel = viewModel
-        VStack(alignment: .leading, spacing: AppSpacing.md) {
+        VStack(alignment: .leading, spacing: isCompact ? AppSpacing.sm : AppSpacing.md) {
             SectionHeader(String(localized: "transactionForm.fromHeader"))
                 .screenPadding()
 
-            CategoryCardSelectorView(
-                categories: viewModel.incomeCategories,
-                type: .income,
-                customCategories: transactionsViewModel.customCategories,
-                selectedCategory: $viewModel.selectedCategory,
-                onSelectionChange: { _ in
-                    viewModel.handleCategorySelectionChange()
-                },
-                emptyStateMessage: String(localized: "transactionForm.noCategories"),
-                emptyStateAction: { showingAddIncomeCategory = true },
-                emptyStateActionTitle: String(localized: "transactionForm.addIncomeCategory")
-            )
+            switch viewModel.selectedAction {
+            case .transfer:
+                if let coordinator = accountsViewModel.balanceCoordinator {
+                    AccountSelectorView(
+                        accounts: viewModel.availableSourceAccounts,
+                        selectedAccountId: $viewModel.selectedSourceAccountId,
+                        onSelectionChange: { _ in
+                            viewModel.handleSourceSelectionChange()
+                        },
+                        emptyStateMessage: String(localized: "transactionForm.noAccountsForTransfer"),
+                        balanceCoordinator: coordinator,
+                        newBalance: { viewModel.balanceAfter(.source, of: $0, from: $1) }
+                    )
+                    .lineLimit(nameLines)
+                }
+            case .income:
+                CategoryCardSelectorView(
+                    categories: viewModel.incomeCategories,
+                    type: .income,
+                    customCategories: transactionsViewModel.customCategories,
+                    selectedCategory: $viewModel.selectedCategory,
+                    onSelectionChange: { _ in
+                        viewModel.handleCategorySelectionChange()
+                    },
+                    emptyStateMessage: String(localized: "transactionForm.noCategories"),
+                    emptyStateAction: { showingAddIncomeCategory = true },
+                    emptyStateActionTitle: String(localized: "transactionForm.addIncomeCategory")
+                )
+            }
         }
     }
 
@@ -282,9 +249,18 @@ struct AccountActionView: View {
     private var toSection: some View {
         @Bindable var viewModel = viewModel
         if let coordinator = accountsViewModel.balanceCoordinator {
-            VStack(alignment: .leading, spacing: AppSpacing.md) {
+            VStack(alignment: .leading, spacing: isCompact ? AppSpacing.sm : AppSpacing.md) {
                 SectionHeader(String(localized: "transactionForm.toHeader"))
                     .screenPadding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    // Over the header, not in it: 40 pt round, it would push the cards apart.
+                    .overlay(alignment: .trailing) {
+                        if viewModel.canSwapTransferEnds {
+                            TransferSwapButton { viewModel.swapTransferEnds() }
+                                // In line with the cards' trailing edge.
+                                .padding(.trailing, AppSpacing.md + AppSpacing.lg)
+                        }
+                    }
 
                 AccountSelectorView(
                     accounts: viewModel.availableTargetAccounts,
@@ -293,9 +269,39 @@ struct AccountActionView: View {
                         viewModel.handleTargetSelectionChange()
                     },
                     emptyStateMessage: String(localized: "transactionForm.noAccountsForTransfer"),
-                    balanceCoordinator: coordinator
+                    balanceCoordinator: coordinator,
+                    newBalance: { viewModel.balanceAfter(.target, of: $0, from: $1) }
                 )
+                .lineLimit(nameLines)
             }
+        }
+    }
+
+    // MARK: - Dates and keypad
+
+    /// The date buttons and the keypad on the page's own colour, so nothing shows through the
+    /// buttons: what does not fit above them scrolls out under a short fade.
+    private var entryBar: some View {
+        @Bindable var viewModel = viewModel
+        return VStack(spacing: 0) {
+            DateButtons(selectedDate: $viewModel.selectedDate) { date in
+                Task { await viewModel.saveTransaction(date: date, transactionStore: transactionStore) }
+            }
+            // At large text "Сегодня" broke into two lines.
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            if !descriptionFocused {
+                CalculatorKeypad(model: calc, size: isCompact ? .compact : .regular)
+            }
+        }
+        .background {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [AppColors.Background.page.opacity(0), AppColors.Background.page],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: AppSpacing.md)
+                AppColors.Background.page
+            }
+            .ignoresSafeArea(edges: .bottom)
         }
     }
 

@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Ingresar";
 "accounts.total" = "En todas las cuentas";
 "accounts.total.counted" = "En las cuentas incluidas en el saldo";
-"transfer.pickFrom" = "Transferir desde";
-"transfer.pickTo" = "Transferir a";
-"transfer.chooseAccount" = "Elige cuenta";
 "transfer.remaining" = "Quedará en %1$@: %2$@";
-"transfer.all" = "Todo";
 "transfer.swap" = "Intercambiar cuentas";
 "avatar.status.online" = "En línea";
 "avatar.status.busy" = "No molestar";

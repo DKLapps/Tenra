@@ -16,7 +16,7 @@ still open before it can go.
 What's new in Tenra:
 • Ten is now a drop of glass, with soft light inside that changes with the mood. In Ten's wardrobe you choose the look: Drop, Slime or Spark, each with a character of its own. The Aquarium opens for a first goal or 7 days with records.
 • Ten wears several things at once: seven new ones came to the glasses, hats and headphones, from a scarf to a cape. The piggy bank is alive: pet it, or put money towards a goal and it catches a coin.
-• Your accounts are now a stack of cards in their banks' colours. In a transfer, tap an account to change it, or swap the two with one button.
+• Your accounts are now a stack of cards in their banks' colours. In a transfer, each card shows what will be left, and one button swaps the two accounts.
 • A category with a budget shows how the period is going: what is left and how much a day. A new Upcoming payments screen lists subscriptions, loans and planned expenses day by day.
 • Points of one store you combined now show as one merchant in the Wallet merchants list, with each point inside. The list has a search.
 • A merchant's screen lets you pick the period: this month, this year or all time.
@@ -32,7 +32,7 @@ What's new in Tenra:
 Что нового в Tenra:
 • Тэн стал каплей стекла: внутри мягкий свет под его настроение. В гардеробе Тэна можно выбрать облик: Капля, Слайм или Искра, у каждого свой характер. Аквариум откроется за первую цель или 7 дней с записями.
 • Тэн носит несколько вещей сразу: к очкам, шапкам и наушникам добавились семь новых, от шарфа до плаща. А свинка-копилка ожила: её можно погладить, а когда вы пополняете цель, она ловит монетку.
-• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
+• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе на карточке сразу видно, сколько останется, а одна кнопка меняет счета местами.
 • В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
@@ -48,7 +48,7 @@ What's new in Tenra:
 Что нового в Tenra:
 • Тэн стал каплей стекла: внутри мягкий свет под его настроение. В гардеробе Тэна можно выбрать облик: Капля, Слайм или Искра, у каждого свой характер. Аквариум откроется за первую цель или 7 дней с записями.
 • Тэн носит несколько вещей сразу: к очкам, шапкам и наушникам добавились семь новых, от шарфа до плаща. А свинка-копилка ожила: её можно погладить, а когда вы пополняете цель, она ловит монетку.
-• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе счёт меняется по нажатию, а кнопка между счетами меняет их местами.
+• Счета теперь выглядят стопкой карт в цвет своих банков. В переводе на карточке сразу видно, сколько останется, а одна кнопка меняет счета местами.
 • В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
@@ -64,7 +64,7 @@ What's new in Tenra:
 Neu in Tenra:
 • Ten ist jetzt ein Tropfen aus Glas, mit sanftem Licht im Inneren, das zur Stimmung passt. In Tens Garderobe wählst du das Aussehen: Tropfen, Slime oder Funke, jedes mit eigenem Charakter. Das Aquarium gibt es für ein erstes Ziel oder 7 Tage mit Einträgen.
 • Ten trägt mehrere Dinge auf einmal: Zu Brillen, Mützen und Kopfhörern kommen sieben neue, vom Schal bis zum Umhang. Das Sparschwein ist lebendig: Streichle es, oder zahle auf ein Ziel ein, dann fängt es eine Münze.
-• Deine Konten sind jetzt ein Stapel Karten in den Farben ihrer Banken. Beim Umbuchen änderst du ein Konto mit einem Tipp oder tauschst beide mit einer Taste.
+• Deine Konten sind jetzt ein Stapel Karten in den Farben ihrer Banken. Beim Umbuchen zeigt jede Karte, was übrig bleibt, und eine Taste tauscht die beiden Konten.
 • Eine Kategorie mit Budget zeigt, wie der Zeitraum läuft: was übrig ist und wie viel pro Tag. Der neue Bildschirm „Anstehende Zahlungen“ listet Abos, Kredite und geplante Ausgaben Tag für Tag.
 • Filialen eines Geschäfts, die du zusammengelegt hast, erscheinen in der Liste der Wallet-Händler jetzt als ein Händler, die Filialen darin. Die Liste hat eine Suche.
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
@@ -80,7 +80,7 @@ Neu in Tenra:
 Novedades de Tenra:
 • Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su humor. En el armario de Ten eliges el aspecto: Gota, Slime o Chispa, cada uno con su carácter. El Acuario se abre con una primera meta o 7 días con registros.
 • Ten lleva varias cosas a la vez: a las gafas, los gorros y los auriculares se suman siete nuevas, de la bufanda a la capa. La hucha está viva: acaríciala, o aporta dinero a una meta y atrapará una moneda.
-• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
+• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, cada tarjeta muestra cuánto quedará, y un botón intercambia las dos cuentas.
 • Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día a día.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
@@ -96,7 +96,7 @@ Novedades de Tenra:
 Novedades de Tenra:
 • Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su humor. En el armario de Ten eliges el aspecto: Gota, Slime o Chispa, cada uno con su carácter. El Acuario se abre con una primera meta o 7 días con registros.
 • Ten lleva varias cosas a la vez: a los lentes, los gorros y los audífonos se suman siete nuevas, de la bufanda a la capa. La alcancía de cochinito está viva: acaríciala, o aporta dinero a una meta y atrapará una moneda.
-• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, toca una cuenta para cambiarla o intercambia las dos con un botón.
+• Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, cada tarjeta muestra cuánto quedará, y un botón intercambia las dos cuentas.
 • Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día por día.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
@@ -112,7 +112,7 @@ Novedades de Tenra:
 Nouveautés de Tenra :
 • Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Dans sa garde-robe, choisissez son apparence : Goutte, Slime ou Étincelle, chacune avec son caractère. L’Aquarium s’ouvre avec un premier objectif ou 7 jours avec des saisies.
 • Ten porte plusieurs choses à la fois : sept nouveautés rejoignent les lunettes, les bonnets et le casque, de l’écharpe à la cape. La tirelire est vivante : caressez-la, ou versez de l’argent sur un objectif et elle attrape une pièce.
-• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
+• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, chaque carte montre ce qu’il restera, et un bouton inverse les deux comptes.
 • Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les crédits et les dépenses prévues jour par jour.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
@@ -128,7 +128,7 @@ Nouveautés de Tenra :
 Nouveautés de Tenra :
 • Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Dans sa garde-robe, choisissez son apparence : Goutte, Slime ou Étincelle, chacune avec son caractère. L’Aquarium s’ouvre avec un premier objectif ou 7 jours avec des saisies.
 • Ten porte plusieurs choses à la fois : sept nouveautés rejoignent les lunettes, les bonnets et le casque, de l’écharpe à la cape. La tirelire est vivante : caressez-la, ou versez de l’argent sur un objectif et elle attrape une pièce.
-• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, touchez un compte pour le changer, ou inversez les deux avec un bouton.
+• Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, chaque carte montre ce qu’il restera, et un bouton inverse les deux comptes.
 • Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les prêts et les dépenses prévues jour par jour.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
@@ -144,7 +144,7 @@ Nouveautés de Tenra :
 Tenra'da yenilikler:
 • Ten artık bir cam damlası: içinde ruh haline göre değişen yumuşak bir ışık var. Ten'in gardırobunda görünümünü seçin: Damla, Slime ya da Kıvılcım, her birinin kendi karakteri var. Akvaryum ilk hedefle ya da kayıt yapılan 7 günle açılır.
 • Ten aynı anda birkaç şey giyebiliyor: gözlük, şapka ve kulaklığa atkıdan pelerine yedi yeni parça eklendi. Kumbara canlandı: onu okşayın ya da bir hedefe para ekleyin, bozuk parayı yakalasın.
-• Hesaplarınız artık bankalarının renklerinde bir kart destesi. Transferde bir hesabı değiştirmek için ona dokunun ya da tek düğmeyle ikisinin yerini değiştirin.
+• Hesaplarınız artık bankalarının renklerinde bir kart destesi. Transferde her kart ne kadar kalacağını gösterir, tek düğme de iki hesabın yerini değiştirir.
 • Bütçesi olan bir kategori dönemin nasıl gittiğini gösterir: ne kadar kaldı ve günde ne kadar. Yeni Yaklaşan ödemeler ekranı abonelikleri, kredileri ve planlanan harcamaları gün gün listeler.
 • Birleştirdiğiniz bir mağazanın şubeleri artık Wallet satıcıları listesinde tek satıcı olarak görünüyor, şubeler içinde. Listeye arama eklendi.
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
@@ -160,7 +160,7 @@ Tenra'da yenilikler:
 Novidades no Tenra:
 • O Ten agora é uma gota de vidro, com uma luz suave por dentro que muda com o humor. No guarda-roupa do Ten você escolhe o visual: Gota, Slime ou Faísca, cada um com seu jeito. O Aquário abre com uma primeira meta ou 7 dias com registros.
 • O Ten usa várias coisas ao mesmo tempo: aos óculos, gorros e fones se juntam sete novas, do cachecol à capa. O cofrinho ganhou vida: faça carinho nele ou guarde dinheiro em uma meta e ele pega uma moeda.
-• Suas contas agora são uma pilha de cartões nas cores dos bancos. Na transferência, toque em uma conta para trocá-la ou inverta as duas com um botão.
+• Suas contas agora são uma pilha de cartões nas cores dos bancos. Na transferência, cada cartão mostra quanto vai restar, e um botão inverte as duas contas.
 • Uma categoria com orçamento mostra como vai o período: quanto resta e quanto por dia. A nova tela Próximos pagamentos lista assinaturas, empréstimos e gastos planejados dia a dia.
 • Os pontos de venda de uma loja que você juntou agora aparecem como um só estabelecimento na lista de estabelecimentos do Wallet, com cada ponto dentro. A lista ganhou busca.
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
@@ -287,9 +287,10 @@ Tenra의 새로운 기능:
 
 - **Accounts as cards, the transfer's accounts** (the same approval): the accounts list is a stack of
   cards in their logos' colours with the total above it; an account's screen starts with its card
-  and has three actions (record, transfer, top up) and its income and expenses side by side; in a
-  transfer a tap on an account picks another, a button swaps the two, ready amounts and what the
-  account is left with are under the amount ([domains/accounts.md](domains/accounts.md)). The
+  and has three actions (record, transfer, top up) and its income and expenses side by side; a
+  transfer keeps the look of 1.12, the same as a top-up's (the owner, 2026-12-28), with a button that
+  swaps the two accounts and, on the cards, what each will have after it; the currency stands beside
+  the amount, so the date buttons no longer cover the description ([domains/accounts.md](domains/accounts.md)). The
   transfer screen is the same one an account's card on Home opens; Home itself is as it was.
 
 - **Four looks for Ten, each a character** (the owner, 2026-12-25,
@@ -316,7 +317,8 @@ Tenra의 새로운 기능:
    with the piggy beside them; the same with Reduce Motion on.
 3. **The piggy**: pet it, wait for a sneeze; put money towards a goal and open Ten's home.
 4. **Accounts and a transfer**: Finances › Accounts: the stack of cards, a tap opens the account; a transfer:
-   change either account by a tap, swap them, a ready amount, another currency; save and check both balances.
+   swipe to other accounts, type an amount, swap the accounts, one in another currency; save and check both
+   balances against what the cards promised.
 5. **Budget pace, upcoming payments, talking to Ten**: the three points below.
 
 The rest:
@@ -325,8 +327,8 @@ The rest:
 - **Accounts** (Finances › Accounts): each card in its logo's colour with readable text; pull down and
   let go, the cards fan and return, also after the page scrolls; a tap opens the account and back
   returns to its card; a long press edits and deletes; the toolbar still selects and reorders.
-- **Transfer**: change each account, swap them, «Всё» puts the whole balance in, the line under the
-  amount agrees; save with «Сегодня»: both balances move. The same from an account in another currency
+- **Transfer**: change each account, type an amount, swap them: the amount stays, the cards say what is
+  left; more than there is shows a warning; save with «Сегодня»: both balances move. The same from an account in another currency
   and from a deposit. Top up from the account's screen.
 
 - **Budget pace**: a category with a monthly budget: the card says what is left, how much a day and
@@ -405,7 +407,7 @@ New in 1.13:
 
 Ten, the in-app assistant, has a new look. The hanger button at the top right of Ten's screen (the last tab) opens Ten's wardrobe: three looks and several things to wear are open from the start, the rest open as the app is used (for example a first savings goal opens the Aquarium look, a first category budget opens the piggy bank). Nothing in the wardrobe is sold and nothing in it needs Tenra Pro.
 
-Accounts (Finances, Accounts) are shown as a stack of cards. In a transfer, a tap on an account picks another one and the button between them swaps the two.
+Accounts (Finances, Accounts) are shown as a stack of cards. In a transfer, a button swaps the two accounts, and the cards show what each will have.
 
 A category with a budget shows how its current period is going. Finances has a card "Upcoming payments" once there is a subscription, a loan or a planned expense; it opens the list by day.
 

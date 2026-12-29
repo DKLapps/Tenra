@@ -924,9 +924,8 @@ struct ScreenMockupTests {
         }
     }
 
-    /// The accounts as a stack, an account's screen with its card, the transfer and the sheet
-    /// that picks its account (the DesignKit components' round, 2026-12-24).
-    @Test func accountsAndTransfer() async throws {
+    /// The accounts as a stack and an account's screen with its card (the DesignKit components' round, 2026-12-24).
+    @Test func accountsStackAndCard() async throws {
         let coordinator = try await demoCoordinator()
         let store = coordinator.transactionStore
         await coordinator.accountsViewModel.addAccount(
@@ -965,23 +964,71 @@ struct ScreenMockupTests {
                 .environment(PremiumManager.shared)
             }
         }
-        for (name, action) in [("transfer", AccountActionViewModel.ActionType.transfer), ("top-up", .income)] {
-            try await render(name, height: 874) {
-                NavigationStack { TransferMockup(coordinator: coordinator, account: account, action: action) }
+    }
+
+    /// The transfer and the top-up on the iPhones they have to fit (440, 402 and 375 pt wide, SE): empty,
+    /// with an amount, too much, two currencies before and after the swap, long names and sums,
+    /// subcategories, the largest usual text.
+    @Test func transferForm() async throws {
+        let coordinator = try await demoCoordinator()
+        CurrencyRateStore.shared.updateCurrentRates(ExchangeRates(
+            pivot: "KZT", rates: ["USD": 520], date: Date(), providerName: "mockup"
+        ))
+        let accounts = coordinator.accountsViewModel
+        let currency = coordinator.settingsViewModel.settings.baseCurrency
+        await accounts.addAccount(name: "Travel", initialBalance: 1_240, currency: "USD", iconSource: .sfSymbol("airplane"))
+        await accounts.addAccount(name: "Joint savings for the house in Almaty", initialBalance: 125_320_000,
+                                  currency: currency, iconSource: .sfSymbol("house"))
+        let categories = coordinator.categoriesViewModel
+        for (id, name) in [("salary", "Salary"), ("side", "Side jobs")] {
+            categories.addCategory(CustomCategory(id: id, name: name, iconSource: .sfSymbol("briefcase"),
+                                                  colorHex: "#34C759", type: .income))
+        }
+        func id(_ name: String) throws -> String {
+            try #require(coordinator.transactionStore.accounts.first { $0.name.hasPrefix(name) }).id
+        }
+        func form(_ from: String, _ to: String?, _ amount: String, swapped: Bool = false) throws -> AccountActionViewModel {
+            let account = try #require(coordinator.transactionStore.accounts.first { $0.name.hasPrefix(from) })
+            let form = AccountActionViewModel(
+                account: account, accountsViewModel: accounts,
+                transactionsViewModel: coordinator.transactionsViewModel, categoriesViewModel: categories,
+                defaultAction: to == nil ? .income : .transfer
+            )
+            if let to {
+                form.selectedTargetAccountId = try id(to)
+                form.handleTargetSelectionChange()
+            }
+            form.amountText = amount
+            if swapped { form.swapTransferEnds() }
+            return form
+        }
+        let big = CGSize(width: 440, height: 956), usual = CGSize(width: 402, height: 874)
+        let small = CGSize(width: 375, height: 812)
+        let screens: [(String, CGSize, AccountActionViewModel, DynamicTypeSize)] = [
+            ("transfer-empty-440", big, try form("Kaspi", "Savings", ""), .large),
+            ("transfer-440", big, try form("Kaspi", "Savings", "10000"), .large),
+            ("transfer-short-440", big, try form("Cash", "Savings", "50000"), .large),
+            ("transfer-fx-440", big, try form("Kaspi", "Travel", "10000"), .large),
+            ("transfer-fx-swapped-440", big, try form("Kaspi", "Travel", "10000", swapped: true), .large),
+            ("transfer-402", usual, try form("Kaspi", "Savings", "10000"), .large),
+            ("transfer-fx-402", usual, try form("Kaspi", "Travel", "10000"), .large),
+            ("transfer-text-402", usual, try form("Kaspi", "Savings", "10000"), .xxxLarge),
+            ("transfer-375", small, try form("Kaspi", "Savings", "10000"), .large),
+            ("transfer-long-375", small, try form("Joint", "Savings", "1250000"), .large),
+            ("transfer-se", CGSize(width: 375, height: 667), try form("Kaspi", "Savings", "10000"), .large),
+            ("top-up-440", big, try form("Kaspi", nil, "10000"), .large),
+            ("top-up-402", usual, try form("Kaspi", nil, "10000"), .large),
+            ("top-up-375", small, try form("Kaspi", nil, "10000"), .large),
+        ]
+        for (name, size, form, text) in screens {
+            try await render(name, width: size.width, height: size.height, homeIndicator: true) {
+                NavigationStack { TransferMockup(coordinator: coordinator, form: form) }
                     .environment(coordinator)
-                    .environment(store)
+                    .environment(coordinator.transactionStore)
                     .environment(TimeFilterManager())
                     .environment(PremiumManager.shared)
+                    .dynamicTypeSize(text)
             }
-        }
-        try await render("transfer-pick", height: 600) {
-            TransferAccountPickerView(
-                end: .source,
-                accounts: Array(accounts.dropLast()),
-                selectedAccountId: account.id,
-                balanceCoordinator: coordinator.balanceCoordinator,
-                onSelect: { _ in }
-            )
         }
     }
 
@@ -1024,17 +1071,22 @@ struct ScreenMockupTests {
     /// `<name>-light.png` and `<name>-dark.png`.
     private func render<Content: View>(
         _ name: String,
+        width: CGFloat = 402,
         height: CGFloat = 874,
+        homeIndicator: Bool = false,
         @ViewBuilder _ content: () -> Content
     ) async throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         for style in [UIUserInterfaceStyle.light, .dark] {
             let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
             let window = scene.map { UIWindow(windowScene: $0) } ?? UIWindow()
-            window.frame = CGRect(x: 0, y: 0, width: 402, height: height)
+            window.frame = CGRect(x: 0, y: 0, width: width, height: height)
             window.overrideUserInterfaceStyle = style
-            window.rootViewController = UIHostingController(rootView: content())
+            let controller = UIHostingController(rootView: content())
+            window.rootViewController = controller
             window.isHidden = false
+            // A window that is not the screen's size has no home indicator's inset of its own.
+            if homeIndicator { controller.additionalSafeAreaInsets.bottom = max(0, 34 - window.safeAreaInsets.bottom) }
             // Lay out, load fonts and let entrance animations settle: polls, not a deadline
             // (CLAUDE.md, Testing).
             for _ in 0..<40 { try await Task.sleep(for: .milliseconds(50)) }
@@ -1052,18 +1104,17 @@ struct ScreenMockupTests {
 /// The transfer screen with the namespace it takes from the screen that pushes it.
 private struct TransferMockup: View {
     let coordinator: AppCoordinator
-    let account: Account
-    let action: AccountActionViewModel.ActionType
+    let form: AccountActionViewModel
     @Namespace private var namespace
 
     var body: some View {
         AccountActionView(
             transactionsViewModel: coordinator.transactionsViewModel,
             accountsViewModel: coordinator.accountsViewModel,
-            account: account,
+            account: form.account,
             namespace: namespace,
             categoriesViewModel: coordinator.categoriesViewModel,
-            defaultAction: action
+            viewModel: form
         )
     }
 }

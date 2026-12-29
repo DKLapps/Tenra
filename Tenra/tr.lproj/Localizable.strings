@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "Para ekle";
 "accounts.total" = "Tüm hesaplarda";
 "accounts.total.counted" = "Bakiyeye dahil hesaplarda";
-"transfer.pickFrom" = "Nereden aktarılsın";
-"transfer.pickTo" = "Nereye aktarılsın";
-"transfer.chooseAccount" = "Hesap seç";
 "transfer.remaining" = "%1$@ hesabında kalacak: %2$@";
-"transfer.all" = "Tümü";
 "transfer.swap" = "Hesapları değiştir";
 "avatar.status.online" = "Çevrimiçi";
 "avatar.status.busy" = "Rahatsız etmeyin";

@@ -2750,11 +2750,7 @@
 "account.action.topUp" = "입금";
 "accounts.total" = "모든 계좌 합계";
 "accounts.total.counted" = "잔액에 포함된 계좌 합계";
-"transfer.pickFrom" = "출금 계좌";
-"transfer.pickTo" = "입금 계좌";
-"transfer.chooseAccount" = "계좌 선택";
 "transfer.remaining" = "%1$@에 남는 금액: %2$@";
-"transfer.all" = "전액";
 "transfer.swap" = "계좌 바꾸기";
 "avatar.status.online" = "온라인";
 "avatar.status.busy" = "방해금지";

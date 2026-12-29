@@ -13,19 +13,36 @@ struct AccountRadioButton: View {
     let isSelected: Bool
     let onTap: () -> Void
     let balanceCoordinator: BalanceCoordinator
-    
+    /// What the balance becomes, from the balance now; nil while there is nothing to show.
+    var newBalance: (Double) -> Double? = { _ in nil }
+
+    @Environment(\.amountsHidden) private var amountsHidden
+
     private var balance: Double {
         balanceCoordinator.balances[account.id] ?? 0
     }
     
     var body: some View {
+        // Hidden amounts have nothing to compare.
+        let after = isSelected && !amountsHidden ? newBalance(balance) : nil
         SelectableBalanceCard(
             iconSource: account.iconSource,
             title: account.name,
             amount: balance,
             currency: account.currency,
+            newAmount: after,
             isSelected: isSelected,
             action: onTap
+        )
+        // The card reads two amounts; this says which one is left.
+        .accessibilityHint(after.map { spoken($0) } ?? "")
+    }
+
+    private func spoken(_ after: Double) -> String {
+        String(
+            format: String(localized: "transfer.remaining"),
+            account.name,
+            Formatting.formatCurrencySmart(after, currency: account.currency)
         )
     }
 }
