@@ -1,0 +1,47 @@
+PROBE|screen|size=(402.0, 874.0)
+PROBE|open|overlay
+PROBE|open|back-1: chip exists=true hittable=false frame=(27.666666666666696, 591.3333333333333, 89.66666666666663, 102.00000000000011)
+/Users/runner/work/Tenra/Tenra/TenraUITests/SwipeProbeTests.swift:134: error: -[TenraUITests.SwipeProbeTests test1AddForm] : Failed to not hittable: Button, {{27.7, 591.3}, {89.7, 102.0}}, label: 'Категория'
+PROBE|screen|size=(402.0, 874.0)
+PROBE|edit|clean down: CLOSED
+PROBE|edit|typed down: ASKED
+PROBE|edit|typed cross: ASKED
+PROBE|edit|after Закрыть: CLOSED
+PROBE|edit|typed down again: ASKED
+PROBE|edit|after the swipe's Закрыть: CLOSED
+PROBE|screen|size=(402.0, 874.0)
+PROBE|transfer|clean right y=0.25: stays
+PROBE|transfer|clean right y=0.36: stays
+PROBE|transfer|clean right y=0.48: stays
+PROBE|transfer|clean edge: CLOSED
+PROBE|transfer|clean back: CLOSED
+PROBE|transfer|typed right y=0.25: stays
+PROBE|transfer|typed down y=0.25: stays
+PROBE|transfer|typed short right y=0.25: stays
+PROBE|transfer|typed right y=0.36: stays
+PROBE|transfer|typed down y=0.36: stays
+PROBE|transfer|typed short right y=0.36: stays
+PROBE|transfer|typed right y=0.48: stays
+PROBE|transfer|typed down y=0.48: stays
+PROBE|transfer|typed short right y=0.48: stays
+PROBE|transfer|typed edge: ASKED
+PROBE|transfer|typed back: ASKED
+PROBE|transfer|after Закрыть: CLOSED
+PROBE|screen|size=(402.0, 874.0)
+PROBE|account|clean down: CLOSED
+PROBE|account|typed down: ASKED
+PROBE|account|typed cross: ASKED
+PROBE|account|after Закрыть: CLOSED
+PROBE|account|typed down again: ASKED
+PROBE|account|after the swipe's Закрыть: CLOSED
+PROBE|screen|size=(402.0, 874.0)
+PROBE|slider|right y=0.5695652173913043: stays
+PROBE|slider|right y=0.5895652173913043: stays
+PROBE|slider|right y=0.6495652173913044: stays
+PROBE|slider|right y=0.6695652173913044: stays
+PROBE|slider|edge: CLOSED
+PROBE|screen|size=(402.0, 874.0)
+PROBE|insight|right y=0.25: stays
+PROBE|insight|right y=0.45: stays
+PROBE|insight|right y=0.7: stays
+PROBE|insight|edge: CLOSED
