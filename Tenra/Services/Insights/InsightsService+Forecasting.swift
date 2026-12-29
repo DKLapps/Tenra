@@ -56,40 +56,24 @@ extension InsightsService {
 
     // MARK: - Private Forecasting Sub-Generators
 
-    /// Projects month-end spend = avg daily rate × remaining days + pending recurring.
+    /// Days of history the forecast needs, and the days its everyday pace is taken over.
+    nonisolated static let forecastMinHistoryDays = 7
+    nonisolated static let forecastPaceDays = 30
+
+    /// What is spent by the end of the month: spent so far, the payments still to come this month,
+    /// and the everyday pace for the days left. A series' charges are counted once, on their own
+    /// day: they used to enter the average day, a share of the monthly total and the spent part at
+    /// once, so rent paid on the 1st tripled. Nil in the first days of recording.
     private nonisolated func generateSpendingForecast(transactions: [Transaction], recurringSeries: [RecurringSeries], categories: [CustomCategory], baseCurrency: String, preAggregated: PreAggregatedData? = nil) -> Insight? {
         let calendar = Calendar.current
         let now = Date()
-        let df = DateFormatters.dateFormatter
-
-        guard let thirtyDaysAgo = calendar.date(byAdding: .day, value: -30, to: now) else { return nil }
-
-        // Direct in-memory expense sum for last 30 days.
-        // This 30-day filter doesn't align to month boundaries, so it can't use preAggregated.
-        let last30Spent = transactions
-            .filter { Self.moneyBucket($0.type) == .expense }
-            .reduce(0.0) { total, tx in
-                guard let txDate = FastDateParser.date(from: tx.date),
-                      txDate >= thirtyDaysAgo, txDate < now else { return total }
-                return total + resolveAmount(tx, baseCurrency: baseCurrency)
-            }
-        let avgDailySpend = last30Spent / 30
+        let rates = RateSnapshot()
+        guard let month = calendar.dateInterval(of: .month, for: now),
+              let pace = Self.everydayPace(transactions: transactions, baseCurrency: baseCurrency, rates: rates, now: now)
+        else { return nil }
 
         let totalDaysInMonth = calendar.range(of: .day, in: .month, for: now)?.count ?? 30
-        let dayOfMonth = calendar.component(.day, from: now)
-        let daysRemaining = totalDaysInMonth - dayOfMonth
-
-        let monthlyRecurringExpenses = recurringSeries
-            .filter { $0.isActive }
-            .filter { series in
-                let isExpense = categories.first { c in c.name == series.category }?.type != .income
-                return isExpense
-            }
-            .reduce(0.0) { total, series in
-                guard let startDate = df.date(from: series.startDate) else { return total }
-                if startDate > now { return total }
-                return total + seriesMonthlyEquivalent(series, baseCurrency: baseCurrency, cache: preAggregated?.seriesMonthlyEquivalents)
-            }
+        let daysRemaining = totalDaysInMonth - calendar.component(.day, from: now)
 
         // Use preAggregated O(M) lookup when available; fall back to O(N) scan
         let currentMonthData: InMemoryMonthlyTotal?
@@ -99,27 +83,35 @@ extension InsightsService {
             currentMonthData = Self.computeLastMonthlyTotals(1, from: transactions, baseCurrency: baseCurrency).first
         }
         let spentSoFar = currentMonthData?.totalExpenses ?? 0
-        let monthlyIncome = currentMonthData?.totalIncome ?? 0
 
-        let pendingRecurring = max(0, (monthlyRecurringExpenses / Double(totalDaysInMonth)) * Double(daysRemaining))
+        let planned = Self.plannedPayments(
+            transactions: transactions, recurringSeries: recurringSeries, categories: categories,
+            baseCurrency: baseCurrency, rates: rates, after: now, before: month.end
+        )
+        let avgDailySpend = pace
         let projectedRemaining = avgDailySpend * Double(daysRemaining)
-        let forecast = spentSoFar + projectedRemaining + pendingRecurring
+        let forecast = spentSoFar + projectedRemaining + planned
+
+        // Against what a month usually brings, or this one if it already brought more: before
+        // payday the income so far says nothing.
+        let usual = Self.fullMonthTotals(3, transactions: transactions, preAggregated: preAggregated, baseCurrency: baseCurrency, now: now)
+        let usualIncome = usual.isEmpty ? 0 : usual.reduce(0.0) { $0 + $1.totalIncome } / Double(usual.count)
+        let monthlyIncome = max(currentMonthData?.totalIncome ?? 0, usualIncome)
 
         let severity: InsightSeverity = monthlyIncome > 0 ? (forecast > monthlyIncome ? .warning : .positive) : .neutral
 
         let recommendation: String
+        var recommendationAmounts: [String] = []
         if monthlyIncome > 0 && forecast > monthlyIncome {
             let overrun = forecast - monthlyIncome
-            recommendation = String(
-                format: String(localized: "insights.formula.spendingForecast.rec.overrun"),
-                Formatting.formatCurrencySmart(overrun, currency: baseCurrency)
-            )
+            let amount = Formatting.formatCurrencySmart(overrun, currency: baseCurrency)
+            recommendation = String(format: String(localized: "insights.formula.spendingForecast.rec.overrun"), amount)
+            recommendationAmounts = [amount]
         } else if monthlyIncome > 0 {
             let cushion = monthlyIncome - forecast
-            recommendation = String(
-                format: String(localized: "insights.formula.spendingForecast.rec.onTrack"),
-                Formatting.formatCurrencySmart(cushion, currency: baseCurrency)
-            )
+            let amount = Formatting.formatCurrencySmart(cushion, currency: baseCurrency)
+            recommendation = String(format: String(localized: "insights.formula.spendingForecast.rec.onTrack"), amount)
+            recommendationAmounts = [amount]
         } else {
             recommendation = String(localized: "insights.formula.spendingForecast.rec.noIncome")
         }
@@ -136,12 +128,14 @@ extension InsightsService {
                 InsightFormulaRow(id: "spentSoFar", labelKey: "insights.formula.spendingForecast.row.spentSoFar", value: spentSoFar, kind: .currency),
                 InsightFormulaRow(id: "avgDaily", labelKey: "insights.formula.spendingForecast.row.avgDaily", value: avgDailySpend, kind: .currency),
                 InsightFormulaRow(id: "daysLeft", labelKey: "insights.formula.spendingForecast.row.daysLeft", value: Double(daysRemaining), kind: .days),
-                InsightFormulaRow(id: "projectedRest", labelKey: "insights.formula.spendingForecast.row.projectedRest", value: projectedRemaining + pendingRecurring, kind: .currency),
+                InsightFormulaRow(id: "projectedRest", labelKey: "insights.formula.spendingForecast.row.projectedRest", value: projectedRemaining, kind: .currency),
+                InsightFormulaRow(id: "planned", labelKey: "insights.formula.spendingForecast.row.planned", value: planned, kind: .currency),
                 InsightFormulaRow(id: "total", labelKey: "insights.formula.spendingForecast.row.total", value: forecast, kind: .currency, isEmphasised: true)
             ],
             explainerKey: "insights.formula.spendingForecast.explainer",
             recommendation: recommendation,
-            baseCurrency: baseCurrency
+            baseCurrency: baseCurrency,
+            recommendationAmounts: recommendationAmounts
         )
 
         Self.logger.debug("🔮 [Insights] SpendingForecast — spentSoFar=\(String(format: "%.0f", spentSoFar), privacy: .public), avgDaily=\(String(format: "%.0f", avgDailySpend), privacy: .public), daysLeft=\(daysRemaining), forecast=\(String(format: "%.0f", forecast), privacy: .public) \(baseCurrency, privacy: .public)")
@@ -149,7 +143,7 @@ extension InsightsService {
             id: "spending_forecast",
             type: .spendingForecast,
             title: String(localized: "insights.spendingForecast"),
-            subtitle: String(format: "%d " + String(localized: "insights.days") + " " + String(localized: "insights.remaining"), daysRemaining),
+            subtitle: String(format: NSLocalizedString("insights.daysLeft", comment: "Count with plural forms in Localizable.stringsdict"), daysRemaining),
             metric: InsightMetric(
                 value: forecast,
                 formattedValue: Formatting.formatCurrencySmart(forecast, currency: baseCurrency),
@@ -171,34 +165,54 @@ extension InsightsService {
         )
     }
 
-    /// Compares this month's expenses against the same month last year.
+    /// Compares this month's expenses with the same days of the same month last year: "1 to 16
+    /// December" with "1 to 16 December", never half a month with a whole one. Nil unless that
+    /// month was recorded from its first day.
     private nonisolated func generateYearOverYear(transactions: [Transaction], baseCurrency: String, preAggregated: PreAggregatedData? = nil) -> Insight? {
         let calendar = Calendar.current
         let now = Date()
-        guard let oneYearAgo = calendar.date(byAdding: .year, value: -1, to: now) else { return nil }
+        guard let month = calendar.dateInterval(of: .month, for: now),
+              let dayAYearAgo = calendar.date(byAdding: .year, value: -1, to: now),
+              let monthAYearAgo = calendar.dateInterval(of: .month, for: dayAYearAgo),
+              let firstRecord = preAggregated?.firstDate ?? Self.firstRecordDate(in: transactions),
+              firstRecord <= monthAYearAgo.start,
+              let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)),
+              let dayAfterThen = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: dayAYearAgo))
+        else { return nil }
+        // On the last day of the month, all of both.
+        let isWhole = tomorrow >= month.end
+        let endThen = isWhole ? monthAYearAgo.end : dayAfterThen
 
-        // Use preAggregated O(M) lookup when available; fall back to O(N) scan
-        let thisMonth: InMemoryMonthlyTotal?
-        let lastYear: InMemoryMonthlyTotal?
-        if let preAggregated {
-            thisMonth = preAggregated.lastMonthlyTotals(1).first
-            lastYear = preAggregated.lastMonthlyTotals(1, anchor: oneYearAgo).first
-        } else {
-            thisMonth = Self.computeLastMonthlyTotals(1, from: transactions, baseCurrency: baseCurrency).first
-            lastYear = Self.computeLastMonthlyTotals(1, from: transactions, anchor: oneYearAgo, baseCurrency: baseCurrency).first
+        // Stored days sort as text, so the walk parses no dates.
+        let key: (Date) -> String = { DateFormatters.dateFormatter.string(from: $0) }
+        let (thisStart, thisEnd) = (key(month.start), key(tomorrow))
+        let (thenStart, thenEnd) = (key(monthAYearAgo.start), key(endThen))
+        var thisExpenses = 0.0
+        var lastYearExpenses = 0.0
+        for tx in transactions where Self.moneyBucket(tx.type) == .expense {
+            if tx.date >= thisStart && tx.date < thisEnd {
+                thisExpenses += resolveAmount(tx, baseCurrency: baseCurrency)
+            } else if tx.date >= thenStart && tx.date < thenEnd {
+                lastYearExpenses += resolveAmount(tx, baseCurrency: baseCurrency)
+            }
         }
-
-        guard let thisExpenses = thisMonth?.totalExpenses,
-              let lastYearExpenses = lastYear?.totalExpenses,
-              lastYearExpenses > 0 else { return nil }
+        guard thisExpenses > 0, lastYearExpenses > 0 else { return nil }
 
         let delta = ((thisExpenses - lastYearExpenses) / lastYearExpenses) * 100
         guard abs(delta) > 3 else { return nil }
 
         let direction: TrendDirection = delta > 0 ? .up : .down
         let severity: InsightSeverity = delta <= -10 ? .positive : (delta >= 15 ? .warning : .neutral)
-        let thisLabel = thisMonth?.label ?? ""
-        let lastLabel = lastYear?.label ?? ""
+        // "December 2026", or "1 December – 16 December 2026" while the month runs.
+        let label: (Date, Date) -> String = { start, end in
+            guard !isWhole, let last = calendar.date(byAdding: .day, value: -1, to: end) else {
+                return Self.monthYearFormatter.string(from: start)
+            }
+            if last <= start { return DateFormatters.day(start, includeYear: true) }
+            return "\(DateFormatters.day(start, includeYear: false)) – \(DateFormatters.day(last, includeYear: true))"
+        }
+        let thisLabel = label(month.start, tomorrow)
+        let lastLabel = label(monthAYearAgo.start, endThen)
         let absDelta = thisExpenses - lastYearExpenses
 
         let recommendation: String
@@ -277,6 +291,81 @@ extension InsightsService {
     }
 
 
+    // MARK: - Forecast Parts
+
+    /// The everyday spending of a day: the last `forecastPaceDays` days, or all of them since the
+    /// first record, without the series' own charges (`plannedPayments` counts those) and without
+    /// one-off payments: one larger than everything else in its category together and over a tenth
+    /// of the whole window, such as rent recorded by hand or a sofa. Nil under
+    /// `forecastMinHistoryDays` days of history.
+    nonisolated static func everydayPace(
+        transactions: [Transaction],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> Double? {
+        let today = calendar.startOfDay(for: now)
+        guard let firstRecord = firstRecordDate(in: transactions),
+              let history = calendar.dateComponents([.day], from: calendar.startOfDay(for: firstRecord), to: today).day,
+              history + 1 >= forecastMinHistoryDays else { return nil }
+        let days = min(history + 1, forecastPaceDays)
+        guard let start = calendar.date(byAdding: .day, value: 1 - days, to: today) else { return nil }
+        // Stored days sort as text.
+        let (first, last) = (FastDateParser.string(from: start), FastDateParser.string(from: today))
+
+        var byCategory: [String: [Double]] = [:]
+        for tx in transactions where tx.date >= first && tx.date <= last {
+            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil else { continue }
+            byCategory[categoryKey(for: tx), default: []].append(
+                resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
+            )
+        }
+        let total = byCategory.values.reduce(0.0) { $0 + $1.reduce(0, +) }
+        var everyday = total
+        for amounts in byCategory.values {
+            var rest = amounts.reduce(0, +)
+            for amount in amounts.sorted(by: >) {
+                guard amount > rest - amount, amount > total / 10 else { break }
+                rest -= amount
+                everyday -= amount
+            }
+        }
+        return max(0, everyday) / Double(days)
+    }
+
+    /// The payments known to come after the day of `now` and before `end`: each charge of the
+    /// active recurring payments on its own day, and the records with a future date. A series'
+    /// next charge is recorded ahead as one of those, so a series' rows are left to its schedule.
+    nonisolated static func plannedPayments(
+        transactions: [Transaction],
+        recurringSeries: [RecurringSeries],
+        categories: [CustomCategory],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        after now: Date,
+        before end: Date,
+        calendar: Calendar = .current
+    ) -> Double {
+        let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        var total = 0.0
+        for series in recurringSeries where series.isActive && isRecurringPayment(series, incomeCategories: incomeCategories) {
+            guard let start = FastDateParser.date(from: series.startDate) else { continue }
+            let amount = NSDecimalNumber(decimal: series.amount).doubleValue
+            var index = RecurringDateMath.firstIndex(after: now, start: start, frequency: series.frequency, calendar: calendar)
+            while let charge = RecurringDateMath.occurrence(index, start: start, frequency: series.frequency, calendar: calendar),
+                  charge < end {
+                total += rates.convert(amount, from: series.currency, to: baseCurrency) ?? 0
+                index += 1
+            }
+        }
+        let (today, endDay) = (FastDateParser.string(from: now), FastDateParser.string(from: end))
+        for tx in transactions where tx.date > today && tx.date < endDay {
+            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil else { continue }
+            total += resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
+        }
+        return total
+    }
 
     // MARK: - Income Source Breakdown
 

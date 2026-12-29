@@ -41,6 +41,71 @@ enum UsageFeature: String, Sendable {
     case csvExport = "csv_export"
     case yearReview = "year_review"
     case voice, statement
+    /// The Analytics section.
+    case analytics
+}
+
+/// The cards of Analytics as counted when one opens (`insight_card`): the kind of card, never
+/// its category, merchant, account or amount.
+enum UsageInsightCard {
+    static let healthScore = "health_score"
+    static let summary = "summary"
+    static let balance = "balance"
+
+    static func name(_ type: InsightType) -> String {
+        switch type {
+        case .topSpendingCategory: "top_category"
+        case .spendingSpike: "spending_spike"
+        case .monthOverMonthChange: "spending_change"
+        case .averageDailySpending: "average_daily"
+        case .incomeGrowth: "income_trend"
+        case .incomeSourceBreakdown: "income_sources"
+        case .budgetOverspend: "budget_over"
+        case .budgetUnderutilized: "budget_under"
+        case .projectedOverspend: "overspend_forecast"
+        case .categoryTrend: "category_trend"
+        case .subcategoryBreakdown: "subcategories"
+        case .totalRecurringCost: "recurring_total"
+        case .subscriptionGrowth: "recurring_growth"
+        case .netCashFlow: "cash_flow"
+        case .bestMonth: "records"
+        case .projectedBalance: "balance_forecast"
+        case .accountActivity: "account_activity"
+        case .totalWealth: "money"
+        case .wealthGrowth: "money_change"
+        case .savingsRate: "savings_rate"
+        case .emergencyFund: "emergency_fund"
+        case .spendingForecast: "spending_forecast"
+        case .yearOverYear: "year_over_year"
+        case .accountDormancy: "idle_accounts"
+        case .subscriptionPriceIncrease: "price_increase"
+        case .largeTransaction: "large_expense"
+        case .spendingByDay: "by_day"
+        case .topMerchant: "top_merchant"
+        case .averageCheckGrowth: "average_check"
+        case .dailyAllowance: "for_today"
+        case .netWorth: "net_worth"
+        }
+    }
+
+    static func name(_ page: InsightsPage) -> String {
+        switch page {
+        case .healthScore: healthScore
+        case .summary: summary
+        case .balance: balance
+        }
+    }
+
+    /// A period chosen in the section (`insight_period`).
+    static func name(_ granularity: InsightGranularity) -> String {
+        switch granularity {
+        case .week: "week"
+        case .month: "month"
+        case .quarter: "quarter"
+        case .year: "year"
+        case .allTime: "all_time"
+        }
+    }
 }
 
 enum UsageTenAction: String, Sendable {
@@ -390,6 +455,10 @@ enum UsageCounter: Equatable, Sendable {
     case hint(UsageHint, UsageHintStep)
     /// A reminder scheduled for someone who recorded nothing yet (FirstEntryNudge), once.
     case nudge
+    /// A card of Analytics opened (`UsageInsightCard`), and a period chosen there.
+    case insightCard(InsightType)
+    case insightPage(InsightsPage)
+    case insightPeriod(InsightGranularity)
 
     var wire: (name: String, value: String) {
         switch self {
@@ -400,6 +469,9 @@ enum UsageCounter: Equatable, Sendable {
         case .entryForm(let step): ("entry_form", step.rawValue)
         case .hint(let hint, let step): ("hint", "\(hint.rawValue):\(step.rawValue)")
         case .nudge: ("nudge", "first_entry")
+        case .insightCard(let type): ("insight_card", UsageInsightCard.name(type))
+        case .insightPage(let page): ("insight_card", UsageInsightCard.name(page))
+        case .insightPeriod(let granularity): ("insight_period", UsageInsightCard.name(granularity))
         case .entry: ("entry", "")
         case .paywall(let step, let source, let plan):
             ("paywall", "\(step.rawValue):\(source.rawValue):\(Self.planName(plan))")

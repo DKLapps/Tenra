@@ -663,15 +663,11 @@
 "insights.budgetOver" = "Превышение бюджета";
 "insights.budgetHeadroom" = "Запас бюджета";
 "insights.projectedOverspend" = "Прогноз перерасхода";
-"insights.categoriesOverBudget" = "%d категорий с перерасходом";
-"insights.categoriesAtRisk" = "%d категорий под угрозой";
-"insights.categoriesUnderBudget" = "%d категорий в норме";
 "insights.totalRecurring" = "Ежемесячные регулярные расходы";
 "insights.totalRecurring.week" = "Регулярные за неделю";
 "insights.totalRecurring.month" = "Ежемесячные регулярные";
 "insights.totalRecurring.quarter" = "Регулярные за квартал";
 "insights.totalRecurring.year" = "Регулярные за год";
-"insights.activeRecurring" = "%d активных подписок";
 "insights.perMonth" = "в месяц";
 "insights.perWeek" = "в неделю";
 "insights.perQuarter" = "в квартал";
@@ -722,7 +718,6 @@
 "insights.other" = "Другое";
 "insights.noSubcategory" = "Без подкатегории";
 "insights.spendingTrend" = "Тренд расходов";
-"insights.daysLeft" = "%d дней осталось";
 
 // Granularity picker
 "insights.granularity.week" = "По неделям";
@@ -735,7 +730,7 @@
 "insights.granularity.quarter.short" = "Кв";
 "insights.granularity.year.short" = "Год";
 "insights.granularity.allTime.short" = "Всё";
-"insights.bucket.week.label" = "Последние 7 дней";
+"insights.bucket.week.label" = "Эта неделя";
 "insights.formula.value.months" = "%.1f мес";
 "insights.formula.howCalculated" = "Как считается";
 "insights.formula.value.days" = "%d дн";
@@ -755,7 +750,7 @@
 "insights.formula.emergencyFund.heroLabel" = "Сколько месяцев расходов покроет баланс";
 "insights.formula.emergencyFund.formulaHeader" = "Как считается";
 "insights.formula.emergencyFund.row.balance" = "Общий баланс";
-"insights.formula.emergencyFund.row.avgExpenses" = "Средние расходы (3 мес)";
+"insights.formula.emergencyFund.row.avgExpenses" = "Средние расходы (3 полных мес.)";
 "insights.formula.emergencyFund.row.monthsCovered" = "Месяцев покрытия";
 "insights.formula.emergencyFund.explainer" = "Сколько продержитесь, если доход остановится завтра. Минимум: 3 месяца, а 6 месяцев дают комфортную подушку.";
 "insights.formula.emergencyFund.rec.good" = "Покрытие выше 3 месяцев. Излишек можно перевести на доходный счёт или направить на долгосрочные цели.";
@@ -764,11 +759,12 @@
 "insights.formula.spendingForecast.heroLabel" = "Прогнозируемый расход этого месяца";
 "insights.formula.spendingForecast.formulaHeader" = "Как считается";
 "insights.formula.spendingForecast.row.spentSoFar" = "Потрачено в этом месяце";
-"insights.formula.spendingForecast.row.avgDaily" = "Средний расход в день (30 дн)";
+"insights.formula.spendingForecast.row.avgDaily" = "Обычные траты в день";
 "insights.formula.spendingForecast.row.daysLeft" = "Осталось дней";
 "insights.formula.spendingForecast.row.projectedRest" = "Прогноз на остаток месяца";
+"insights.formula.spendingForecast.row.planned" = "Платежи до конца месяца";
 "insights.formula.spendingForecast.row.total" = "Итоговый прогноз";
-"insights.formula.spendingForecast.explainer" = "Уже потрачено + (среднее в день × оставшиеся дни) + ожидаемые подписки. Подписки делятся пропорционально дням, чтобы подписка 28-го не учитывалась дважды, если сегодня 25-е.";
+"insights.formula.spendingForecast.explainer" = "Уже потрачено + обычные траты в день × оставшиеся дни + платежи до конца месяца. Регулярные платежи считаются один раз, в свой день, а одна крупная покупка не растягивается на оставшиеся дни.";
 "insights.formula.spendingForecast.rec.overrun" = "Превышение дохода на %@. Перепроверьте дискреционные траты или перенесите необязательные покупки на следующий месяц.";
 "insights.formula.spendingForecast.rec.onTrack" = "Запас по доходу: %@. Чтобы зафиксировать, избегайте незапланированных покупок или сразу перенесите сумму в сбережения.";
 "insights.formula.spendingForecast.rec.noIncome" = "В этом месяце ещё не зафиксирован доход, поэтому прогноз только информационный.";
@@ -782,7 +778,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "Тот же месяц год назад";
 "insights.formula.yearOverYear.row.absDelta" = "Абсолютное изменение";
 "insights.formula.yearOverYear.row.delta" = "Изменение в процентах";
-"insights.formula.yearOverYear.explainer" = "Сравнение общих расходов за текущий месяц и тот же месяц год назад. Помогает отличить реальный сдвиг от сезонности: декабрь всегда «дороже», но именно этот декабрь тяжелее прошлого?";
+"insights.formula.yearOverYear.explainer" = "Сравнивает расходы этого месяца с теми же днями того же месяца год назад. Помогает отличить реальный сдвиг от сезона: декабрь всегда «дороже», но тяжелее ли этот декабрь прошлого?";
 "insights.formula.yearOverYear.rec.down" = "Расходы заметно ниже год к году. Если это случайно, проверьте, не пропущена ли регулярная операция; иногда она «прячется» именно так.";
 "insights.formula.yearOverYear.rec.up" = "Рост на %@. Сравните топ-категории обоих месяцев: обычно скачок объясняется одной новой подпиской, дополнительным циклом аренды или крупной покупкой.";
 "insights.formula.yearOverYear.rec.flat" = "Изменение умеренное: ваш паттерн расходов стабилен. Проверьте тот же показатель в следующем месяце для отслеживания дрейфа.";
@@ -808,7 +804,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "Сейчас (мес. эквивалент)";
 "insights.formula.subscriptionGrowth.row.addedCount" = "Подписок добавлено";
 "insights.formula.subscriptionGrowth.row.delta" = "Изменение";
-"insights.formula.subscriptionGrowth.explainer" = "Сумма месячного эквивалента всех активных подписок сравнивается с такой же суммой, посчитанной только по подпискам, существовавшим в начале окна. Длина окна меняется с гранулярностью.";
+"insights.formula.subscriptionGrowth.explainer" = "Складываем месячную стоимость регулярных платежей, которые есть сейчас, и сравниваем с теми, что были в начале окна, включая отменённые с тех пор. Доходы не считаются. Длина окна зависит от выбранного периода.";
 "insights.formula.subscriptionGrowth.rec.growing" = "Регулярные расходы выросли на %@/мес. Проверьте новые подписки: те, которыми не пользуетесь, накапливаются годами.";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "Вы сократили регулярные расходы. Держите дисциплину при новых сервисах. Освободившийся денежный поток лучше направить в сбережения или на долги.";
 "insights.formula.subscriptionGrowth.rec.stable" = "Регулярные расходы держатся стабильно. Портфель устойчив. Периодически проверяйте, не остались ли неиспользуемые сервисы.";
@@ -819,7 +815,6 @@
 "insights.formula.categoryTrend.row.month" = "Месяц";
 "insights.formula.categoryTrend.row.delta" = "Последний к предыдущему месяцу";
 "insights.formula.categoryTrend.explainer" = "Сканируем помесячные итоги по категориям в окне (длина зависит от гранулярности) и показываем категорию с самой длинной серией роста подряд. Помогает поймать медленный дрейф до того, как он превратится в превышение бюджета.";
-"insights.formula.categoryTrend.rec" = "%@ растёт %d месяцев подряд. Сравните последние операции с более ранними. Обычно одна новая регулярная подписка или смена привычек объясняет серию.";
 "insights.granularity.prev.week" = "к предыдущей неделе";
 "insights.granularity.prev.month" = "к предыдущему месяцу";
 "insights.granularity.prev.quarter" = "к предыдущему кварталу";
@@ -840,12 +835,10 @@
 "insights.savings" = "Сбережения";
 "insights.savingsRate" = "Норма сбережений";
 "insights.emergencyFund" = "Финансовая подушка";
-"insights.monthsCovered" = "покрывает %d месяцев";
 "insights.months" = "месяцев";
 
 // Spending
 "insights.categoryTrend" = "Тренд расходов";
-"insights.categoryTrend.risingMonths" = "Растёт %d месяцев";
 "insights.subscriptionGrowth" = "Рост подписок";
 
 // Forecasting
@@ -861,7 +854,6 @@
 "insights.healthGrade.fair" = "Неплохо";
 "insights.healthGrade.needsAttention" = "Требует внимания";
 "insights.accountDormancy.title" = "Деньги без дела";
-"insights.accountDormancy.subtitle" = "счетов без движения 30+ дней, могли бы приносить доход на депозите";
 
 "notification.weeklyDigest.title" = "Итоги недели";
 "notification.weeklyDigest.body.withComparison" = "%1$@: расходы %2$@ (%3$@ к прошлой неделе)";
@@ -1205,7 +1197,6 @@
 "error.recurring.seriesNotFound" = "Регулярная серия не найдена";
 
 // MARK: - Insights
-"insights.remaining" = "осталось";
 "insights.chart.line" = "Линия";
 "insights.chart.bar" = "Бары";
 "insights.today" = "Сегодня";
@@ -1380,7 +1371,7 @@
 "insights.health.howItWorks" = "Как считается";
 "insights.health.explainer" = "Скор от 0 до 100: взвешенная оценка пяти аспектов финансового здоровья. Чем выше, тем устойчивее финансы.";
 "insights.health.periodContext.months" = "Рассчитано по последним %d месяцам активности. Переключатель гранулярности сверху меняет другие инсайты, но не этот скор.";
-"insights.health.periodContext.singleMonth" = "Рассчитано по этому месяцу активности. Переключатель гранулярности сверху меняет другие инсайты, но не этот скор.";
+"insights.health.periodContext.singleMonth" = "Рассчитано по одному месяцу активности. Переключатель гранулярности сверху меняет другие инсайты, но не этот скор.";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "Бюджеты не настроены, поэтому вес 25% перераспределён между четырьмя оставшимися компонентами.";
 
@@ -1390,7 +1381,7 @@
 
 "insights.health.component.budgetAdherence.title" = "Соблюдение бюджета";
 "insights.health.component.budgetAdherence.short" = "Бюджеты";
-"insights.health.component.budgetAdherence.explainer" = "Сколько бюджетов категорий вы выдерживаете в этом месяце.";
+"insights.health.component.budgetAdherence.explainer" = "Сколько бюджетов категорий вы сейчас выдерживаете.";
 
 "insights.health.component.recurringRatio.title" = "Доля регулярных платежей";
 "insights.health.component.recurringRatio.short" = "Регулярные";
@@ -1402,7 +1393,7 @@
 
 "insights.health.component.cashFlow.title" = "Денежный поток";
 "insights.health.component.cashFlow.short" = "Поток";
-"insights.health.component.cashFlow.explainer" = "Насколько доходы превышают расходы в последнем периоде.";
+"insights.health.component.cashFlow.explainer" = "Насколько доходы превысили расходы за последний полный месяц.";
 
 "insights.health.currentValue" = "Текущее значение";
 "insights.health.target" = "Цель";
@@ -1418,7 +1409,6 @@
 "insights.health.rec.savingsRate.healthy" = "Отлично, сохраняйте темп. 20%+ это рекомендованный уровень для долгосрочной устойчивости.";
 
 "insights.health.rec.budgetAdherence.empty" = "Бюджеты не настроены. Установите их в категориях. Это включит этот компонент в скор.";
-"insights.health.rec.budgetAdherence.partial" = "%d категорий вышли за бюджет. Откройте их, чтобы понять, где перерасход.";
 "insights.health.rec.budgetAdherence.full" = "Все категории в рамках бюджета, превосходно.";
 
 "insights.health.rec.recurringRatio.high" = "Подписки и регулярные платежи составляют %.0f%% дохода. Целевой уровень меньше 50%%. Просмотрите подписки и отмените ненужные.";

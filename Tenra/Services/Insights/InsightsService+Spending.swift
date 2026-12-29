@@ -158,7 +158,9 @@ extension InsightsService {
                 // MetricCard means it: as a trend badge it read "↘ +34%", a change it is not.
                 subtitle = Self.shareOfSpendingSubtitle(name: Self.categoryLabel(for: top.categoryName), sharePercent: pct)
                 trend = nil
-                severity = pct > 50 ? .warning : .neutral
+                // A share is no fault: rent over half of the month's spending, or a newcomer's
+                // only record, is not "Needs attention".
+                severity = .neutral
             } else {
                 // Current period has no realized expenses — keep the card, show empty hero.
                 metric = InsightMetric(
@@ -308,7 +310,7 @@ extension InsightsService {
                     unit: nil
                 ),
                 trend: nil,
-                severity: percentage > 50 ? .warning : .neutral,
+                severity: .neutral,
                 category: .spending,
                 detailData: .categoryBreakdown(breakdownItems)
             ))
@@ -365,7 +367,7 @@ extension InsightsService {
                     )
                 ))
             }
-        } else {
+        } else if granularity == nil {
             // Legacy path: calendar-month O(N) scan (used when called from old timeFilter API).
             let calendar = Calendar.current
             let refDate = momReferenceDate(for: timeFilter)
@@ -432,12 +434,16 @@ extension InsightsService {
         // Compute from current/previous granularity bucket when available.
         if let gran = granularity, !periodPoints.isEmpty {
             let currentPoint = periodPoints.first(where: { $0.key == gran.currentPeriodKey })
-            let prevPoint    = periodPoints.first(where: { $0.key == gran.previousPeriodKey })
             let now = Date()
             let currentDays = currentPoint.map { Self.daysForDailyAverage(periodStart: $0.periodStart, periodEnd: $0.periodEnd, now: now) } ?? 1
-            let prevDays    = prevPoint.map    { Self.daysForDailyAverage(periodStart: $0.periodStart, periodEnd: $0.periodEnd, now: now) } ?? 1
             let currentAvgDaily = (currentPoint?.expenses ?? 0) / Double(currentDays)
-            let prevAvgDaily    = (prevPoint?.expenses ?? 0)    / Double(prevDays)
+            // Against the same days of the previous period: rent on the 1st spread over the first
+            // three days of a month and over all of the last one read as "+500%".
+            let before = gran.previousPeriodToDate(now: now)
+            let prevDays = before.map { Self.daysForDailyAverage(periodStart: $0.start, periodEnd: $0.end, now: now) } ?? 1
+            let prevAvgDaily = before == nil
+                ? 0
+                : Self.previousTotalsToDate(gran, transactions: allTransactions, baseCurrency: baseCurrency, now: now).expenses / Double(prevDays)
             let changePercent   = prevAvgDaily > 0 ? ((currentAvgDaily - prevAvgDaily) / prevAvgDaily) * 100 : 0.0
             let direction: TrendDirection = changePercent > 2 ? .up : (changePercent < -2 ? .down : .flat)
 
@@ -458,7 +464,7 @@ extension InsightsService {
                     direction: direction,
                     changePercent: changePercent,
                     changeAbsolute: currentAvgDaily - prevAvgDaily,
-                    comparisonPeriod: gran.comparisonPeriodName
+                    comparisonPeriod: gran.comparisonToDateName(now: now)
                 ) : nil,
                 severity: .neutral,
                 category: .spending,
@@ -640,10 +646,14 @@ extension InsightsService {
     // MARK: - Spending Spike
 
     /// Detects a category whose current-month spending exceeds 1.5× its 3-month historical average.
+    /// Silent until three full months are recorded: against a first month of a few days the third
+    /// week of using Tenra looked like a spike, and pushed.
     nonisolated func generateSpendingSpike(baseCurrency: String, transactions: [Transaction], preAggregated: PreAggregatedData? = nil) -> Insight? {
         let calendar = Calendar.current
         let now = Date()
-        guard let threeMonthsAgo = calendar.date(byAdding: .month, value: -3, to: startOfMonth(calendar, for: now)) else { return nil }
+        guard let threeMonthsAgo = calendar.date(byAdding: .month, value: -3, to: startOfMonth(calendar, for: now)),
+              let firstRecord = preAggregated?.firstDate ?? Self.firstRecordDate(in: transactions),
+              firstRecord <= threeMonthsAgo else { return nil }
 
         // Use preAggregated O(M) lookup when available; fall back to O(N) scan
         let monthlyAggregates: [InMemoryCategoryMonthTotal]
@@ -940,7 +950,10 @@ extension InsightsService {
 
     // MARK: - Category Trend
 
-    /// Finds the expense category that has been rising for the most consecutive months (min 2).
+    /// Finds the expense category that has been rising for the most calendar months in a row (min 3
+    /// rises). A month without spending in it ends the run, as does the month of the first record
+    /// when it was not recorded whole. The month under way joins only once it is past the last one:
+    /// before that it is unfinished, not a fall.
     nonisolated func generateCategoryTrend(baseCurrency: String, granularity: InsightGranularity, transactions: [Transaction], preAggregated: PreAggregatedData? = nil) -> Insight? {
         // Lookback window scales with granularity. Internal resolution stays monthly
         // (streak detection at month grain is the most useful signal); granularity
@@ -977,29 +990,27 @@ extension InsightsService {
         var bestChangePercent: Double = 0
         var bestSorted: [InMemoryCategoryMonthTotal] = []
 
+        let thisMonth = Self.monthIndex(of: now, calendar: calendar)
+        // The first month recorded whole.
+        let firstMonth = (preAggregated?.firstDate ?? Self.firstRecordDate(in: transactions)).map { first in
+            Self.monthIndex(of: first, calendar: calendar) + (calendar.component(.day, from: first) == 1 ? 0 : 1)
+        } ?? thisMonth
         for (catName, records) in byCategory {
-            guard records.count >= 3 else { continue }
-            let sorted = records.sorted { $0.year != $1.year ? $0.year < $1.year : $0.month < $1.month }
-
-            var streak = 0
-            for i in (1..<sorted.count).reversed() {
-                if sorted[i].totalExpenses > sorted[i - 1].totalExpenses {
-                    streak += 1
-                } else {
-                    break
-                }
-            }
-            if streak >= 3 && streak > bestStreak {
+            guard let run = Self.risingRun(records, thisMonth: thisMonth, firstMonth: firstMonth) else { continue }
+            let streak = run.count - 1
+            // The name breaks ties, so the card does not change between passes.
+            if streak > bestStreak || (streak == bestStreak && catName < bestCategory ?? "") {
                 bestStreak = streak
                 bestCategory = catName
-                bestLatestAmount = sorted.last?.totalExpenses ?? 0
-                let prevAmount = sorted[max(0, sorted.count - 2)].totalExpenses
+                bestLatestAmount = run[run.count - 1].totalExpenses
+                let prevAmount = run[run.count - 2].totalExpenses
                 bestChangePercent = prevAmount > 0 ? ((bestLatestAmount - prevAmount) / prevAmount) * 100 : 0
-                bestSorted = sorted
+                bestSorted = run
             }
         }
 
-        guard let catName = bestCategory else { return nil }
+        guard let category = bestCategory else { return nil }
+        let catName = Self.categoryLabel(for: category)
 
         // Build per-month rows for the formula breakdown — last 6 records max so the
         // card stays scannable. Month name on the left (full + year), amount on the
@@ -1026,7 +1037,7 @@ extension InsightsService {
         ))
 
         let recommendation = String(
-            format: String(localized: "insights.formula.categoryTrend.rec"),
+            format: NSLocalizedString("insights.formula.categoryTrend.rec", comment: "Category, then a count with plural forms in Localizable.stringsdict"),
             catName, bestStreak + 1
         )
 
@@ -1046,10 +1057,15 @@ extension InsightsService {
 
         Self.logger.debug("📈 [Insights] CategoryTrend — '\(catName, privacy: .public)' rising \(bestStreak + 1) months, lookback=\(lookbackMonths)mo")
         return Insight(
-            id: "category_trend_\(catName)",
+            id: "category_trend_\(category)",
             type: .categoryTrend,
             title: String(localized: "insights.categoryTrend"),
-            subtitle: String(format: String(localized: "insights.categoryTrend.risingMonths"), bestStreak + 1),
+            // "Cafe, rising for 4 months": without the name the card said what rises only inside.
+            subtitle: String(
+                format: String(localized: "insights.pairFormat"),
+                catName,
+                String(format: NSLocalizedString("insights.categoryTrend.risingMonths", comment: "Count with plural forms in Localizable.stringsdict"), bestStreak + 1)
+            ),
             metric: InsightMetric(
                 value: bestLatestAmount,
                 formattedValue: Formatting.formatCurrencySmart(bestLatestAmount, currency: baseCurrency),
@@ -1090,6 +1106,34 @@ extension InsightsService {
                 markExtremes: false
             )
         )
+    }
+
+    /// Months since year 0: neighbours differ by one.
+    private nonisolated static func monthIndex(of date: Date, calendar: Calendar) -> Int {
+        let parts = calendar.dateComponents([.year, .month], from: date)
+        return (parts.year ?? 0) * 12 + (parts.month ?? 1) - 1
+    }
+
+    /// The months of a category's rise up to now, oldest first: each the next calendar month with
+    /// more spent than the one before. It ends with the month under way when that is already past
+    /// the last full one, else with the last full month. Nil with fewer than three rises.
+    nonisolated static func risingRun(
+        _ records: [InMemoryCategoryMonthTotal],
+        thisMonth: Int,
+        firstMonth: Int
+    ) -> [InMemoryCategoryMonthTotal]? {
+        var byMonth: [Int: InMemoryCategoryMonthTotal] = [:]
+        for record in records { byMonth[record.year * 12 + record.month - 1] = record }
+        func amount(_ month: Int) -> Double { byMonth[month]?.totalExpenses ?? 0 }
+
+        var month = amount(thisMonth) > amount(thisMonth - 1) ? thisMonth : thisMonth - 1
+        var run: [InMemoryCategoryMonthTotal] = []
+        while month >= firstMonth, let record = byMonth[month] {
+            run.insert(record, at: 0)
+            guard amount(month) > amount(month - 1) else { break }
+            month -= 1
+        }
+        return run.count >= 4 ? run : nil
     }
 
     // MARK: - By day

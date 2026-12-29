@@ -25,8 +25,26 @@ extension View {
         }
     }
 
+    /// Counts the screen once per opening: coming back to it from a page it opened counts nothing.
+    func usageOnce(_ counter: UsageCounter) -> some View {
+        modifier(UsageOnce(counter: counter))
+    }
+
     /// Notes the screen's first visit.
     func usageFirstScreen(_ screen: UsageScreen) -> some View {
         onAppear { UsageEvents.shared.reach(.firstScreen(screen)) }
+    }
+}
+
+private struct UsageOnce: ViewModifier {
+    let counter: UsageCounter
+    @State private var isCounted = false
+
+    func body(content: Content) -> some View {
+        content.onAppear {
+            guard !isCounted else { return }
+            isCounted = true
+            UsageEvents.shared.count(counter)
+        }
     }
 }

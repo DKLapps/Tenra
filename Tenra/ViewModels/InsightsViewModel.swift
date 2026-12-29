@@ -580,13 +580,15 @@ final class InsightsViewModel {
                 firstTransactionDate: preAggregated.firstDate,
                 calendar: snapshot.calendar
             )
+            // Full months only, so the score does not fall until payday (healthWindow).
+            let scoreWindow = InsightsService.healthWindow(monthPointsForScore, firstRecord: preAggregated.firstDate)
             var monthIncome = 0.0; var monthExpenses = 0.0
-            for p in monthPointsForScore { monthIncome += p.income; monthExpenses += p.expenses }
+            for p in scoreWindow { monthIncome += p.income; monthExpenses += p.expenses }
             var healthScoreDraft = service.computeHealthScore(
                 totalIncome: monthIncome,
                 totalExpenses: monthExpenses,
-                latestNetFlow: monthPointsForScore.last?.netFlow ?? 0,
-                monthsInWindow: monthPointsForScore.count,
+                latestNetFlow: scoreWindow.last?.netFlow ?? 0,
+                monthsInWindow: scoreWindow.count,
                 baseCurrency: currency,
                 balanceFor: { balanceSnapshot[$0] ?? 0 },
                 allTransactions: allTransactions,
