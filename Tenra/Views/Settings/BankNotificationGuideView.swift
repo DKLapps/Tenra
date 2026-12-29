@@ -57,6 +57,8 @@ struct BankNotificationGuideView: View {
         }
         .navigationTitle(String(localized: "bankSetup.title"))
         .navigationBarTitleDisplayMode(.inline)
+        // Its pages turn sideways, so back is from the edge alone.
+        .backSwipeFromEdge()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: openShortcuts) {

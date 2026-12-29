@@ -162,7 +162,7 @@ struct ContentView: View {
             .sheet(isPresented: $showingTimeFilter) { timeFilterSheet }
             .sheet(isPresented: $showingAddAccount) { addAccountSheet }
             .sheet(isPresented: $showingWalletGuide) {
-                NavigationStack { WalletSetupGuideView() }
+                NavigationStack { WalletSetupGuideView(isSheet: true) }
             }
             .sheet(isPresented: $showingIncomeRepair) { IncomeRepairView() }
             .paywallSheet(isPresented: $showingTrialPaywall, source: .trialOffer)
