@@ -33,6 +33,13 @@ struct ProductAnalyticsTests {
         #expect(properties["plan"] as? String == "trial")
         #expect(properties["entries"] as? String == "5-9")
         #expect(Set(properties.keys) == ["plan", "entries", "reminder", "auto_capture", "onboarding", "app_language"])
+
+        // How many are kept, in ranges; what is not known yet is left out.
+        let kept = ProductAnalytics.personProperties(event, kept: [.accounts: 3, .debts: 12, .deposits: 0])
+        #expect(kept["kept_accounts"] as? String == "3")
+        #expect(kept["kept_debts"] as? String == "5+")
+        #expect(kept["kept_deposits"] as? String == "0")
+        #expect(kept["kept_loans"] == nil)
     }
 
     @Test func eventPropertiesSplitThePaywallAndAddPostHogOnlyDetails() {

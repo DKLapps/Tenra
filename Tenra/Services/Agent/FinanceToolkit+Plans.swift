@@ -252,11 +252,12 @@ extension FinanceToolkit {
     }
 
     /// `draft_debt`: money lent to someone (`owed_to_me`) or borrowed from someone (`i_owe`).
-    /// Tenra Pro: without it the answer says so and points to remembering it as a fact.
+    /// Past the free plan's open debts it needs Tenra Pro: the answer says so and points to
+    /// remembering it as a fact.
     func draftDebt(_ input: JSONValue) async throws -> AgentToolOutput {
-        guard let drafts, debts != nil else { return .failure(Self.notYet("draft_debt")) }
-        guard isPro() else {
-            throw FinanceToolError(message: "Personal debts are a Tenra Pro feature and this user does not have Tenra Pro. Say so in one sentence (they can turn Pro on in the app), and offer to remember the debt as a fact with draft_fact instead.")
+        guard let drafts, let debts else { return .failure(Self.notYet("draft_debt")) }
+        guard FreeLimit.debts.allowsAnother(kept: debts.openCount, isPro: isPro()) else {
+            throw FinanceToolError(message: "The free plan keeps \(FreeLimit.debts.count) open personal debts, this user already has them and does not have Tenra Pro. Say so in one sentence (they can turn Pro on in the app), and offer to remember the debt as a fact with draft_fact instead.")
         }
         let args = try input.decoded(as: DraftDebtInput.self)
         guard let direction = Self.direction(args.direction) else {

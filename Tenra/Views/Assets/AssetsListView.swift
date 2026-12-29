@@ -87,10 +87,10 @@ struct AssetsListView: View {
             onAdd: add,
             onDeleteSelected: { assetsToDelete = Array(selection) }
         )
-        .paywallSheet(isPresented: $showingPaywall, source: .assetAdd) {
+        .paywallSheet(isPresented: $showingPaywall, source: .assetAdd, onUnlocked: {
             // After unlocking Pro, continue straight into the new asset.
             showingAdd = true
-        }
+        })
         .sheet(isPresented: $showingAdd) {
             AssetEditView(asset: nil, loanAccounts: loanAccounts, baseCurrency: baseCurrency, linkOptions: linkOptions(for: nil)) { asset in
                 Task { await assetStore.add(asset) }
@@ -144,6 +144,10 @@ struct AssetsListView: View {
                 VStack(alignment: .leading, spacing: AppSpacing.md) {
                     ForEach(AssetKind.Group.allCases, id: \.self) { group in
                         section(title(of: group), assets: assetStore.held(in: group), canReorder: true)
+                    }
+                    if mode == .browsing {
+                        FreeLimitRow(.assets, kept: held.count, action: add)
+                            .screenPadding()
                     }
                     section(String(localized: "asset.section.sold"), assets: assetStore.sold, canReorder: false)
                 }
@@ -261,7 +265,7 @@ struct AssetsListView: View {
 
     private func add() {
         HapticManager.light()
-        if premium.isPro {
+        if FreeLimit.assets.allowsAnother(kept: assetStore.held.count, isPro: premium.isPro) {
             showingAdd = true
         } else {
             showingPaywall = true

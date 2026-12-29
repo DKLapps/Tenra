@@ -4,7 +4,7 @@ What the person owns and what it is worth: a home, a car, land, anything else. A
 own CoreData row (v17; v18 its payments by hand; v19 its characteristics), a card in Finances, list, detail and edit
 screens. It never changes an account balance or a transaction: a flat bought in 2018 stays an expense, and the asset lives
 next to it with its own purchase price and valuations; its rent and upkeep are the transactions
-of the categories it is linked to. Adding an asset is Tenra Pro. Net worth (money, assets and
+of the categories it is linked to. One asset is free, more is Tenra Pro. Net worth (money, assets and
 debts) is a free insight. The first plan and the owner's decisions:
 [archive/plans/plan-assets.md](../archive/plans/plan-assets.md); what comes next:
 [plan-assets-roadmap.md](../plan-assets-roadmap.md).
@@ -147,8 +147,8 @@ with `CurrencyConverter.convertSync`, the amount itself as the cold-cache fallba
   price); a value left as it was adds nothing. A new asset bought today at the value typed has the
   purchase as its only point. Changing the currency moves the purchase price and the valuations at
   today's rate; without a rate the currency stays as it was.
-- **Pro gate.** Every add path (the list's "+", the empty state's button) opens the paywall
-  without Pro and continues into the form once Pro is on (`paywallSheet(onUnlocked:)`). Assets
+- **Free limit.** One asset still held is free (`FreeLimit.assets`; a sold one takes no place).
+  Past it every add path (the list's "+", "Add asset" on a loan) opens the paywall and continues into the form once Pro is on (`paywallSheet(onUnlocked:)`). Assets
   already kept stay open to view, value, sell and edit.
 
 ## Screens
@@ -162,7 +162,7 @@ with `CurrencyConverter.convertSync`, the amount itself as the cold-cache fallba
 | Estimate | Tenra Pro, 10 a month (the owner's decision, 2026-11-03). `AssetEstimateSheet` with `AssetEstimateViewModel`: the characteristics (`AssetAttributesSection`, "Fill in: …" while the kind's required fields are empty), "Find listings" saves them into the asset and asks `POST /v1/valuation` through `AppCoordinator.assetEstimateTransport` (the chat's `AgentServerClient`, one App Attest key); while it searches (up to a minute) the sheet cannot be swiped away. The result: the median in the asset's currency in `HeroSection` with the count and the accuracy, the low and high ends and the value in the app as amount rows, "asking prices" under them, the listings (a tap opens one in Safari), the estimates left this month, "Save valuation" (today's `.assistant` valuation with `listings` and the note "Listings: 14 (krisha.kz, olx.kz)"; above the value it bursts sparkles). Too few listings: "Add details" back to the characteristics, or "Enter by hand" (the money sheet, after this one closes). Refusals: the month's estimates used up (a free user gets "More with Tenra Pro", the paywall), not available, or busy with "Retry" |
 | Edit | `AssetEditView`: hero with icon, name, the value today (the estimate with depreciation) and the currency (for a home or a car in another currency than USD, with a base currency other than USD, the hint that they are often priced in dollars and an asset in USD follows the rate every day, plan A8); kind (an icon the person did not pick follows it); purchase price and day; share (5% steps), below 100% "Yield on my share" (`yieldOnShare`), the loan and "Count in net worth" (`includeInNetWorth`; off, the asset stays in its list but out of the totals and net worth); for transport and other things, depreciation a year (a stepper, 0 is "Off", up to 50%; a real-estate kind saves none); rent, a category and, when it has any, its subcategories as chips, several at once (`ChipPicker`, "Whole category" while none is picked; `AssetLinkOptions`); upkeep, the same rows, one category each, "Add another category" while every row has one (a category picked twice merges its subcategories; a row left without a category is dropped; each is checked against the links other assets hold); last, `AssetAttributesSection`: "Location" (country, a list with search, the phone's by default; city; district for real estate) and "Characteristics" by kind (a flat: area, rooms, year built, building, floor, floors, condition; a house: area, land, year, building, floors, utilities as chips, condition; commercial: type, area, floor, condition; land: ares, use, utilities; a car: make, model, generation, year, mileage, engine, fuel, gearbox, drive, and in Kazakhstan the steering wheel and customs; other: what it is, year, condition), each optional, "Not set" by default; then the note. `AssetAttributesDraft` keeps them as typed: a number that does not read is left out, the kind's fields the form does not show (region, complex) stay, another kind's go, and the country is saved only with something else; what a typed value does (a valuation of today, the sale price once sold, nothing for a new asset bought today at that price) and a new currency moving the amounts are `AssetEditing`, shared with Ten's `draft_asset` |
 | Ten writes | `AssistantNotices.staleAssets` ([assistant.md](assistant.md) §6): once a half-year per out-of-date asset (`asset:<id>:<year>-H<1/2>`), "Valued at 70 000 000 ₸ on 16 Apr…"; its button is "Update value" and opens the valuation sheet on Home (no answer spent); it leaves once the asset is valued, sold or deleted (`Subjects.staleAssets`); a long loan without an asset gets one message ever (`AssistantNotices.loansWithoutAsset`, [assistant.md](assistant.md) §6) whose button opens a new asset with the loan |
-| Loan | `LoanDetailView`, above its cards: the asset the loan bought ("Asset", a row that opens it), or, while the loan is owed, "Add asset", which opens `AssetEditView` with the loan picked and its currency (`initialLoanAccountId`; the paywall first without Pro, `PaywallSource.assetAdd`) |
+| Loan | `LoanDetailView`, above its cards: the asset the loan bought ("Asset", a row that opens it), or, while the loan is owed, "Add asset", which opens `AssetEditView` with the loan picked and its currency (`initialLoanAccountId`; the paywall first when the free place is taken, `PaywallSource.assetAdd`) |
 | Money in | `MoneyEntrySheet` (DesignKit's `AmountEntrySheet`): a valuation or the sale, the current value filled in |
 
 Navigation goes through `FinancesDestination` (`.assets`, `.assetDetail(id)`).
@@ -173,7 +173,7 @@ Ten reads and drafts assets (phase 4, [assistant.md](assistant.md) §3,
 `FinanceToolkit+Assets.swift`): `<app_context>` lists the held assets by id, name and kind
 (`assets: none` without any); `get_assets` gives every figure above for each asset, the total
 and the gain in the base currency; `get_net_worth` gives net worth's parts and its last 12 months
-(the monthly net worth insight's points, when computed). `draft_asset` (Pro) files a new asset,
+(the monthly net worth insight's points, when computed). `draft_asset` (past the free one, Pro) files a new asset,
 its value now as a valuation of today; `draft_asset_valuation` a value, or an area times a price
 per unit from listings, multiplied on the phone. Both are `source: .assistant`, saved and undone
 through `AssetStore` on the confirm card. `estimate_asset_value` (the same `AssetEstimateRequest` as the screen's sheet) values a held asset by comparable

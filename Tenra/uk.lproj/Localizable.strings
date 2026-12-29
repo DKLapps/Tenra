@@ -1436,10 +1436,17 @@
 
 // MARK: - Premium
 "premium.unlock" = "Відкрити Pro";
-"premium.locked.voice.title" = "Голосове введення: функція Pro";
-"premium.locked.voice.message" = "Додавайте операції голосом: просто назвіть суму й категорію, а решту Tenra заповнить сама.";
-"premium.locked.import.title" = "Імпорт виписок: функція Pro";
-"premium.locked.import.message" = "Імпортуйте банківські виписки PDF і файли CSV автоматично, замість того щоб вводити кожну операцію вручну.";
+"premium.locked.voice.title" = "Безкоштовні записи голосом закінчилися";
+"premium.locked.voice.message" = "10 на місяць безкоштовно. З Tenra Pro без ліміту.";
+"premium.locked.import.title" = "Безкоштовний імпорт використано";
+"premium.locked.import.message" = "Один файл безкоштовно. З Tenra Pro скільки завгодно.";
+"free.limit.accounts" = "Ще рахунки";
+"free.limit.deposits" = "Ще депозити";
+"free.limit.loans" = "Ще кредити";
+"free.limit.debts" = "Ще борги";
+"free.limit.assets" = "Ще активи";
+"free.limit.hint" = "Безкоштовно: %lld";
+"free.limit.kept" = "Усе вже додане залишиться.";
 "paywall.unavailable.title" = "Покупки тимчасово недоступні";
 "paywall.unavailable.message" = "Зараз Tenra Pro не можна придбати. Спробуйте пізніше.";
 "paywall.unavailable.offline" = "Перевірте підключення до інтернету й спробуйте знову.";

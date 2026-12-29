@@ -2,7 +2,7 @@
 
 Savings goals and personal debts: two small domains with their own CoreData rows (v15), cards
 in Finances, list, detail and edit screens. They read accounts but never write them: a goal or
-a debt never changes an account balance or a transaction. Goals are free; debts are Tenra Pro.
+a debt never changes an account balance or a transaction. Goals are free; three open debts are free, more is Tenra Pro.
 Ten (the assistant) reads and drafts them in phase 4b of
 [assistant.md](assistant.md).
 
@@ -83,9 +83,10 @@ people and has no account.
   section. Debts the person placed by dragging come first, by their `order` (`DebtStore.reorder`);
   the rest of the open debts per direction by due date (soonest first, undated after, then
   oldest), settled ones latest first.
-- **Pro gate (debts).** Every add path (the list's "+", the empty state's button) opens the
-  paywall without Pro and continues into the form once Pro is on (`paywallSheet(onUnlocked:)`).
-  Debts already kept stay open to view, repay, settle and edit. Goals have no gate.
+- **Free limit (debts).** Three open debts, both ways together, are free (`FreeLimit.debts`,
+  `DebtStore.openCount`; a settled one takes no place). Past them every add path opens the paywall
+  and continues into the form once Pro is on (`paywallSheet(onUnlocked:)`), and the list says so in
+  `FreeLimitRow`. Debts already kept stay open to view, repay, settle and edit. Goals have no gate.
 - **Base-currency totals** on the Finances cards convert with `CurrencyConverter.convertSync`
   (the amount itself as the cold-cache fallback); the cards take
   `TransactionStore.currencyRatesVersion` so they redraw when rates refresh.
@@ -115,9 +116,10 @@ Navigation goes through `FinancesDestination` (`.goals`, `.goalDetail(id)`, `.de
 - **Drafts**, saved on the confirm card through `AgentDraftBook.Writer.savePlan` and undone by
   `undoPlan`: `draft_goal` (with an account it follows the balance; without one it may start
   from `already_saved`), `draft_goal_contribution` (refused for a goal with an account: the
-  answer points to a transfer), `draft_debt` (refused without Tenra Pro: the answer points to
-  `draft_fact`), `draft_debt_repayment` (no amount is all that is left; more than left is
-  refused; settles the debt on Save). `savePlan` checks again at Save: a debt still needs Pro
+  answer points to a transfer), `draft_debt` (refused past the free debts without Tenra Pro: the
+  answer points to `draft_fact`), `draft_debt_repayment` (no amount is all that is left; more than left is
+  refused; settles the debt on Save). `savePlan` checks again at Save: a debt still needs a free
+  place or Pro
   (`AgentDraftError.needsPro`), and a repayment must still fit in what is left
   (`.overRepayment`: two drafts for one debt, or a repayment added by hand since); the card
   then shows the draft as failed. Pinned by `PlanToolsTests`.

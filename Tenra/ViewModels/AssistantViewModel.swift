@@ -50,6 +50,10 @@ final class AssistantViewModel {
         var isPro: () -> Bool
         var loadUsage: () -> AssistantUsage
         var saveUsage: (AssistantUsage) -> Void
+        /// The free voice records left this month and spending one (`FreeUsageStore`): a record
+        /// said to Ten and drafted on the phone takes one of these before one of his answers.
+        var freeVoiceLeft: () -> Int = { 0 }
+        var spendFreeVoice: () -> Void = {}
         var now: () -> Date = Date.init
         /// Whether the cloud answers in this country (RU and BY: no), learned from the server.
         var region = AssistantRegion()
@@ -750,7 +754,8 @@ final class AssistantViewModel {
 
     /// Sends a question, or drafts it on the phone when it is a plain record (FastPath).
     /// - Parameters:
-    ///   - spoken: it came from the voice sheet: a FastPath draft spends a free answer.
+    ///   - spoken: it came from the voice sheet: a FastPath draft spends a free voice record, or a
+    ///     free answer when none is left.
     ///   - cloudAllowed: the person agreed to the cloud mode. Without it only FastPath goes.
     ///   - phoneMayAnswer: FastPath may take it; off for a question the app wrote itself.
     /// - Returns: false when nothing happened: the message needs the cloud, which is not allowed.
@@ -823,14 +828,16 @@ final class AssistantViewModel {
         phase = .idle
     }
 
-    /// The message as a draft made on the phone, or nil for the model. A spoken one spends a
-    /// free answer, and with none left goes the usual way (which then offers Pro). A category
+    /// The message as a draft made on the phone, or nil for the model. Without Pro a spoken one
+    /// spends a free voice record, then a free answer, and with none of both left goes the usual
+    /// way (which then offers Pro). A category
     /// the phone only guessed goes to the model when it can answer: the cloud is allowed, the
     /// country is served and an answer is left (Pro, or the free allowance); else the guess
     /// stands, as before.
     private func draftOnPhone(_ text: String, spoken: Bool, cloudAllowed: Bool) async -> [AgentDraftOperation]? {
         guard let fastPath, drafts != nil else { return nil }
-        let charged = spoken && !access.isPro()
+        let usesFreeVoice = spoken && !access.isPro() && access.freeVoiceLeft() > 0
+        let charged = spoken && !access.isPro() && !usesFreeVoice
         if charged {
             refreshAllowance()
             if allowance?.isExhausted == true { return nil }
@@ -840,6 +847,7 @@ final class AssistantViewModel {
         guard let result = await fastPath.draft(text), !result.operations.isEmpty else { return nil }
         if result.guessesCategory, cloudAllowed, modelCanAnswer { return nil }
         let operations = result.operations
+        if usesFreeVoice { access.spendFreeVoice() }
         if charged {
             access.saveUsage(AssistantAllowance.recording(access.loadUsage(), now: access.now()))
             refreshAllowance()

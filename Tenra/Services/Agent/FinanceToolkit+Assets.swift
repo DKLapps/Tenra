@@ -213,12 +213,12 @@ extension FinanceToolkit {
 
     /// `draft_asset`: something the person owns, with what they paid and when (if they know) and
     /// what it is worth now (a valuation of today through Ten), their share and the loan it was
-    /// bought with. Tenra Pro: without it the answer says so and points to remembering it as a
-    /// fact.
+    /// bought with. Past the free plan's asset it needs Tenra Pro: the answer says so and points
+    /// to remembering it as a fact.
     func draftAsset(_ input: JSONValue) async throws -> AgentToolOutput {
-        guard let drafts, assets != nil else { return .failure(Self.notYet("draft_asset")) }
-        guard isPro() else {
-            throw FinanceToolError(message: "Assets are a Tenra Pro feature and this user does not have Tenra Pro. Say so in one sentence (they can turn Pro on in the app), and offer to remember it as a fact with draft_fact instead.")
+        guard let drafts, let assets else { return .failure(Self.notYet("draft_asset")) }
+        guard FreeLimit.assets.allowsAnother(kept: assets.held.count, isPro: isPro()) else {
+            throw FinanceToolError(message: "The free plan keeps \(FreeLimit.assets.count) asset, this user already has it and does not have Tenra Pro. Say so in one sentence (they can turn Pro on in the app), and offer to remember it as a fact with draft_fact instead.")
         }
         let args = try input.decoded(as: DraftAssetInput.self)
         let name = args.name.trimmingCharacters(in: .whitespacesAndNewlines)

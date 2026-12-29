@@ -17,6 +17,7 @@ What's new in Tenra:
 • Ten is now a drop of glass, with soft light inside that changes with the mood. In Ten's wardrobe you choose the look: Drop, Slime or Spark, each with a character of its own. The Aquarium opens for a first goal or 7 days with records.
 • Ten wears several things at once: seven new ones came to the glasses, hats and headphones, from a scarf to a cape. The piggy bank is alive: pet it, or put money towards a goal and it catches a coin.
 • Your accounts are now a stack of cards in their banks' colours. In a transfer, each card shows what will be left, and one button swaps the two accounts.
+• Deposits, loans, personal debts and assets are open to everyone: the first ones are free, and Tenra Pro lifts the limit.
 • A category with a budget shows how the period is going: what is left and how much a day. A new Upcoming payments screen lists subscriptions, loans and planned expenses day by day.
 • Points of one store you combined now show as one merchant in the Wallet merchants list, with each point inside. The list has a search.
 • A merchant's screen lets you pick the period: this month, this year or all time.
@@ -33,6 +34,7 @@ What's new in Tenra:
 • Тэн стал каплей стекла: внутри мягкий свет под его настроение. В гардеробе Тэна можно выбрать облик: Капля, Слайм или Искра, у каждого свой характер. Аквариум откроется за первую цель или 7 дней с записями.
 • Тэн носит несколько вещей сразу: к очкам, шапкам и наушникам добавились семь новых, от шарфа до плаща. А свинка-копилка ожила: её можно погладить, а когда вы пополняете цель, она ловит монетку.
 • Счета теперь выглядят стопкой карт в цвет своих банков. В переводе на карточке сразу видно, сколько останется, а одна кнопка меняет счета местами.
+• Депозиты, кредиты, личные долги и активы открыты всем: первые места бесплатны, а Tenra Pro снимает лимит.
 • В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
@@ -49,6 +51,7 @@ What's new in Tenra:
 • Тэн стал каплей стекла: внутри мягкий свет под его настроение. В гардеробе Тэна можно выбрать облик: Капля, Слайм или Искра, у каждого свой характер. Аквариум откроется за первую цель или 7 дней с записями.
 • Тэн носит несколько вещей сразу: к очкам, шапкам и наушникам добавились семь новых, от шарфа до плаща. А свинка-копилка ожила: её можно погладить, а когда вы пополняете цель, она ловит монетку.
 • Счета теперь выглядят стопкой карт в цвет своих банков. В переводе на карточке сразу видно, сколько останется, а одна кнопка меняет счета местами.
+• Депозиты, кредиты, личные долги и активы открыты всем: первые места бесплатны, а Tenra Pro снимает лимит.
 • В категории с бюджетом видно, как идёт период: сколько осталось и сколько можно тратить в день. Новый экран «Ближайшие платежи» показывает подписки, кредиты и запланированные траты по дням.
 • Точки одного магазина, которые вы объединили, теперь видны одним продавцом в списке продавцов Wallet, а точки внутри. В списке появился поиск.
 • На экране продавца можно выбрать период: месяц, год или всё время.
@@ -65,6 +68,7 @@ Neu in Tenra:
 • Ten ist jetzt ein Tropfen aus Glas, mit sanftem Licht im Inneren, das zur Stimmung passt. In Tens Garderobe wählst du das Aussehen: Tropfen, Slime oder Funke, jedes mit eigenem Charakter. Das Aquarium gibt es für ein erstes Ziel oder 7 Tage mit Einträgen.
 • Ten trägt mehrere Dinge auf einmal: Zu Brillen, Mützen und Kopfhörern kommen sieben neue, vom Schal bis zum Umhang. Das Sparschwein ist lebendig: Streichle es, oder zahle auf ein Ziel ein, dann fängt es eine Münze.
 • Deine Konten sind jetzt ein Stapel Karten in den Farben ihrer Banken. Beim Umbuchen zeigt jede Karte, was übrig bleibt, und eine Taste tauscht die beiden Konten.
+• Sparkonten, Kredite, private Schulden und Vermögenswerte stehen jetzt allen offen: Die ersten sind kostenlos, Tenra Pro hebt das Limit auf.
 • Eine Kategorie mit Budget zeigt, wie der Zeitraum läuft: was übrig ist und wie viel pro Tag. Der neue Bildschirm „Anstehende Zahlungen“ listet Abos, Kredite und geplante Ausgaben Tag für Tag.
 • Filialen eines Geschäfts, die du zusammengelegt hast, erscheinen in der Liste der Wallet-Händler jetzt als ein Händler, die Filialen darin. Die Liste hat eine Suche.
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
@@ -81,6 +85,7 @@ Novedades de Tenra:
 • Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su humor. En el armario de Ten eliges el aspecto: Gota, Slime o Chispa, cada uno con su carácter. El Acuario se abre con una primera meta o 7 días con registros.
 • Ten lleva varias cosas a la vez: a las gafas, los gorros y los auriculares se suman siete nuevas, de la bufanda a la capa. La hucha está viva: acaríciala, o aporta dinero a una meta y atrapará una moneda.
 • Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, cada tarjeta muestra cuánto quedará, y un botón intercambia las dos cuentas.
+• Depósitos, préstamos, deudas personales y activos, abiertos a todos: los primeros son gratis y Tenra Pro quita el límite.
 • Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día a día.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
@@ -97,6 +102,7 @@ Novedades de Tenra:
 • Ten es ahora una gota de cristal, con una luz suave dentro que cambia con su humor. En el armario de Ten eliges el aspecto: Gota, Slime o Chispa, cada uno con su carácter. El Acuario se abre con una primera meta o 7 días con registros.
 • Ten lleva varias cosas a la vez: a los lentes, los gorros y los audífonos se suman siete nuevas, de la bufanda a la capa. La alcancía de cochinito está viva: acaríciala, o aporta dinero a una meta y atrapará una moneda.
 • Tus cuentas son ahora una pila de tarjetas con los colores de sus bancos. En una transferencia, cada tarjeta muestra cuánto quedará, y un botón intercambia las dos cuentas.
+• Depósitos, préstamos, deudas personales y activos, abiertos a todos: los primeros son gratis y Tenra Pro quita el límite.
 • Una categoría con presupuesto muestra cómo va el periodo: cuánto queda y cuánto al día. La nueva pantalla Próximos pagos reúne suscripciones, préstamos y gastos planificados día por día.
 • Los puntos de venta de una tienda que has unido aparecen ahora como un solo comercio en la lista de comercios de Wallet, con cada punto dentro. La lista tiene buscador.
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
@@ -113,6 +119,7 @@ Nouveautés de Tenra :
 • Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Dans sa garde-robe, choisissez son apparence : Goutte, Slime ou Étincelle, chacune avec son caractère. L’Aquarium s’ouvre avec un premier objectif ou 7 jours avec des saisies.
 • Ten porte plusieurs choses à la fois : sept nouveautés rejoignent les lunettes, les bonnets et le casque, de l’écharpe à la cape. La tirelire est vivante : caressez-la, ou versez de l’argent sur un objectif et elle attrape une pièce.
 • Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, chaque carte montre ce qu’il restera, et un bouton inverse les deux comptes.
+• Comptes épargne, crédits, dettes personnelles et actifs sont ouverts à tous : les premiers sont gratuits et Tenra Pro lève la limite.
 • Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les crédits et les dépenses prévues jour par jour.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
@@ -129,6 +136,7 @@ Nouveautés de Tenra :
 • Ten est désormais une goutte de verre, avec une lumière douce à l’intérieur qui suit son humeur. Dans sa garde-robe, choisissez son apparence : Goutte, Slime ou Étincelle, chacune avec son caractère. L’Aquarium s’ouvre avec un premier objectif ou 7 jours avec des saisies.
 • Ten porte plusieurs choses à la fois : sept nouveautés rejoignent les lunettes, les bonnets et le casque, de l’écharpe à la cape. La tirelire est vivante : caressez-la, ou versez de l’argent sur un objectif et elle attrape une pièce.
 • Vos comptes forment maintenant une pile de cartes aux couleurs de leurs banques. Dans un virement, chaque carte montre ce qu’il restera, et un bouton inverse les deux comptes.
+• Comptes épargne, crédits, dettes personnelles et actifs sont ouverts à tous : les premiers sont gratuits et Tenra Pro lève la limite.
 • Une catégorie avec un budget montre où en est la période : ce qui reste et combien par jour. Le nouvel écran Paiements à venir liste les abonnements, les prêts et les dépenses prévues jour par jour.
 • Les points de vente d’un magasin que vous avez regroupés s’affichent désormais comme un seul commerçant dans la liste des commerçants Wallet, avec chaque point à l’intérieur. La liste a une recherche.
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
@@ -145,6 +153,7 @@ Tenra'da yenilikler:
 • Ten artık bir cam damlası: içinde ruh haline göre değişen yumuşak bir ışık var. Ten'in gardırobunda görünümünü seçin: Damla, Slime ya da Kıvılcım, her birinin kendi karakteri var. Akvaryum ilk hedefle ya da kayıt yapılan 7 günle açılır.
 • Ten aynı anda birkaç şey giyebiliyor: gözlük, şapka ve kulaklığa atkıdan pelerine yedi yeni parça eklendi. Kumbara canlandı: onu okşayın ya da bir hedefe para ekleyin, bozuk parayı yakalasın.
 • Hesaplarınız artık bankalarının renklerinde bir kart destesi. Transferde her kart ne kadar kalacağını gösterir, tek düğme de iki hesabın yerini değiştirir.
+• Mevduatlar, krediler, kişisel borçlar ve varlıklar artık herkese açık: ilkleri ücretsiz, Tenra Pro sınırı kaldırır.
 • Bütçesi olan bir kategori dönemin nasıl gittiğini gösterir: ne kadar kaldı ve günde ne kadar. Yeni Yaklaşan ödemeler ekranı abonelikleri, kredileri ve planlanan harcamaları gün gün listeler.
 • Birleştirdiğiniz bir mağazanın şubeleri artık Wallet satıcıları listesinde tek satıcı olarak görünüyor, şubeler içinde. Listeye arama eklendi.
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
@@ -161,6 +170,7 @@ Novidades no Tenra:
 • O Ten agora é uma gota de vidro, com uma luz suave por dentro que muda com o humor. No guarda-roupa do Ten você escolhe o visual: Gota, Slime ou Faísca, cada um com seu jeito. O Aquário abre com uma primeira meta ou 7 dias com registros.
 • O Ten usa várias coisas ao mesmo tempo: aos óculos, gorros e fones se juntam sete novas, do cachecol à capa. O cofrinho ganhou vida: faça carinho nele ou guarde dinheiro em uma meta e ele pega uma moeda.
 • Suas contas agora são uma pilha de cartões nas cores dos bancos. Na transferência, cada cartão mostra quanto vai restar, e um botão inverte as duas contas.
+• Depósitos, empréstimos, dívidas pessoais e bens agora são abertos a todos: os primeiros são grátis e o Tenra Pro tira o limite.
 • Uma categoria com orçamento mostra como vai o período: quanto resta e quanto por dia. A nova tela Próximos pagamentos lista assinaturas, empréstimos e gastos planejados dia a dia.
 • Os pontos de venda de uma loja que você juntou agora aparecem como um só estabelecimento na lista de estabelecimentos do Wallet, com cada ponto dentro. A lista ganhou busca.
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
@@ -177,6 +187,7 @@ Novità in Tenra:
 • Ten ora è una goccia di vetro, con una luce morbida all’interno che cambia con il suo umore. Nel guardaroba di Ten scegli l’aspetto: Goccia, Slime o Scintilla, ognuno con il suo carattere. L’Acquario si apre con un primo obiettivo o 7 giorni con registrazioni.
 • Ten indossa più cose insieme: a occhiali, cappelli e cuffie se ne aggiungono sette nuove, dalla sciarpa al mantello. Il salvadanaio è vivo: accarezzalo, oppure versa su un obiettivo e prenderà al volo una moneta.
 • I tuoi conti ora sono una pila di carte nei colori delle loro banche. In un trasferimento ogni carta mostra quanto resterà, e un pulsante scambia i due conti.
+• Depositi, prestiti, debiti personali e beni sono aperti a tutti: i primi sono gratuiti e Tenra Pro toglie il limite.
 • Una categoria con un budget mostra come va il periodo: quanto resta e quanto al giorno. La nuova schermata Prossimi pagamenti elenca abbonamenti, prestiti e spese pianificate giorno per giorno.
 • I punti vendita di un negozio che hai unito ora appaiono come un solo esercente nell’elenco degli esercenti di Wallet, con ogni punto all’interno. L’elenco ha la ricerca.
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
@@ -193,6 +204,7 @@ Novità in Tenra:
 • Тен став краплею скла: усередині м’яке світло під його настрій. У гардеробі Тена можна вибрати образ: Крапля, Слайм або Іскра, у кожного свій характер. Акваріум відкриється за першу ціль або 7 днів із записами.
 • Тен носить кілька речей одразу: до окулярів, шапок і навушників додалися сім нових, від шарфа до плаща. А свинка-скарбничка ожила: її можна погладити, а коли ви поповнюєте ціль, вона ловить монетку.
 • Рахунки тепер виглядають стосом карток у кольорах своїх банків. У переказі на картці одразу видно, скільки залишиться, а одна кнопка міняє рахунки місцями.
+• Депозити, кредити, особисті борги й активи відкриті всім: перші безкоштовні, а Tenra Pro знімає ліміт.
 • У категорії з бюджетом видно, як іде період: скільки залишилося і скільки можна витрачати на день. Новий екран «Найближчі платежі» показує підписки, кредити та заплановані витрати по днях.
 • Точки одного магазину, які ви об’єднали, тепер видно одним продавцем у списку продавців Wallet, а точки всередині. У списку з’явився пошук.
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
@@ -209,6 +221,7 @@ Tenraの新機能:
 • Tenがガラスのしずくになりました。中のやわらかな光が気分に合わせて変わります。Tenのワードローブで「しずく」「スライム」「スパーク」からすがたを選べて、性格もそれぞれ違います。「アクアリウム」は最初の目標か、記録した日が7日になると開きます。
 • Tenは一度にいくつも身につけられます。メガネ、帽子、ヘッドホンに加え、マフラーからマントまで7つの新アイテムが登場しました。ブタの貯金箱も動きだしました。なでたり、目標にお金を入れるとコインをキャッチします。
 • 口座が銀行の色のカードの束になりました。振替では残る金額が各カードに表示され、ボタン一つで二つの口座を入れ替えられます。
+• 預金、ローン、貸し借り、資産をどなたでも使えるようになりました。最初の分は無料で、Tenra Pro なら上限がありません。
 • 予算のあるカテゴリで、期間の進み具合がわかります: 残りの金額と1日あたりの金額。新しい「今後の支払い」画面には、サブスク、ローン、予定している支出が日ごとに並びます。
 • まとめた同じお店の店舗が、Walletの加盟店リストで1つの加盟店として表示され、各店舗はその中に並びます。リストで検索もできます。
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
@@ -225,6 +238,7 @@ Tenra의 새로운 기능:
 • Ten이 유리 물방울이 되었습니다. 안쪽의 부드러운 빛이 기분에 따라 바뀝니다. Ten의 옷장에서 물방울, 슬라임, 불꽃 중 모습을 고를 수 있고 성격도 저마다 다릅니다. 어항은 첫 목표를 만들거나 7일 동안 기록하면 열립니다.
 • Ten이 여러 아이템을 한꺼번에 착용합니다. 안경, 모자, 헤드폰에 목도리부터 망토까지 일곱 가지가 새로 더해졌습니다. 돼지 저금통도 살아났습니다. 쓰다듬어 보세요. 목표에 돈을 넣으면 동전을 받아 냅니다.
 • 계좌가 은행 색상의 카드 묶음으로 바뀌었습니다. 이체할 때 카드마다 남을 금액이 보이고, 버튼 하나로 두 계좌를 서로 바꿀 수 있습니다.
+• 예금, 대출, 개인 간 빌린 돈, 자산을 누구나 쓸 수 있어요. 처음 몇 개는 무료이고 Tenra Pro는 한도를 없애 줘요.
 • 예산이 있는 카테고리에서 기간이 어떻게 진행되는지 볼 수 있습니다: 남은 금액과 하루에 쓸 수 있는 금액. 새로운 예정된 결제 화면은 구독, 대출, 예정된 지출을 날짜별로 보여 줍니다.
 • 하나로 합친 매장의 지점들이 이제 Wallet 가맹점 목록에 하나의 가맹점으로 표시되고, 지점은 그 안에 있습니다. 목록에서 검색할 수 있습니다.
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
@@ -313,6 +327,9 @@ Tenra의 새로운 기능:
   ([design-system.md](design-system.md) §4 Closing a form).
 - **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
   are kept in UserDefaults and in the backup's `ten.json`.
+- **Free limits** (the owner's decision, [2026-12-29](decisions/2026-12-29-free-limits.md)): every
+  section is open, Pro lifts how many ([domains/premium.md](domains/premium.md), Free limits); and
+  closing the paywall no longer opens the Pro form, as it did in 1.12.
 
 ## Phone checks
 
@@ -331,6 +348,7 @@ Tenra의 새로운 기능:
    from the left edge: only the edge asks "Close without saving?". The same with a sheet pulled down (edit an
    operation, a new account). With nothing typed everything closes at once. Move the background's slider and
    a chart with quick, careless swipes.
+   **Free limits, without Pro**: add a first deposit, then "+" again: the paywall; close it with ✕, and no form opens. The row under the list says how many are free.
 6. **Budget pace, upcoming payments, talking to Ten**: the three points below.
 
 The rest:
@@ -435,7 +453,7 @@ If notifications are allowed and nothing was recorded on the first day, one loca
 
 The assistant answers through Claude by Anthropic only after the person turns cloud answers on in the consent screen shown before the first question (Settings > Assistant has the same switch and screen). Nothing Ten prepares is saved until the person taps Save on its card.
 
-Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Personal debts, loans, deposits and assets are Pro only; goals are free.
+Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Every section is open without it, with free limits: 3 accounts, 1 deposit, 1 loan, 3 open personal debts, 1 asset, 10 voice records a month and 1 imported file. Tenra Pro lifts them; adding one more past a limit opens the paywall. Goals have no limit.
 
-Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id. No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
+Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, how many accounts, deposits, loans, debts and assets are kept (0 to 4 or "5+"), the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id. No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
 ```

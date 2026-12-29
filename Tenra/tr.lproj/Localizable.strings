@@ -1436,10 +1436,17 @@
 
 // MARK: - Premium
 "premium.unlock" = "Pro'nun Kilidini Aç";
-"premium.locked.voice.title" = "Sesli giriş bir Pro özelliğidir";
-"premium.locked.voice.message" = "İşlemleri sesle ekle. Tutarı ve kategoriyi söylemen yeterli, gerisini Tenra tamamlar.";
-"premium.locked.import.title" = "Ekstre içe aktarma bir Pro özelliğidir";
-"premium.locked.import.message" = "PDF banka ekstrelerini ve CSV dosyalarını her işlemi tek tek yazmak yerine otomatik olarak içe aktar.";
+"premium.locked.voice.title" = "Ücretsiz sesli kayıtlar bitti";
+"premium.locked.voice.message" = "Ayda 10 kayıt ücretsiz. Tenra Pro ile sınır yok.";
+"premium.locked.import.title" = "Ücretsiz içe aktarma kullanıldı";
+"premium.locked.import.message" = "Bir dosya ücretsiz. Tenra Pro ile istediğin kadar.";
+"free.limit.accounts" = "Daha fazla hesap";
+"free.limit.deposits" = "Daha fazla mevduat";
+"free.limit.loans" = "Daha fazla kredi";
+"free.limit.debts" = "Daha fazla borç";
+"free.limit.assets" = "Daha fazla varlık";
+"free.limit.hint" = "Ücretsiz: %lld";
+"free.limit.kept" = "Eklediklerinin hepsi kalır.";
 "paywall.unavailable.title" = "Satın alma geçici olarak kullanılamıyor";
 "paywall.unavailable.message" = "Tenra Pro şu anda satın alınamıyor. Lütfen daha sonra tekrar dene.";
 "paywall.unavailable.offline" = "İnternet bağlantını kontrol et ve tekrar dene.";

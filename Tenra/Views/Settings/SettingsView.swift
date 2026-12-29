@@ -163,10 +163,10 @@ struct SettingsView: View {
         // Here, not on exportImportSection: that view is a multi-row Section, and in
         // a List a modifier on it is copied onto every row. Two presenters on one
         // binding opened the paywall and dropped it at once.
-        .paywallSheet(isPresented: $showingImportPaywall, source: .importStatement) {
+        .paywallSheet(isPresented: $showingImportPaywall, source: .importStatement, onUnlocked: {
             // After unlocking Pro, continue straight into the import picker.
             showingImportPicker = true
-        }
+        })
         .task {
             // Load wallpaper on view appear
             await settingsViewModel.loadInitialData()
@@ -220,9 +220,9 @@ struct SettingsView: View {
                 showingExportSheet = true
             },
             onImport: {
-                // CSV import is a Pro feature — mirrors the OCR-tab (PDF) gate so
-                // Settings doesn't become a free side-door into imports.
-                if premium.isPro {
+                // The first file is free, then CSV import is Pro: the same rule as the import
+                // tab and Ten's paperclip.
+                if premium.isPro || FreeUsageStore.shared.importsLeft > 0 {
                     showingImportPicker = true
                 } else {
                     showingImportPaywall = true

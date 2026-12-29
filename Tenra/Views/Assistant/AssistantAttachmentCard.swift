@@ -69,10 +69,10 @@ struct AssistantAttachmentCard: View {
             }
             .padding(.vertical, AppSpacing.md)
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .assistantAttachment) {
+        .paywallSheet(isPresented: $showingPaywall, source: .assistantAttachment, onUnlocked: {
             model.refreshAllowance()
             reviewing = true
-        }
+        })
         .sheet(isPresented: $reviewing) {
             review
                 .environment(coordinator.transactionStore)

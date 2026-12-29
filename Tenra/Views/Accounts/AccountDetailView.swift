@@ -227,13 +227,13 @@ struct AccountDetailView: View {
                 }
             )
         }
-        // Deposits are Pro: the same gate as the convert action of the accounts list
+        // The free plan's deposits are used up: the same gate as the convert action of the accounts list
         // (AccountsManagementView). After unlocking, the conversion form opens.
-        .paywallSheet(isPresented: $showingPaywall, source: .depositAdd) {
+        .paywallSheet(isPresented: $showingPaywall, source: .depositAdd, onUnlocked: {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                 convertingAccount = liveAccount
             }
-        }
+        })
         // The same choice as the accounts list (AccountsManagementView): keep the account's
         // transactions in history, or delete them with it.
         .alert(String(localized: "account.deleteTitle"), isPresented: $showingDeleteConfirm) {
@@ -281,7 +281,10 @@ struct AccountDetailView: View {
         if !liveAccount.isDeposit && !liveAccount.isLoan {
             Button {
                 HapticManager.light()
-                if premium.isPro {
+                if FreeLimit.deposits.allowsAnother(
+                    kept: accountsViewModel.accounts.filter(\.isDeposit).count,
+                    isPro: premium.isPro
+                ) {
                     convertingAccount = liveAccount
                 } else {
                     showingPaywall = true

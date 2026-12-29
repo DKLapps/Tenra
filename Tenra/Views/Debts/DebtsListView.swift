@@ -5,8 +5,8 @@
 //  Personal debts, from the Debts card in Finances (docs/domains/goals-and-debts.md): what
 //  others owe the person, what the person owes, then the settled ones; a tap opens one
 //  (DebtDetailView), a long press edits or deletes it, the toolbar selects several to delete
-//  and reorders them within their section (DesignKit 8.0.0's `CardList`). Debts are a Tenra Pro feature: every add path routes non-Pro users to the
-//  paywall and continues into the form once Pro is on; debts already kept stay open to view.
+//  and reorders them within their section (DesignKit 8.0.0's `CardList`). The free plan holds three open debts (`FreeLimit`): past them
+//  every add path goes to the paywall and continues into the form once Pro is on; what is kept stays.
 //
 
 import SwiftUI
@@ -56,6 +56,10 @@ struct DebtsListView: View {
                     VStack(spacing: AppSpacing.md) {
                         section(String(localized: "debt.section.owedToMe"), debts: owedToMe, today: today)
                         section(String(localized: "debt.section.iOwe"), debts: iOwe, today: today)
+                        if mode == .browsing {
+                            FreeLimitRow(.debts, kept: debtStore.openCount, action: add)
+                                .screenPadding()
+                        }
                         section(String(localized: "debt.section.settled"), debts: settled, today: today)
                     }
                     .padding(.vertical, AppSpacing.md)
@@ -103,10 +107,10 @@ struct DebtsListView: View {
         } message: {
             Text(String(localized: "debt.deleteMessage"))
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .debtAdd) {
+        .paywallSheet(isPresented: $showingPaywall, source: .debtAdd, onUnlocked: {
             // After unlocking Pro, continue straight into the new debt.
             showingAdd = true
-        }
+        })
         .sheet(isPresented: $showingAdd) {
             DebtEditView(debt: nil, appSettings: coordinator.transactionsViewModel.appSettings) { debt in
                 Task { await debtStore.add(debt) }
@@ -153,7 +157,7 @@ struct DebtsListView: View {
 
     private func add() {
         HapticManager.light()
-        if premium.isPro {
+        if FreeLimit.debts.allowsAnother(kept: debtStore.openCount, isPro: premium.isPro) {
             showingAdd = true
         } else {
             showingPaywall = true

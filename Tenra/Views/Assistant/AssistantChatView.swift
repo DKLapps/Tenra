@@ -99,10 +99,10 @@ struct AssistantChatView: View {
             }
             .onDisappear { tabBarVisibility?.isHidden = false }
             .onChange(of: premium.isPro) { model.refreshAllowance() }
-            .paywallSheet(isPresented: $showingPaywall, source: .assistant) {
+            .paywallSheet(isPresented: $showingPaywall, source: .assistant, onUnlocked: {
                 model.refreshAllowance()
                 retryFailed()
-            }
+            })
             .navigationDestination(isPresented: $showingEntryForm) { entryForm }
             .sheet(isPresented: $showingVoice) {
                 AssistantVoiceSheet { send($0, spoken: true) }

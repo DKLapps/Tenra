@@ -1436,10 +1436,17 @@
 
 // MARK: - Premium
 "premium.unlock" = "Débloquer Pro";
-"premium.locked.voice.title" = "La saisie vocale est une fonction Pro";
-"premium.locked.voice.message" = "Ajoutez des opérations à la voix : dites simplement le montant et la catégorie, Tenra s'occupe du reste.";
-"premium.locked.import.title" = "L'import de relevés est une fonction Pro";
-"premium.locked.import.message" = "Importez automatiquement vos relevés bancaires PDF et fichiers CSV au lieu de saisir chaque opération.";
+"premium.locked.voice.title" = "Saisies vocales gratuites épuisées";
+"premium.locked.voice.message" = "10 par mois sont gratuites. Avec Tenra Pro, sans limite.";
+"premium.locked.import.title" = "Import gratuit déjà utilisé";
+"premium.locked.import.message" = "Un fichier est gratuit. Avec Tenra Pro, autant que vous voulez.";
+"free.limit.accounts" = "Plus de comptes";
+"free.limit.deposits" = "Plus de comptes épargne";
+"free.limit.loans" = "Plus de crédits";
+"free.limit.debts" = "Plus de dettes";
+"free.limit.assets" = "Plus d'actifs";
+"free.limit.hint" = "Gratuit : %lld";
+"free.limit.kept" = "Tout ce que vous avez déjà ajouté reste.";
 "paywall.unavailable.title" = "Les achats sont temporairement indisponibles";
 "paywall.unavailable.message" = "Tenra Pro ne peut pas être acheté pour le moment. Veuillez réessayer plus tard.";
 "paywall.unavailable.offline" = "Vérifiez votre connexion Internet, puis réessayez.";

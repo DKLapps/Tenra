@@ -1436,10 +1436,17 @@
 
 // MARK: - Premium
 "premium.unlock" = "Pro 잠금 해제";
-"premium.locked.voice.title" = "음성 입력은 Pro 기능이에요";
-"premium.locked.voice.message" = "음성으로 거래를 추가하세요. 금액과 카테고리만 말하면 나머지는 Tenra가 채워요.";
-"premium.locked.import.title" = "명세서 가져오기는 Pro 기능이에요";
-"premium.locked.import.message" = "거래를 하나하나 입력하는 대신 PDF 은행 명세서와 CSV 파일을 자동으로 가져오세요.";
+"premium.locked.voice.title" = "무료 음성 기록을 모두 사용했어요";
+"premium.locked.voice.message" = "매달 10건까지 무료예요. Tenra Pro에서는 제한이 없어요.";
+"premium.locked.import.title" = "무료 가져오기를 이미 사용했어요";
+"premium.locked.import.message" = "파일 1개까지 무료예요. Tenra Pro에서는 원하는 만큼 가져올 수 있어요.";
+"free.limit.accounts" = "계좌 더 추가";
+"free.limit.deposits" = "예금 더 추가";
+"free.limit.loans" = "대출 더 추가";
+"free.limit.debts" = "빌린 돈 더 추가";
+"free.limit.assets" = "자산 더 추가";
+"free.limit.hint" = "무료: %lld개";
+"free.limit.kept" = "이미 추가한 항목은 그대로 유지돼요.";
 "paywall.unavailable.title" = "일시적으로 구매할 수 없어요";
 "paywall.unavailable.message" = "지금은 Tenra Pro를 구매할 수 없어요. 나중에 다시 시도해 주세요.";
 "paywall.unavailable.offline" = "인터넷 연결을 확인하고 다시 시도해 주세요.";

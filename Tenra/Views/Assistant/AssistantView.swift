@@ -206,9 +206,9 @@ struct AssistantView: View {
             },
             onDecline: { awaitingConsent = nil }
         )
-        .paywallSheet(isPresented: $showingPaywall, source: .assistant) {
+        .paywallSheet(isPresented: $showingPaywall, source: .assistant, onUnlocked: {
             model.refreshAllowance()
-        }
+        })
         .sheet(isPresented: $showingVoice) {
             AssistantVoiceSheet { start(.question($0, spoken: true)) }
         }

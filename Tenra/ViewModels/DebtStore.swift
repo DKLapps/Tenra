@@ -80,6 +80,9 @@ final class DebtStore {
         }
     }
 
+    /// The debts not settled yet, both ways: what the free plan counts (`FreeLimit.debts`).
+    var openCount: Int { debts.count { !$0.isSettled } }
+
     /// Settled debts, in the person's order; those never moved after, the latest first.
     var settled: [PersonalDebt] {
         Self.personFirst(debts.filter(\.isSettled)) {

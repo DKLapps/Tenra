@@ -44,11 +44,10 @@ struct DepositsListView: View {
         accountsViewModel.accounts.filter(\.isDeposit).sortedByOrder()
     }
 
-    /// Deposits are a Pro feature (interest accrual + capitalization tracking): every add path
-    /// routes non-Pro users to the paywall.
+    /// The free plan holds one deposit (`FreeLimit`); past it every add path goes to the paywall.
     private func addDeposit() {
         HapticManager.light()
-        if premium.isPro {
+        if FreeLimit.deposits.allowsAnother(kept: deposits.count, isPro: premium.isPro) {
             showingAddDeposit = true
         } else {
             showingPaywall = true
@@ -90,29 +89,34 @@ struct DepositsListView: View {
                 // A card per deposit (DesignKit 8.0.0's `CardList`): a tap opens it, a long press
                 // shows Edit and Delete; the toolbar selects, reorders and adds.
                 ScrollView {
-                    // A tap anywhere on a card opens it (DesignKit 8.5.0's `onOpen`), its padding too.
-                    CardList(deposits, mode: mode, selection: $selection, onMove: moveDeposit, onOpen: { navigatingDeposit = $0 }) { deposit in
-                        AccountRow(
-                            account: deposit,
-                            onEdit: nil,
-                            balanceCoordinator: coordinator,
-                            interestToday: depositsViewModel.interestToday(for: deposit),
-                            nextPostingDate: depositsViewModel.nextPostingDate(for: deposit),
-                            transitionSourceID: deposit.id,
-                            transitionNamespace: depositNamespace
-                        )
-                        .accessibilityIdentifier("deposits.card")
-                        .contextMenu {
-                            Button {
-                                editingDeposit = deposit
-                            } label: {
-                                Label(String(localized: "button.edit"), symbol: "pencil")
+                    VStack(spacing: AppSpacing.lg) {
+                        // A tap anywhere on a card opens it (DesignKit 8.5.0's `onOpen`), its padding too.
+                        CardList(deposits, mode: mode, selection: $selection, onMove: moveDeposit, onOpen: { navigatingDeposit = $0 }) { deposit in
+                            AccountRow(
+                                account: deposit,
+                                onEdit: nil,
+                                balanceCoordinator: coordinator,
+                                interestToday: depositsViewModel.interestToday(for: deposit),
+                                nextPostingDate: depositsViewModel.nextPostingDate(for: deposit),
+                                transitionSourceID: deposit.id,
+                                transitionNamespace: depositNamespace
+                            )
+                            .accessibilityIdentifier("deposits.card")
+                            .contextMenu {
+                                Button {
+                                    editingDeposit = deposit
+                                } label: {
+                                    Label(String(localized: "button.edit"), symbol: "pencil")
+                                }
+                                Button(role: .destructive) {
+                                    confirmDelete(deposit)
+                                } label: {
+                                    Label(String(localized: "button.delete"), symbol: "trash")
+                                }
                             }
-                            Button(role: .destructive) {
-                                confirmDelete(deposit)
-                            } label: {
-                                Label(String(localized: "button.delete"), symbol: "trash")
-                            }
+                        }
+                        if mode == .browsing {
+                            FreeLimitRow(.deposits, kept: deposits.count, action: addDeposit)
                         }
                     }
                     .screenPadding()
@@ -152,10 +156,10 @@ struct DepositsListView: View {
             try? await Task.sleep(for: .milliseconds(450))
             addDeposit()
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .depositAdd) {
+        .paywallSheet(isPresented: $showingPaywall, source: .depositAdd, onUnlocked: {
             // After unlocking Pro, continue straight into the add-deposit flow.
             showingAddDeposit = true
-        }
+        })
         .navigationDestination(item: $navigatingDeposit) { deposit in
             DepositDetailView(
                 depositsViewModel: depositsViewModel,

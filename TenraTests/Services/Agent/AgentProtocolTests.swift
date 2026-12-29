@@ -333,6 +333,11 @@ struct AgentProtocolTests {
             "state: plan free; regular accounts 2 of 3 free; auto_capture off; backups automatic on, icloud off, last 2026-10-25; spending_reminder off; budgets 2"
         ))
 
+        snapshot.state?.freePlaces = "deposits 0 of 1 free, loans 1 of 1 free"
+        #expect(AgentContextBuilder.text(for: snapshot).contains(
+            "regular accounts 2 of 3 free; deposits 0 of 1 free, loans 1 of 1 free; auto_capture off"
+        ))
+
         snapshot.state = .init(
             isPro: true, freeAccountLimit: 3, capturing: true, automaticBackups: false, iCloudBackups: true,
             lastBackup: nil, spendingReminder: true, budgets: 0

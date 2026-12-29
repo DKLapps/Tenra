@@ -58,7 +58,7 @@ struct AccountsManagementView: View {
     /// New account: the free tier caps regular accounts, Pro is unlimited. The empty-state add
     /// (0 accounts) is never gated; only the (limit+1)-th account routes to the paywall.
     private func addAccount() {
-        if premium.isPro || sortedAccounts.count < PremiumConfig.freeAccountLimit {
+        if FreeLimit.accounts.allowsAnother(kept: sortedAccounts.count, isPro: premium.isPro) {
             showingAddAccount = true
         } else {
             pendingConvertAccount = nil  // this paywall resumes add-account
@@ -97,6 +97,7 @@ struct AccountsManagementView: View {
                     VStack(alignment: .leading, spacing: AppSpacing.lg) {
                         totalHeader
                         accountsStack(coordinator: coordinator)
+                        FreeLimitRow(.accounts, kept: sortedAccounts.count, action: addAccount)
                     }
                     .transition(.opacity)
                 } else {
@@ -259,7 +260,7 @@ struct AccountsManagementView: View {
             try? await Task.sleep(for: .milliseconds(450))
             addAccount()
         }
-        .paywallSheet(isPresented: $showingPaywall, source: .accountAdd) {
+        .paywallSheet(isPresented: $showingPaywall, source: .accountAdd, onUnlocked: {
             // After unlocking Pro, resume the flow the paywall interrupted.
             if let account = pendingConvertAccount {
                 pendingConvertAccount = nil
@@ -269,7 +270,7 @@ struct AccountsManagementView: View {
             } else {
                 showingAddAccount = true
             }
-        }
+        })
         .sheet(isPresented: $showingAddAccount) {
             AccountEditView(
                 accountsViewModel: accountsViewModel,
@@ -325,9 +326,12 @@ struct AccountsManagementView: View {
                             let accountToConvert = account
                             editingAccount = nil
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                                // Deposits are Pro — gate the convert path like
-                                // DepositsListView gates direct creation.
-                                if premium.isPro {
+                                // One more deposit: the same free limit as a new one
+                                // (DepositsListView).
+                                if FreeLimit.deposits.allowsAnother(
+                                    kept: accountsViewModel.accounts.filter(\.isDeposit).count,
+                                    isPro: premium.isPro
+                                ) {
                                     convertingAccount = accountToConvert
                                 } else {
                                     pendingConvertAccount = accountToConvert

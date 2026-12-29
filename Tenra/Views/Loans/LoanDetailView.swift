@@ -29,7 +29,7 @@ struct LoanDetailView: View {
     @State private var showingDeleteConfirmation = false
     @State private var showingLinkPayments = false
     @State private var showFullSchedule = false
-    /// A new asset bought with this loan (plan-assets-roadmap 1.2); Tenra Pro first without it.
+    /// A new asset bought with this loan (plan-assets-roadmap 1.2); Tenra Pro first past the free limit.
     @State private var showingAssetForm = false
     @State private var showingAssetPaywall = false
     @State private var cachedSchedule: [LoanPaymentService.AmortizationEntry] = []
@@ -343,9 +343,9 @@ struct LoanDetailView: View {
             }
         }
         // After unlocking Pro, the form opens.
-        .paywallSheet(isPresented: $showingAssetPaywall, source: .assetAdd) {
+        .paywallSheet(isPresented: $showingAssetPaywall, source: .assetAdd, onUnlocked: {
             showingAssetForm = true
-        }
+        })
         .sheet(isPresented: $showingEditView) {
             LoanEditView(
                 loansViewModel: loansViewModel,
@@ -625,7 +625,7 @@ struct LoanDetailView: View {
                     value: String(localized: "loan.asset.add"),
                     accessory: .action {
                         HapticManager.light()
-                        if PremiumManager.shared.isPro {
+                        if FreeLimit.assets.allowsAnother(kept: assetStore.held.count, isPro: PremiumManager.shared.isPro) {
                             showingAssetForm = true
                         } else {
                             showingAssetPaywall = true

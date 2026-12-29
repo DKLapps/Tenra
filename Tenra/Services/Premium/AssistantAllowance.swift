@@ -12,7 +12,6 @@
 //
 
 import Foundation
-import Security
 
 /// What was spent so far.
 nonisolated struct AssistantUsage: Codable, Equatable, Sendable {
@@ -80,39 +79,13 @@ nonisolated enum AssistantAllowance {
 
 /// Keeps `AssistantUsage` in the Keychain (this device only; it outlives a reinstall).
 nonisolated struct AssistantUsageStore: Sendable {
-    let service: String
+    private let record: KeychainRecord<AssistantUsage>
 
     init(service: String = "tenra.assistant.usage") {
-        self.service = service
+        record = KeychainRecord(service: service)
     }
 
-    private var query: [String: Any] {
-        [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: "v1",
-        ]
-    }
+    func load() -> AssistantUsage { record.load() ?? AssistantUsage() }
 
-    func load() -> AssistantUsage {
-        var request = query
-        request[kSecReturnData as String] = true
-        request[kSecMatchLimit as String] = kSecMatchLimitOne
-        var item: CFTypeRef?
-        guard SecItemCopyMatching(request as CFDictionary, &item) == errSecSuccess,
-              let data = item as? Data,
-              let usage = try? JSONDecoder().decode(AssistantUsage.self, from: data) else { return AssistantUsage() }
-        return usage
-    }
-
-    func save(_ usage: AssistantUsage) {
-        guard let data = try? JSONEncoder().encode(usage) else { return }
-        let attributes: [String: Any] = [kSecValueData as String: data]
-        if SecItemUpdate(query as CFDictionary, attributes as CFDictionary) == errSecItemNotFound {
-            var item = query
-            item[kSecValueData as String] = data
-            item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-            SecItemAdd(item as CFDictionary, nil)
-        }
-    }
+    func save(_ usage: AssistantUsage) { record.save(usage) }
 }
