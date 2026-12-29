@@ -43,13 +43,34 @@ struct Detail: View {
             .background { EdgeOnly().frame(width: 0, height: 0) }
             .navigationTitle("Page \(index)")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("x", systemImage: "face.smiling") {} } }
-            .task {
-                for i in 0..<200 {
-                    try? await Task.sleep(for: .seconds(1.5))
-                    dump(i)
-                }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { Button("hidebar") { hidden.toggle() } }
             }
+            .task { await selfDrive() }
+            .toolbar(hidden ? .hidden : .automatic, for: .tabBar)
+    }
+    @State private var hidden = false
+
+    /// STEP=mid|end|next: what a finger would do, so a screenshot needs no UI test runner.
+    private func selfDrive() async {
+        guard let step = env["STEP"] else { return }
+        try? await Task.sleep(for: .seconds(2))
+        if step == "next" { withAnimation { index = 3 }; return }
+        func all(_ v: UIView) -> [UIScrollView] { ((v as? UIScrollView).map { [$0] } ?? []) + v.subviews.flatMap(all) }
+        let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+        let page = windows.flatMap(all).filter { v in
+            let x = v.convert(v.bounds, to: nil).midX
+            return !(v is UICollectionView) && x > 0 && x < 500 && v.contentSize.height > 600
+        }.max { $0.contentSize.height < $1.contentSize.height }
+        guard let page else { return }
+        let end = page.contentSize.height + page.adjustedContentInset.bottom - page.bounds.height
+        page.setContentOffset(CGPoint(x: 0, y: step == "mid" ? 180 : end), animated: true)
+    }
+}
+
+struct Bar: View {
+    var body: some View {
+        Button("NEXT") {}.frame(maxWidth: .infinity, minHeight: 52).background(.indigo, in: .capsule).padding(.horizontal).padding(.bottom, 12)
     }
 }
 
@@ -59,6 +80,11 @@ struct Pager: View {
         switch variant {
         case "A": tabs
         case "B": tabs.ignoresSafeArea(.container, edges: .vertical)
+        case "N": tabs.safeAreaBar(edge: .bottom) { Bar() }
+        case "H": tabs.ignoresSafeArea(.container, edges: .vertical).safeAreaBar(edge: .bottom) { Bar() }
+        case "I": tabs.ignoresSafeArea(.container, edges: .top).safeAreaBar(edge: .bottom) { Bar() }
+        case "K": tabs.background(Color.red.opacity(0.001)).ignoresSafeArea(.container, edges: .vertical).safeAreaBar(edge: .bottom) { Bar() }
+        case "L": tabs.ignoresSafeArea(.container, edges: .vertical).safeAreaInset(edge: .bottom) { Bar() }
         case "C": lazy
         case "D": lazy.ignoresSafeArea(.container, edges: .vertical)
         case "E":
@@ -105,13 +131,14 @@ struct Page: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Text("Header of page \(i)").font(.largeTitle).padding(.top, 8)
+                Text("Header of page \(i)").accessibilityIdentifier("header\(i)").font(.largeTitle).padding(.top, 8)
                 HStack {
                     Button("prev") { withAnimation { index = max(0, index - 1) } }
                     Circle().fill(.orange.gradient).frame(height: 220)
                     Button("next") { withAnimation { index = min(pageCount - 1, index + 1) } }
                 }.padding(.horizontal)
-                if i == 3 {
+                NavigationLink("deeper") { Text("DEEP").navigationTitle("DEEP") }
+                if i % 2 == 1 {
                     Text("Empty period")
                 } else {
                     VStack(spacing: 0) {
@@ -148,18 +175,3 @@ struct EdgeOnly: UIViewControllerRepresentable {
     func updateUIViewController(_ c: C, context: Context) {}
 }
 
-func dump(_ n: Int) {
-    guard let dir = env["OUT"] else { return }
-    var s = ""
-    func walk(_ v: UIView, _ d: Int) {
-        if let sv = v as? UIScrollView {
-            let f = sv.convert(sv.bounds, to: nil)
-            s += "\(String(repeating: " ", count: d))\(type(of: sv)) frame=\(f.integral) clip=\(sv.clipsToBounds) adj=\(sv.adjustedContentInset) inset=\(sv.contentInset) sa=\(sv.safeAreaInsets) off=\(sv.contentOffset) size=\(sv.contentSize)\n"
-        }
-        v.subviews.forEach { walk($0, d + 1) }
-    }
-    for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {
-        for w in scene.windows { walk(w, 0) }
-    }
-    try? s.write(toFile: "\(dir)/\(env["TAG"] ?? "")\(variant)-dump-\(n % 8).txt", atomically: true, encoding: .utf8)
-}

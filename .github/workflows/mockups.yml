@@ -59,23 +59,25 @@ jobs:
           fi
           publish() { (cd "$RUNNER_TEMP/mockups"; [ -d .git ] || git init -q -b mockups; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -q --amend -m x 2>/dev/null || git commit -q -m x; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/mockups/${GITHUB_REF_NAME}"); }
           boot() { xcrun simctl boot $1 || true; xcrun simctl bootstatus $1 -b >/dev/null; }
-          run() { P=$1; S=$2; N=$3; shift 3; TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building $P -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "$RUNNER_TEMP/mockups/run-$N.txt" 2>&1 || true; publish; }
-          boot $BIG; xcrun simctl ui $BIG appearance dark
           which xcodegen || brew install xcodegen
           (cd Probe && xcodegen generate)
-          P="-project Probe/Probe.xcodeproj -scheme Probe"
-          xcodebuild build-for-testing $P -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -aE "error:|\*\* TEST BUILD" || true
-          U=-only-testing:ProbeUITests/ProbeUITests
-          run "$P" $BIG probe $U/testA $U/testB $U/testF
-          rm -f "$RUNNER_TEMP"/mockups/*dump*
-          xcrun simctl shutdown $BIG
-          T="-scheme Tenra -project Tenra.xcodeproj"
-          xcodebuild build-for-testing $T -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -aE "error:|\*\* TEST BUILD" || true
-          boot $BIG
-          V=-only-testing:TenraUITests/ScrollEdgeTests
-          run "$T" $BIG big $V/testOld $V/testNew
-          xcrun simctl shutdown $BIG; boot $SMALL
-          run "$T" $SMALL small $V/testNew $V/testGuide
+          xcodebuild build -project Probe/Probe.xcodeproj -scheme Probe -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath "$RUNNER_TEMP/dp" 2>&1 | grep -aE "error:|\*\* BUILD" || true
+          MID=$(pick 'iOS-27-0' 'iPhone 18 Pro')
+          boot $MID; xcrun simctl ui $MID appearance dark
+          xcrun simctl install $MID "$(find "$RUNNER_TEMP/dp/Build/Products" -name Probe.app | head -1)"
+          for V in A B F; do for ST in top mid end next; do
+            xcrun simctl terminate $MID com.example.probe.Probe 2>/dev/null || true
+            SIMCTL_CHILD_VARIANT=$V SIMCTL_CHILD_STEP=$ST xcrun simctl launch $MID com.example.probe.Probe
+            sleep 9; xcrun simctl io $MID screenshot "$RUNNER_TEMP/mockups/mini-$V-$ST.png"
+          done; done
+          publish
+          xcrun simctl shutdown $MID
+          xcodebuild build-for-testing -scheme Tenra -project Tenra.xcodeproj -destination "platform=iOS Simulator,id=$MID" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -aE "error:|\*\* TEST BUILD" || true
+          rm -rf "$RUNNER_TEMP/dp"
+          for S in $MID $SMALL; do
+            TEST_RUNNER_MOCKUP_DIR="$RUNNER_TEMP/mockups" xcodebuild test-without-building -scheme Tenra -project Tenra.xcodeproj -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO -only-testing:TenraTests/ScrollEdgeMockupTests > "$RUNNER_TEMP/mockups/run-$S.txt" 2>&1 || true
+            publish; xcrun simctl shutdown $S || true
+          done
           cat "$RUNNER_TEMP"/mockups/*log.txt || true
 
       - uses: actions/upload-artifact@v4
