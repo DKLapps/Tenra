@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [xcode-27, macos-26]
+        runner: [xcode-27]
     runs-on: ${{ matrix.runner }}
     # contents: write for the branch the pictures are pushed to (last step).
     permissions:
@@ -38,6 +38,8 @@ jobs:
           xcode-version: ${{ matrix.runner == 'xcode-27' && '27.0' || 'latest-stable' }}
 
       - name: Probe
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/mockups"
@@ -55,18 +57,26 @@ jobs:
             BIG=$(pick 'iOS-26' 'iPhone 17 Pro Max'); SMALL=$(pick 'iOS-26' 'iPhone 17e')
             [ -n "$SMALL" ] || SMALL=$(pick 'iOS-26' 'iPhone 17')
           fi
-          for S in $BIG $SMALL; do xcrun simctl boot $S || true; done
-          for S in $BIG $SMALL; do xcrun simctl bootstatus $S -b >/dev/null; done
-          xcrun simctl ui $BIG appearance dark
-          xcodebuild build-for-testing -scheme Tenra -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
-          one() { S=$1; shift; TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "run-$S.log" 2>&1; }
-          T=-only-testing:TenraUITests/ScrollEdgeTests
-          one $BIG $T/testOld $T/testNew &
-          one $SMALL $T/testNew $T/testGuide &
-          wait || true
-          grep -ahE "Test [Cc]ase|error:|\*\* TEST" run-*.log || true
+          publish() { (cd "$RUNNER_TEMP/mockups"; [ -d .git ] || git init -q -b mockups; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -q --amend -m x 2>/dev/null || git commit -q -m x; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/mockups/${GITHUB_REF_NAME}"); }
+          boot() { xcrun simctl boot $1 || true; xcrun simctl bootstatus $1 -b >/dev/null; }
+          run() { P=$1; S=$2; N=$3; shift 3; TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building $P -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "$RUNNER_TEMP/mockups/run-$N.txt" 2>&1 || true; publish; }
+          boot $BIG; xcrun simctl ui $BIG appearance dark
+          which xcodegen || brew install xcodegen
+          (cd Probe && xcodegen generate)
+          P="-project Probe/Probe.xcodeproj -scheme Probe"
+          xcodebuild build-for-testing $P -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -aE "error:|\*\* TEST BUILD" || true
+          U=-only-testing:ProbeUITests/ProbeUITests
+          run "$P" $BIG probe $U/testA $U/testB $U/testF
+          rm -f "$RUNNER_TEMP"/mockups/*dump*
+          xcrun simctl shutdown $BIG
+          T="-scheme Tenra -project Tenra.xcodeproj"
+          xcodebuild build-for-testing $T -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -aE "error:|\*\* TEST BUILD" || true
+          boot $BIG
+          V=-only-testing:TenraUITests/ScrollEdgeTests
+          run "$T" $BIG big $V/testOld $V/testNew
+          xcrun simctl shutdown $BIG; boot $SMALL
+          run "$T" $SMALL small $V/testNew $V/testGuide
           cat "$RUNNER_TEMP"/mockups/*log.txt || true
-          cp run-*.log build.log "$RUNNER_TEMP/mockups/" || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,19 +87,6 @@ jobs:
       # The same pictures on a branch of their own, mockups/<branch>: a cloud session cannot
       # download an artifact (its blob host is outside the session's network), but it reads a
       # branch's files through the GitHub API. Force-pushed each run; nothing else builds on it.
-      - name: Publish to the mockups branch
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd "$RUNNER_TEMP/mockups"
-          git init -q -b mockups
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Mockups of ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/mockups/${GITHUB_REF_NAME}-${{ matrix.runner }}"
-
       - name: Upload logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
