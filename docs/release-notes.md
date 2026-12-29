@@ -391,9 +391,8 @@ The steps are in [release.md](release.md); for this version:
   onboarding, straight after the categories (PR 289). 119 (from `5e6dd6f`) was 118 with the new transfer
   form (PR 285). 120 has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
   (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). 118 and 119 do not
-  go: What's New and the App Review notes describe 120. **To do before the submission:** the version in
-  App Store Connect still has build 119 and App Review notes that say onboarding has no paywall; give it
-  build 120 and the notes below (`asc.py review-notes`). What's New is unchanged; nothing is submitted.
+  go: What's New and the App Review notes describe 120. The version in App Store
+  Connect has build 120, What's New and the notes below since 2026-12-29; nothing is submitted.
 - **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
   (`release-date --on`, before the submission), or as soon as Apple approves it.
 - **Phone checks** (step 4): the list above, not done yet.
