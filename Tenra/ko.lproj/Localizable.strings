@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "중요";
 "insights.projectedBalance" = "예상 잔액";
 "insights.in30Days" = "30일 후";
-"insights.recurringAndExpenses" = "반복 + 평균 지출";
+"insights.recurringAndExpenses" = "반복 + 평소 한 달";
 "insights.currentBalance" = "현재 잔액";
 "insights.cashFlowTrend" = "현금 흐름 추이";
 "insights.breakdown" = "상세 분석";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "계산 방법";
 "insights.formula.projectedBalance.row.currentBalance" = "현재 잔액";
 "insights.formula.projectedBalance.row.recurringNet" = "기간 반복 순액";
-"insights.formula.projectedBalance.row.avgExpenses" = "기간 평균 비반복 지출";
+"insights.formula.projectedBalance.row.everydayNet" = "그 외 수입 − 그 외 지출, 평균";
 "insights.formula.projectedBalance.row.horizon" = "기간";
 "insights.formula.projectedBalance.row.projected" = "예상 잔액";
-"insights.formula.projectedBalance.explainer" = "현재 잔액 + (반복 순액 − 평균 비반복 지출)을 선택한 기간에 맞춰 계산해요. 단순 선형 예측으로, 최근 3개 구간이 앞으로도 이어진다고 가정해요. 정밀한 예측이 아니라 조기 경고용으로 활용하세요.";
+"insights.formula.projectedBalance.explainer" = "현재 잔액에 반복 수입에서 반복 결제를 뺀 금액과 그 외 수입에서 그 외 지출을 뺀 금액을 더해요. 그 외 부분은 최근 3개월(완료된 달)의 평균을 선택한 기간에 맞춰 계산해요. 비슷한 달이 이어진다고 가정하므로 정밀한 예측이 아니라 조기 경고용으로 활용하세요.";
 "insights.formula.projectedBalance.rec.growing" = "예측이 상승세예요. 현재 패턴이라면 기간 동안 잔액이 늘어나요.";
 "insights.formula.projectedBalance.rec.dropping" = "기간 동안 예측 잔액이 %@ 줄어요. 어떤 카테고리가 지출을 끌어올렸는지 찾아보세요. 거기서 개선 효과가 가장 커요.";
 "insights.wealth.growth.compare" = "%@ vs %@";

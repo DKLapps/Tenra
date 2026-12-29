@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Important";
 "insights.projectedBalance" = "Projected balance";
 "insights.in30Days" = "in 30 days";
-"insights.recurringAndExpenses" = "Recurring + average expenses";
+"insights.recurringAndExpenses" = "Recurring + an ordinary month";
 "insights.currentBalance" = "Current balance";
 "insights.cashFlowTrend" = "Cash flow trend";
 "insights.breakdown" = "Breakdown";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "How it's computed";
 "insights.formula.projectedBalance.row.currentBalance" = "Current balance";
 "insights.formula.projectedBalance.row.recurringNet" = "Recurring net for the period";
-"insights.formula.projectedBalance.row.avgExpenses" = "Avg non-recurring expenses for the period";
+"insights.formula.projectedBalance.row.everydayNet" = "Other income minus other spending, average";
 "insights.formula.projectedBalance.row.horizon" = "Horizon";
 "insights.formula.projectedBalance.row.projected" = "Projected balance";
-"insights.formula.projectedBalance.explainer" = "Current balance + (recurring net − avg non-recurring expenses) scaled to the selected period. Naïve linear projection: assumes the last 3 buckets represent what's coming. Use it for early warning, not as a precise forecast.";
+"insights.formula.projectedBalance.explainer" = "Current balance, plus recurring income minus recurring payments, plus your other income minus other spending. The other part is the average of the last 3 full months, scaled to the selected period. It assumes those months repeat, so use it for early warning, not as a precise forecast.";
 "insights.formula.projectedBalance.rec.growing" = "Projection trends upward: the current pattern adds to balance over the period.";
 "insights.formula.projectedBalance.rec.dropping" = "Projection drops by %@ over the period. Identify which categories pushed expenses up. Those are where intervention compounds.";
 "insights.wealth.growth.compare" = "%@ vs %@";

@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Wichtig";
 "insights.projectedBalance" = "Prognostizierter Kontostand";
 "insights.in30Days" = "in 30 Tagen";
-"insights.recurringAndExpenses" = "Wiederkehrend + durchschnittliche Ausgaben";
+"insights.recurringAndExpenses" = "Wiederkehrend + ein üblicher Monat";
 "insights.currentBalance" = "Aktueller Kontostand";
 "insights.cashFlowTrend" = "Cashflow-Trend";
 "insights.breakdown" = "Aufschlüsselung";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "So wird es berechnet";
 "insights.formula.projectedBalance.row.currentBalance" = "Aktueller Kontostand";
 "insights.formula.projectedBalance.row.recurringNet" = "Wiederkehrender Nettobetrag im Zeitraum";
-"insights.formula.projectedBalance.row.avgExpenses" = "Ø nicht wiederkehrende Ausgaben im Zeitraum";
+"insights.formula.projectedBalance.row.everydayNet" = "Übrige Einnahmen minus Ausgaben, Ø";
 "insights.formula.projectedBalance.row.horizon" = "Horizont";
 "insights.formula.projectedBalance.row.projected" = "Prognostizierter Kontostand";
-"insights.formula.projectedBalance.explainer" = "Aktueller Kontostand + (wiederkehrender Nettobetrag − Ø nicht wiederkehrende Ausgaben), skaliert auf den gewählten Zeitraum. Einfache lineare Projektion, die annimmt, dass die letzten 3 Perioden repräsentativ sind. Als Frühwarnung nutzen, nicht als präzise Prognose.";
+"insights.formula.projectedBalance.explainer" = "Aktueller Kontostand, plus wiederkehrende Einnahmen minus wiederkehrende Zahlungen, plus übrige Einnahmen minus übrige Ausgaben. Der übrige Teil ist der Durchschnitt der letzten 3 vollen Monate, umgerechnet auf den gewählten Zeitraum. Angenommen wird, dass sich diese Monate wiederholen: eine Frühwarnung, keine genaue Prognose.";
 "insights.formula.projectedBalance.rec.growing" = "Die Projektion zeigt nach oben: Das aktuelle Muster erhöht den Kontostand über den Zeitraum.";
 "insights.formula.projectedBalance.rec.dropping" = "Die Projektion sinkt über den Zeitraum um %@. Finden Sie heraus, welche Kategorien die Ausgaben nach oben getrieben haben. Dort wirkt ein Eingriff am stärksten.";
 "insights.wealth.growth.compare" = "%@ vs. %@";

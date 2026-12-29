@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Importanti";
 "insights.projectedBalance" = "Saldo previsto";
 "insights.in30Days" = "tra 30 giorni";
-"insights.recurringAndExpenses" = "Ricorrenti + spese medie";
+"insights.recurringAndExpenses" = "Ricorrenti + un mese normale";
 "insights.currentBalance" = "Saldo attuale";
 "insights.cashFlowTrend" = "Andamento del flusso di cassa";
 "insights.breakdown" = "Ripartizione";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "Come si calcola";
 "insights.formula.projectedBalance.row.currentBalance" = "Saldo attuale";
 "insights.formula.projectedBalance.row.recurringNet" = "Ricorrenti netti per il periodo";
-"insights.formula.projectedBalance.row.avgExpenses" = "Spese non ricorrenti medie per il periodo";
+"insights.formula.projectedBalance.row.everydayNet" = "Altre entrate meno altre spese, in media";
 "insights.formula.projectedBalance.row.horizon" = "Orizzonte";
 "insights.formula.projectedBalance.row.projected" = "Saldo previsto";
-"insights.formula.projectedBalance.explainer" = "Saldo attuale + (ricorrenti netti − spese non ricorrenti medie) rapportato al periodo selezionato. Proiezione lineare ingenua: presuppone che gli ultimi 3 intervalli rappresentino ciò che verrà. Usala come allerta precoce, non come previsione precisa.";
+"insights.formula.projectedBalance.explainer" = "Saldo attuale, più entrate ricorrenti meno pagamenti ricorrenti, più altre entrate meno altre spese. Quest'altra parte è la media degli ultimi 3 mesi completi, rapportata al periodo selezionato. Presuppone che quei mesi si ripetano: usala come allerta precoce, non come previsione precisa.";
 "insights.formula.projectedBalance.rec.growing" = "La proiezione è in tendenza al rialzo: lo schema attuale aumenta il saldo nel periodo.";
 "insights.formula.projectedBalance.rec.dropping" = "La proiezione cala di %@ nel periodo. Individua quali categorie hanno fatto salire le spese: è lì che l'intervento produce più effetto.";
 "insights.wealth.growth.compare" = "%@ vs %@";
