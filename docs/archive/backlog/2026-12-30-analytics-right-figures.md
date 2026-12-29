@@ -6,7 +6,7 @@ size: m
 created: 2026-12-30
 updated: 2026-12-30
 branch: claude/project-thread-bxf180
-pr: PRNUM
+pr: 301
 ---
 # «Аналитика»: верные цифры и счётчики
 
