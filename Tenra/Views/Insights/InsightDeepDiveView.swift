@@ -60,7 +60,7 @@ struct InsightDeepDiveView: View {
     }
 
     /// Preview initializer — pre-populates the pages, no ViewModel needed
-    fileprivate init(
+    init(
         categoryName: String,
         color: Color,
         iconSource: IconSource?,
@@ -112,7 +112,7 @@ struct InsightDeepDiveView: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             // The pages scroll under the bars with their soft edge: inside the safe area the
             // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-            .ignoresSafeArea(.container, edges: ProcessInfo.processInfo.environment["OLD_PAGER"] == nil ? .vertical : [])
+            .ignoresSafeArea(.container, edges: !ScrollEdgeProbe.old ? .vertical : [])
         }
     }
 

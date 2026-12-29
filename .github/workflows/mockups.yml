@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [xcode-27, macos-26]
+        runner: [macos-26]
     runs-on: ${{ matrix.runner }}
     # contents: write for the branch the pictures are pushed to (last step).
     permissions:
@@ -59,10 +59,10 @@ jobs:
           for S in $BIG $SMALL; do xcrun simctl bootstatus $S -b >/dev/null; done
           xcrun simctl ui $BIG appearance dark
           xcodebuild build-for-testing -scheme Tenra -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
-          one() { S=$1; shift; TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "run-$S.log" 2>&1; }
-          T=-only-testing:TenraUITests/ScrollEdgeTests
-          one $BIG $T/testOld $T/testNew &
-          one $SMALL $T/testNew $T/testGuide &
+          one() { S=$1; shift; TEST_RUNNER_MOCKUP_DIR="$RUNNER_TEMP/mockups" xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO "$@" > "run-$S.log" 2>&1; }
+          T=-only-testing:TenraTests/ScrollEdgeMockupTests
+          one $BIG $T
+          one $SMALL $T
           wait || true
           grep -ahE "Test [Cc]ase|error:|\*\* TEST" run-*.log || true
           cat "$RUNNER_TEMP"/mockups/*log.txt || true

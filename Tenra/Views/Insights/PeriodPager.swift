@@ -90,3 +90,6 @@ struct PeriodPagerEmptyState: View {
         .padding(.vertical, AppSpacing.xxl)
     }
 }
+
+/// Probe only.
+enum ScrollEdgeProbe { static var old = false }
