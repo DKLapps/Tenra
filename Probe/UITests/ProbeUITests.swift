@@ -18,32 +18,38 @@ final class ProbeUITests: XCTestCase {
     }
     var title: String { app.navigationBars.firstMatch.identifier }
 
+    /// The header's top against the bar's bottom: the same number everywhere, or the page moved.
+    func top(_ step: String) {
+        let bar = app.navigationBars.firstMatch.frame.maxY
+        let page = title.replacingOccurrences(of: "Page ", with: "")
+        let h = app.staticTexts["header\(page)"].firstMatch
+        log += String(format: " %@[p%@]=%.0f", step, page, h.exists ? h.frame.minY - bar : -999)
+    }
     func run(_ v: String) {
         continueAfterFailure = true
         app = XCUIApplication()
-        app.launchEnvironment = ["VARIANT": v, "OUT": out, "TAG": tag]
+        app.launchEnvironment = ["VARIANT": v]
         app.launch(); sleep(2)
-        shot("\(v)-1top")
-        drag(0.5, 0.7, 0.5, 0.45); shot("\(v)-2mid")
-        log += "\(v) start=\(title)"
-        drag(0.8, 0.5, 0.15, 0.5); log += " swipeNext=\(title)"; shot("\(v)-3empty")
-        drag(0.2, 0.5, 0.85, 0.5); log += " swipePrev=\(title)"
-        for _ in 0..<5 { app.swipeUp() }
-        sleep(1); shot("\(v)-4bottom")
-        for _ in 0..<5 { app.swipeDown() }
-        sleep(1); shot("\(v)-5back")
-        let next = app.buttons["next"].firstMatch
-        if next.exists && next.isHittable { next.tap(); sleep(1) }
-        log += " chevron=\(title)"
-        drag(0.3, 0.5, 0.9, 0.5); log += " midDragRight=\(title)"
-        drag(0.0, 0.5, 0.9, 0.5); log += " edge=\(title)\n"
+        log += v; top("open"); shot("\(v)-1open")
+        drag(0.8, 0.45, 0.15, 0.45); top("next"); shot("\(v)-2short")
+        drag(0.8, 0.45, 0.15, 0.45); top("next2")
+        drag(0.5, 0.75, 0.5, 0.45); top("scrolled"); shot("\(v)-3mid")
+        drag(0.2, 0.45, 0.85, 0.45); top("prevWithBarSmall"); shot("\(v)-4prev")
+        app.swipeDown(); app.swipeDown(); sleep(1); top("down")
+        app.buttons["hidebar"].firstMatch.tap(); sleep(1); top("barHidden"); shot("\(v)-5hidden")
+        app.buttons["hidebar"].firstMatch.tap(); sleep(1); top("barBack")
+        app.buttons.matching(identifier: "deeper").allElementsBoundByIndex.first { $0.isHittable }?.tap(); sleep(1)
+        log += " deep=\(title)"
+        app.navigationBars.buttons.element(boundBy: 0).tap(); sleep(1); top("afterDeep")
+        XCUIDevice.shared.press(.home); sleep(2); app.activate(); sleep(2); top("afterHome"); shot("\(v)-6home")
+        log += "\n"
         try? log.write(toFile: "\(out)/\(tag)\(v)-log.txt", atomically: true, encoding: .utf8)
     }
-    func testA() { run("A") }
     func testB() { run("B") }
-    func testC() { run("C") }
-    func testD() { run("D") }
-    func testE() { run("E") }
     func testF() { run("F") }
-    func testG() { run("G") }
+    func testN() { run("N") }
+    func testH() { run("H") }
+    func testI() { run("I") }
+    func testK() { run("K") }
+    func testL() { run("L") }
 }

@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [xcode-27, macos-26]
+        runner: [macos-26]
     runs-on: ${{ matrix.runner }}
     # contents: write for the branch the pictures are pushed to (last step).
     permissions:
