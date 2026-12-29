@@ -22,7 +22,7 @@ jobs:
     runs-on: xcode-27
     permissions:
       contents: write
-    timeout-minutes: 60
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 
@@ -67,20 +67,31 @@ jobs:
           SIM: ${{ steps.sim.outputs.id }}
         run: |
           set -o pipefail
-          for LANG_CODE in $LANGUAGES; do
-            mkdir -p "$RUNNER_TEMP/shots/$LANG_CODE"
-            # A fresh install each time: onboarding only shows on a new one.
-            xcrun simctl boot "$SIM" 2>/dev/null || true
-            xcrun simctl uninstall "$SIM" dakacom.Tenra 2>/dev/null || true
-            TEST_RUNNER_SHOT_DIR="$RUNNER_TEMP/shots/$LANG_CODE" TEST_RUNNER_SHOT_LANGUAGE="$LANG_CODE" \
-            xcodebuild test-without-building \
-              -scheme Tenra \
-              -destination "platform=iOS Simulator,id=$SIM" \
-              -derivedDataPath "$RUNNER_TEMP/dd" \
-              -only-testing:TenraUITests/OnboardingFlowShotsTests \
-              -parallel-testing-enabled NO \
-              2>&1 | tee "shots-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed|skipped)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true
-          done
+          OUT="$RUNNER_TEMP/shots"; mkdir -p "$OUT"
+          xcrun simctl boot "$SIM" 2>/dev/null || true
+          (
+            while [ ! -f "$OUT/done" ]; do
+              if [ -f "$OUT/rec" ]; then
+                NAME=$(cat "$OUT/rec")
+                xcrun simctl io "$SIM" recordVideo --codec h264 --force "$OUT/$NAME.mp4" & REC=$!
+                while [ -f "$OUT/rec" ]; do sleep 0.3; done
+                kill -INT "$REC"; wait "$REC" || true
+              fi
+              sleep 0.3
+            done
+          ) > film.log 2>&1 &
+          FILM=$!
+          TEST_RUNNER_SHOT_DIR="$OUT" xcodebuild test-without-building \
+            -scheme Tenra \
+            -destination "platform=iOS Simulator,id=$SIM" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -only-testing:TenraUITests/SwipeProbeTests \
+            -parallel-testing-enabled NO \
+            2>&1 | tee probe-run.log | grep -aE "PROBE\||Test case .* (passed|failed|skipped)|error:|\*\* TEST" || true
+          touch "$OUT/done"; wait "$FILM" || true
+          grep -aE "PROBE\||error:|Test case" probe-run.log > "$OUT/probe.txt" || true
+          for f in "$OUT"/*.png; do sips --resampleWidth 600 "$f" >/dev/null || true; done
+          rm -f "$OUT/done" "$OUT/rec"
           ls -R "$RUNNER_TEMP/shots"
 
       - uses: actions/upload-artifact@v4
