@@ -18,7 +18,8 @@ Done when:
   "Tenra Pro adds") name the free limits, and tell 1.12 from 1.13 by the `state:` line: only 1.13
   sends `deposits N of M free`.
 - The assistant's evals pass and the server is deployed.
-- The paywall copies in RevenueCat, the review notes and the nomination say the same.
+- The review notes and the nomination in App Store Connect say the same (the paywall copies do since
+  2026-12-29).
 
 Notes: 1.13 already tells Ten the places taken, and its tools refuse with the limit in the words, so
 until then Ten is only too careful, never wrong about what a tool allowed.
