@@ -762,7 +762,7 @@
 "insights.formula.spendingForecast.row.avgDaily" = "Günlük olağan harcama";
 "insights.formula.spendingForecast.row.daysLeft" = "Kalan gün";
 "insights.formula.spendingForecast.row.projectedRest" = "Ayın kalanı için öngörülen";
-"insights.formula.spendingForecast.row.planned" = "Ay sonuna kadar ödemeler";
+"insights.formula.spendingForecast.row.planned" = "Ay sonuna kadarki ödemeler";
 "insights.formula.spendingForecast.row.total" = "Tahmini toplam";
 "insights.formula.spendingForecast.explainer" = "Şimdiye kadar harcanan + günlük olağan harcama × kalan gün + bu ay kalan ödemeler. Tekrarlayan ödemeler kendi gününde bir kez sayılır, tek bir büyük alışveriş kalan günlere yayılmaz.";
 "insights.formula.spendingForecast.rec.overrun" = "Geliri %@ aşma yolundasın. Keyfi harcamaları gözden geçir ya da isteğe bağlı alışverişleri gelecek aya ertele.";

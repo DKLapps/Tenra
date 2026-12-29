@@ -1393,7 +1393,7 @@
 
 "insights.health.component.cashFlow.title" = "Cashflow";
 "insights.health.component.cashFlow.short" = "Cashflow";
-"insights.health.component.cashFlow.explainer" = "Um wie viel Ihre Einnahmen die Ausgaben im letzten vollen Monat übersteigen.";
+"insights.health.component.cashFlow.explainer" = "Um wie viel Ihre Einnahmen die Ausgaben im letzten vollen Monat überstiegen haben.";
 
 "insights.health.currentValue" = "Aktueller Wert";
 "insights.health.target" = "Zielwert";

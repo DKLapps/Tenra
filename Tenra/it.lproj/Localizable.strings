@@ -759,12 +759,12 @@
 "insights.formula.spendingForecast.heroLabel" = "Spesa totale prevista questo mese";
 "insights.formula.spendingForecast.formulaHeader" = "Come si calcola";
 "insights.formula.spendingForecast.row.spentSoFar" = "Speso finora questo mese";
-"insights.formula.spendingForecast.row.avgDaily" = "Spesa quotidiana al giorno";
+"insights.formula.spendingForecast.row.avgDaily" = "Spesa abituale al giorno";
 "insights.formula.spendingForecast.row.daysLeft" = "Giorni rimanenti";
 "insights.formula.spendingForecast.row.projectedRest" = "Previsto per il resto del mese";
 "insights.formula.spendingForecast.row.planned" = "Pagamenti ancora in arrivo";
 "insights.formula.spendingForecast.row.total" = "Totale previsto";
-"insights.formula.spendingForecast.explainer" = "Speso finora + spesa quotidiana × giorni rimasti + i pagamenti ancora in arrivo questo mese. I pagamenti ricorrenti contano una volta, nel loro giorno, e un grosso acquisto non viene spalmato sui giorni restanti.";
+"insights.formula.spendingForecast.explainer" = "Speso finora + spesa abituale × giorni rimasti + i pagamenti ancora in arrivo questo mese. I pagamenti ricorrenti contano una volta, nel loro giorno, e un grosso acquisto non viene spalmato sui giorni restanti.";
 "insights.formula.spendingForecast.rec.overrun" = "Sei sulla strada per superare le entrate di %@. Anticipa la spesa discrezionale per rivederla o rimanda gli acquisti facoltativi al mese prossimo.";
 "insights.formula.spendingForecast.rec.onTrack" = "La previsione lascia un cuscinetto di %@. Consolidalo evitando acquisti non programmati, oppure spostalo subito nei risparmi.";
 "insights.formula.spendingForecast.rec.noIncome" = "Nessuna entrata ancora registrata questo mese: la previsione è solo informativa.";

@@ -445,9 +445,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Rising for %d month</string>
+			<string>rising for %d month</string>
 			<key>other</key>
-			<string>Rising for %d months</string>
+			<string>rising for %d months</string>
 		</dict>
 	</dict>
 	<key>insights.accountDormancy.count</key>

@@ -30,7 +30,7 @@ extension InsightsService {
         // insights already provided. (BalanceRunway merged into EmergencyFund —
         // audit 2026-07: both answered "how many months will the money last".)
         if !skipSharedGenerators {
-            if let forecast = generateSpendingForecast(transactions: snapshot.transactions, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories, baseCurrency: baseCurrency, preAggregated: preAggregated) {
+            if let forecast = generateSpendingForecast(transactions: snapshot.transactions, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories, accounts: snapshot.accounts, baseCurrency: baseCurrency, preAggregated: preAggregated) {
                 insights.append(forecast)
             }
             if let yoy = generateYearOverYear(transactions: snapshot.transactions, baseCurrency: baseCurrency, preAggregated: preAggregated) {
@@ -64,7 +64,7 @@ extension InsightsService {
     /// and the everyday pace for the days left. A series' charges are counted once, on their own
     /// day: they used to enter the average day, a share of the monthly total and the spent part at
     /// once, so rent paid on the 1st tripled. Nil in the first days of recording.
-    private nonisolated func generateSpendingForecast(transactions: [Transaction], recurringSeries: [RecurringSeries], categories: [CustomCategory], baseCurrency: String, preAggregated: PreAggregatedData? = nil) -> Insight? {
+    private nonisolated func generateSpendingForecast(transactions: [Transaction], recurringSeries: [RecurringSeries], categories: [CustomCategory], accounts: [Account], baseCurrency: String, preAggregated: PreAggregatedData? = nil) -> Insight? {
         let calendar = Calendar.current
         let now = Date()
         let rates = RateSnapshot()
@@ -86,7 +86,7 @@ extension InsightsService {
 
         let planned = Self.plannedPayments(
             transactions: transactions, recurringSeries: recurringSeries, categories: categories,
-            baseCurrency: baseCurrency, rates: rates, after: now, before: month.end
+            accounts: accounts, baseCurrency: baseCurrency, rates: rates, after: now, before: month.end
         )
         let avgDailySpend = pace
         let projectedRemaining = avgDailySpend * Double(daysRemaining)
@@ -294,8 +294,8 @@ extension InsightsService {
     // MARK: - Forecast Parts
 
     /// The everyday spending of a day: the last `forecastPaceDays` days, or all of them since the
-    /// first record, without the series' own charges (`plannedPayments` counts those) and without
-    /// one-off payments: one larger than everything else in its category together and over a tenth
+    /// first record, without the series' own charges and loan payments (`plannedPayments` counts
+    /// those) and without one-off payments: one larger than everything else in its category together and over a tenth
     /// of the whole window, such as rent recorded by hand or a sofa. Nil under
     /// `forecastMinHistoryDays` days of history.
     nonisolated static func everydayPace(
@@ -316,7 +316,7 @@ extension InsightsService {
 
         var byCategory: [String: [Double]] = [:]
         for tx in transactions where tx.date >= first && tx.date <= last {
-            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil else { continue }
+            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil, !isLoanPayment(tx) else { continue }
             byCategory[categoryKey(for: tx), default: []].append(
                 resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
             )
@@ -334,13 +334,20 @@ extension InsightsService {
         return max(0, everyday) / Double(days)
     }
 
-    /// The payments known to come after the day of `now` and before `end`: each charge of the
-    /// active recurring payments on its own day, and the records with a future date. A series'
-    /// next charge is recorded ahead as one of those, so a series' rows are left to its schedule.
+    private nonisolated static func isLoanPayment(_ tx: Transaction) -> Bool {
+        tx.type == .loanPayment || tx.type == .loanEarlyRepayment
+    }
+
+    /// The payments known to come after the day of `now` and before `end`, a moment of the same
+    /// month's end: each charge of the active recurring payments on its own day, what is left to pay
+    /// on the loans this month, and the records with a future date. A series' next charge is recorded
+    /// ahead as one of those, so a series' rows are left to its schedule; a charge that came a few
+    /// days early has its period, so its day does not count again.
     nonisolated static func plannedPayments(
         transactions: [Transaction],
         recurringSeries: [RecurringSeries],
         categories: [CustomCategory],
+        accounts: [Account],
         baseCurrency: String,
         rates: RateSnapshot,
         after now: Date,
@@ -348,20 +355,41 @@ extension InsightsService {
         calendar: Calendar = .current
     ) -> Double {
         let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        let (today, endDay) = (FastDateParser.string(from: now), FastDateParser.string(from: end))
         var total = 0.0
+        // The last charge made of each series, and the payments to each loan. Stored days sort as text.
+        var lastCharge: [String: String] = [:]
+        var loanPayments: [String: [Transaction]] = [:]
+        for tx in transactions {
+            if let id = tx.recurringSeriesId {
+                if tx.date <= today { lastCharge[id] = max(lastCharge[id] ?? tx.date, tx.date) }
+            } else if isLoanPayment(tx), let loan = tx.targetAccountId {
+                loanPayments[loan, default: []].append(tx)
+            }
+        }
         for series in recurringSeries where series.isActive && isRecurringPayment(series, incomeCategories: incomeCategories) {
             guard let start = FastDateParser.date(from: series.startDate) else { continue }
             let amount = NSDecimalNumber(decimal: series.amount).doubleValue
             var index = RecurringDateMath.firstIndex(after: now, start: start, frequency: series.frequency, calendar: calendar)
+            if let last = lastCharge[series.id].flatMap(FastDateParser.date(from:)) {
+                index = max(index, RecurringDateMath.index(afterPeriodOf: last, start: start, frequency: series.frequency, calendar: calendar))
+            }
             while let charge = RecurringDateMath.occurrence(index, start: start, frequency: series.frequency, calendar: calendar),
                   charge < end {
                 total += rates.convert(amount, from: series.currency, to: baseCurrency) ?? 0
                 index += 1
             }
         }
-        let (today, endDay) = (FastDateParser.string(from: now), FastDateParser.string(from: end))
+        let accountsById = Dictionary(accounts.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for loan in accounts where loan.isLoan {
+            guard case .unpaid(_, _, let left)? = LoanMonthStatusService.status(
+                loan: loan, loanTransactions: loanPayments[loan.id] ?? [], today: now, rates: rates, accountsById: accountsById
+            ) else { continue }
+            total += rates.convert(left, from: loan.currency, to: baseCurrency) ?? 0
+        }
         for tx in transactions where tx.date > today && tx.date < endDay {
-            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil else { continue }
+            // A loan payment entered ahead is what the loan still asks for, counted above.
+            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil, tx.type != .loanPayment else { continue }
             total += resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
         }
         return total

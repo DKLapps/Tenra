@@ -124,6 +124,51 @@ struct RightFiguresTests {
         #expect(abs(pace - 4_000) < 1)
     }
 
+    @Test("Loan payments are no everyday pace: two alike cannot pass for one")
+    func loansAreNotAPace() throws {
+        let start = Self.calendar.date(byAdding: .day, value: -20, to: Date())!
+        let paid = ["car", "phone"].map {
+            Self.tx(start, 60_000, "", type: .loanPayment, to: $0)
+        }
+        let pace = try #require(InsightsService.everydayPace(
+            transactions: Self.steadyLife(months: 5) + paid, baseCurrency: "KZT", rates: RateSnapshot(), now: Date()
+        ))
+        #expect(abs(pace - 4_000) < 1)
+    }
+
+    @Test("What a loan still asks for this month is a payment to come; once paid it is not")
+    func unpaidLoanIsPlanned() throws {
+        var loan = Account(id: "loan", name: "Car", currency: "KZT", initialBalance: 0, balance: 0)
+        loan.loanInfo = LoanInfo(
+            bankName: "Bank", loanType: .annuity, originalPrincipal: 1_000_000, remainingPrincipal: 900_000,
+            interestRateAnnual: 0, termMonths: 36, startDate: Self.day(Self.month(3)), monthlyPayment: 60_000, paymentDay: 28
+        )
+        #expect(planned([], accounts: [loan]) == 60_000)
+        let part = Self.tx(Date(), 25_000, "", type: .loanPayment, to: "loan")
+        #expect(planned([part], accounts: [loan]) == 35_000)
+        let rest = Self.tx(Date(), 35_000, "", type: .loanPayment, to: "loan")
+        #expect(planned([part, rest], accounts: [loan]) == 0)
+    }
+
+    @Test("A charge that came early is not counted again on its day")
+    func earlyChargeCountsOnce() throws {
+        let now = try #require(Self.calendar.date(from: DateComponents(year: 2026, month: 12, day: 13, hour: 12)))
+        let internet = Self.series("internet", 9_000, "Home", start: "2026-01-15")
+        let early = Self.tx(now, 9_000, "Home", series: "internet")
+        #expect(planned([], series: [internet], now: now) == 9_000)
+        #expect(planned([early], series: [internet], now: now) == 0)
+    }
+
+    private func planned(
+        _ transactions: [Transaction], series: [RecurringSeries] = [], accounts: [Account] = [], now: Date = Date()
+    ) -> Double {
+        InsightsService.plannedPayments(
+            transactions: transactions, recurringSeries: series, categories: Self.categories, accounts: accounts,
+            baseCurrency: "KZT", rates: RateSnapshot(), after: now,
+            before: Self.calendar.dateInterval(of: .month, for: now)!.end
+        )
+    }
+
     // MARK: - Recurring payments
 
     @Test("The recurring payments leave the salary out")

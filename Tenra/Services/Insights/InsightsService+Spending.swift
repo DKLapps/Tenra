@@ -960,7 +960,7 @@ extension InsightsService {
         // only changes how far back we look.
         let lookbackMonths: Int
         switch granularity {
-        case .week:    lookbackMonths = 3
+        case .week:    lookbackMonths = 4 // three rises need four full months
         case .month:   lookbackMonths = 6
         case .quarter: lookbackMonths = 12
         case .year:    lookbackMonths = 24

@@ -357,7 +357,8 @@ extension InsightsService {
         let lookbackDay = DateFormatters.dateFormatter.string(from: lookbackDate)
 
         let currentTotal = activeSeries.reduce(0.0) { $0 + seriesMonthlyEquivalent($1, baseCurrency: baseCurrency, cache: seriesMonthlyEquivalents) }
-        // The day a stopped series ended: kept on it since 1.13, its last charge before that.
+        // The day a stopped series ended: kept on it since 1.13; before that, the end of the period
+        // its last charge paid for (a yearly plan runs for the year).
         let undated = Set(payments.filter { !$0.isActive && $0.lastGeneratedDate == nil }.map(\.id))
         var lastCharge: [String: String] = [:]
         if !undated.isEmpty {
@@ -368,7 +369,13 @@ extension InsightsService {
         }
         let prevSeries = payments.filter { series in
             guard series.startDate < lookbackDay else { return false }
-            return series.isActive || (series.lastGeneratedDate ?? lastCharge[series.id] ?? "") >= lookbackDay
+            if series.isActive { return true }
+            if let end = series.lastGeneratedDate { return end >= lookbackDay }
+            guard let last = lastCharge[series.id].flatMap(FastDateParser.date(from:)),
+                  let start = FastDateParser.date(from: series.startDate),
+                  let end = RecurringDateMath.occurrence(afterPeriodOf: last, start: start, frequency: series.frequency, calendar: calendar)
+            else { return false }
+            return end >= lookbackDate
         }
         let newSeries = activeSeries.filter { $0.startDate >= lookbackDay }
         guard Set((activeSeries + prevSeries).map(\.id)).count >= 2 else { return nil }

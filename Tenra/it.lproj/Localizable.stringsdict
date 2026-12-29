@@ -445,9 +445,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>In aumento da %d mese</string>
+			<string>in aumento da %d mese</string>
 			<key>other</key>
-			<string>In aumento da %d mesi</string>
+			<string>in aumento da %d mesi</string>
 		</dict>
 	</dict>
 	<key>insights.accountDormancy.count</key>

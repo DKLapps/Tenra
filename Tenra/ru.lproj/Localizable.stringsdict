@@ -553,13 +553,13 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Растёт %d месяц подряд</string>
+			<string>растёт %d месяц подряд</string>
 			<key>few</key>
-			<string>Растёт %d месяца подряд</string>
+			<string>растёт %d месяца подряд</string>
 			<key>many</key>
-			<string>Растёт %d месяцев подряд</string>
+			<string>растёт %d месяцев подряд</string>
 			<key>other</key>
-			<string>Растёт %d месяцев подряд</string>
+			<string>растёт %d месяцев подряд</string>
 		</dict>
 	</dict>
 	<key>insights.accountDormancy.count</key>
