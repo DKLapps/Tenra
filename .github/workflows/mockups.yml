@@ -57,14 +57,12 @@ jobs:
             BIG=$(pick 'iOS-26' 'iPhone 17 Pro Max'); SMALL=$(pick 'iOS-26' 'iPhone 17e')
             [ -n "$SMALL" ] || SMALL=$(pick 'iOS-26' 'iPhone 17')
           fi
-          for S in $BIG $SMALL; do xcrun simctl boot $S || true; done
-          for S in $BIG $SMALL; do xcrun simctl bootstatus $S -b >/dev/null; done
-          xcrun simctl ui $BIG appearance dark
-          xcodebuild build-for-testing -project Probe.xcodeproj -scheme Probe -destination "platform=iOS Simulator,id=$BIG" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
-          for S in $BIG $SMALL; do
-            TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building -project Probe.xcodeproj -scheme Probe -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/$S.xcresult" > "run-$S.log" 2>&1 &
+          xcodebuild build-for-testing -project Probe.xcodeproj -scheme Probe -destination "generic/platform=iOS Simulator" ARCHS=arm64 -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | tee build.log | grep -aE "error:|\*\* TEST BUILD" || true
+          for S in $SMALL $BIG; do
+            xcrun simctl boot $S || true; xcrun simctl bootstatus $S -b >/dev/null
+            TEST_RUNNER_OUT="$RUNNER_TEMP/mockups" xcodebuild test-without-building -project Probe.xcodeproj -scheme Probe -destination "platform=iOS Simulator,id=$S" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO -only-testing:ProbeUITests/ProbeUITests/testB -only-testing:ProbeUITests/ProbeUITests/testF > "run-$S.log" 2>&1 || true
+            xcrun simctl shutdown $S || true
           done
-          wait || true
           grep -ahE "Test [Cc]ase|error:|\*\* TEST" run-*.log || true
           cat "$RUNNER_TEMP"/mockups/*log.txt || true
           cp run-*.log build.log "$RUNNER_TEMP/mockups/" || true
