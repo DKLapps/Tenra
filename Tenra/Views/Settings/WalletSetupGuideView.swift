@@ -35,9 +35,6 @@ struct WalletSetupGuideView: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        // The pages scroll under the bars with their soft edge: inside the safe area the
-        // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-        .ignoresSafeArea(.container, edges: .vertical)
         .safeAreaBar(edge: .bottom) {
             DSButton(
                 isLast ? String(localized: "walletSetup.openShortcuts") : String(localized: "onboarding.cta.next"),

@@ -397,7 +397,7 @@ The rest:
   picked. The search finds a merchant by name, by a point's name and by category.
 - **Category screens under the bars**: Analytics › the top expense category, then a category in it: scroll,
   the rows go softly under the top bar and the tab bar, with no straight cut; the last row scrolls clear
-  of the tab bar; swipe and tap the arrows between months. The same in Settings › the Wallet automation guide.
+  of the tab bar; swipe and tap the arrows between months.
 - **Merchant period**: the picker under the hero switches the amount, visits and average check;
   the choice stays for the next merchant. Light and dark, a large text size, English and Russian.
 
