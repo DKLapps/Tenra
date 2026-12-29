@@ -1,0 +1,505 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=8032D466-0CD8-413E-84DF-4E303703E126" -derivedDataPath /Users/runner/work/_temp/dd "-only-testing:TenraUITests/SwipeProbeTests/test1AddForm" -parallel-testing-enabled NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  DesignKit: https://github.com/DKLapps/DesignKit @ b21e188
+  RevenueCat: https://github.com/RevenueCat/purchases-ios-spm.git @ 5.78.0
+  PostHog: https://github.com/PostHog/posthog-ios.git @ 4.5.1
+
+2026-12-29 14:17:57.223226+0000 TenraUITests-Runner[28947:82539] [Default] Running tests...
+objc[28947]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.9CFeKW/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1084c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.9CFeKW/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1084fc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-29 14:18:07.026.
+Test Suite 'TenraUITests.xctest' started at 2026-12-29 14:18:07.030.
+Test Suite 'SwipeProbeTests' started at 2026-12-29 14:18:07.030.
+Test Case '-[TenraUITests.SwipeProbeTests test1AddForm]' started.
+    t =     0.00s Start Test at 2026-12-29 14:18:07.033
+    t =     1.11s Set Up
+    t =     1.12s     Open dakacom.Tenra
+    t =     1.12s         Launch dakacom.Tenra
+2026-12-29 14:18:09.225 xcodebuild[25940:71521] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-29 14:18:09.226 xcodebuild[25940:71521] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.70s             Setting up automation session
+    t =    12.59s             Wait for dakacom.Tenra to idle
+    t =    14.92s     Waiting 120.0s for "home.historyLink" Any to exist
+    t =    15.95s         Checking `Expect predicate `existsNoRetry == 1` for object "home.historyLink" Any`
+    t =    15.96s             Checking existence of `"home.historyLink" Any`
+    t =    18.21s             Capturing element debug description
+    t =    18.98s         Checking `Expect predicate `existsNoRetry == 1` for object "home.historyLink" Any`
+    t =    18.98s             Checking existence of `"home.historyLink" Any`
+    t =    24.41s     Find the Target Application 'dakacom.Tenra'
+PROBE|screen|size=(440.0, 956.0)
+    t =    31.87s Waiting 12.0s for "Позже" Button to exist
+    t =    32.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Позже" Button`
+    t =    32.92s         Checking existence of `"Позже" Button`
+PROBE|open|overlay
+    t =    33.02s Tap "Позже" Button
+    t =    33.02s     Wait for dakacom.Tenra to idle
+    t =    33.03s     Find the "Позже" Button
+    t =    33.13s     Check for interrupting elements affecting "Позже" Button
+    t =    35.16s     Synthesize event
+    t =    36.57s     Wait for dakacom.Tenra to idle
+    t =    40.32s Checking existence of `Button (First Match)`
+    t =    42.56s Checking existence of `Button (First Match)`
+    t =    43.86s Find the Button (First Match)
+    t =    45.29s Checking existence of `"Категория" Button`
+    t =    47.45s Find the "Категория" Button
+PROBE|open|back-1: chip exists=true hittable=false frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =    49.70s Checking existence of `"Категория" Button`
+    t =    53.44s Tap "Категория" Button
+    t =    53.44s     Wait for dakacom.Tenra to idle
+    t =    53.46s     Find the "Категория" Button
+    t =    55.20s     Check for interrupting elements affecting "Категория" Button
+    t =    55.71s     Found 1 interrupting element:
+    t =    55.71s         Find the Alert (Identity Binding)
+    t =    56.02s Alert from Target Application 'dakacom.Tenra'
+    t =    56.03s     Invoking UI interruption monitors for Alert from Target Application 'dakacom.Tenra'
+    t =    56.03s         Find the Alert
+    t =    56.50s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    57.38s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    57.76s         Checking existence of `Button (Elements matching predicate 'label CONTAINS[d] "Don’t" OR label CONTAINS "Cancel"')`
+    t =    58.15s         Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =    58.40s         Find: Descendants matching type Alert
+    t =    58.41s         Find: Identity Binding
+    t =    58.87s         Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =    59.06s         Find: Descendants matching type Alert
+    t =    59.06s         Find: Identity Binding
+    t =    59.07s         Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =    59.31s         Find: Descendants matching type Alert
+    t =    59.32s         Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =    59.68s Default interruption handler not attempting to dismiss alert: unable to find any qualified button in Attributes: Alert, 0x109253200, {{0.0, 0.0}, {440.0, 922.0}}
+Element subtree:
+ →Alert, 0x109253200, {{0.0, 0.0}, {440.0, 922.0}}
+    ScrollView, 0x109253340, {{0.0, 0.0}, {440.0, 785.3}}
+      Other, 0x109253480, {{0.0, 0.0}, {440.0, 785.3}}
+        Other, 0x1092535c0, {{0.0, 0.0}, {440.0, 102.0}}
+      Other, 0x109253700, {{0.0, 0.0}, {440.0, 785.3}}
+      Other, 0x109253840, {{0.0, 62.0}, {440.0, 723.3}}
+        Image, 0x109253980, {{110.0, 261.0}, {220.0, 220.0}}, label: 'Новый облик Тэна'
+          Other, 0x109253ac0, {{93.0, 237.3}, {254.0, 254.3}}
+        StaticText, 0x109253c00, {{97.8, 500.8}, {244.3, 34.0}}, label: 'Новый облик Тэна'
+        StaticText, 0x109253d40, {{65.8, 542.8}, {308.3, 43.7}}, label: 'Аквариум
+Витает в облаках и живёт с рыбкой'
+      Other, 0x109253e80, {{407.0, 62.0}, {30.0, 723.3}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 %
+        Other, 0x10925c000, {{434.0, 65.0}, {3.0, 717.3}}
+      Other, 0x10925c140, {{407.0, 62.0}, {30.0, 723.3}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 %
+        Other, 0x10925c280, {{434.0, 65.0}, {3.0, 717.3}}
+    Other, 0x10925c3c0, {{0.0, 62.0}, {440.0, 860.0}}
+    Button, 0x10925c500, {{16.0, 797.3}, {408.0, 50.3}}, label: 'Примерить'
+    Button, 0x10925c640, {{16.0, 855.7}, {408.0, 50.3}}, label: 'Позже'
+Path to element:
+ →Application, 0x1091ab700, pid: 29755, label: 'Tenra'
+  ↳Window (Main), 0x109252bc0, {{0.0, 0.0}, {440.0, 956.0}}
+   ↳Other, 0x109252d00, {{0.0, 0.0}, {440.0, 956.0}}
+    ↳Other, 0x109252e40, {{0.0, 0.0}, {440.0, 956.0}}
+     ↳Other, 0x109252f80, {{0.0, 0.0}, {440.0, 956.0}}
+      ↳Other, 0x1092530c0, {{0.0, 0.0}, {440.0, 956.0}}
+       ↳Alert, 0x109253200, {{0.0, 0.0}, {440.0, 922.0}}
+Query chain:
+ →Find: Target Application 'dakacom.Tenra'
+  Output: {
+    Application, 0x10939e1c0, pid: 29755, label: 'Tenra'
+  }
+  ↪︎Find: Descendants matching type Alert
+    Output: {
+      Alert, 0x10939cc80, {{0.0, 0.0}, {440.0, 922.0}}
+      Alert, 0x10936b5c0, {{0.0, 116.0}, {0.0, 0.0}}
+    }
+    ↪︎Find: Identity Binding
+      Output: {
+        Alert, 0x10935fac0, {{0.0, 0.0}, {440.0, 922.0}}
+      }
+.
+    t =    59.69s         Find the Alert at {{0.0, 0.0}, {440.0, 922.0}}
+    t =    59.94s         Find the Alert
+    t =    60.09s No monitors handled UI interruption, checking to see if element still exists...
+    t =    60.12s             Checking existence of `Alert`
+    t =    60.32s Did not handle the interruption, but will attempt to continue…
+    t =    60.33s     Synthesize event
+    t =    60.41s         Scroll element to visible
+    t =    60.45s         Find the "Категория" Button
+    t =    60.74s         Computed hit point {-1, -1} after scrolling to visible
+    t =    61.10s     Wait for dakacom.Tenra to idle
+    t =    61.55s Checking existence of `"Дата" Button`
+    t =    62.05s Checking existence of `"Дата" Button`
+    t =    62.56s Checking existence of `"Дата" Button`
+    t =    63.06s Checking existence of `"Дата" Button`
+    t =    63.56s Checking existence of `"Дата" Button`
+    t =    64.10s Checking existence of `"Дата" Button`
+    t =    64.62s Checking existence of `"Дата" Button`
+    t =    65.12s Checking existence of `"Дата" Button`
+    t =    65.63s Checking existence of `"Дата" Button`
+    t =    66.13s Checking existence of `"Дата" Button`
+    t =    66.62s Checking existence of `"Дата" Button`
+    t =    67.11s Checking existence of `"Дата" Button`
+PROBE|open|back-1: NOT OPEN
+    t =    67.54s Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =    68.28s Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =    68.47s Tap "Категория" Button
+    t =    68.47s     Wait for dakacom.Tenra to idle
+    t =    68.48s     Find the "Категория" Button
+    t =    68.76s     Check for interrupting elements affecting "Категория" Button
+    t =    68.94s     Synthesize event
+    t =    69.28s     Wait for dakacom.Tenra to idle
+    t =    73.86s Checking existence of `"Дата" Button`
+    t =    74.14s Checking existence of `"5" Button`
+PROBE|open|back-1: second tap open=true
+    t =    74.41s Checking existence of `"Дата" Button`
+    t =    74.51s Checking existence of `"5" Button`
+    t =    74.74s Tap Button (First Match)
+    t =    74.74s     Wait for dakacom.Tenra to idle
+    t =    74.75s     Find the Button (First Match)
+    t =    75.20s     Check for interrupting elements affecting "BackButton" Button
+    t =    75.68s     Synthesize event
+    t =    76.13s     Wait for dakacom.Tenra to idle
+    t =    78.79s Checking existence of `"Дата" Button`
+PROBE|open|back-1: closed=true
+    t =    79.26s Checking existence of `Button (First Match)`
+    t =    81.29s Checking existence of `Button (First Match)`
+    t =    82.33s Find the Button (First Match)
+    t =    83.57s Checking existence of `"Категория" Button`
+    t =    84.43s Find the "Категория" Button
+PROBE|open|back-2: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =    84.95s Checking existence of `"Категория" Button`
+    t =    85.20s Tap "Категория" Button
+    t =    85.20s     Wait for dakacom.Tenra to idle
+    t =    85.21s     Find the "Категория" Button
+    t =    85.49s     Check for interrupting elements affecting "Категория" Button
+    t =    85.61s     Synthesize event
+    t =    85.94s     Wait for dakacom.Tenra to idle
+    t =    86.93s Checking existence of `"Дата" Button`
+    t =    87.05s Checking existence of `"5" Button`
+PROBE|open|back-2: OPEN at tick 1
+    t =    88.12s Tap Button (First Match)
+    t =    88.13s     Wait for dakacom.Tenra to idle
+    t =    88.13s     Find the Button (First Match)
+    t =    88.22s     Check for interrupting elements affecting "BackButton" Button
+    t =    88.31s     Synthesize event
+    t =    88.65s     Wait for dakacom.Tenra to idle
+    t =    91.11s Checking existence of `"Дата" Button`
+PROBE|open|back-2: closed=true
+    t =    91.23s Checking existence of `Button (First Match)`
+    t =    91.41s Checking existence of `Button (First Match)`
+    t =    91.60s Find the Button (First Match)
+    t =    91.83s Checking existence of `"Категория" Button`
+    t =    92.02s Find the "Категория" Button
+PROBE|open|back-3: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =    92.23s Checking existence of `"Категория" Button`
+    t =    92.43s Tap "Категория" Button
+    t =    92.43s     Wait for dakacom.Tenra to idle
+    t =    92.45s     Find the "Категория" Button
+    t =    92.66s     Check for interrupting elements affecting "Категория" Button
+    t =    92.77s     Synthesize event
+    t =    93.10s     Wait for dakacom.Tenra to idle
+    t =    94.08s Checking existence of `"Дата" Button`
+    t =    94.17s Checking existence of `"5" Button`
+PROBE|open|back-3: OPEN at tick 1
+    t =    95.24s Tap Button (First Match)
+    t =    95.24s     Wait for dakacom.Tenra to idle
+    t =    95.24s     Find the Button (First Match)
+    t =    95.30s     Check for interrupting elements affecting "BackButton" Button
+    t =    95.39s     Synthesize event
+    t =    95.71s     Wait for dakacom.Tenra to idle
+    t =    98.26s Checking existence of `"Дата" Button`
+PROBE|open|back-3: closed=true
+    t =    98.36s Checking existence of `Button (First Match)`
+    t =    98.64s Checking existence of `Button (First Match)`
+    t =    99.17s Find the Button (First Match)
+    t =    99.77s Checking existence of `"Категория" Button`
+    t =   100.01s Find the "Категория" Button
+PROBE|open|back-4: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =   100.23s Checking existence of `"Категория" Button`
+    t =   100.46s Tap "Категория" Button
+    t =   100.46s     Wait for dakacom.Tenra to idle
+    t =   100.47s     Find the "Категория" Button
+    t =   100.76s     Check for interrupting elements affecting "Категория" Button
+    t =   100.86s     Synthesize event
+    t =   101.19s     Wait for dakacom.Tenra to idle
+    t =   102.26s Checking existence of `"Дата" Button`
+    t =   102.34s Checking existence of `"5" Button`
+PROBE|open|back-4: OPEN at tick 1
+    t =   103.42s Tap Button (First Match)
+    t =   103.42s     Wait for dakacom.Tenra to idle
+    t =   103.43s     Find the Button (First Match)
+    t =   103.56s     Check for interrupting elements affecting "BackButton" Button
+    t =   103.66s     Synthesize event
+    t =   104.03s     Wait for dakacom.Tenra to idle
+    t =   106.58s Checking existence of `"Дата" Button`
+PROBE|open|back-4: closed=true
+    t =   106.69s Checking existence of `Button (First Match)`
+    t =   106.93s Checking existence of `Button (First Match)`
+    t =   107.10s Find the Button (First Match)
+    t =   107.36s Checking existence of `"Категория" Button`
+    t =   107.54s Find the "Категория" Button
+PROBE|open|edge-1: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =   107.74s Checking existence of `"Категория" Button`
+    t =   107.93s Tap "Категория" Button
+    t =   107.93s     Wait for dakacom.Tenra to idle
+    t =   107.93s     Find the "Категория" Button
+    t =   108.12s     Check for interrupting elements affecting "Категория" Button
+    t =   108.21s     Synthesize event
+    t =   108.54s     Wait for dakacom.Tenra to idle
+    t =   109.62s Checking existence of `"Дата" Button`
+    t =   109.69s Checking existence of `"5" Button`
+PROBE|open|edge-1: OPEN at tick 1
+    t =   110.79s Press Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) for 0.1 seconds, then drag to Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) -> (300.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   110.79s     Wait for dakacom.Tenra to idle
+    t =   110.80s     Find the Target Application 'dakacom.Tenra'
+    t =   110.88s     Check for interrupting elements affecting "Tenra" Application
+    t =   110.97s     Synthesize event
+    t =   110.99s         Find the Target Application 'dakacom.Tenra'
+    t =   111.04s         Find the Target Application 'dakacom.Tenra'
+    t =   111.10s         Find the Target Application 'dakacom.Tenra'
+    t =   111.16s         Find the Target Application 'dakacom.Tenra'
+    t =   111.22s         Find the Target Application 'dakacom.Tenra'
+    t =   111.83s     Wait for dakacom.Tenra to idle
+    t =   114.11s Checking existence of `"Дата" Button`
+PROBE|open|edge-1: closed=true
+    t =   114.22s Checking existence of `Button (First Match)`
+    t =   114.50s Checking existence of `Button (First Match)`
+    t =   114.73s Find the Button (First Match)
+    t =   115.05s Checking existence of `"Категория" Button`
+    t =   115.30s Find the "Категория" Button
+PROBE|open|edge-2: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =   115.58s Checking existence of `"Категория" Button`
+    t =   115.87s Tap "Категория" Button
+    t =   115.87s     Wait for dakacom.Tenra to idle
+    t =   115.89s     Find the "Категория" Button
+    t =   116.12s     Check for interrupting elements affecting "Категория" Button
+    t =   116.25s     Synthesize event
+    t =   116.58s     Wait for dakacom.Tenra to idle
+    t =   117.58s Checking existence of `"Дата" Button`
+    t =   117.76s Checking existence of `"5" Button`
+PROBE|open|edge-2: OPEN at tick 1
+    t =   118.85s Press Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) for 0.1 seconds, then drag to Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) -> (300.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   118.85s     Wait for dakacom.Tenra to idle
+    t =   118.86s     Find the Target Application 'dakacom.Tenra'
+    t =   118.95s     Check for interrupting elements affecting "Tenra" Application
+    t =   119.03s     Synthesize event
+    t =   119.04s         Find the Target Application 'dakacom.Tenra'
+    t =   119.13s         Find the Target Application 'dakacom.Tenra'
+    t =   119.20s         Find the Target Application 'dakacom.Tenra'
+    t =   119.25s         Find the Target Application 'dakacom.Tenra'
+    t =   119.33s         Find the Target Application 'dakacom.Tenra'
+    t =   119.95s     Wait for dakacom.Tenra to idle
+    t =   122.21s Checking existence of `"Дата" Button`
+PROBE|open|edge-2: closed=true
+    t =   122.33s Checking existence of `Button (First Match)`
+    t =   122.67s Checking existence of `Button (First Match)`
+    t =   122.96s Find the Button (First Match)
+    t =   123.24s Checking existence of `"Категория" Button`
+    t =   123.44s Find the "Категория" Button
+PROBE|open|edge-3: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =   123.68s Checking existence of `"Категория" Button`
+    t =   123.92s Tap "Категория" Button
+    t =   123.92s     Wait for dakacom.Tenra to idle
+    t =   123.93s     Find the "Категория" Button
+    t =   124.19s     Check for interrupting elements affecting "Категория" Button
+    t =   124.29s     Synthesize event
+    t =   124.62s     Wait for dakacom.Tenra to idle
+    t =   125.58s Checking existence of `"Дата" Button`
+    t =   125.66s Checking existence of `"5" Button`
+PROBE|open|edge-3: OPEN at tick 1
+    t =   126.75s Press Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) for 0.1 seconds, then drag to Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) -> (300.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   126.75s     Wait for dakacom.Tenra to idle
+    t =   126.76s     Find the Target Application 'dakacom.Tenra'
+    t =   126.82s     Check for interrupting elements affecting "Tenra" Application
+    t =   126.90s     Synthesize event
+    t =   126.91s         Find the Target Application 'dakacom.Tenra'
+    t =   127.04s         Find the Target Application 'dakacom.Tenra'
+    t =   127.13s         Find the Target Application 'dakacom.Tenra'
+    t =   127.20s         Find the Target Application 'dakacom.Tenra'
+    t =   127.28s         Find the Target Application 'dakacom.Tenra'
+    t =   127.90s     Wait for dakacom.Tenra to idle
+    t =   130.43s Checking existence of `"Дата" Button`
+PROBE|open|edge-3: closed=true
+    t =   130.54s Checking existence of `Button (First Match)`
+    t =   130.78s Checking existence of `Button (First Match)`
+    t =   131.10s Find the Button (First Match)
+    t =   131.49s Checking existence of `"Категория" Button`
+    t =   131.74s Find the "Категория" Button
+PROBE|open|edge-4: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =   131.96s Checking existence of `"Категория" Button`
+    t =   132.13s Tap "Категория" Button
+    t =   132.13s     Wait for dakacom.Tenra to idle
+    t =   132.14s     Find the "Категория" Button
+    t =   132.34s     Check for interrupting elements affecting "Категория" Button
+    t =   132.42s     Synthesize event
+    t =   132.74s     Wait for dakacom.Tenra to idle
+    t =   133.69s Checking existence of `"Дата" Button`
+    t =   133.80s Checking existence of `"5" Button`
+PROBE|open|edge-4: OPEN at tick 1
+    t =   134.88s Press Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) for 0.1 seconds, then drag to Target Application 'dakacom.Tenra'[0.00, 0.45] -> (1.0, 0.0) -> (300.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   134.88s     Wait for dakacom.Tenra to idle
+    t =   134.88s     Find the Target Application 'dakacom.Tenra'
+    t =   134.98s     Check for interrupting elements affecting "Tenra" Application
+    t =   135.10s     Synthesize event
+    t =   135.10s         Find the Target Application 'dakacom.Tenra'
+    t =   135.16s         Find the Target Application 'dakacom.Tenra'
+    t =   135.21s         Find the Target Application 'dakacom.Tenra'
+    t =   135.26s         Find the Target Application 'dakacom.Tenra'
+    t =   135.33s         Find the Target Application 'dakacom.Tenra'
+    t =   135.94s     Wait for dakacom.Tenra to idle
+    t =   138.19s Checking existence of `"Дата" Button`
+PROBE|open|edge-4: closed=true
+    t =   138.27s Checking existence of `Button (First Match)`
+    t =   138.44s Checking existence of `Button (First Match)`
+    t =   138.63s Find the Button (First Match)
+    t =   138.86s Checking existence of `"Категория" Button`
+    t =   139.08s Find the "Категория" Button
+PROBE|open|middle: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+    t =   139.29s Checking existence of `"Категория" Button`
+    t =   139.49s Tap "Категория" Button
+    t =   139.49s     Wait for dakacom.Tenra to idle
+    t =   139.50s     Find the "Категория" Button
+    t =   139.74s     Check for interrupting elements affecting "Категория" Button
+    t =   139.86s     Synthesize event
+    t =   140.20s     Wait for dakacom.Tenra to idle
+    t =   141.20s Checking existence of `"Дата" Button`
+    t =   141.29s Checking existence of `"5" Button`
+PROBE|open|middle: OPEN at tick 1
+    t =   142.37s Press Target Application 'dakacom.Tenra'[0.30, 0.20] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.20] -> (260.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   142.37s     Wait for dakacom.Tenra to idle
+    t =   142.37s     Find the Target Application 'dakacom.Tenra'
+    t =   142.43s     Check for interrupting elements affecting "Tenra" Application
+    t =   142.55s     Synthesize event
+    t =   142.56s         Find the Target Application 'dakacom.Tenra'
+    t =   142.66s         Find the Target Application 'dakacom.Tenra'
+    t =   142.72s         Find the Target Application 'dakacom.Tenra'
+    t =   142.77s         Find the Target Application 'dakacom.Tenra'
+    t =   142.87s         Find the Target Application 'dakacom.Tenra'
+    t =   143.40s     Wait for dakacom.Tenra to idle
+    t =   144.41s Checking existence of `"Дата" Button`
+    t =   144.47s Checking existence of `"5" Button`
+PROBE|add|clean right y=0.2: open=true
+    t =   144.53s Press Target Application 'dakacom.Tenra'[0.30, 0.32] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.32] -> (260.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   144.53s     Wait for dakacom.Tenra to idle
+    t =   144.53s     Find the Target Application 'dakacom.Tenra'
+    t =   144.57s     Check for interrupting elements affecting "Tenra" Application
+    t =   144.66s     Synthesize event
+    t =   144.67s         Find the Target Application 'dakacom.Tenra'
+    t =   144.71s         Find the Target Application 'dakacom.Tenra'
+    t =   144.76s         Find the Target Application 'dakacom.Tenra'
+    t =   144.81s         Find the Target Application 'dakacom.Tenra'
+    t =   144.88s         Find the Target Application 'dakacom.Tenra'
+    t =   145.40s     Wait for dakacom.Tenra to idle
+    t =   146.41s Checking existence of `"Дата" Button`
+    t =   146.48s Checking existence of `"5" Button`
+PROBE|add|clean right y=0.32: open=true
+    t =   146.54s Press Target Application 'dakacom.Tenra'[0.30, 0.44] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.44] -> (260.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   146.54s     Wait for dakacom.Tenra to idle
+    t =   146.54s     Find the Target Application 'dakacom.Tenra'
+    t =   146.63s     Check for interrupting elements affecting "Tenra" Application
+    t =   146.69s     Synthesize event
+    t =   146.70s         Find the Target Application 'dakacom.Tenra'
+    t =   146.77s         Find the Target Application 'dakacom.Tenra'
+    t =   146.82s         Find the Target Application 'dakacom.Tenra'
+    t =   146.87s         Find the Target Application 'dakacom.Tenra'
+    t =   146.94s         Find the Target Application 'dakacom.Tenra'
+    t =   147.47s     Wait for dakacom.Tenra to idle
+    t =   148.89s Checking existence of `"Дата" Button`
+    t =   148.95s Checking existence of `"5" Button`
+PROBE|add|clean right y=0.44: open=true
+    t =   148.99s Checking existence of `"4" Button`
+    t =   149.06s Tap "4" Button
+    t =   149.06s     Wait for dakacom.Tenra to idle
+    t =   149.07s     Find the "4" Button
+    t =   149.16s     Check for interrupting elements affecting "4" Button
+    t =   149.22s     Synthesize event
+    t =   149.53s     Wait for dakacom.Tenra to idle
+    t =   149.54s Checking existence of `"5" Button`
+    t =   149.62s Tap "5" Button
+    t =   149.62s     Wait for dakacom.Tenra to idle
+    t =   149.62s     Find the "5" Button
+    t =   149.68s     Check for interrupting elements affecting "5" Button
+    t =   149.74s     Synthesize event
+    t =   150.06s     Wait for dakacom.Tenra to idle
+    t =   150.07s Press Target Application 'dakacom.Tenra'[0.30, 0.20] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.20] -> (260.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   150.07s     Wait for dakacom.Tenra to idle
+    t =   150.08s     Find the Target Application 'dakacom.Tenra'
+    t =   150.14s     Check for interrupting elements affecting "Tenra" Application
+    t =   150.22s     Synthesize event
+    t =   150.23s         Find the Target Application 'dakacom.Tenra'
+    t =   150.27s         Find the Target Application 'dakacom.Tenra'
+    t =   150.32s         Find the Target Application 'dakacom.Tenra'
+    t =   150.36s         Find the Target Application 'dakacom.Tenra'
+    t =   150.42s         Find the Target Application 'dakacom.Tenra'
+    t =   150.93s     Wait for dakacom.Tenra to idle
+    t =   151.94s Checking existence of `"Дата" Button`
+    t =   152.00s Checking existence of `"5" Button`
+    t =   152.09s Checking existence of `"Закрыть без сохранения?" StaticText`
+PROBE|add|typed right y=0.2: open=true asks=false
+    t =   152.17s Press Target Application 'dakacom.Tenra'[0.30, 0.32] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.32] -> (260.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   152.17s     Wait for dakacom.Tenra to idle
+    t =   152.18s     Find the Target Application 'dakacom.Tenra'
+    t =   152.26s     Check for interrupting elements affecting "Tenra" Application
+    t =   152.33s     Synthesize event
+    t =   152.34s         Find the Target Application 'dakacom.Tenra'
+    t =   152.39s         Find the Target Application 'dakacom.Tenra'
+    t =   152.44s         Find the Target Application 'dakacom.Tenra'
+    t =   152.50s         Find the Target Application 'dakacom.Tenra'
+    t =   152.72s         Find the Target Application 'dakacom.Tenra'
+    t =   153.25s     Wait for dakacom.Tenra to idle
+    t =   154.26s Checking existence of `"Дата" Button`
+    t =   154.34s Checking existence of `"5" Button`
+    t =   154.42s Checking existence of `"Закрыть без сохранения?" StaticText`
+PROBE|add|typed right y=0.32: open=true asks=false
+    t =   154.47s Press Target Application 'dakacom.Tenra'[0.30, 0.44] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.44] -> (260.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   154.47s     Wait for dakacom.Tenra to idle
+    t =   154.48s     Find the Target Application 'dakacom.Tenra'
+    t =   154.53s     Check for interrupting elements affecting "Tenra" Application
+    t =   154.59s     Synthesize event
+    t =   154.60s         Find the Target Application 'dakacom.Tenra'
+    t =   154.64s         Find the Target Application 'dakacom.Tenra'
+    t =   154.73s         Find the Target Application 'dakacom.Tenra'
+    t =   154.79s         Find the Target Application 'dakacom.Tenra'
+    t =   154.87s         Find the Target Application 'dakacom.Tenra'
+    t =   155.40s     Wait for dakacom.Tenra to idle
+    t =   156.82s Checking existence of `"Дата" Button`
+    t =   156.90s Checking existence of `"5" Button`
+    t =   156.96s Checking existence of `"Закрыть без сохранения?" StaticText`
+PROBE|add|typed right y=0.44: open=true asks=false
+    t =   157.01s Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =   157.35s Requesting snapshot of accessibility hierarchy for app with pid 29755
+    t =   157.45s Checking existence of `Any (First Match)`
+    t =   157.55s Tap Any (First Match)
+    t =   157.55s     Wait for dakacom.Tenra to idle
+    t =   157.56s     Find the Any (First Match)
+    t =   157.66s     Check for interrupting elements affecting "transactionForm.merchant" Button
+    t =   157.77s     Synthesize event
+    t =   158.09s     Wait for dakacom.Tenra to idle
+    t =   194.99s Press Target Application 'dakacom.Tenra'[0.30, 0.50] for 0.0 seconds, then drag to Target Application 'dakacom.Tenra'[0.30, 0.50] -> (300.0, 0.0) with velocity of 1200.00 pixels per second, and then hold for 0.0 seconds 
+    t =   194.99s     Wait for dakacom.Tenra to idle
+    t =   195.49s     Find the Target Application 'dakacom.Tenra'
+    t =   196.90s     Check for interrupting elements affecting "Tenra" Application
+    t =   197.30s     Synthesize event
+    t =   197.30s         Find the Target Application 'dakacom.Tenra'
+    t =   197.43s         Find the Target Application 'dakacom.Tenra'
+    t =   197.57s         Find the Target Application 'dakacom.Tenra'
+    t =   197.64s         Find the Target Application 'dakacom.Tenra'
+    t =   197.76s         Find the Target Application 'dakacom.Tenra'
+    t =   198.57s     Wait for dakacom.Tenra to idle
+    t =   202.01s Checking existence of `"Дата" Button`
+PROBE|add|after the merchants' middle swipe: form=false
+    t =   202.23s Checking existence of `"Дата" Button`
+    t =   202.34s Tear Down
+Test Case '-[TenraUITests.SwipeProbeTests test1AddForm]' passed (203.288 seconds).
+Test Suite 'SwipeProbeTests' passed at 2026-12-29 14:21:30.322.
+	 Executed 1 test, with 0 failures (0 unexpected) in 203.288 (203.292) seconds
+Test Suite 'TenraUITests.xctest' passed at 2026-12-29 14:21:30.323.
+	 Executed 1 test, with 0 failures (0 unexpected) in 203.288 (203.293) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 14:21:30.323.
+	 Executed 1 test, with 0 failures (0 unexpected) in 203.288 (203.297) seconds
+2026-12-29 14:21:31.761 xcodebuild[25940:71521] [MT] IDETestOperationsObserverDebug: 239.062 elapsed -- Testing started completed.
+2026-12-29 14:21:31.761 xcodebuild[25940:71521] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 14:21:31.761 xcodebuild[25940:71521] [MT] IDETestOperationsObserverDebug: 239.062 sec, +239.062 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-Tenra-2026.12.29_14-17-32-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

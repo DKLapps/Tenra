@@ -1,0 +1,36 @@
+PROBE|screen|size=(440.0, 956.0)
+PROBE|open|overlay
+PROBE|open|back-1: chip exists=true hittable=false frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|back-1: NOT OPEN
+PROBE|open|back-1: second tap open=true
+PROBE|open|back-1: closed=true
+PROBE|open|back-2: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|back-2: OPEN at tick 1
+PROBE|open|back-2: closed=true
+PROBE|open|back-3: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|back-3: OPEN at tick 1
+PROBE|open|back-3: closed=true
+PROBE|open|back-4: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|back-4: OPEN at tick 1
+PROBE|open|back-4: closed=true
+PROBE|open|edge-1: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|edge-1: OPEN at tick 1
+PROBE|open|edge-1: closed=true
+PROBE|open|edge-2: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|edge-2: OPEN at tick 1
+PROBE|open|edge-2: closed=true
+PROBE|open|edge-3: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|edge-3: OPEN at tick 1
+PROBE|open|edge-3: closed=true
+PROBE|open|edge-4: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|edge-4: OPEN at tick 1
+PROBE|open|edge-4: closed=true
+PROBE|open|middle: chip exists=true hittable=true frame=(34.0, 572.0, 89.66666666666667, 102.0)
+PROBE|open|middle: OPEN at tick 1
+PROBE|add|clean right y=0.2: open=true
+PROBE|add|clean right y=0.32: open=true
+PROBE|add|clean right y=0.44: open=true
+PROBE|add|typed right y=0.2: open=true asks=false
+PROBE|add|typed right y=0.32: open=true asks=false
+PROBE|add|typed right y=0.44: open=true asks=false
+PROBE|add|after the merchants' middle swipe: form=false
