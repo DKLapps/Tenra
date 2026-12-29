@@ -178,7 +178,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 ---
 
 <!-- designkit:agents:start -->
-<!-- From DesignKit 9.31.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
+<!-- From DesignKit 9.32.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
 
 ## DesignKit for an app's agent
 
@@ -235,9 +235,9 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
    screen size: the width the view gets decides.
 9. No form closes by a missed swipe (9.29.0): it knows whether the person changed anything
    (`FormBaseline`) and passes it to `EditSheetContainer(hasChanges:)` or
-   `.confirmsUnsavedChanges(_:request:)`. A pushed screen with something dragged sideways (a slider,
-   a carousel, a chart) has `.backSwipeFromEdge()`. A form never opens by a zoom, and every sheet
-   has its ✕.
+   `.holdsUnsavedChanges(_:)` (9.32.0); its ✕ and Back close at once, with no question. A pushed
+   screen with something dragged sideways (a slider, a carousel, a chart) has
+   `.backSwipeFromEdge()`. A form never opens by a zoom, and every sheet has its ✕.
 10. DesignKit ships no translations: the app adds the strings of DesignKit's own keys. A component
    you start using, or a new DesignKit version, can bring keys: add each to the app's string
    catalogue in every language the app ships (`docs/localization-keys.md` in the DesignKit
@@ -270,7 +270,7 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
 | Tags or chips that should not take the screen | `ChipFlow` (rows up to `maxRows`, the rest "+N", 8.27.0) |
 | Photos | `RemotePhoto`, `PhotoTile`, `PhotoGrid`, `PhotoCarousel`, `PhotoViewer` |
 | Edit sheet | `EditSheetContainer(hasChanges:)`, `EditableHero`, `AmountEntrySheet` |
-| A form with a bar of its own, a pushed form, a screen with a slider or a chart | `.confirmsUnsavedChanges`, `.backSwipeFromEdge()` (9.29.0) |
+| A form with a bar of its own, a pushed form, a screen with a slider or a chart | `.holdsUnsavedChanges` (9.32.0), `.backSwipeFromEdge()` (9.29.0) |
 | The top of a detail screen | `HeroSection`; on colour `.heroBackground(color)`, on a picture `.heroBackground(clearHeight:picture:)` (8.14.0), with `.heroScrollEdge()` on the scroll view |
 | A moment of success | `.celebration`, `.completionMoment` |
 | A screen on an iPad or a Mac | `.readableWidth()`; cards side by side in `CardList(layout: .grid)` (8.15.0) or `LazyVGrid(columns: AppLayout.cardColumns())` under `.readableWidth(AppLayout.wideWidth)`; a main column with summaries beside it in `AdaptiveColumns` (the phone's layout in `narrow:`); list and detail in `NavigationSplitView` |
