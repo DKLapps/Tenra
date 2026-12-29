@@ -86,11 +86,11 @@ jobs:
             -destination "platform=iOS Simulator,id=$SIM" \
             -derivedDataPath "$RUNNER_TEMP/dd" \
             -only-testing:TenraUITests/SwipeProbeTests/test1AddForm \
-            -only-testing:TenraUITests/SwipeProbeTests/test6InsightChart \
             -parallel-testing-enabled NO \
             2>&1 | tee probe-run.log | grep -aE "PROBE\||Test case .* (passed|failed|skipped)|error:|\*\* TEST" || true
           touch "$OUT/done"; wait "$FILM" || true
           grep -aE "PROBE\||error:|Test case" probe-run.log > "$OUT/probe.txt" || true
+          cp probe-run.log "$OUT/run.txt" || true
           for f in "$OUT"/*.png; do sips --resampleWidth 600 "$f" >/dev/null || true; done
           rm -f "$OUT/done" "$OUT/rec"
           ls -R "$RUNNER_TEMP/shots"

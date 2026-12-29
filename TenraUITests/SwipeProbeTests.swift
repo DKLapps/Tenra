@@ -123,37 +123,66 @@ final class SwipeProbeTests: XCTestCase {
                    withVelocity: XCUIGestureVelocity(rawValue: 1400), thenHoldForDuration: 0)
     }
 
-    func test1AddForm() {
-        // The demo's new look for Ten comes over the home once.
-        sleep(8)
-        let later = app.buttons["Позже"].firstMatch
-        if later.waitForExistence(timeout: 10) { later.tap(); sleep(2) }
-        let chip = categoryChip()
-        let open = {
-            chip.tap()
-            XCTAssertTrue(self.app.buttons["Дата"].waitForExistence(timeout: 10), "the add form did not open")
-            sleep(2)
+    private var addIsOpen: Bool { app.buttons["Дата"].exists && app.buttons["5"].exists }
+
+    /// One tap on the category: did the form open, and what is on the screen when it did not.
+    @discardableResult
+    private func openAdd(_ what: String) -> Bool {
+        let chip = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Категория")).firstMatch
+        log("open", "\(what): chip exists=\(chip.exists) hittable=\(chip.exists && chip.isHittable) frame=\(chip.exists ? "\(chip.frame)" : "-")")
+        guard chip.exists else { snap("open-\(what)-nochip"); return false }
+        chip.tap()
+        for tick in 1...12 {
+            usleep(400_000)
+            if addIsOpen { log("open", "\(what): OPEN at tick \(tick)"); sleep(1); return true }
         }
-        open()
+        log("open", "\(what): NOT OPEN")
+        snap("open-\(what)-failed")
+        tree("open-\(what)-failed")
+        chip.tap()
+        sleep(3)
+        log("open", "\(what): second tap open=\(addIsOpen)")
+        snap("open-\(what)-second")
+        return addIsOpen
+    }
+
+    func test1AddForm() {
+        snap("open-0-home")
+        sleep(6)
+        let later = app.buttons["Позже"].firstMatch
+        if later.waitForExistence(timeout: 12) { log("open", "overlay"); later.tap(); sleep(3) }
+        snap("open-1-home")
+        for round in 1...4 {
+            guard openAdd("back-\(round)") else { continue }
+            back(); sleep(2)
+            log("open", "back-\(round): closed=\(!addIsOpen)")
+        }
+        for round in 1...4 {
+            guard openAdd("edge-\(round)") else { continue }
+            edgeSwipe(); sleep(2)
+            log("open", "edge-\(round): closed=\(!addIsOpen)")
+        }
+        guard openAdd("middle") else { return }
+        for y in [0.2, 0.32, 0.44] { swipe(y: y, dx: 260, dy: 0); sleep(1); log("add", "clean right y=\(y): open=\(addIsOpen)") }
         typeAmount()
-        // A screen opened from the form goes back from its middle, and the form still asks.
+        for y in [0.2, 0.32, 0.44] { swipe(y: y, dx: 260, dy: 0); sleep(1); log("add", "typed right y=\(y): open=\(addIsOpen) asks=\(asks)") }
+        tree("add-typed")
         let merchant = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Продав")).firstMatch
-        if merchant.exists, merchant.isHittable {
+        if merchant.exists {
             merchant.tap()
             sleep(2)
             snap("add-merchant")
-            log("add", "merchant open: form hidden=\(!formIsOpen)")
             swipe(y: 0.5, dx: 300, dy: 0)
             sleep(2)
             snap("add-merchant-back")
-            log("add", "after the merchants' middle swipe: form=\(formIsOpen)")
-            if formIsOpen { expect(outcome("add", "edge after merchants", isOpen: { self.formIsOpen }) { edgeSwipe() }, "ASKED", "add, the edge after merchants"); app.alerts.firstMatch.buttons["Закрыть"].tap(); sleep(2) }
-        } else {
-            log("add", "no merchant row")
-            tree("add")
-            back(); app.alerts.firstMatch.buttons["Закрыть"].tap(); sleep(2)
-        }
-        pushedForm("add", open: open, isOpen: { self.formIsOpen }, type: typeAmount, ys: [0.2, 0.44])
+            log("add", "after the merchants' middle swipe: form=\(addIsOpen)")
+        } else { log("add", "no merchant row") }
+        guard addIsOpen else { return }
+        edgeSwipe(); sleep(1)
+        log("add", "edge: asks=\(asks)")
+        app.alerts.firstMatch.buttons["Закрыть"].tap(); sleep(2)
+        log("add", "after Закрыть: open=\(addIsOpen)")
+        openAdd("after-question")
     }
 
     func test2EditForm() {
