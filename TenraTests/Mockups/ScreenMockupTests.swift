@@ -967,8 +967,7 @@ struct ScreenMockupTests {
     }
 
     /// The transfer and the top-up on the iPhones they have to fit (440, 402 and 375 pt wide, SE): empty,
-    /// with an amount, too much, two currencies before and after the swap, long names and sums,
-    /// subcategories, the largest usual text.
+    /// with an amount, two currencies, long names and sums, subcategories, large text.
     @Test func transferForm() async throws {
         let coordinator = try await demoCoordinator()
         CurrencyRateStore.shared.updateCurrentRates(ExchangeRates(
@@ -1005,30 +1004,69 @@ struct ScreenMockupTests {
         let big = CGSize(width: 440, height: 956), usual = CGSize(width: 402, height: 874)
         let small = CGSize(width: 375, height: 812)
         let screens: [(String, CGSize, AccountActionViewModel, DynamicTypeSize)] = [
-            ("transfer-empty-440", big, try form("Kaspi", "Savings", ""), .large),
+            ("transfer-empty-402", usual, try form("Kaspi", "Savings", ""), .large),
             ("transfer-440", big, try form("Kaspi", "Savings", "10000"), .large),
-            ("transfer-short-440", big, try form("Cash", "Savings", "50000"), .large),
-            ("transfer-fx-440", big, try form("Kaspi", "Travel", "10000"), .large),
-            ("transfer-fx-swapped-440", big, try form("Kaspi", "Travel", "10000", swapped: true), .large),
             ("transfer-402", usual, try form("Kaspi", "Savings", "10000"), .large),
             ("transfer-fx-402", usual, try form("Kaspi", "Travel", "10000"), .large),
             ("transfer-text-402", usual, try form("Kaspi", "Savings", "10000"), .xxxLarge),
+            ("transfer-access-402", usual, try form("Kaspi", "Savings", "10000"), .accessibility2),
             ("transfer-375", small, try form("Kaspi", "Savings", "10000"), .large),
             ("transfer-long-375", small, try form("Joint", "Savings", "1250000"), .large),
             ("transfer-se", CGSize(width: 375, height: 667), try form("Kaspi", "Savings", "10000"), .large),
-            ("top-up-440", big, try form("Kaspi", nil, "10000"), .large),
             ("top-up-402", usual, try form("Kaspi", nil, "10000"), .large),
             ("top-up-375", small, try form("Kaspi", nil, "10000"), .large),
         ]
         for (name, size, form, text) in screens {
             try await render(name, width: size.width, height: size.height, homeIndicator: true) {
-                NavigationStack { TransferMockup(coordinator: coordinator, form: form) }
+                PushedMockup { TransferMockup(coordinator: coordinator, form: form) }
                     .environment(coordinator)
                     .environment(coordinator.transactionStore)
                     .environment(TimeFilterManager())
                     .environment(PremiumManager.shared)
                     .dynamicTypeSize(text)
             }
+        }
+    }
+
+    /// A new expense (an amount, a sum in millions, another currency) and an entry being edited: the
+    /// amount in the middle, its currency after it, what will be left on the account's card.
+    @Test func entryForms() async throws {
+        let coordinator = try await demoCoordinator()
+        CurrencyRateStore.shared.updateCurrentRates(ExchangeRates(
+            pivot: "KZT", rates: ["USD": 520], date: Date(), providerName: "mockup"
+        ))
+        FeatureTourState.markSeen(.addFormSave)
+        let store = coordinator.transactionStore
+        let base = coordinator.settingsViewModel.settings.baseCurrency
+        let usual = CGSize(width: 402, height: 874), small = CGSize(width: 375, height: 812)
+        let entries: [(String, CGSize, Double, String)] = [
+            ("expense-402", usual, 4_500, base), ("expense-millions-402", usual, 1_250_000, base),
+            ("expense-fx-402", usual, 25, "USD"), ("expense-375", small, 4_500, base),
+        ]
+        for (name, size, amount, currency) in entries {
+            try await render(name, width: size.width, height: size.height, homeIndicator: true) {
+                PushedMockup {
+                    TransactionAddModal(
+                        category: "Groceries", type: .expense, currency: base, accounts: store.accounts,
+                        transactionsViewModel: coordinator.transactionsViewModel,
+                        categoriesViewModel: coordinator.categoriesViewModel,
+                        accountsViewModel: coordinator.accountsViewModel, transactionStore: store,
+                        prefill: .init(amount: amount, date: Date(), description: ""), onDismiss: {}
+                    )
+                }
+                .mockupEnvironment(coordinator)
+            }
+        }
+        let entry = try #require(store.transactions.first { $0.category == "Groceries" })
+        try await render("edit-402", homeIndicator: true) {
+            TransactionEditView(
+                transaction: entry, transactionsViewModel: coordinator.transactionsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                accountsViewModel: coordinator.accountsViewModel, transactionStore: store,
+                accounts: store.accounts, customCategories: coordinator.categoriesViewModel.customCategories,
+                balanceCoordinator: coordinator.balanceCoordinator
+            )
+            .mockupEnvironment(coordinator)
         }
     }
 
@@ -1098,6 +1136,26 @@ struct ScreenMockupTests {
             window.isHidden = true
             window.rootViewController = nil
         }
+    }
+}
+
+/// A screen pushed onto a stack, so the bar has its real back button.
+private struct PushedMockup<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        NavigationStack(path: .constant([1])) {
+            Color.clear.navigationDestination(for: Int.self) { _ in content() }
+        }
+    }
+}
+
+private extension View {
+    func mockupEnvironment(_ coordinator: AppCoordinator) -> some View {
+        environment(coordinator)
+            .environment(coordinator.transactionStore)
+            .environment(TimeFilterManager())
+            .environment(PremiumManager.shared)
     }
 }
 

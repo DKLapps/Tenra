@@ -25,6 +25,8 @@ struct AccountActionView: View {
     /// The screen's whole height, the safe areas included: on a shorter iPhone the form is set
     /// closer and the keys lower, so the date buttons don't cover the description.
     @State private var screenHeight: CGFloat = 0
+    /// The screen's width: the switch in the navigation bar takes what the buttons beside it leave.
+    @State private var screenWidth: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @FocusState private var descriptionFocused: Bool
     /// The cross was tapped: the form closes, or asks first with something typed.
@@ -175,11 +177,11 @@ struct AccountActionView: View {
         }
         // Named: built with Xcode 27 the edge as it comes is hard (DesignKit 5.1.0).
         .scrollEdgeEffectStyle(.soft, for: .top)
-        .safeAreaBar(edge: .top) { topBar }
         .navigationTitle(viewModel.navigationTitleText)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbarContent }
         .toolbar(.hidden, for: .tabBar)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { screenWidth = $0 }
         .safeAreaInset(edge: .bottom, spacing: 0) { entryBar }
         .onGeometryChange(for: CGFloat.self) { proxy in
             // The keyboard counts as a safe area, so the sum stays the screen's height with it up.
@@ -268,12 +270,11 @@ struct AccountActionView: View {
                 SectionHeader(String(localized: "transactionForm.toHeader"))
                     .screenPadding()
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    // Over the header, not in it: 40 pt round, it would push the cards apart.
-                    .overlay(alignment: .trailing) {
+                    // Between the cards, in the middle; over the header, not in it: 40 pt round, it
+                    // would push the cards apart.
+                    .overlay {
                         if viewModel.canSwapTransferEnds {
                             TransferSwapButton { viewModel.swapTransferEnds() }
-                                // In line with the cards' trailing edge.
-                                .padding(.trailing, AppSpacing.md + AppSpacing.lg)
                         }
                     }
 
@@ -320,9 +321,10 @@ struct AccountActionView: View {
         }
     }
 
-    // MARK: - Top bar / Toolbar
+    // MARK: - Toolbar
 
-    private var topBar: some View {
+    /// Transfer or top-up, in the title's place (the owner's choice, 2026-12-29).
+    private var actionPicker: some View {
         @Bindable var viewModel = viewModel
         return SegmentedPicker(
             title: String(localized: "common.type"),
@@ -332,9 +334,12 @@ struct AccountActionView: View {
                 (label: String(localized: "transactionForm.topUp"), value: AccountActionViewModel.ActionType.income)
             ]
         )
-        .screenPadding()
-        .padding(.vertical, AppSpacing.md)
+        // As wide as the bar's buttons leave it: by itself it is only as wide as its labels.
+        .frame(width: screenWidth > 0 ? screenWidth - 2 * Self.barButtonRoom : nil)
     }
+
+    /// A 44 pt button at the bar's edge, with its margin and the gap after it.
+    private static let barButtonRoom: CGFloat = AppSpacing.lg + AppIconSize.Tile.sm + AppSpacing.sm
 
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
@@ -343,6 +348,7 @@ struct AccountActionView: View {
                 Button(String(localized: "button.close"), symbol: "xmark") { isClosing = true }
             }
         }
+        ToolbarItem(placement: .principal) { actionPicker }
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: {
                 showingAccountHistory = true

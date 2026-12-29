@@ -332,7 +332,6 @@
 
 // MARK: - Quick Add Transaction / Add Transaction Modal
 "quickAdd.descriptionPlaceholder" = "Опис (необов'язково)";
-"quickAdd.balanceAfter" = "Залишиться на рахунку";
 
 // MARK: - Validation Errors
 "error.validation.enterAmount" = "Введіть коректну суму";

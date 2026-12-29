@@ -26,7 +26,8 @@ struct AmountInputView: View {
     /// dismisses the system keyboard from a sibling text field).
     var onCalculatorTap: (() -> Void)? = nil
     var onAmountChange: ((String) -> Void)? = nil
-    /// `.trailing`: the chip beside the amount (DesignKit 9.28.0), for a form over the keypad.
+    /// `.trailing`: the amount in the middle and the chip after it (DesignKit 9.28.0), in a transfer,
+    /// a top-up, a new entry and an entry being edited; under it in the other forms.
     var currencyPlacement: CurrencyAmountInput.CurrencyPlacement = .below
 
     @State private var showingCustomize = false
