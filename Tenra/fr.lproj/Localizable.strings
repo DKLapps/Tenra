@@ -1927,7 +1927,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "L’assistant fonctionne dans le cloud";
-"assistant.consent.message" = "Pour répondre, il interroge Claude, un modèle d’Anthropic. Seuls votre question et ce qu’il consulte pour répondre quittent le téléphone : totaux, catégories, noms de comptes, vos objectifs et dettes, les informations qu’il retient sur vous et les opérations nécessaires. Votre base, vos reçus et relevés restent ici. Le serveur de Tenra ne garde ni questions ni réponses et vos données ne servent pas à entraîner des modèles.";
+"assistant.consent.message" = "Pour répondre, il interroge Claude, un modèle d’Anthropic. Seuls votre question, les messages précédents du chat et ce qu’il consulte pour répondre quittent le téléphone : totaux, catégories, comptes, opérations et commerçants, crédits, comptes épargne, paiements réguliers, objectifs, dettes, actifs, réglages de l’app et informations qu’il retient sur vous. Votre base, vos reçus et relevés restent ici. Le serveur de Tenra ne garde ni questions ni réponses et vos données ne servent pas à entraîner des modèles.";
 "assistant.consent.allow" = "Activer";
 "assistant.consent.notNow" = "Pas maintenant";
 

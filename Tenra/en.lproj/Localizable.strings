@@ -1927,7 +1927,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "The assistant works in the cloud";
-"assistant.consent.message" = "To answer, it asks Claude, a model by Anthropic. Only your question and what it looks up for the answer leave the phone: totals, categories, account names, your goals and debts, the facts it remembers about you and the transactions it needs. Your database, receipts and statements stay here. Tenra’s server keeps no questions or answers, and your data is not used to train models.";
+"assistant.consent.message" = "To answer, it asks Claude, a model by Anthropic. Only your question, the earlier messages of the chat and what it looks up for the answer leave the phone: totals, categories, accounts, transactions and merchants, loans, deposits, regular payments, goals, debts, assets, the app’s settings and the facts it remembers about you. Your database, receipts and statements stay here. Tenra’s server keeps no questions or answers, and your data is not used to train models.";
 "assistant.consent.allow" = "Turn on";
 "assistant.consent.notNow" = "Not now";
 

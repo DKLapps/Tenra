@@ -15,7 +15,7 @@ release day". The lines below were found with them.
 Done when:
 - the owner has approved the wording, and it is on the site;
 - "Last updated" is the day of the edit in each changed file;
-- the consent text in the app: [a task of its own](../../backlog/2026-12-30-consent-text-names-all.md).
+- the consent text in the app: [a task of its own](2026-12-30-consent-text-names-all.md).
 
 Done on 2026-12-30 with the owner's yes. How a record was made is sent only from 1.13, so those words wait in the release
 notes too.
