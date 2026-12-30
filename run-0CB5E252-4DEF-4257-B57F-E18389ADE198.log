@@ -1,0 +1,50 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=0CB5E252-4DEF-4257-B57F-E18389ADE198" -derivedDataPath /Users/runner/work/_temp/dd -parallel-testing-enabled NO "-only-testing:TenraTests/ScrollEdgeMockupTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  PostHog: https://github.com/PostHog/posthog-ios.git @ 4.5.1
+  RevenueCat: https://github.com/RevenueCat/purchases-ios-spm.git @ 5.78.0
+  DesignKit: https://github.com/DKLapps/DesignKit @ 9.31.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+{ platform:iOS Simulator, arch:x86_64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+2026-12-30 00:13:35.248343+0000 Tenra[21734:68790] [Premium] RevenueCat skipped: test or screenshot run. isFounder=false
+2026-12-30 00:13:35.284878+0000 Tenra[21734:69594] [CoreDataStack] ✅ [CoreDataStack] Persistent store loaded: Tenra.sqlite
+2026-12-30 00:13:35.730458+0000 Tenra[21734:69603] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 00:13:37.222021+0000 Tenra[21734:69599] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-30 00:13:43.182060+0000 Tenra[21734:68790] [Diagnostics] Launch check: database: passed, open
+2026-12-30 00:13:43.182363+0000 Tenra[21734:68790] [Diagnostics] Launch check: settings: passed, none saved yet, defaults in use
+2026-12-30 00:13:43.182488+0000 Tenra[21734:68790] [Diagnostics] Launch check: purchases: failed, RevenueCat is not configured
+Test Suite 'Selected tests' started at 2026-12-30 00:13:50.437.
+Test Suite 'TenraTests.xctest' started at 2026-12-30 00:13:50.437.
+Test Suite 'TenraTests.xctest' passed at 2026-12-30 00:13:50.438.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 00:13:50.438.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64-apple-ios13.0-simulator
+◇ Suite ScrollEdgeMockupTests started.
+◇ Test paged() started.
+2026-12-30 00:13:51.208317+0000 Tenra[21734:69949] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.4.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x12700dda0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+✔ Test paged() passed after 33.054 seconds.
+◇ Test pagedEmpty() started.
+✔ Test pagedEmpty() passed after 28.061 seconds.
+◇ Test deep() started.
+✔ Test deep() passed after 28.834 seconds.
+✔ Suite ScrollEdgeMockupTests passed after 89.959 seconds.
+✔ Test run with 3 tests in 1 suite passed after 89.959 seconds.
+2026-12-30 00:15:26.556 xcodebuild[19945:64057] [MT] IDETestOperationsObserverDebug: 162.504 elapsed -- Testing started completed.
+2026-12-30 00:15:26.557 xcodebuild[19945:64057] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 00:15:26.557 xcodebuild[19945:64057] [MT] IDETestOperationsObserverDebug: 162.504 sec, +162.504 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-Tenra-2026.12.30_00-12-34-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

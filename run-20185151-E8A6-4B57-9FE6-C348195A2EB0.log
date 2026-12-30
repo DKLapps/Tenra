@@ -1,0 +1,52 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -scheme Tenra -destination "platform=iOS Simulator,id=20185151-E8A6-4B57-9FE6-C348195A2EB0" -derivedDataPath /Users/runner/work/_temp/dd -parallel-testing-enabled NO "-only-testing:TenraTests/ScrollEdgeMockupTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  DesignKit: https://github.com/DKLapps/DesignKit @ 9.31.0
+  PostHog: https://github.com/PostHog/posthog-ios.git @ 4.5.1
+  RevenueCat: https://github.com/RevenueCat/purchases-ios-spm.git @ 5.78.0
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
+{ platform:iOS Simulator, arch:x86_64, id:20185151-E8A6-4B57-9FE6-C348195A2EB0, OS:26.4.1, name:iPhone 17 Pro Max }
+2026-12-30 00:08:38.205269+0000 Tenra[15231:49237] [Premium] RevenueCat skipped: test or screenshot run. isFounder=false
+2026-12-30 00:08:38.234236+0000 Tenra[15231:50529] [CoreDataStack] ✅ [CoreDataStack] Persistent store loaded: Tenra.sqlite
+2026-12-30 00:08:38.571271+0000 Tenra[15231:50522] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 00:08:39.684343+0000 Tenra[15231:50529] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-30 00:08:45.724.
+Test Suite 'TenraTests.xctest' started at 2026-12-30 00:08:45.725.
+Test Suite 'TenraTests.xctest' passed at 2026-12-30 00:08:45.725.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 00:08:45.725.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64-apple-ios13.0-simulator
+◇ Suite ScrollEdgeMockupTests started.
+◇ Test paged() started.
+2026-12-30 00:08:46.503635+0000 Tenra[15231:50865] [Core] {"msg":"file does not exist... clearing", "file":/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, "error":Error Domain=NSCocoaErrorDomain Code=260 "The file “com.apple.CoreMotion.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSURL=file:///Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS%2026.4.simruntime/Contents/Resources/RuntimeRoot/private/var/Managed%20Preferences/kCFPreferencesCurrentUser/com.apple.CoreMotion.plist, NSUnderlyingError=0x122cac030 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}}
+2026-12-30 00:08:46.962345+0000 Tenra[15231:49237] [Diagnostics] Launch check: database: passed, open
+2026-12-30 00:08:46.962623+0000 Tenra[15231:49237] [Diagnostics] Launch check: settings: passed, none saved yet, defaults in use
+2026-12-30 00:08:46.962724+0000 Tenra[15231:49237] [Diagnostics] Launch check: purchases: failed, RevenueCat is not configured
+2026-12-30 00:08:56.897554+0000 Tenra[15231:50520] [Default] Failed to fetch AppTransaction: Error Domain=SKInternalErrorDomain Code=12 "(null)"
+2026-12-30 00:09:00.437024+0000 Tenra[15231:50520] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=SKInternalErrorDomain Code=12 "(null)"
+✔ Test paged() passed after 30.556 seconds.
+◇ Test pagedEmpty() started.
+✔ Test pagedEmpty() passed after 27.445 seconds.
+◇ Test deep() started.
+✔ Test deep() passed after 28.857 seconds.
+✔ Suite ScrollEdgeMockupTests passed after 86.864 seconds.
+✔ Test run with 3 tests in 1 suite passed after 86.864 seconds.
+2026-12-30 00:10:15.454 xcodebuild[13582:43468] [MT] IDETestOperationsObserverDebug: 170.145 elapsed -- Testing started completed.
+2026-12-30 00:10:15.454 xcodebuild[13582:43468] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 00:10:15.454 xcodebuild[13582:43468] [MT] IDETestOperationsObserverDebug: 170.145 sec, +170.145 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-Tenra-2026.12.30_00-07-20-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,3 @@
+paged iPhone17e old=false top: frame=(0.0, 0.0, 390.0, 844.0) inset=UIEdgeInsets(top: 101.0, left: 0.0, bottom: 83.0, right: 0.0) size=(390.0, 1250.3333333333333) off=(0.0, -101.0)
+paged iPhone17e old=false mid: frame=(0.0, 0.0, 390.0, 844.0) inset=UIEdgeInsets(top: 101.0, left: 0.0, bottom: 83.0, right: 0.0) size=(390.0, 1250.3333333333333) off=(0.0, 190.0)
+paged iPhone17e old=false end: frame=(0.0, 0.0, 390.0, 844.0) inset=UIEdgeInsets(top: 101.0, left: 0.0, bottom: 83.0, right: 0.0) size=(390.0, 1250.3333333333333) off=(0.0, 489.3333333333333)
