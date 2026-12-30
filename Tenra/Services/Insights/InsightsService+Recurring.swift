@@ -311,7 +311,8 @@ extension InsightsService {
                 ),
                 // One push per series + new amount: the same increase never pushes
                 // again, a later increase (another amount) gets its own key.
-                signalKey: "price_increase_\(series.id)@\(newCharge.currency):\(String(format: "%.2f", newCharge.amount))"
+                signalKey: "price_increase_\(series.id)@\(newCharge.currency):\(String(format: "%.2f", newCharge.amount))",
+                subject: InsightSubject(key: series.id, before: baseline, perYear: yearlyImpact)
             ), changePercent))
         }
 

@@ -226,6 +226,9 @@ function getInsights() {
   };
 }
 
+/** What an everyday day takes in the simulated history. */
+const USUAL_PER_DAY = 9_000;
+
 function forecastBalance(input: Input) {
   const until = dateArg(input, "until", true)!;
   if (until <= TODAY) throw new ToolInputError("until must be after today");
@@ -253,7 +256,8 @@ function forecastBalance(input: Input) {
   }
   return {
     currency: BASE_CURRENCY, today: TODAY, until, days, start_balance: round(start), obligations, obligations_total: round(obligationsTotal),
-    cushion, extra_changes_total: round(extraTotal), free_amount: round(free), daily_allowance: allowance, series,
+    cushion, extra_changes_total: round(extraTotal), free_amount: round(free), daily_allowance: allowance,
+    usual_per_day: USUAL_PER_DAY, left_at_usual_pace: round(free - USUAL_PER_DAY * days), series,
   };
 }
 

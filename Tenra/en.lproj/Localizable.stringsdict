@@ -498,5 +498,53 @@
 			<string>%d months</string>
 		</dict>
 	</dict>
+	<key>analytics.first.days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>On the first day</string>
+			<key>other</key>
+			<string>In the first %d days</string>
+		</dict>
+	</dict>
+	<key>analytics.first.records</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d entry</string>
+			<key>other</key>
+			<string>%d entries</string>
+		</dict>
+	</dict>
+	<key>analytics.first.paceIn</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Spending per day comes tomorrow</string>
+			<key>other</key>
+			<string>Spending per day comes in %d days</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

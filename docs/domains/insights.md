@@ -36,37 +36,57 @@ unless asked for that account), so they name one number. History, an account's s
 screen and the limits in Categories still count every row. Pinned by `CountedMoneyTests`; the owner's
 decision is [2026-12-30](../decisions/2026-12-30-uncounted-accounts-spending.md).
 
-## Summary stat grid (2×2)
+## The screen
 
-Each of the four cards is its **own** `NavigationLink`, so each lands on its own screen and
-VoiceOver reads them as separate buttons.
+`InsightsView`, since 1.13 ([plan](../plans/2026-12-30-analytics-screen.md)), around three questions:
+how the period goes, whether the money lasts until payday, what is worth a look. Top to bottom:
 
-| Card | Destination |
-|---|---|
-| Available Balance | the `total_wealth` insight (per-account composition) under the card's own title, "Available balance" (`InsightDetailView(insight:currency:title:)`; the feed keeps "Money on accounts"). Its total is computed from the SAME account filter as `availableBalance` (`!isLoan && includeInBalance`), so the figures agree; falls back to the overview before the first insights pass lands |
-| Net Flow / Expenses / Income | `InsightsSummaryDetailView(focus:)` — `SummaryDetailFocus` picks the hero metric, the `PeriodChartSeries` drawn, the `PeriodListMetric` of the period list and the screen title |
+| Section | What it says | Follows the period menu |
+|---|---|---|
+| `PeriodOverviewSection` | Expenses, income or the difference by today against the same day of the period before; both day by day in one chart (DesignKit's `OverlayLineChart`), a dotted way to the month's projected end; ready questions to Ten. All time: its months as bars. The amount opens `InsightsSummaryDetailView(focus:)` | yes |
+| `UntilPaydayCard` | How much can go out a day until the next income, and whether what usually goes out lasts till then | no |
+| `YearReviewLink` | 15 December to 31 January (§Year in review) | no |
+| `AttentionSection` | At most three `AttentionItem`s, or one calm line | no |
+| `WhereMoneyWentSection` | Categories, shops, weekdays: the top five with a bar and the difference with the same days of the period before | yes |
+| `ReserveSection` | The health score with what raises it most (`HealthRaise`), the cushion, the net worth | no |
+| `AllFiguresSection` | The rest as a list (`AllFiguresSection.types`) | no |
 
-Cards also carry a `MiniSparkline` (through `InsightsStatTrend` in
-[DesignKitBridge.swift](../../Tenra/Utils/DesignKitBridge.swift)) so the summary answers "is
-this normal for me?" without a tap. It plots only the **last 6 periods**
-(`InsightsStatTrend.periodLimit`): a 24-month window inside a ~150pt card is unreadable, and
-the whole history is one tap away in the detail screen. Callers pass the full series; the
-trend view slices it.
-The balance card's series is the running-wealth line from
-`InsightsService.cumulativeBalancePoints(_:endingBalance:)` — **the** derivation, shared
-with the wealth insight's chart so the two never disagree (pinned by
-`CumulativeBalancePointsTests`). Don't re-implement that walk locally.
+- **Every generator still runs**: the insights that have no place on the screen (`mom_spending`,
+  `income_growth`, `net_cashflow`, `avg_daily`, `spending_forecast`, `projected_balance`,
+  `wealth_growth`, `subscription_growth`) feed Ten and the signals, and the first five are what the
+  chart itself says. An insight is on the screen once: a new one goes into one of the sections above.
+- **What does not follow the period** reads `InsightsViewModel.steadyInsights`: the month's.
+- **`PeriodOverview`** (pure, off the main actor, one per granularity but all time, built in the pass):
+  running totals of each day, for each day the previous period by the same day
+  (`previousPeriodToDate`; empty when that period was not recorded from its first day), what each
+  category and merchant took by then, and for the month its end (`InsightsService.monthProjection`,
+  the figure of `spending_forecast`), from 14 days of records. Income and the difference have a
+  projected end only when more income is known to come.
+- **"Worth a look"** (`AttentionItem.items`): a limit passed, a category above usual, a price that
+  rose, a limit at risk, a category that keeps rising, a check that grew, in that order; each
+  category, subscription or shop once. Its figures come from the insights (`Insight.subject` holds
+  what an insight is about and the figure it is compared with), so a push names the same ones.
+- **The first week** (`recordedDays` < 7): `FirstDaysSection` in place of the sections: the sums since
+  the first record, the categories without comparisons (under Expenses), when the rest comes, and the question about
+  payday. No period menu. The soft paywall on the tab waits for the first conclusions too (`TabViews`).
+- **Pages** open by value: an `Insight`, or an `InsightsPage` (`.summary`, `.healthScore`, `.balance`,
+  `.category(key)`), whose destinations stand outside the part a format change rebuilds.
+- **A merchant's row** opens its screen (`InsightsPage.merchant`, `MerchantDetailView`; a brand by one
+  of its points), as a category's row opens the category.
+- **Ready questions** open Ten with `AssistantTopic.question(text)`, asked at once.
+- The available balance opens `total_wealth` under the row's own title (`InsightDetailView(insight:currency:title:)`):
+  its total is computed from the SAME account filter as `availableBalance` (`!isLoan && includeInBalance`).
+- `InsightsService.cumulativeBalancePoints(_:endingBalance:)` is **the** running-wealth derivation, for
+  the wealth insight's chart (pinned by `CumulativeBalancePointsTests`). Don't re-implement that walk.
 
-`SummaryDetailFocus` reuses existing section titles (`insights.spendingTrend`,
-`insights.incomeGrowth`, `insights.cashFlowTrend`) — no new localization keys.
+**Until payday** ([intents.md](intents.md) §For today) is the only insight not built by
+`InsightsService`: its figure is Ten's forecast, which runs on the main actor, so the card builds an
+`Insight` of type `.dailyAllowance` itself and opens it in `InsightDetailView` (the formula card, then
+`InsightAllowancePaymentsList` and a button to "Upcoming payments", [recurring.md](recurring.md)). The
+usual day beside it is `everydayPace`, the chart's own. Someone without a repeating income names a
+payday (`PaydaySheet`, `AppSettings.payday`, a day of the month): it moves the horizon and records nothing.
 
-Under the grid, **For today** (`DailyAllowanceLink`, docs/domains/intents.md §For today): the
-only insight not built by `InsightsService`. Its figure is Ten's forecast, which runs on the main
-actor, so the view builds an `Insight` of type `.dailyAllowance` with
-`.dailyAllowance(DailyAllowanceDetail)` itself and shows it with the feed's `InsightsCardView`
-and `InsightDetailView` (formula card, then `InsightAllowancePaymentsList` and a button to "Upcoming
-payments", [recurring.md](recurring.md)), never in the feed,
-the urgent strip or the signals.
+Pinned by `AnalyticsScreenTests`, `DailyAllowanceTests`.
 
 ## Balances are in each account's currency
 
@@ -168,20 +188,6 @@ Three top-level computation entry points:
 - `computeCategoryMonthTotals`
 
 All return lightweight value-type structs (`InMemoryMonthlyTotal`, `InMemoryCategoryMonthTotal`).
-
-## Feed order and the urgent strip
-
-- `InsightsViewModel.sortedBySeverity()` sorts insights within each section:
-  `critical > warning > neutral > positive`.
-- **"Needs attention" strip** — `InsightsViewModel.urgentInsights` (top 5 of
-  `allUrgentInsights`, the critical/warning insights of ALL categories). Promoted insights are
-  EXCLUDED from their category sections (unique `matchedTransitionSource` ids). The strip leads
-  with the **health score card** (`HealthScoreCardView`, insight-card style with a mini absolute
-  half-gauge).
-- The filter carousel has an **"Important" chip** (`InsightFilter.urgent`, key
-  `insights.filter.urgent`) right after "All": the health card + the UNCAPPED
-  `allUrgentInsights` list. Feed filtering runs on `InsightsViewModel.selectedFilter:
-  InsightFilter` (`.all` / `.urgent` / `.category(_)`).
 
 ## Year in review
 
@@ -311,7 +317,7 @@ others are recomputed per granularity.
 | `top_merchant` · `.topMerchant` | +Spending | Merchant with the most spent in the current bucket: realized `.expense` transactions grouped by `normalizedMerchant` (store numbers merge; a description that only repeats its category's name is skipped; points merged into a brand count as the brand, under its name, and a payment linked to a merchant by hand as that merchant's: `DataSnapshot.merchantBrands`, [intents.md](intents.md) §6.1); metric = its amount; the subtitle says its share of the bucket's realized expenses (loan payments included), as on `top_spending`; no trend. Needs ≥ 3 merchants. Detail `.categoryBreakdown` of the top 10, each in its most used category's colour and icon, read-only (`InsightsView` gives it no category drill-down) | bucket (`.allTime`: whole history) | neutral | no |
 | `mom_spending` · `.monthOverMonthChange` | +Spending | Expenses of the current bucket vs the previous one up to the same day (`InsightGranularity.previousPeriodToDate`; the whole previous one on the current's last day); needs previous > 0 | buckets; none for `.allTime`, which has nothing before it | warning > +20%, positive < −10% | no |
 | `avg_daily` · `.averageDailySpending` | +Spending | Current bucket expenses ÷ its days so far, today included (`daysForDailyAverage`; a finished bucket: all its days); trend vs the daily average of the same days of the previous bucket (`previousPeriodToDate`), so rent on the 1st weighs the same in both; none for `.allTime` | bucket (`.allTime`: whole history) | neutral | no |
-| `spending_spike` · `.spendingSpike` | +Spending | Category whose spend this calendar month is > 1.5× its average over its months with spending in the 3 previous months; categories whose average is ≤ 1% of the window total are skipped; highest multiplier wins. Silent until the 3 previous months were recorded from their first day (`fullMonthTotals`) | this month + 3 previous | critical > 2×, else warning | yes |
+| `spending_spike` · `.spendingSpike` | +Spending | The category that took far more than usual by this day of the month (`categoriesAboveUsual`): its everyday spending is ≥ 1.5× the average of the 3 previous months by the same day, and the rise ≥ 3% of what those months took by then; the largest rise in money wins. Series, loan payments and one payment larger than the rest of its category raise no alarm. The amounts shown are everything the category took, against last month by the same day. Silent until the 3 previous months were recorded from their first day | this month + 3 previous, the same days | critical > 2×, else warning | yes |
 | `category_trend_<category>` · `.categoryTrend` | +Spending | Category with ≥ 3 rises in a row over neighbouring calendar months (`risingRun`): a month without the category breaks the run, the month under way joins only when it is already past the last full one, a first month recorded from its middle does not count; the longest run wins | months: `.week` 4, `.month` 6, `.quarter` 12, `.year` 24, `.allTime` 12 | warning | no |
 | `check_growth` · `.averageCheckGrowth` | +Spending | The merchant whose average check grew most in money ((now − before) × visits now): realized one-off `.expense` transactions grouped by `normalizedMerchant`, the last 90 days against the 90 before, ≥ 3 visits in each, up ≥ 15 %. Subscriptions (`recurringSeriesId`) are `subscriptionPriceIncrease`'s. Card `.barPair` (before, now), detail `.formulaBreakdown` | 90 + 90 days | neutral | yes |
 | `spending_by_day` · `.spendingByDay` | +Spending | "By day": everyday spending by weekday. Everyday = realized `.expense` without `recurringSeriesId`, leaving out one-offs ≥ 4× the window's average expense. A weekday's average = its total ÷ how many of it the window had; metric = the busiest weekday's average, subtitle "on Saturdays" (`insights.byDay.on.<weekday>`). Card `.weekdayBars` (`MiniBars`). Detail `.weekdayPattern`, rendered whole in `chartSection` by `SpendingByDaySection`: `CalendarHeatmap` of the days, a weekday `BarChart` with the average line that opens on the busiest and picks the categories listed under it (top 5: averages per that weekday, shares of its total), then what stands out: weekends against weekdays per day (≥ 1.2×), the third of the month (1–10, 11–20, 21–end) against the rest per day (≥ 1.25×), up to 3 categories whose share of a weekday is ≥ 1.5× their share of the whole (≥ 3 times on it, ≥ 10 % of its total; one weekday per category). Needs ≥ 20 everyday expenses and ≥ 28 days of history | the last 52 weeks, a year (from the first transaction when shorter) | neutral | yes |

@@ -2,13 +2,14 @@
 //  DailyAllowance.swift
 //  Tenra
 //
-//  "For today" on Analytics and in the widget (DailyAllowanceLink, the For today widget): how
+//  "For today" on Analytics and in the widget (UntilPaydayCard, the For today widget): how
 //  much can go out a day until the next income, once what is known to go out before it is set
 //  aside. The number is Ten's forecast_balance (FinanceToolkit.forecast: the realized balance of
 //  the accounts that count for today, `Account.countsForToday`, less every subscription and
 //  recurring payment, loan payment and planned expense before that day, each in the base
 //  currency), so the app and the assistant never disagree. Only the horizon is chosen here: the next occurrence of an active
-//  income series within `maxHorizonDays`, else the first day of next month.
+//  income series within `maxHorizonDays`, else the payday the person named (`AppSettings.payday`),
+//  else the first day of next month.
 //
 
 import Foundation
@@ -28,6 +29,10 @@ enum DailyAllowance {
         var free: Double = 0
         var days: Int = 0
         var outflows: [Outflow] = []
+        /// What an everyday day usually takes, and what is left on the last day at that pace (below
+        /// zero, what is missing); nil in the first week of recording.
+        var usualPerDay: Double? = nil
+        var leftAtUsualPace: Double? = nil
         /// Currencies with no rate: their payments are not in `outflows` (the breakdown says so).
         var missingRates: [String] = []
     }
@@ -50,6 +55,7 @@ enum DailyAllowance {
     static func horizon(
         series: [RecurringSeries],
         incomeCategories: Set<String>,
+        payday: Int? = nil,
         today: Date,
         calendar: Calendar
     ) -> (date: Date, isIncome: Bool)? {
@@ -68,18 +74,31 @@ enum DailyAllowance {
             }
             .min()
         if let nextIncome { return (nextIncome, true) }
+        if let payday, let next = nextPayday(payday, after: start, calendar: calendar) { return (next, true) }
         // The first day of next month: the allowance covers the rest of this one.
         guard let interval = calendar.dateInterval(of: .month, for: start) else { return nil }
         return (interval.end, false)
     }
 
+    /// The next day of the month `day` after `start`, on the month's last day where it is shorter.
+    static func nextPayday(_ day: Int, after start: Date, calendar: Calendar) -> Date? {
+        guard (1...31).contains(day), let month = calendar.dateInterval(of: .month, for: start) else { return nil }
+        for ahead in 0...1 {
+            guard let first = calendar.date(byAdding: .month, value: ahead, to: month.start),
+                  let length = calendar.range(of: .day, in: .month, for: first)?.count,
+                  let date = calendar.date(byAdding: .day, value: min(day, length) - 1, to: first) else { return nil }
+            if date > start { return date }
+        }
+        return nil
+    }
+
     /// The allowance for today, or nil without an everyday account to spend from.
     @MainActor
-    static func value(store: TransactionStore, now: Date = Date()) async -> Value? {
+    static func value(store: TransactionStore, payday: Int?, now: Date = Date()) async -> Value? {
         guard store.accounts.contains(where: \.countsForToday) else { return nil }
         let calendar = FastDateParser.calendar
         let incomeCategories = Set(store.categories.filter { $0.type == .income }.map(\.name))
-        guard let horizon = horizon(series: store.recurringSeries, incomeCategories: incomeCategories, today: now, calendar: calendar) else {
+        guard let horizon = horizon(series: store.recurringSeries, incomeCategories: incomeCategories, payday: payday, today: now, calendar: calendar) else {
             return nil
         }
         let toolkit = FinanceToolkit(store: store, now: { now })
@@ -104,6 +123,8 @@ enum DailyAllowance {
                     )
                 }
             },
+            usualPerDay: forecast.usualPerDay,
+            leftAtUsualPace: forecast.leftAtUsualPace,
             missingRates: forecast.missingRates.sorted()
         )
     }

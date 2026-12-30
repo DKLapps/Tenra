@@ -8,8 +8,7 @@
 //  the full progress ring became a HeroHalfGauge — the score has a fixed
 //  0–100 scale with meaningful zone boundaries, which is gauge semantics.
 //  Adapter over DesignKit's `ScoreGaugeCard`: maps the score, its grade colour
-//  and the grade-band copy. The score decodes itself on appearance (`decodesScore`);
-//  the feed's `HealthScoreCardView` stays still, as a lazy feed would replay it.
+//  and the grade-band copy. The score decodes itself on appearance (`decodesScore`).
 //  DesignKit 4.2.0: the `.hero` style, the top of the screen edge to edge (no
 //  `.screenPadding()`): a gauge wider than the screen with a knob, "84/100", on a
 //  gradient of the grade colour that reaches under the navigation bar.

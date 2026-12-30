@@ -36,6 +36,7 @@ struct AssistantTopicTests {
         case .category(let value, _): name = value
         case .insight(let value): name = value
         case .history, .allowance, .app: name = ""
+        case .question(let value): name = value
         case .goal(let value): name = value
         case .debt(let value, _): name = value
         case .asset(let value): name = value

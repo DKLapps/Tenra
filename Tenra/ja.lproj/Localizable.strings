@@ -634,7 +634,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "分析";
-"insights.all" = "すべて";
 "insights.spending" = "支出";
 "insights.income" = "収入";
 "insights.expenses" = "支出";
@@ -647,7 +646,6 @@
 "insights.topMonths.worst" = "ワースト10か月";
 "insights.emptyState.title" = "まだ分析はありません";
 "insights.emptyState.description" = "取引を追加すると家計の分析が表示されます";
-"insights.noInsightsForFilter" = "このカテゴリの分析はありません";
 "insights.topCategory" = "支出トップのカテゴリ";
 "insights.topMerchant" = "支出トップの店舗";
 "insights.spendingSpike" = "異常な支出を検出しました";
@@ -699,8 +697,6 @@
 "insights.byDay.footnote" = "日常の支出：サブスクリプションなどの定期的な支払い、ローンの返済、一度きりの大きな買い物を除きます。";
 "insights.netCashFlow" = "純キャッシュフロー";
 "insights.periodRecords" = "記録";
-"insights.urgentNow" = "要注意";
-"insights.filter.urgent" = "重要";
 "insights.projectedBalance" = "残高の見込み";
 "insights.in30Days" = "30日後";
 "insights.recurringAndExpenses" = "定期＋ふだんの1か月";
@@ -1253,7 +1249,6 @@
 "accessibility.category.label" = "カテゴリ";
 "accessibility.category.overBudget" = "予算超過";
 "accessibility.insights.granularityPicker" = "期間の選択";
-"accessibility.insights.granularityPickerHint" = "粒度を選択: 月・四半期・年";
 "accessibility.transaction.history" = "取引履歴";
 
 // MARK: - Bulk Selection
@@ -2752,3 +2747,76 @@
 "avatar.status.online" = "オンライン";
 "avatar.status.busy" = "おやすみモード";
 "avatar.status.offline" = "オフライン";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "表示";
+"analytics.side.net" = "差額";
+"analytics.compare.more" = "%2$@までより%1$@多い";
+"analytics.compare.less" = "%2$@までより%1$@少ない";
+"analytics.compare.same" = "%@までと同じ";
+"analytics.compare.later" = "比較は次の期間から表示されます";
+"analytics.reading.day" = "%@まで";
+"analytics.reading.projected" = "%@までの予測";
+"analytics.reading.before" = "前回は%@";
+"analytics.chart.label" = "%@の日ごとの推移";
+"analytics.legend.projected" = "%1$@、期末は約%2$@";
+"analytics.thisWeek" = "今週";
+"analytics.lastWeek" = "先週";
+"analytics.ask.expensesUp" = "なぜ支出が増えたの？";
+"analytics.ask.expensesDown" = "何の支出が減ったの？";
+"analytics.ask.save" = "どこを節約できる？";
+"analytics.ask.incomeUp" = "なぜ収入が増えたの？";
+"analytics.ask.incomeDown" = "なぜ収入が減ったの？";
+"analytics.ask.net" = "いくら貯金できる？";
+"analytics.payday.until" = "%@の給料日まで";
+"analytics.payday.monthEnd" = "月末まで";
+"analytics.payday.usual" = "ふだんは1日%@";
+"analytics.payday.short" = "このペースだと%@足りません";
+"analytics.payday.enough" = "このペースなら%@残ります";
+"analytics.payday.short.payments" = "支払い後に%@足りません";
+"analytics.payday.set" = "給料日を設定";
+"analytics.payday.ask" = "給料日はいつですか？";
+"analytics.payday.why" = "1日に使える金額をお見せします";
+"analytics.payday.name" = "日付を選ぶ";
+"analytics.payday.change" = "給料日を変更";
+"analytics.payday.remove" = "給料日を消す";
+"analytics.payday.footnote" = "その日がない月は末日になります";
+"analytics.attention.title" = "チェックしたいこと";
+"analytics.attention.calm" = "落ち着いています。急ぎのことはありません";
+"analytics.attention.over.title" = "%1$@：上限を%2$@超過";
+"analytics.attention.over.text" = "%2$@のうち%1$@を使いました";
+"analytics.attention.risk.title" = "%@：上限が足りないかもしれません";
+"analytics.attention.risk.text" = "現在%2$@のうち%1$@、期末は約%3$@";
+"analytics.attention.above.title" = "%1$@：%2$@多い";
+"analytics.attention.above.text" = "今月は%1$@、先月の同じ期間は%2$@";
+"analytics.attention.rising.text" = "月%1$@から%2$@に増えました";
+"analytics.attention.price.title" = "%1$@が%2$@値上がり";
+"analytics.attention.price.text" = "現在%1$@、年間では%2$@増えます";
+"analytics.attention.check.title" = "%1$@：1回あたり%2$@増";
+"analytics.attention.check.text" = "平均%1$@、その前の3か月は%2$@";
+"analytics.where.title" = "お金の使い道";
+"analytics.where.categories" = "カテゴリー";
+"analytics.where.merchants" = "お店";
+"analytics.where.weekdays" = "曜日";
+"analytics.where.empty" = "この期間の支出はまだありません";
+"analytics.where.merchantsLater" = "記録に名前を付けるとお店が表示されます";
+"analytics.where.weekdaysLater" = "曜日は数週間記録すると表示されます";
+"analytics.where.allCategories" = "すべてのカテゴリー";
+"analytics.where.allMerchants" = "すべてのお店";
+"analytics.where.same" = "前回並み";
+"analytics.reserve.title" = "備え";
+"analytics.health.title" = "家計の健康度";
+"analytics.health.raise" = "スコアを上げるには：%@";
+"analytics.health.savings" = "収入の%1$@を貯める（現在%2$@）";
+"analytics.health.budgets" = "上限を守る（現在%2$d件中%1$d件）";
+"analytics.health.recurring" = "定期支払いを収入の%1$@未満に（現在%2$@）";
+"analytics.health.cushion" = "3か月分の備え";
+"analytics.health.cashFlow" = "入ってくる額より少なく使う";
+"analytics.cushion.title" = "生活防衛資金";
+"analytics.cushion.value" = "%@か月";
+"analytics.cushion.goal" = "目標は3か月";
+"analytics.capital.title" = "純資産";
+"analytics.capital.month" = "%@（今月）";
+"analytics.figures.title" = "すべての数字";
+"analytics.first.soFar" = "これまで";
+"analytics.first.text" = "予測は2週間後、比較は1か月分の記録がそろってから表示されます";

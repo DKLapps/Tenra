@@ -36,6 +36,10 @@ struct Insight: Identifiable, Hashable {
     /// through `subtitle(amountsHidden:)` while the person hides amounts.
     var hiddenSubtitle: String? = nil
 
+    /// What the insight is about, for the card with actions on Analytics (AttentionItem): the
+    /// category, the series or the merchant, and what it is compared with.
+    var subject: InsightSubject? = nil
+
     /// The subtitle to show: the hidden variant while amounts are hidden, when there is one.
     func subtitle(amountsHidden: Bool) -> String {
         amountsHidden ? (hiddenSubtitle ?? subtitle) : subtitle
@@ -57,9 +61,21 @@ struct Insight: Identifiable, Hashable {
         lhs.trend == rhs.trend &&
         lhs.severity == rhs.severity &&
         lhs.category == rhs.category &&
-        lhs.cardVisual == rhs.cardVisual
+        lhs.cardVisual == rhs.cardVisual &&
+        lhs.subject == rhs.subject
     }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+/// What an insight is about (`Insight.subject`).
+nonisolated struct InsightSubject: Hashable, Sendable {
+    /// A category's key (`InsightsService.categoryKey`), a series' id or a merchant's key.
+    let key: String
+    /// The figure it is compared with, in the metric's currency: last month by the same day, the
+    /// old price, the earlier average check.
+    let before: Double
+    /// What the change costs in a year, for a price.
+    var perYear: Double? = nil
 }
 
 // MARK: - Card Visual (2026-07 visual refresh)
@@ -307,16 +323,6 @@ enum InsightCategory: String, CaseIterable, Hashable {
     }
 }
 
-// MARK: - Insight Filter
-
-/// Feed filter selection: everything, the cross-section «Важное» slice
-/// (critical/warning severities + health score), or a single category.
-enum InsightFilter: Hashable {
-    case all
-    case urgent
-    case category(InsightCategory)
-}
-
 // MARK: - Detail Data
 
 enum InsightDetailData: Hashable {
@@ -394,7 +400,7 @@ struct WeekdayPatternItem: Identifiable, Hashable {
 
 // MARK: - For today
 
-/// "For today"'s detail, built on the main actor by DailyAllowanceLink (the off-main insights
+/// "For today"'s detail, built on the main actor by UntilPaydayCard (the off-main insights
 /// generator has no forecast): how the figure is reached, each payment set aside, and the
 /// currencies whose payments could not be converted.
 struct DailyAllowanceDetail: Hashable {

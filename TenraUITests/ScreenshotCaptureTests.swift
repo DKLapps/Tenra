@@ -115,12 +115,6 @@ final class ScreenshotCaptureTests: XCTestCase {
         sleep(2)
         snap("03-insights")
 
-        // ── 4. Financial health score ────────────────────────────────────────
-        healthBadge.tap()
-        sleep(2)
-        snap("04-health-score")
-        goBack()
-
         // ── 5. Top spending category ─────────────────────────────────────────
         let topCategoryCard = app.descendants(matching: .any)["insights.card.top_spending"].firstMatch
         var scrollAttempts = 0
@@ -139,6 +133,18 @@ final class ScreenshotCaptureTests: XCTestCase {
             sleep(2)
         }
         snap("05-top-category")
+        goBack()
+
+        // ── 4. Financial health score ────────────────────────────────────────
+        // Lower on the screen than the categories: in "The reserve".
+        scrollAttempts = 0
+        while !healthBadge.isHittable && scrollAttempts < 8 {
+            app.swipeUp()
+            scrollAttempts += 1
+        }
+        healthBadge.tap()
+        sleep(2)
+        snap("04-health-score")
         goBack()
 
         // ── 2. Finances ──────────────────────────────────────────────────────

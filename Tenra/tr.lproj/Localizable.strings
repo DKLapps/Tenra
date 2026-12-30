@@ -634,7 +634,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "Analiz";
-"insights.all" = "Tümü";
 "insights.spending" = "Harcama";
 "insights.income" = "Gelir";
 "insights.expenses" = "Giderler";
@@ -647,7 +646,6 @@
 "insights.topMonths.worst" = "En kötü 10 ay";
 "insights.emptyState.title" = "Henüz analiz yok";
 "insights.emptyState.description" = "Finansal analizini görmek için birkaç işlem ekle";
-"insights.noInsightsForFilter" = "Bu kategori için analiz yok";
 "insights.topCategory" = "En çok harcanan kategori";
 "insights.topMerchant" = "En çok harcanan işyeri";
 "insights.spendingSpike" = "Olağan dışı harcama tespit edildi";
@@ -699,8 +697,6 @@
 "insights.byDay.footnote" = "Günlük harcamalar: abonelikler ve diğer düzenli ödemeler, kredi ödemeleri ve tek seferlik büyük alışverişler hariç.";
 "insights.netCashFlow" = "Net nakit akışı";
 "insights.periodRecords" = "Rekorlar";
-"insights.urgentNow" = "Dikkat gerektirenler";
-"insights.filter.urgent" = "Önemli";
 "insights.projectedBalance" = "Öngörülen bakiye";
 "insights.in30Days" = "30 gün içinde";
 "insights.recurringAndExpenses" = "Tekrarlayanlar + olağan bir ay";
@@ -1253,7 +1249,6 @@
 "accessibility.category.label" = "Kategori";
 "accessibility.category.overBudget" = "Bütçe aşıldı";
 "accessibility.insights.granularityPicker" = "Dönem seçici";
-"accessibility.insights.granularityPickerHint" = "Ayrıntı düzeyi seç: ay, çeyrek veya yıl";
 "accessibility.transaction.history" = "İşlem geçmişi";
 
 // MARK: - Bulk Selection
@@ -2752,3 +2747,76 @@
 "avatar.status.online" = "Çevrimiçi";
 "avatar.status.busy" = "Rahatsız etmeyin";
 "avatar.status.offline" = "Çevrimdışı";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "Göster";
+"analytics.side.net" = "Fark";
+"analytics.compare.more" = "%2$@ gününe göre %1$@ daha fazla";
+"analytics.compare.less" = "%2$@ gününe göre %1$@ daha az";
+"analytics.compare.same" = "%@ günüyle aynı";
+"analytics.compare.later" = "Karşılaştırma gelecek dönemde gelecek";
+"analytics.reading.day" = "%@ günü";
+"analytics.reading.projected" = "%@ için tahmin";
+"analytics.reading.before" = "geçen sefer %@";
+"analytics.chart.label" = "%@, gün gün";
+"analytics.legend.projected" = "%1$@, sonunda ≈ %2$@";
+"analytics.thisWeek" = "Bu hafta";
+"analytics.lastWeek" = "Geçen hafta";
+"analytics.ask.expensesUp" = "Neden daha çok harcıyorum?";
+"analytics.ask.expensesDown" = "Nerede daha az harcıyorum?";
+"analytics.ask.save" = "Nereden tasarruf edebilirim?";
+"analytics.ask.incomeUp" = "Gelirim neden arttı?";
+"analytics.ask.incomeDown" = "Gelirim neden azaldı?";
+"analytics.ask.net" = "Ne kadar kenara koyabilirim?";
+"analytics.payday.until" = "%@ maaşına kadar";
+"analytics.payday.monthEnd" = "Ay sonuna kadar";
+"analytics.payday.usual" = "Genelde günde %@ harcıyorsun";
+"analytics.payday.short" = "Böyle giderse %@ eksik kalacak";
+"analytics.payday.enough" = "Böyle giderse %@ kalacak";
+"analytics.payday.short.payments" = "Ödemelerden sonra %@ eksik";
+"analytics.payday.set" = "Maaş gününü belirt";
+"analytics.payday.ask" = "Maaşın ne zaman yatıyor?";
+"analytics.payday.why" = "Günde ne kadar harcayabileceğini göstereceğim";
+"analytics.payday.name" = "Günü belirt";
+"analytics.payday.change" = "Maaş gününü değiştir";
+"analytics.payday.remove" = "Günü kaldır";
+"analytics.payday.footnote" = "Ayda o gün yoksa son gün sayılır";
+"analytics.attention.title" = "Göz at";
+"analytics.attention.calm" = "Her şey yolunda, acil bir şey yok";
+"analytics.attention.over.title" = "%1$@: limit %2$@ aşıldı";
+"analytics.attention.over.text" = "Harcanan %1$@, limit %2$@";
+"analytics.attention.risk.title" = "%@: limit yetmeyebilir";
+"analytics.attention.risk.text" = "Şimdi %1$@, limit %2$@, sonunda yaklaşık %3$@";
+"analytics.attention.above.title" = "%1$@: %2$@ daha fazla";
+"analytics.attention.above.text" = "Bu ay %1$@, geçen ayın aynı günlerinde %2$@";
+"analytics.attention.rising.text" = "Ayda %1$@ idi, şimdi %2$@";
+"analytics.attention.price.title" = "%1$@ %2$@ zamlandı";
+"analytics.attention.price.text" = "Şimdi %1$@, yılda %2$@ fazla";
+"analytics.attention.check.title" = "%1$@: alışveriş başına %2$@ fazla";
+"analytics.attention.check.text" = "Ortalama %1$@, önceki üç ayda %2$@";
+"analytics.where.title" = "Para nereye gitti";
+"analytics.where.categories" = "Kategoriler";
+"analytics.where.merchants" = "Mağazalar";
+"analytics.where.weekdays" = "Günler";
+"analytics.where.empty" = "Bu dönemde henüz gider yok";
+"analytics.where.merchantsLater" = "Kayıtlarda isim olunca mağazalar görünür";
+"analytics.where.weekdaysLater" = "Günler birkaç haftalık kayıttan sonra görünür";
+"analytics.where.allCategories" = "Tüm kategoriler";
+"analytics.where.allMerchants" = "Tüm mağazalar";
+"analytics.where.same" = "eskisi gibi";
+"analytics.reserve.title" = "Birikimin";
+"analytics.health.title" = "Finansal sağlık";
+"analytics.health.raise" = "Puanı yükseltir: %@";
+"analytics.health.savings" = "gelirin %1$@ kadarını ayırmak, şimdi %2$@";
+"analytics.health.budgets" = "limitlere uymak, şimdi %1$d/%2$d";
+"analytics.health.recurring" = "düzenli ödemeler gelirin %1$@ altında, şimdi %2$@";
+"analytics.health.cushion" = "3 aylık birikim";
+"analytics.health.cashFlow" = "gelenden az harcamak";
+"analytics.cushion.title" = "Güvence";
+"analytics.cushion.value" = "%@ ay";
+"analytics.cushion.goal" = "hedef 3 ay";
+"analytics.capital.title" = "Net varlık";
+"analytics.capital.month" = "bu ay %@";
+"analytics.figures.title" = "Tüm göstergeler";
+"analytics.first.soFar" = "Şimdilik";
+"analytics.first.text" = "Tahmin iki hafta sonra, karşılaştırmalar tam bir ay sonra gelir";

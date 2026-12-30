@@ -179,7 +179,7 @@ The checklist (currently v19) is the `/coredata-schema-bump` skill ([.claude/ski
 ---
 
 <!-- designkit:agents:start -->
-<!-- From DesignKit 9.33.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
+<!-- From DesignKit 9.34.0, docs/agents.md. Do not edit here: the DesignKit update workflow rewrites it. -->
 
 ## DesignKit for an app's agent
 
@@ -220,6 +220,8 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
 3. A form or settings list is `FormSection` cards of `UniversalRow(_:icon:accessory:)`; the
    section draws the dividers. No system `Form`. The cards are Liquid Glass, or a grey fill when
    the app sets `DesignKitTheme.surface = .fill` (8.12.0); no glass or grey of your own.
+   Dark enough to read, the secondary grey is `DesignKitTheme.secondaryText = .readable` (9.23.0),
+   set beside it: 4.5:1 in light mode, where the system's is 3.4:1.
 4. A list of things a person keeps is a `CardList`: a tap opens, a long press shows Edit and
    Delete, the toolbar selects, reorders and adds. No swipe actions.
 5. Every view that shows data has a skeleton (`<Name>Skeleton`); a list that loads pages ends in
@@ -266,14 +268,17 @@ that moves its pin by hand runs the script with the bump. Do not edit the block 
 | Loading | the component's `<Name>Skeleton`, `.skeletonReveal` when it gives way |
 | A chat | `MessageBubble` (`markdown:`, `time:`, `status:`), `ConversationDivider`, `MessageComposer`, `TypingIndicator`, `SuggestionChips`; what the assistant did, `ActionLog` |
 | Charts | `LineChart`, `BarChart`, `ChartSwitcher`, `Sparkline`, `OrbChart`, `CalendarHeatmap` (docs/charts.md); several series in `AppColors.Data.categorical(index)`, never colours of your own |
+| A value over its periods at the top of a screen; money spent against a plan | `HeroValueChart` (9.5.0); `SpendPaceChart` (9.17.0) |
 | Progress | `ProgressRing`, `LinearProgressBar`, `LimitProgressCard`, `StepTracker` |
 | People | `Avatar` (`status:` a dot for online, 8.27.0), `AvatarGroup`, `PersonRow`, `CommentRow` |
 | Tags or chips that should not take the screen | `ChipFlow` (rows up to `maxRows`, the rest "+N", 8.27.0) |
+| A photo or a cover that opens from its place and goes back to it | `.zoomSource(id:in:cornerRadius:)` on it, `.zoomDestination(id:in:)` on what it opens (9.5.0); not for a form, nor a screen with something dragged |
 | Photos | `RemotePhoto`, `PhotoTile`, `PhotoGrid`, `PhotoCarousel`, `PhotoViewer` |
 | Edit sheet | `EditSheetContainer(hasChanges:)`, `EditableHero`, `AmountEntrySheet` |
 | A form with a bar of its own, a pushed form, a screen with a slider or a chart | `.holdsUnsavedChanges` (9.32.0), `.backSwipeFromEdge()` (9.29.0) |
 | The top of a detail screen | `HeroSection`; on colour `.heroBackground(color)`, on a picture `.heroBackground(clearHeight:picture:)` (8.14.0), with `.heroScrollEdge()` on the scroll view |
 | A moment of success | `.celebration`, `.completionMoment` |
+| A look back told in pages (a year, a trip) | `StoryPlayer` (9.6.0) with `StoryStage` for its pages (9.30.0) |
 | A screen on an iPad or a Mac | `.readableWidth()`; cards side by side in `CardList(layout: .grid)` (8.15.0) or `LazyVGrid(columns: AppLayout.cardColumns())` under `.readableWidth(AppLayout.wideWidth)`; a main column with summaries beside it in `AdaptiveColumns` (the phone's layout in `narrow:`); list and detail in `NavigationSplitView` |
 | A big moment of success over the whole app (a goal reached, a reward earned) | `MomentOverlay` through `MomentPresenter.shared.present` |
 

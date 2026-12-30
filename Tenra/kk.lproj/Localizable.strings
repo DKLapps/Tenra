@@ -634,7 +634,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "Аналитика";
-"insights.all" = "Барлығы";
 "insights.spending" = "Шығыстар";
 "insights.income" = "Кірістер";
 "insights.expenses" = "Шығыстар";
@@ -647,7 +646,6 @@
 "insights.topMonths.worst" = "Ең нашар 10 ай";
 "insights.emptyState.title" = "Әзірге инсайттар жоқ";
 "insights.emptyState.description" = "Қаржылық инсайттарды көру үшін операциялар қосыңыз";
-"insights.noInsightsForFilter" = "Бұл санат бойынша инсайттар жоқ";
 "insights.topCategory" = "Ең көп шығыс санаты";
 "insights.topMerchant" = "Басты сатушы";
 "insights.spendingSpike" = "Әдеттен тыс шығыс анықталды";
@@ -699,8 +697,6 @@
 "insights.byDay.footnote" = "Күнделікті шығындар: жазылымдар мен басқа тұрақты төлемдер, несие төлемдері және бір реттік ірі сатып алулар есепке алынбайды.";
 "insights.netCashFlow" = "Таза ақша ағыны";
 "insights.periodRecords" = "Рекордтар";
-"insights.urgentNow" = "Назар аудару қажет";
-"insights.filter.urgent" = "Маңызды";
 "insights.projectedBalance" = "Болжамды баланс";
 "insights.in30Days" = "30 күннен кейін";
 "insights.recurringAndExpenses" = "Тұрақты төлемдер + кәдімгі ай";
@@ -1253,7 +1249,6 @@
 "accessibility.category.label" = "Санат";
 "accessibility.category.overBudget" = "Бюджеттен асты";
 "accessibility.insights.granularityPicker" = "Кезеңді таңдау";
-"accessibility.insights.granularityPickerHint" = "Нақтылықты таңдаңыз: ай, тоқсан немесе жыл";
 "accessibility.transaction.history" = "Операциялар тарихы";
 
 // MARK: - Bulk Selection
@@ -2752,3 +2747,76 @@
 "avatar.status.online" = "Желіде";
 "avatar.status.busy" = "Мазаламаңыз";
 "avatar.status.offline" = "Желіде емес";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "Көрсету";
+"analytics.side.net" = "Айырма";
+"analytics.compare.more" = "%1$@ артық, салыстыру күні: %2$@";
+"analytics.compare.less" = "%1$@ кем, салыстыру күні: %2$@";
+"analytics.compare.same" = "Өзгеріс жоқ, салыстыру күні: %@";
+"analytics.compare.later" = "Салыстыру келесі кезеңде шығады";
+"analytics.reading.day" = "Күні: %@";
+"analytics.reading.projected" = "Болжам: %@";
+"analytics.reading.before" = "өткен жолы %@";
+"analytics.chart.label" = "%@ күн сайын";
+"analytics.legend.projected" = "%1$@, соңында ≈ %2$@";
+"analytics.thisWeek" = "Осы апта";
+"analytics.lastWeek" = "Өткен апта";
+"analytics.ask.expensesUp" = "Неге көбірек жұмсап жүрмін?";
+"analytics.ask.expensesDown" = "Неге аз жұмсап жүрмін?";
+"analytics.ask.save" = "Қайда үнемдеуге болады?";
+"analytics.ask.incomeUp" = "Табысым неге өсті?";
+"analytics.ask.incomeDown" = "Табысым неге азайды?";
+"analytics.ask.net" = "Қанша жинай аламын?";
+"analytics.payday.until" = "Жалақыға дейін, %@";
+"analytics.payday.monthEnd" = "Ай соңына дейін";
+"analytics.payday.usual" = "Әдетте күніне %@ кетеді";
+"analytics.payday.short" = "Осылай %@ жетпей қалады";
+"analytics.payday.enough" = "Осылай %@ қалады";
+"analytics.payday.short.payments" = "Төлемдерден кейін %@ жетпейді";
+"analytics.payday.set" = "Жалақы күнін көрсету";
+"analytics.payday.ask" = "Жалақы қай күні келеді?";
+"analytics.payday.why" = "Күніне қанша жұмсауға болатынын көрсетемін";
+"analytics.payday.name" = "Күнді көрсету";
+"analytics.payday.change" = "Жалақы күнін өзгерту";
+"analytics.payday.remove" = "Күнді алып тастау";
+"analytics.payday.footnote" = "Айда мұндай күн болмаса, соңғы күнін аламыз";
+"analytics.attention.title" = "Назар аударыңыз";
+"analytics.attention.calm" = "Бәрі тыныш, шұғыл ештеңе жоқ";
+"analytics.attention.over.title" = "%1$@: лимиттен %2$@ асты";
+"analytics.attention.over.text" = "Жұмсалғаны %1$@, лимит %2$@";
+"analytics.attention.risk.title" = "%@: лимит жетпей қалуы мүмкін";
+"analytics.attention.risk.text" = "Қазір %1$@, лимит %2$@, соңында шамамен %3$@ болады";
+"analytics.attention.above.title" = "%1$@: %2$@ артық";
+"analytics.attention.above.text" = "Ай басынан %1$@, өткен айдың сол күндерінде %2$@ болған";
+"analytics.attention.rising.text" = "Айына %1$@ еді, енді %2$@";
+"analytics.attention.price.title" = "%1$@: %2$@ қымбаттады";
+"analytics.attention.price.text" = "Енді %1$@, жылына %2$@ артық";
+"analytics.attention.check.title" = "%1$@: чек %2$@ өсті";
+"analytics.attention.check.text" = "Орташа %1$@, алдыңғы үш айда %2$@ болған";
+"analytics.where.title" = "Ақша қайда кетті";
+"analytics.where.categories" = "Санаттар";
+"analytics.where.merchants" = "Дүкендер";
+"analytics.where.weekdays" = "Апта күндері";
+"analytics.where.empty" = "Бұл кезеңде шығыс әлі жоқ";
+"analytics.where.merchantsLater" = "Жазбаларда атауы болғанда дүкендер шығады";
+"analytics.where.weekdaysLater" = "Апта күндері бірнеше апта жазбадан кейін шығады";
+"analytics.where.allCategories" = "Барлық санаттар";
+"analytics.where.allMerchants" = "Барлық дүкендер";
+"analytics.where.same" = "бұрынғыдай";
+"analytics.reserve.title" = "Қор";
+"analytics.health.title" = "Қаржылық денсаулық";
+"analytics.health.raise" = "Балды көтереді: %@";
+"analytics.health.savings" = "табыстың %1$@ жинау, қазір %2$@";
+"analytics.health.budgets" = "лимиттерге сыю, қазір %1$d/%2$d";
+"analytics.health.recurring" = "тұрақты төлемдер табыстың %1$@ азы, қазір %2$@";
+"analytics.health.cushion" = "3 айлық қор";
+"analytics.health.cashFlow" = "келгеннен аз жұмсау";
+"analytics.cushion.title" = "Қауіпсіздік қоры";
+"analytics.cushion.value" = "%@ ай";
+"analytics.cushion.goal" = "мақсат 3 ай";
+"analytics.capital.title" = "Капитал";
+"analytics.capital.month" = "%@ осы айда";
+"analytics.figures.title" = "Барлық көрсеткіштер";
+"analytics.first.soFar" = "Әзірге көрінетіні";
+"analytics.first.text" = "Болжам екі аптадан кейін, салыстыру толық айдан кейін шығады";
