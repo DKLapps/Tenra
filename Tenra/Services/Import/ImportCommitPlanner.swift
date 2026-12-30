@@ -110,7 +110,8 @@ nonisolated enum ImportCommitPlanner {
             targetAccountId: row.targetAccountId,
             recurringSeriesId: row.recurringSeriesId,
             recurringOccurrenceId: row.recurringOccurrenceId,
-            createdAt: row.createdAt
+            createdAt: row.createdAt,
+            isOneOff: row.isOneOff
         )
     }
 

@@ -189,7 +189,7 @@ struct AttentionItem: Identifiable, Equatable {
         let (from, to) = (FastDateParser.string(from: earliest), FastDateParser.string(from: month.start))
         var months: Set<Substring> = []
         var total = 0.0
-        for tx in transactions where tx.type == .expense && tx.category == name && tx.date >= from && tx.date < to {
+        for tx in transactions where tx.type == .expense && !tx.isOneOff && tx.category == name && tx.date >= from && tx.date < to {
             months.insert(tx.date.prefix(7))
             total += InsightsService.resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
         }

@@ -118,6 +118,8 @@ final class InsightsViewModel {
     private(set) var steadyInsights: [Insight] = []
     /// The months, whatever period is shown: all time's bars.
     private(set) var monthPoints: [PeriodDataPoint] = []
+    /// Last week's purchases far above the usual, in the first days of a week (WeekReview).
+    private(set) var weekReview: WeekReview?
     /// Days since the first record, today counted: the screen's first days (InsightsView).
     private(set) var recordedDays = 0
     /// Financial Health Score (computed once per recompute cycle, using .month granularity data)
@@ -448,6 +450,7 @@ final class InsightsViewModel {
             netWorthHoldings: netWorthHoldings(),
             merchantBrands: merchantBrands()
         )
+        let oftenAsked = WeekReviewAnswers.shared.often
 
         recomputeTask = Task.detached(priority: .userInitiated) { [weak self] in
             defer {
@@ -503,6 +506,10 @@ final class InsightsViewModel {
                 )
             }
             let recorded = PeriodOverview.recordedDays(firstRecord: preAggregated.firstDate, now: Date())
+            let review = WeekReview.make(
+                transactions: allTransactions, baseCurrency: currency, rates: rates,
+                brands: snapshot.merchantBrands, often: oftenAsked, calendar: snapshot.calendar
+            )
 
             // ── Priority granularity → early UI update ──────────────
             guard !Task.isCancelled else { return }
@@ -609,6 +616,7 @@ final class InsightsViewModel {
                 self.precomputedTotals.merge(phase1Totals) { _, new in new }
                 self.precomputedOverviews.merge(phase1Overviews) { _, new in new }
                 self.recordedDays = recorded
+                self.weekReview = review
                 self.healthScore = computedHealthScore
                 self.applyPrecomputed(for: self.currentGranularity)
                 Self.logger.debug("🔧 [InsightsVM] Priority gran done — .\(priorityGranularity.rawValue, privacy: .public) shown early (health score included)")

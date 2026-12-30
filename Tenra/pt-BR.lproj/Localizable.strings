@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "É só um teste, nada é registrado";
 "analytics.whatIf.date" = "Dia";
 "analytics.whatIf.name" = "Nome";
+
+/* Week in review */
+"analytics.week.title" = "Resumo da semana";
+"analytics.week.skip" = "Pular";
+"analytics.week.ask" = "Foi uma compra pontual?";
+"analytics.week.oneOff" = "Pontual";
+"analytics.week.often" = "Acontece sempre";
+"analytics.week.note" = "Uma compra pontual não entra nas previsões";
+"analytics.week.usual.merchant" = "Aqui costuma ser cerca de %@ por visita";
+"analytics.week.usual.category" = "%1$@: costuma ser cerca de %2$@ por vez";
+"analytics.week.usual.all" = "Sua compra habitual é de cerca de %@";
+"analytics.week.done.title" = "Semana revisada";
+"analytics.week.done.pace" = "Seu dia normal agora é de %1$@, antes %2$@";
+"analytics.week.done.left" = "Compras pontuais não contam mais nas previsões";
+"analytics.week.done.same" = "As previsões continuam iguais";
+"analytics.week.done.list" = "Compras pontuais";
+"analytics.week.done.takeBack" = "Contar de novo";
+"transaction.oneOff" = "Compra pontual";

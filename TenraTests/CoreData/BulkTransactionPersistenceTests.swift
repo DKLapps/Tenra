@@ -105,6 +105,20 @@ struct BulkTransactionPersistenceTests {
         }
     }
 
+    /// The one-off mark (the week's review) is written, taken back, and survives an edit of the row.
+    @Test func theOneOffMarkIsKeptInCoreData() async throws {
+        let fixture = try await makeFixture()
+        _ = try await fixture.store.add(tx("t1", account: "a1", category: "Food"))
+        try await fixture.store.setOneOff(true, transactionId: "t1")
+        // A bulk write is awaited: by then the row's own update is on disk too.
+        _ = await fixture.store.recategorize(ids: ["t1"], from: "Food", to: "Groceries")
+        #expect(fixture.store.transactionById["t1"]?.isOneOff == true)
+        #expect(try persisted(fixture.container)["t1"]?.toTransaction().isOneOff == true)
+        try await fixture.store.setOneOff(false, transactionId: "t1")
+        _ = await fixture.store.recategorize(ids: ["t1"], from: "Groceries", to: "Food")
+        #expect(try persisted(fixture.container)["t1"]?.toTransaction().isOneOff == false)
+    }
+
     @Test func bulkUnlinkClearsTheSeriesLinkInCoreData() async throws {
         let fixture = try await makeFixture()
         for row in [tx("t1", account: "a1", category: "Food", series: "S1"),

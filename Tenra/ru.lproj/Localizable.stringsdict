@@ -702,5 +702,25 @@
 			<string>Ещё %d платежа</string>
 		</dict>
 	</dict>
+	<key>analytics.week.questions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d вопрос, около минуты</string>
+			<key>few</key>
+			<string>%d вопроса, около минуты</string>
+			<key>many</key>
+			<string>%d вопросов, около минуты</string>
+			<key>other</key>
+			<string>%d вопроса, около минуты</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

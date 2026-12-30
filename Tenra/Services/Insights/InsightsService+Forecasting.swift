@@ -288,9 +288,9 @@ extension InsightsService {
 
     /// The everyday spending of a day: the last `forecastPaceDays` days, or all of them since the
     /// first record, without the series' own charges and loan payments (`plannedPayments` counts
-    /// those) and without one-off payments: one larger than everything else in its category together and over a tenth
-    /// of the whole window, such as rent recorded by hand or a sofa. Nil under
-    /// `forecastMinHistoryDays` days of history.
+    /// those) and without one-off payments: those the person marked (`Transaction.isOneOff`), and one
+    /// larger than everything else in its category together and over a tenth of the whole window,
+    /// such as rent recorded by hand or a sofa. Nil under `forecastMinHistoryDays` days of history.
     nonisolated static func everydayPace(
         transactions: [Transaction],
         baseCurrency: String,
@@ -309,7 +309,7 @@ extension InsightsService {
 
         var byCategory: [String: [Double]] = [:]
         for tx in transactions where tx.date >= first && tx.date <= last {
-            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil, !isLoanPayment(tx) else { continue }
+            guard moneyBucket(tx.type) == .expense, tx.recurringSeriesId == nil, !tx.isOneOff, !isLoanPayment(tx) else { continue }
             byCategory[categoryKey(for: tx), default: []].append(
                 resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
             )

@@ -436,6 +436,7 @@ nonisolated final class TransactionRepository: TransactionRepositoryProtocol, @u
         entity.targetAccountName = transaction.targetAccountName
         entity.recurringSeriesId = transaction.recurringSeriesId
         entity.createdAt        = Date(timeIntervalSince1970: transaction.createdAt)
+        entity.isOneOff         = transaction.isOneOff
     }
 
     // MARK: - Bulk Persist Methods
@@ -555,6 +556,7 @@ nonisolated final class TransactionRepository: TransactionRepositoryProtocol, @u
                 dict["targetAccountName"] = tx.targetAccountName ?? ""
                 dict["recurringSeriesId"] = tx.recurringSeriesId ?? ""
                 dict["createdAt"]        = Date(timeIntervalSince1970: tx.createdAt)
+                dict["isOneOff"]         = tx.isOneOff
                 return dict
             }
 
@@ -602,6 +604,7 @@ nonisolated final class TransactionRepository: TransactionRepositoryProtocol, @u
         entity.targetAmount = transaction.targetAmount ?? 0
         entity.targetCurrency = transaction.targetCurrency
         entity.createdAt = Date(timeIntervalSince1970: transaction.createdAt)
+        entity.isOneOff = transaction.isOneOff
         entity.accountName = transaction.accountName
         entity.targetAccountName = transaction.targetAccountName
         entity.accountId = transaction.accountId
@@ -646,6 +649,7 @@ nonisolated final class TransactionRepository: TransactionRepositoryProtocol, @u
         entity.targetAmount = transaction.targetAmount ?? 0
         entity.targetCurrency = transaction.targetCurrency
         entity.createdAt = Date(timeIntervalSince1970: transaction.createdAt)
+        entity.isOneOff = transaction.isOneOff
         entity.accountName = transaction.accountName
         entity.accountId = transaction.accountId
         entity.targetAccountId = transaction.targetAccountId

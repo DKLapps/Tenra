@@ -492,5 +492,19 @@
 			<string>ほか%d件の支払い</string>
 		</dict>
 	</dict>
+	<key>analytics.week.questions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>other</key>
+			<string>質問%d件、約1分</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

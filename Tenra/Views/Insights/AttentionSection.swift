@@ -4,13 +4,16 @@
 //
 //  "Worth a look" on Analytics: at most three cards (AttentionItem), each with its reason in one
 //  line and what to do: the category's form for a limit, the subscription, or "It's fine"
-//  (AttentionDismissals). A tap opens what it is about. With nothing to say, one calm line.
+//  (AttentionDismissals). A tap opens what it is about. In the first days of a week the week's review
+//  (WeekReviewView) is one of the three. With nothing to say, one calm line.
 //
 
 import SwiftUI
 
 struct AttentionSection: View {
     let items: [AttentionItem]
+    /// How many the week's review asks; 0 without one.
+    var reviewQuestions = 0
 
     @Environment(AppCoordinator.self) private var coordinator
     /// Here and not on its card: a card that goes while the form is open would take it along.
@@ -27,10 +30,11 @@ struct AttentionSection: View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
             SectionHeader(String(localized: "analytics.attention.title"), style: .large)
             Group {
-                if items.isEmpty {
+                if items.isEmpty && reviewQuestions == 0 {
                     calm
                 } else {
                     ForEach(items) { AttentionCard(item: $0, onLimit: openLimit) }
+                    if reviewQuestions > 0 { WeekReviewCard(questions: reviewQuestions) }
                 }
             }
             .screenPadding()
@@ -78,6 +82,43 @@ struct AttentionSection: View {
         .padding(AppSpacing.lg)
         .cardStyle()
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The way into the week's review: Ten has a few questions.
+private struct WeekReviewCard: View {
+    let questions: Int
+
+    @Environment(AppCoordinator.self) private var coordinator
+
+    var body: some View {
+        NavigationLink(value: InsightsPage.weekReview) {
+            HStack(spacing: AppSpacing.md) {
+                ParticleCreature(mood: .happy, style: .compact, accessories: coordinator.tenWardrobe.outfit())
+                    .frame(width: NoticeCardMetrics.leadingSize, height: NoticeCardMetrics.leadingSize)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: AppSpacing.xs) {
+                    Text(String(localized: "analytics.week.title"))
+                        .font(AppTypography.bodyEmphasis)
+                        .foregroundStyle(AppColors.Text.primary)
+                    Text(String(
+                        format: NSLocalizedString("analytics.week.questions", comment: "Count with plural forms in Localizable.stringsdict"),
+                        questions
+                    ))
+                    .font(AppTypography.bodySmall)
+                    .foregroundStyle(AppColors.Text.secondary)
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                DisclosureChevron()
+            }
+            .padding(AppSpacing.lg)
+            .background(AppColors.pale(AppColors.accent), in: RoundedRectangle(cornerRadius: AppRadius.xl))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("insights.weekReview")
     }
 }
 

@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "Бұл тек болжам, жазбаларға ештеңе түспейді";
 "analytics.whatIf.date" = "Күні";
 "analytics.whatIf.name" = "Атауы";
+
+/* Week in review */
+"analytics.week.title" = "Апта шолуы";
+"analytics.week.skip" = "Өткізіп жіберу";
+"analytics.week.ask" = "Бұл бір реттік сатып алу ма?";
+"analytics.week.oneOff" = "Бір реттік";
+"analytics.week.often" = "Жиі болады";
+"analytics.week.note" = "Бір реттік сатып алу болжамдарға кірмейді";
+"analytics.week.usual.merchant" = "Әдетте мұнда бір келгенде шамамен %@";
+"analytics.week.usual.category" = "%1$@: әдетте бір ретте шамамен %2$@";
+"analytics.week.usual.all" = "Әдеттегі сатып алуыңыз шамамен %@";
+"analytics.week.done.title" = "Апта қаралды";
+"analytics.week.done.pace" = "Әдеттегі күн енді %1$@, бұрын %2$@ болған";
+"analytics.week.done.left" = "Бір реттік сатып алулар енді болжамдарға әсер етпейді";
+"analytics.week.done.same" = "Болжамдар өзгерген жоқ";
+"analytics.week.done.list" = "Бір реттік сатып алулар";
+"analytics.week.done.takeBack" = "Есепке алу";
+"transaction.oneOff" = "Бір реттік сатып алу";

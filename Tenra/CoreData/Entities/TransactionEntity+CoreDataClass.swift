@@ -46,7 +46,8 @@ extension TransactionEntity {
             targetAmount: targetAmount == 0 ? nil : targetAmount,
             recurringSeriesId: resolvedRecurringSeriesId,
             recurringOccurrenceId: nil,
-            createdAt: createdAt?.timeIntervalSince1970 ?? Date().timeIntervalSince1970
+            createdAt: createdAt?.timeIntervalSince1970 ?? Date().timeIntervalSince1970,
+            isOneOff: isOneOff
         )
         return tx
     }
@@ -79,6 +80,7 @@ extension TransactionEntity {
         entity.createdAt = Date(timeIntervalSince1970: transaction.createdAt)
         entity.accountName = transaction.accountName
         entity.targetAccountName = transaction.targetAccountName
+        entity.isOneOff = transaction.isOneOff
         // Store ID strings so they survive entity deletion / relationship faults (same pattern as accountId)
         entity.accountId = transaction.accountId
         entity.targetAccountId = transaction.targetAccountId

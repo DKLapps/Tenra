@@ -5,7 +5,7 @@ priority: 1
 size: l
 created: 2026-12-30
 updated: 2026-12-30
-plan: plans/2026-12-30-analytics-screen.md
+plan: archive/plans/2026-12-30-analytics-screen.md
 branch: claude/project-thread-bxf180
 pr: 319
 ---

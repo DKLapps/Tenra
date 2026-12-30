@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "This is only a try, nothing is recorded";
 "analytics.whatIf.date" = "Day";
 "analytics.whatIf.name" = "Name";
+
+/* Week in review */
+"analytics.week.title" = "Week in review";
+"analytics.week.skip" = "Skip";
+"analytics.week.ask" = "Was this a one‑off purchase?";
+"analytics.week.oneOff" = "One-off";
+"analytics.week.often" = "It happens often";
+"analytics.week.note" = "A one-off purchase stays out of forecasts";
+"analytics.week.usual.merchant" = "Usually about %@ a visit here";
+"analytics.week.usual.category" = "%1$@: usually about %2$@ at a time";
+"analytics.week.usual.all" = "Your usual purchase is about %@";
+"analytics.week.done.title" = "The week is sorted";
+"analytics.week.done.pace" = "Your usual day is now %1$@, it was %2$@";
+"analytics.week.done.left" = "One-off purchases no longer count in forecasts";
+"analytics.week.done.same" = "The forecasts stay as they were";
+"analytics.week.done.list" = "One-off purchases";
+"analytics.week.done.takeBack" = "Count again";
+"transaction.oneOff" = "One-off purchase";

@@ -510,7 +510,8 @@ struct VoiceInputView: View {
             accountId: tx.accountId,
             targetCurrency: fields.targetCurrency,
             targetAmount: fields.targetAmount,
-            createdAt: tx.createdAt
+            createdAt: tx.createdAt,
+            isOneOff: tx.isOneOff
         )
     }
 

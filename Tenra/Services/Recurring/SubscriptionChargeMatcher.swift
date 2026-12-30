@@ -173,7 +173,8 @@ nonisolated enum SubscriptionChargeMatcher {
             targetAmount: targetAmount,
             recurringSeriesId: occurrence.recurringSeriesId,
             recurringOccurrenceId: occurrence.recurringOccurrenceId,
-            createdAt: occurrence.createdAt
+            createdAt: occurrence.createdAt,
+            isOneOff: occurrence.isOneOff
         )
     }
 

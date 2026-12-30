@@ -2,7 +2,7 @@
 //  AnalyticsScreenTests.swift
 //  TenraTests
 //
-//  The figures of the Analytics screen on one worked example (docs/plans/2026-12-30-analytics-screen.md):
+//  The figures of the Analytics screen on one worked example (docs/archive/plans/2026-12-30-analytics-screen.md):
 //  16 December 2026, a salary of 500 000 ₸ on the 5th, rent of 150 000 ₸ on the 1st, 4 000 ₸ of food
 //  a day since 1 August, and cafés of 1 000 ₸ a day until December, 3 000 ₸ a day in it.
 //

@@ -120,10 +120,15 @@ struct InsightsView: View {
     private var sections: some View {
         let store = coordinator.transactionStore
         let steady = insightsViewModel.steadyInsights
-        let attention = AttentionItem.items(
+        let found = AttentionItem.items(
             from: steady, categories: store.categories, series: store.recurringSeries,
             baseCurrency: insightsViewModel.baseCurrency, isHidden: AttentionDismissals.shared.hides
         )
+        // The week's review takes the last of the three places, about what the others do not name.
+        let review = WeekReviewAnswers.shared.remaining(
+            of: insightsViewModel.weekReview, besides: Set(found.prefix(AttentionItem.limit - 1).map(\.subject))
+        )
+        let attention = review.isEmpty ? found : Array(found.prefix(AttentionItem.limit - 1))
         VStack(spacing: AppSpacing.lg) {
             PeriodOverviewSection(
                 overview: insightsViewModel.overview,
@@ -144,7 +149,7 @@ struct InsightsView: View {
                     .screenPadding()
             }
         }
-        AttentionSection(items: attention)
+        AttentionSection(items: attention, reviewQuestions: review.count)
         WhereMoneyWentSection(
             insights: insightsViewModel.insights,
             overview: insightsViewModel.overview,
@@ -248,7 +253,24 @@ struct InsightsView: View {
             WhatIfView()
         case .subscription(let seriesId):
             subscriptionPage(seriesId)
+        case .weekReview:
+            weekReviewPage
         }
+    }
+
+    /// Its questions are taken once, when it opens: an answer changes what the next pass would ask.
+    @ViewBuilder
+    private var weekReviewPage: some View {
+        let shown = AttentionItem.items(
+            from: insightsViewModel.steadyInsights, categories: coordinator.transactionStore.categories,
+            series: coordinator.transactionStore.recurringSeries, baseCurrency: insightsViewModel.baseCurrency,
+            limit: AttentionItem.limit - 1, isHidden: AttentionDismissals.shared.hides
+        )
+        WeekReviewView(
+            questions: WeekReviewAnswers.shared.remaining(of: insightsViewModel.weekReview, besides: Set(shown.map(\.subject))),
+            week: insightsViewModel.weekReview?.week ?? "",
+            currency: insightsViewModel.baseCurrency
+        )
     }
 
     @ViewBuilder
@@ -348,6 +370,8 @@ enum InsightsPage: Hashable {
     case subscription(String)
     /// "What if…": the money until payday with another pace.
     case whatIf
+    /// "The week in review": last week's purchases above the usual.
+    case weekReview
 }
 
 // MARK: - Previews

@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "시험 삼아 넣는 것이라 기록되지 않아요";
 "analytics.whatIf.date" = "날짜";
 "analytics.whatIf.name" = "이름";
+
+/* Week in review */
+"analytics.week.title" = "한 주 돌아보기";
+"analytics.week.skip" = "건너뛰기";
+"analytics.week.ask" = "한 번뿐인 지출이었나요?";
+"analytics.week.oneOff" = "한 번뿐";
+"analytics.week.often" = "자주 있어요";
+"analytics.week.note" = "한 번뿐인 지출은 예측에 넣지 않아요";
+"analytics.week.usual.merchant" = "여기서는 보통 한 번에 약 %@";
+"analytics.week.usual.category" = "%1$@: 보통 한 번에 약 %2$@";
+"analytics.week.usual.all" = "평소 지출은 약 %@";
+"analytics.week.done.title" = "한 주를 다 봤어요";
+"analytics.week.done.pace" = "평소 하루 지출은 이제 %1$@, 전에는 %2$@였어요";
+"analytics.week.done.left" = "한 번뿐인 지출은 이제 예측에 영향을 주지 않아요";
+"analytics.week.done.same" = "예측은 그대로예요";
+"analytics.week.done.list" = "한 번뿐인 지출";
+"analytics.week.done.takeBack" = "되돌리기";
+"transaction.oneOff" = "한 번뿐인 지출";

@@ -219,7 +219,8 @@ extension InsightsService {
     /// How many full calendar months an ordinary month is averaged over.
     nonisolated static let everydayMonths = 3
 
-    /// An ordinary month besides the recurring series: the rows without `recurringSeriesId`,
+    /// An ordinary month besides the recurring series: the rows without `recurringSeriesId` and the
+    /// purchases marked as one-off,
     /// averaged over the last `everydayMonths` full calendar months that have records. The month
     /// under way is left out (its salary may still be to come), and so is the month of the first
     /// record unless it starts on day 1. The series' own rows are left out because
@@ -250,7 +251,7 @@ extension InsightsService {
                   firstDay <= bounds[back] else { continue }
             // A month whose rows all come from series still counts as a month.
             monthsWithRecords.insert(back)
-            guard tx.recurringSeriesId == nil else { continue }
+            guard tx.recurringSeriesId == nil, !tx.isOneOff else { continue }
             let resolved = resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates)
             guard !resolved.usedStaleFallback else { return nil }
             if bucket == .income { totals.income += resolved.amount } else { totals.expenses += resolved.amount }

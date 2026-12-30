@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "Nur ein Versuch, nichts wird gespeichert";
 "analytics.whatIf.date" = "Tag";
 "analytics.whatIf.name" = "Name";
+
+/* Week in review */
+"analytics.week.title" = "Wochenrückblick";
+"analytics.week.skip" = "Überspringen";
+"analytics.week.ask" = "War das ein einmaliger Kauf?";
+"analytics.week.oneOff" = "Einmalig";
+"analytics.week.often" = "Kommt öfter vor";
+"analytics.week.note" = "Einmalige Käufe zählen nicht in Prognosen";
+"analytics.week.usual.merchant" = "Hier sind es meist etwa %@ pro Einkauf";
+"analytics.week.usual.category" = "%1$@: meist etwa %2$@ pro Kauf";
+"analytics.week.usual.all" = "Ihr üblicher Kauf liegt bei etwa %@";
+"analytics.week.done.title" = "Die Woche ist geklärt";
+"analytics.week.done.pace" = "Ihr üblicher Tag liegt jetzt bei %1$@, vorher %2$@";
+"analytics.week.done.left" = "Einmalige Käufe zählen nicht mehr in Prognosen";
+"analytics.week.done.same" = "Die Prognosen bleiben unverändert";
+"analytics.week.done.list" = "Einmalige Käufe";
+"analytics.week.done.takeBack" = "Wieder zählen";
+"transaction.oneOff" = "Einmaliger Kauf";

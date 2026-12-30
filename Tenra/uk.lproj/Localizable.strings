@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "Це лише прикидка, у записи нічого не потрапить";
 "analytics.whatIf.date" = "День";
 "analytics.whatIf.name" = "Назва";
+
+/* Week in review */
+"analytics.week.title" = "Розбір тижня";
+"analytics.week.skip" = "Пропустити";
+"analytics.week.ask" = "Це була разова покупка?";
+"analytics.week.oneOff" = "Разова";
+"analytics.week.often" = "Так буває часто";
+"analytics.week.note" = "Разова покупка не потрапить у прогнози";
+"analytics.week.usual.merchant" = "Зазвичай тут близько %@ за раз";
+"analytics.week.usual.category" = "%1$@: зазвичай близько %2$@ за раз";
+"analytics.week.usual.all" = "Звичайна покупка у вас близько %@";
+"analytics.week.done.title" = "Тиждень розібрано";
+"analytics.week.done.pace" = "Звичайний день тепер %1$@, був %2$@";
+"analytics.week.done.left" = "Разові покупки більше не впливають на прогнози";
+"analytics.week.done.same" = "Прогнози залишилися такими самими";
+"analytics.week.done.list" = "Разові покупки";
+"analytics.week.done.takeBack" = "Враховувати";
+"transaction.oneOff" = "Разова покупка";

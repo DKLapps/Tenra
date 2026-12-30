@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "Bu yalnızca bir deneme, kayda geçmez";
 "analytics.whatIf.date" = "Gün";
 "analytics.whatIf.name" = "İsim";
+
+/* Week in review */
+"analytics.week.title" = "Haftanın özeti";
+"analytics.week.skip" = "Geç";
+"analytics.week.ask" = "Bu tek seferlik bir alışveriş miydi?";
+"analytics.week.oneOff" = "Tek seferlik";
+"analytics.week.often" = "Sık oluyor";
+"analytics.week.note" = "Tek seferlik alışveriş tahminlere girmez";
+"analytics.week.usual.merchant" = "Burada genelde her seferinde yaklaşık %@";
+"analytics.week.usual.category" = "%1$@: genelde her seferinde yaklaşık %2$@";
+"analytics.week.usual.all" = "Olağan alışverişin yaklaşık %@";
+"analytics.week.done.title" = "Hafta gözden geçirildi";
+"analytics.week.done.pace" = "Olağan günün artık %1$@, önce %2$@ idi";
+"analytics.week.done.left" = "Tek seferlik alışverişler artık tahminleri etkilemiyor";
+"analytics.week.done.same" = "Tahminler aynı kaldı";
+"analytics.week.done.list" = "Tek seferlik alışverişler";
+"analytics.week.done.takeBack" = "Yeniden say";
+"transaction.oneOff" = "Tek seferlik alışveriş";

@@ -2855,3 +2855,21 @@
 "analytics.whatIf.notRecorded" = "試すだけで、記録には残りません";
 "analytics.whatIf.date" = "日付";
 "analytics.whatIf.name" = "名前";
+
+/* Week in review */
+"analytics.week.title" = "1週間のふり返り";
+"analytics.week.skip" = "スキップ";
+"analytics.week.ask" = "これは一度きりの買い物でしたか？";
+"analytics.week.oneOff" = "一度きり";
+"analytics.week.often" = "よくある";
+"analytics.week.note" = "一度きりの買い物は予測に含まれません";
+"analytics.week.usual.merchant" = "ここではふだん1回約%@";
+"analytics.week.usual.category" = "%1$@：ふだんは1回約%2$@";
+"analytics.week.usual.all" = "ふだんの買い物は約%@";
+"analytics.week.done.title" = "1週間を見直しました";
+"analytics.week.done.pace" = "ふだんの1日は%1$@になりました（以前は%2$@）";
+"analytics.week.done.left" = "一度きりの買い物は予測に影響しなくなりました";
+"analytics.week.done.same" = "予測はそのままです";
+"analytics.week.done.list" = "一度きりの買い物";
+"analytics.week.done.takeBack" = "元に戻す";
+"transaction.oneOff" = "一度きりの買い物";

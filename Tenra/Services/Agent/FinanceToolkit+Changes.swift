@@ -118,7 +118,8 @@ extension FinanceToolkit {
             targetAmount: before.targetAmount,
             recurringSeriesId: before.recurringSeriesId,
             recurringOccurrenceId: before.recurringOccurrenceId,
-            createdAt: before.createdAt
+            createdAt: before.createdAt,
+            isOneOff: before.isOneOff
         )
         guard after != before else {
             throw FinanceToolError(message: "Nothing changes: give a new amount, category, date or note.")
@@ -252,7 +253,8 @@ extension FinanceToolkit {
             targetAmount: before.targetAmount,
             recurringSeriesId: before.recurringSeriesId,
             recurringOccurrenceId: before.recurringOccurrenceId,
-            createdAt: before.createdAt
+            createdAt: before.createdAt,
+            isOneOff: before.isOneOff
         )
     }
 

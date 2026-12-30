@@ -517,7 +517,8 @@ nonisolated class RecurringTransactionGenerator: @unchecked Sendable {
                     targetAccountName: transaction.targetAccountName,
                     recurringSeriesId: nil, // Remove series ID
                     recurringOccurrenceId: nil, // Remove occurrence ID
-                    createdAt: transaction.createdAt
+                    createdAt: transaction.createdAt,
+                    isOneOff: transaction.isOneOff
                 )
                 result.append(updatedTransaction)
             } else {
