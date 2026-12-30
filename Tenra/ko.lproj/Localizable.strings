@@ -1926,7 +1926,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "어시스턴트는 클라우드에서 작동합니다";
-"assistant.consent.message" = "답변을 위해 Anthropic의 모델 Claude에 물어봅니다. 휴대폰 밖으로 나가는 것은 질문과 답변에 필요한 정보(합계, 카테고리, 계좌 이름, 저축 목표와 빌린 돈, 당신에 대해 기억하는 정보, 필요한 거래)뿐입니다. 데이터베이스, 영수증, 명세서는 이곳에 남습니다. Tenra 서버는 질문과 답변을 저장하지 않으며, 데이터는 모델 학습에 사용되지 않습니다.";
+"assistant.consent.message" = "답변을 위해 Anthropic의 모델 Claude에 물어봅니다. 휴대폰 밖으로 나가는 것은 질문, 채팅의 이전 메시지, 답변에 필요한 정보(합계, 카테고리, 계좌, 거래와 가맹점, 대출, 예금, 정기 결제, 저축 목표, 빌린 돈, 자산, 앱 설정, 당신에 대해 기억하는 정보)뿐입니다. 데이터베이스, 영수증, 명세서는 이곳에 남습니다. Tenra 서버는 질문과 답변을 저장하지 않으며, 데이터는 모델 학습에 사용되지 않습니다.";
 "assistant.consent.allow" = "켜기";
 "assistant.consent.notNow" = "나중에";
 

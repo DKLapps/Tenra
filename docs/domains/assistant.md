@@ -814,7 +814,8 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 ## 10. Privacy, consent and safety
 
 - **Consent before the cloud** (App Review 5.1.2(i)): a screen at the first cloud question (what
-  is sent, where, that nothing is stored; `assistant.consent.*` in all 12 languages), the toggle in
+  is sent, where, that nothing is stored; `assistant.consent.*` in all 12 languages; its list is the
+  privacy policy's §2 "What is sent": a new kind of data goes into both), the toggle in
   Settings → Assistant: switched on there, the same consent screen asks first
   (`SettingsAssistantSection.cloudToggle`), switched off it turns the cloud off at once. The App Privacy label lists what Ten sends (published 2026-10-18).
 - **Feedback is the person's own message to the owner**: Ten says where it goes when it asks

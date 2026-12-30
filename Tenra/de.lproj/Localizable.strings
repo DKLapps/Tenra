@@ -1926,7 +1926,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "Der Assistent arbeitet in der Cloud";
-"assistant.consent.message" = "Für eine Antwort fragt er Claude, ein Modell von Anthropic. Nur Ihre Frage und was er für die Antwort nachschlägt verlassen das iPhone: Summen, Kategorien, Kontonamen, Ihre Ziele und Schulden, die Fakten, die er sich über Sie merkt, und die nötigen Buchungen. Ihre Datenbank, Belege und Kontoauszüge bleiben hier. Der Server von Tenra speichert keine Fragen und Antworten, und Ihre Daten werden nicht zum Training von Modellen genutzt.";
+"assistant.consent.message" = "Für eine Antwort fragt er Claude, ein Modell von Anthropic. Nur Ihre Frage, die früheren Nachrichten des Chats und was er für die Antwort nachschlägt verlassen das iPhone: Summen, Kategorien, Konten, Buchungen und Händler, Kredite, Sparkonten, regelmäßige Zahlungen, Sparziele, Schulden, Vermögenswerte, App-Einstellungen und die Fakten, die er sich über Sie merkt. Ihre Datenbank, Belege und Kontoauszüge bleiben hier. Der Server von Tenra speichert keine Fragen und Antworten, und Ihre Daten werden nicht zum Training von Modellen genutzt.";
 "assistant.consent.allow" = "Einschalten";
 "assistant.consent.notNow" = "Nicht jetzt";
 

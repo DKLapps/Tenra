@@ -1,11 +1,10 @@
 ---
-status: blocked
+status: done
 type: content
 priority: 1
 size: s
 created: 2026-12-30
 updated: 2026-12-30
-needs-owner: "yes to the new words of the consent sheet, for 1.13"
 ---
 # The consent sheet names everything Ten is sent
 
