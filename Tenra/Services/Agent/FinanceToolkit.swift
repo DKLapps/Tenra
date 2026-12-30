@@ -543,11 +543,13 @@ final class FinanceToolkit: AgentToolExecuting {
         let cushion: Double?
         let accountIds: [String]?
         let extraChanges: [ForecastChange]?
+        let spendPerDay: Double?
 
         enum CodingKeys: String, CodingKey {
             case until, cushion
             case accountIds = "account_ids"
             case extraChanges = "extra_changes"
+            case spendPerDay = "spend_per_day"
         }
     }
 
@@ -606,6 +608,8 @@ final class FinanceToolkit: AgentToolExecuting {
             extraChanges: args.extraChanges ?? []
         )
         let round = FinanceToolkitCompute.round2
+        // "What if I spend 8 000 a day": the slider's figure on Analytics (WhatIfForecast).
+        let atThisPace = args.spendPerDay.map { forecast.free - max(0, $0) * Double(forecast.days) }
         return [
             "currency": .string(forecast.currency),
             "today": .string(forecast.today),
@@ -622,6 +626,7 @@ final class FinanceToolkit: AgentToolExecuting {
             "daily_allowance": .number(forecast.dailyAllowance),
             "usual_per_day": forecast.usualPerDay.map { .number(round($0)) } ?? .null,
             "left_at_usual_pace": forecast.leftAtUsualPace.map { .number(round($0)) } ?? .null,
+            "left_at_this_pace": atThisPace.map { .number(round($0)) } ?? .null,
             "series": .array(forecast.series.map { point -> JSONValue in
                 ["date": .string(point.date), "balance": .number(round(point.balance))]
             }),

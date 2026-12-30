@@ -52,6 +52,9 @@ class AppSettings: Codable {
     /// "Until payday" runs to without a repeating income. Nil until named.
     var payday: Int?
 
+    /// "Keep to … a day" from "What if…" on Analytics; nil without one.
+    var spendingGoal: SpendingGoal?
+
     // MARK: - Constants
 
     nonisolated static let defaultCurrency = "KZT"
@@ -73,7 +76,8 @@ class AppSettings: Codable {
         homeBackgroundOpacity: Double = 0.35,
         quickAccessCurrencies: [String] = ["USD", "EUR"],
         hidesAmounts: Bool = false,
-        payday: Int? = nil
+        payday: Int? = nil,
+        spendingGoal: SpendingGoal? = nil
     ) {
         self.baseCurrency = baseCurrency
         self.wallpaperImageName = wallpaperImageName
@@ -83,6 +87,7 @@ class AppSettings: Codable {
         self.quickAccessCurrencies = quickAccessCurrencies
         self.hidesAmounts = hidesAmounts
         self.payday = payday
+        self.spendingGoal = spendingGoal
     }
 
     // MARK: - Codable
@@ -96,6 +101,7 @@ class AppSettings: Codable {
         case quickAccessCurrencies
         case hidesAmounts
         case payday
+        case spendingGoal
     }
 
     required init(from decoder: Decoder) throws {
@@ -109,6 +115,7 @@ class AppSettings: Codable {
         quickAccessCurrencies = (try? container.decodeIfPresent([String].self, forKey: .quickAccessCurrencies)) ?? ["USD", "EUR"]
         hidesAmounts = (try? container.decodeIfPresent(Bool.self, forKey: .hidesAmounts)) ?? false
         payday = try? container.decodeIfPresent(Int.self, forKey: .payday)
+        spendingGoal = try? container.decodeIfPresent(SpendingGoal.self, forKey: .spendingGoal)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -121,6 +128,7 @@ class AppSettings: Codable {
         try container.encode(quickAccessCurrencies, forKey: .quickAccessCurrencies)
         try container.encode(hidesAmounts, forKey: .hidesAmounts)
         try container.encodeIfPresent(payday, forKey: .payday)
+        try container.encodeIfPresent(spendingGoal, forKey: .spendingGoal)
     }
 
     // MARK: - In-place Update
@@ -139,6 +147,7 @@ class AppSettings: Codable {
         quickAccessCurrencies = other.quickAccessCurrencies
         hidesAmounts = other.hidesAmounts
         payday = other.payday
+        spendingGoal = other.spendingGoal
     }
 
     // MARK: - Factory Methods

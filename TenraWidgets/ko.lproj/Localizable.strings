@@ -14,3 +14,4 @@
 "widget.sample.transport" = "교통";
 "widget.sample.coffee" = "커피";
 "widget.sample.shopping" = "쇼핑";
+"widget.today.goal" = "하루 %@까지 가능";

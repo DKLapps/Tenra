@@ -47,6 +47,13 @@ struct WidgetSnapshotTests {
         let back = try JSONDecoder().decode(WidgetSnapshot.self, from: JSONEncoder().encode(withIndia))
         #expect(back.formats == india)
 
+        // A goal from "What if…": its two keys, absent without one.
+        var goal = snapshot
+        goal.goal = 8_000
+        goal.goalUntil = "2026-11-05"
+        let keys = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(goal)) as? [String: Any]).keys
+        #expect(Set(keys).isSuperset(of: ["goal", "goalUntil"]))
+
         let old = Data(#"{"version":1,"day":"d","currency":"KZT","amountsHidden":false,"spentToday":0,"categories":[]}"#.utf8)
         #expect(try JSONDecoder().decode(WidgetSnapshot.self, from: old).formats == nil)
     }

@@ -75,7 +75,7 @@ struct TodayWidgetView: View {
                     Text(allowance(data))
                         .font(.headline)
                         .minimumScaleFactor(0.6)
-                    Text(data.horizonLine)
+                    Text(horizon(data))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -116,8 +116,15 @@ struct TodayWidgetView: View {
         }
     }
 
+    /// The goal while it runs, else the allowance.
     private func allowance(_ data: WidgetData) -> String {
-        data.allowance.map { data.money($0) } ?? "–"
+        (data.activeGoal(on: entry.date) ?? data.allowance).map { data.money($0) } ?? "–"
+    }
+
+    /// "a day until 25 Oct"; under a goal, how much there is to spend.
+    private func horizon(_ data: WidgetData) -> String {
+        guard data.activeGoal(on: entry.date) != nil, let allowance = data.allowance else { return data.horizonLine }
+        return String(format: String(localized: "widget.today.goal"), data.money(allowance))
     }
 
     private func summary(_ data: WidgetData) -> some View {
@@ -131,7 +138,7 @@ struct TodayWidgetView: View {
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
                 .contentTransition(.numericText())
-            Text(data.horizonLine)
+            Text(horizon(data))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)

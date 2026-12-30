@@ -2825,3 +2825,33 @@
 "analytics.attention.openSubscription" = "サブスクを開く";
 "analytics.attention.fine" = "問題なし";
 "analytics.attention.hidden" = "カードを非表示にしました";
+
+/* What if */
+"analytics.goal.remove" = "目標をやめる";
+"analytics.goal.upTo" = "1日%@まで使えます";
+"analytics.goal.until" = "%@の給料日までの目標";
+"analytics.goal.monthEnd" = "月末までの目標";
+"analytics.goal.over" = "残りより多めです。1日%@なら足ります";
+"analytics.whatIf.title" = "もしも…";
+"analytics.whatIf.empty.title" = "計算する口座がありません";
+"analytics.whatIf.empty.text" = "口座を追加して残高に含めてください";
+"analytics.whatIf.unchanged.short" = "このままだと%@不足";
+"analytics.whatIf.unchanged.left" = "このままだと%@残ります";
+"analytics.whatIf.day.short" = "%@の不足額";
+"analytics.whatIf.day.left" = "%@の残り";
+"analytics.whatIf.payday.short" = "給料日までの不足額";
+"analytics.whatIf.payday.left" = "給料日までに残る額";
+"analytics.whatIf.monthEnd.short" = "月末までの不足額";
+"analytics.whatIf.monthEnd.left" = "月末に残る額";
+"analytics.whatIf.chart" = "お金の日ごとの推移";
+"analytics.whatIf.legend" = "何も変えない場合";
+"analytics.whatIf.perDay" = "1日の支出";
+"analytics.whatIf.addPurchase" = "買い物を追加";
+"analytics.whatIf.addIncome" = "収入を追加";
+"analytics.whatIf.keepTo" = "1日%@を守る";
+"analytics.whatIf.goalNote" = "目標は分析とウィジェットに表示されます";
+"analytics.whatIf.income" = "収入";
+"analytics.whatIf.purchase" = "買い物";
+"analytics.whatIf.notRecorded" = "試すだけで、記録には残りません";
+"analytics.whatIf.date" = "日付";
+"analytics.whatIf.name" = "名前";

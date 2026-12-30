@@ -814,6 +814,32 @@ struct ScreenMockupTests {
         try await render("analytics-long", width: 375, height: 2300) { analyticsScreen(long) }
     }
 
+    /// "What if…": today's plan, and "Until payday" with a goal.
+    @Test func analyticsWhatIf() async throws {
+        let coordinator = try await analyticsCoordinator(days: 130)
+        try await render("analytics-what-if", height: 1200) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(coordinator)
+        }
+        try await render("analytics-what-if-small", width: 375, height: 667) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(coordinator)
+        }
+        // The usual days take more than there is, and a goal that lasts.
+        let short = try await analyticsCoordinator(days: 130, salary: 308_000)
+        try await render("analytics-what-if-short", height: 1200) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(short)
+        }
+        await short.settingsViewModel.updateSpendingGoal(SpendingGoal(perDay: 6_000, currency: "KZT", until: "2099-01-01"))
+        try await render("analytics-what-if-goal", height: 1200) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(short)
+        }
+        try await render("analytics-goal", height: 420) {
+            NavigationStack {
+                ScrollView { UntilPaydayCard().screenPadding() }
+            }
+            .mockupEnvironment(short)
+        }
+    }
+
     /// The first days, before any conclusion.
     @Test func analyticsFirstDays() async throws {
         let coordinator = try await analyticsCoordinator(days: 3)

@@ -53,6 +53,7 @@ enum UsageInsightCard {
     static let balance = "balance"
     static let category = "category"
     static let subscription = "subscription"
+    static let whatIf = "what_if"
 
     static func name(_ type: InsightType) -> String {
         switch type {
@@ -98,6 +99,7 @@ enum UsageInsightCard {
         case .category: category
         case .merchant: name(.topMerchant)
         case .subscription: subscription
+        case .whatIf: whatIf
         }
     }
 

@@ -237,6 +237,16 @@ final class SettingsViewModel {
         }
     }
 
+    /// "Keep to … a day" from "What if…" on Analytics; nil takes it off.
+    func updateSpendingGoal(_ goal: SpendingGoal?) async {
+        settings.spendingGoal = goal
+        do {
+            try await storageService.saveSettings(settings)
+        } catch {
+            await showError(error.localizedDescription)
+        }
+    }
+
     /// The day of the month the person is paid (Analytics, "When is your payday?").
     func updatePayday(_ day: Int?) async {
         settings.payday = day

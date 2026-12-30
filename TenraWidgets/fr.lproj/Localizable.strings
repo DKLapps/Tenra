@@ -14,3 +14,4 @@
 "widget.sample.transport" = "Transport";
 "widget.sample.coffee" = "Café";
 "widget.sample.shopping" = "Achats";
+"widget.today.goal" = "jusqu’à %@ par jour possible";

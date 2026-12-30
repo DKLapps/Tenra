@@ -478,5 +478,19 @@
 			<string>하루 지출은 %d일 뒤에 나와요</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>other</key>
+			<string>결제 %d건 더</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

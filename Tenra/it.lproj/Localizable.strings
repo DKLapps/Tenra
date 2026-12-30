@@ -2825,3 +2825,33 @@
 "analytics.attention.openSubscription" = "Apri abbonamento";
 "analytics.attention.fine" = "Va bene";
 "analytics.attention.hidden" = "Scheda nascosta";
+
+/* What if */
+"analytics.goal.remove" = "Togli obiettivo";
+"analytics.goal.upTo" = "Puoi spendere fino a %@ al giorno";
+"analytics.goal.until" = "Il tuo obiettivo fino allo stipendio del %@";
+"analytics.goal.monthEnd" = "Il tuo obiettivo fino a fine mese";
+"analytics.goal.over" = "Più di quanto c’è: basta per %@ al giorno";
+"analytics.whatIf.title" = "E se…";
+"analytics.whatIf.empty.title" = "Nessun conto da cui calcolare";
+"analytics.whatIf.empty.text" = "Aggiungi un conto e includilo nel saldo";
+"analytics.whatIf.unchanged.short" = "Senza cambiamenti mancheranno %@";
+"analytics.whatIf.unchanged.left" = "Senza cambiamenti resteranno %@";
+"analytics.whatIf.day.short" = "Mancheranno al %@";
+"analytics.whatIf.day.left" = "Resteranno al %@";
+"analytics.whatIf.payday.short" = "Mancheranno per lo stipendio";
+"analytics.whatIf.payday.left" = "Resteranno allo stipendio";
+"analytics.whatIf.monthEnd.short" = "Mancheranno a fine mese";
+"analytics.whatIf.monthEnd.left" = "Resteranno a fine mese";
+"analytics.whatIf.chart" = "I soldi giorno per giorno";
+"analytics.whatIf.legend" = "se non cambia nulla";
+"analytics.whatIf.perDay" = "Spesa al giorno";
+"analytics.whatIf.addPurchase" = "Aggiungi un acquisto";
+"analytics.whatIf.addIncome" = "Aggiungi un’entrata";
+"analytics.whatIf.keepTo" = "Restare a %@ al giorno";
+"analytics.whatIf.goalNote" = "L’obiettivo apparirà in Analisi e nel widget";
+"analytics.whatIf.income" = "Entrata";
+"analytics.whatIf.purchase" = "Acquisto";
+"analytics.whatIf.notRecorded" = "È solo una prova, non si registra nulla";
+"analytics.whatIf.date" = "Giorno";
+"analytics.whatIf.name" = "Nome";

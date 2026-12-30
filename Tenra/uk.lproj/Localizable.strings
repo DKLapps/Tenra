@@ -2825,3 +2825,33 @@
 "analytics.attention.openSubscription" = "Відкрити підписку";
 "analytics.attention.fine" = "Усе гаразд";
 "analytics.attention.hidden" = "Картку приховано";
+
+/* What if */
+"analytics.goal.remove" = "Прибрати ціль";
+"analytics.goal.upTo" = "Можна до %@ на день";
+"analytics.goal.until" = "Ціль до зарплати %@";
+"analytics.goal.monthEnd" = "Ціль до кінця місяця";
+"analytics.goal.over" = "Більше, ніж є: вистачить на %@ на день";
+"analytics.whatIf.title" = "А якщо…";
+"analytics.whatIf.empty.title" = "Немає рахунку для розрахунку";
+"analytics.whatIf.empty.text" = "Додайте рахунок і враховуйте його в балансі";
+"analytics.whatIf.unchanged.short" = "Без змін не вистачить %@";
+"analytics.whatIf.unchanged.left" = "Без змін залишиться %@";
+"analytics.whatIf.day.short" = "До %@ не вистачить";
+"analytics.whatIf.day.left" = "До %@ залишиться";
+"analytics.whatIf.payday.short" = "До зарплати не вистачить";
+"analytics.whatIf.payday.left" = "До зарплати залишиться";
+"analytics.whatIf.monthEnd.short" = "До кінця місяця не вистачить";
+"analytics.whatIf.monthEnd.left" = "До кінця місяця залишиться";
+"analytics.whatIf.chart" = "Гроші день за днем";
+"analytics.whatIf.legend" = "якщо нічого не міняти";
+"analytics.whatIf.perDay" = "Витрати на день";
+"analytics.whatIf.addPurchase" = "Додати покупку";
+"analytics.whatIf.addIncome" = "Додати дохід";
+"analytics.whatIf.keepTo" = "Триматися %@ на день";
+"analytics.whatIf.goalNote" = "Ціль з’явиться в «Аналітиці» та у віджеті";
+"analytics.whatIf.income" = "Дохід";
+"analytics.whatIf.purchase" = "Покупка";
+"analytics.whatIf.notRecorded" = "Це лише прикидка, у записи нічого не потрапить";
+"analytics.whatIf.date" = "День";
+"analytics.whatIf.name" = "Назва";

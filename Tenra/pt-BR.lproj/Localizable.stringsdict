@@ -546,5 +546,21 @@
 			<string>O gasto por dia aparece em %d dias</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Mais %d pagamento</string>
+			<key>other</key>
+			<string>Mais %d pagamentos</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

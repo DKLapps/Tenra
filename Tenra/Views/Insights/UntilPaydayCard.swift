@@ -37,6 +37,7 @@ struct UntilPaydayCard: View {
         let ratesVersion: Int
         let baseCurrency: String
         let payday: Int?
+        let goal: SpendingGoal?
         let day: Date
         let isFullyInitialized: Bool
     }
@@ -53,6 +54,7 @@ struct UntilPaydayCard: View {
             ratesVersion: store.currencyRatesVersion,
             baseCurrency: coordinator.transactionsViewModel.appSettings.baseCurrency,
             payday: coordinator.transactionsViewModel.appSettings.payday,
+            goal: coordinator.transactionsViewModel.appSettings.spendingGoal,
             day: Calendar.current.startOfDay(for: Date()),
             isFullyInitialized: coordinator.isFullyInitialized
         )
@@ -80,17 +82,24 @@ struct UntilPaydayCard: View {
 
     // MARK: - The card
 
+    /// "Keep to … a day", while it runs (WhatIfView sets it).
+    private var goal: SpendingGoal? {
+        guard let goal = coordinator.transactionsViewModel.appSettings.spendingGoal,
+              goal.isActive(on: Date(), currency: store.baseCurrency) else { return nil }
+        return goal
+    }
+
     private func card(_ value: DailyAllowance.Value) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.md) {
             NavigationLink(value: makeInsight(for: value)) {
                 HStack(alignment: .top, spacing: AppSpacing.md) {
                     VStack(alignment: .leading, spacing: AppSpacing.xs) {
-                        Text(Self.title(until: value.income))
+                        Text(Self.title(until: value.income, isGoal: goal != nil))
                             .font(AppTypography.bodySmall)
                             .foregroundStyle(AppColors.Text.secondary)
                         HStack(alignment: .firstTextBaseline, spacing: AppSpacing.xs) {
                             FormattedAmountText(
-                                amount: value.amount, currency: value.currency,
+                                amount: goal?.perDay ?? value.amount, currency: value.currency,
                                 fontSize: AppTypography.h3, color: AppColors.Text.primary
                             )
                             Text(String(localized: "insights.perDay"))
@@ -116,12 +125,9 @@ struct UntilPaydayCard: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("insights.allowance")
 
-            if value.income == nil || isPaydayNamed(value) {
-                DSButton(
-                    String(localized: value.income == nil ? "analytics.payday.set" : "analytics.payday.change"), systemImage: "calendar",
-                    appearance: .secondary, size: .medium
-                ) { showingPayday = true }
-                .accessibilityIdentifier("insights.payday")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppSpacing.sm) { buttons(value) }
+                VStack(spacing: AppSpacing.sm) { buttons(value) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -134,6 +140,29 @@ struct UntilPaydayCard: View {
         guard let payday = coordinator.transactionsViewModel.appSettings.payday, let income = value.income else { return false }
         let calendar = Calendar.current
         return DailyAllowance.nextPayday(payday, after: calendar.startOfDay(for: Date()), calendar: calendar) == income
+    }
+
+    @ViewBuilder
+    private func buttons(_ value: DailyAllowance.Value) -> some View {
+        NavigationLink(value: InsightsPage.whatIf) {
+            Text(String(localized: "analytics.whatIf.title")).frame(maxWidth: .infinity)
+        }
+        .dsButton(.primary, size: .medium)
+        .accessibilityIdentifier("insights.whatIf")
+        if goal != nil {
+            DSButton(String(localized: "analytics.goal.remove"), appearance: .secondary, size: .medium, fullWidth: true) {
+                Task {
+                    await coordinator.settingsViewModel.updateSpendingGoal(nil)
+                    await WidgetSnapshotBuilder.refresh(coordinator: coordinator)
+                }
+            }
+            .accessibilityIdentifier("insights.goal.remove")
+        } else if value.income == nil || isPaydayNamed(value) {
+            DSButton(String(localized: value.income == nil ? "analytics.payday.set" : "analytics.payday.change"), appearance: .secondary, size: .medium, fullWidth: true) {
+                showingPayday = true
+            }
+            .accessibilityIdentifier("insights.payday")
+        }
     }
 
     /// "When is your payday? I'll show how much you can spend a day."
@@ -168,6 +197,13 @@ struct UntilPaydayCard: View {
         if value.free < 0 {
             Text(String(format: String(localized: "analytics.payday.short.payments"), money(-value.free, value)))
                 .foregroundStyle(AppColors.Status.warningText)
+        } else if let goal {
+            // "You can spend up to 9 300 ₸ a day" under the goal; more than there is, and it says so.
+            let isOver = goal.perDay > value.amount
+            Text(String(
+                format: String(localized: isOver ? "analytics.goal.over" : "analytics.goal.upTo"), money(value.amount, value)
+            ))
+            .foregroundStyle(isOver ? AppColors.Status.warningText : AppColors.Text.secondary)
         } else if let usual = value.usualPerDay, let left = value.leftAtUsualPace {
             VStack(alignment: .leading, spacing: AppSpacing.xxs) {
                 Text(String(format: String(localized: "analytics.payday.usual"), money(usual, value)))
@@ -188,10 +224,13 @@ struct UntilPaydayCard: View {
         AnalyticsMoney.text(amount, currency: value.currency, hidden: amountsHidden)
     }
 
-    /// "Until payday, 5 January" / "Until the end of the month".
-    private static func title(until income: Date?) -> String {
-        guard let income else { return String(localized: "analytics.payday.monthEnd") }
-        return String(format: String(localized: "analytics.payday.until"), DateFormatters.day(income, includeYear: false))
+    /// "Until payday, 5 January" / "Until the end of the month"; "Your goal until …" with a goal.
+    private static func title(until income: Date?, isGoal: Bool) -> String {
+        guard let income else { return String(localized: isGoal ? "analytics.goal.monthEnd" : "analytics.payday.monthEnd") }
+        return String(
+            format: String(localized: isGoal ? "analytics.goal.until" : "analytics.payday.until"),
+            DateFormatters.day(income, includeYear: false)
+        )
     }
 
     // MARK: - The insight
@@ -221,7 +260,7 @@ struct UntilPaydayCard: View {
             category: .forecasting,
             detailData: .dailyAllowance(DailyAllowanceDetail(
                 formula: formula(for: value),
-                payments: value.outflows.enumerated().map { index, outflow in payment(outflow, index: index) },
+                payments: value.outflows.enumerated().map { .of($0.element, index: $0.offset, store: store) },
                 missingRates: value.missingRates
             )),
             // While amounts are hidden, the subtitle keeps only the span.
@@ -260,10 +299,12 @@ struct UntilPaydayCard: View {
             baseCurrency: value.currency
         )
     }
+}
 
+extension AllowancePaymentItem {
     /// A payment with its icon, as History draws it: the subscription's or the loan bank's logo,
     /// else the category's symbol on its colour.
-    private func payment(_ outflow: DailyAllowance.Outflow, index: Int) -> AllowancePaymentItem {
+    static func of(_ outflow: DailyAllowance.Outflow, index: Int, store: TransactionStore) -> AllowancePaymentItem {
         var logo: IconSource?
         var category = outflow.category
         if let id = outflow.seriesId, let series = store.recurringSeries.first(where: { $0.id == id }) {

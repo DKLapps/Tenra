@@ -546,5 +546,21 @@
 			<string>Les dépenses par jour arrivent dans %d jours</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d autre paiement</string>
+			<key>other</key>
+			<string>%d autres paiements</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

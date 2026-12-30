@@ -14,3 +14,4 @@
 "widget.sample.transport" = "Verkehr";
 "widget.sample.coffee" = "Kaffee";
 "widget.sample.shopping" = "Einkäufe";
+"widget.today.goal" = "bis zu %@ pro Tag möglich";

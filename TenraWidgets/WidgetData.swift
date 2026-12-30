@@ -23,6 +23,9 @@ struct WidgetData: Codable, Equatable {
     var amountsHidden: Bool
     var allowance: Double?
     var incomeDay: String?
+    /// "Keep to … a day" and the first day it no longer covers; nil without one.
+    var goal: Double? = nil
+    var goalUntil: String? = nil
     var spentToday: Double
     var categories: [Category]
     /// The formats chosen in the app; nil in a snapshot from before they existed.
@@ -69,6 +72,12 @@ struct WidgetData: Codable, Equatable {
     )
 
     // MARK: - Reading
+
+    /// The goal while it runs: it is shown large, and the allowance under it.
+    func activeGoal(on date: Date) -> Double? {
+        guard let goal, let goalUntil, Self.dayKey(date) < goalUntil else { return nil }
+        return goal
+    }
 
     /// What was spent today: nothing yet when the snapshot is from another day.
     func spent(on date: Date) -> Double {

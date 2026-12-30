@@ -2825,3 +2825,33 @@
 "analytics.attention.openSubscription" = "Жазылымды ашу";
 "analytics.attention.fine" = "Бәрі дұрыс";
 "analytics.attention.hidden" = "Карточка жасырылды";
+
+/* What if */
+"analytics.goal.remove" = "Мақсатты алып тастау";
+"analytics.goal.upTo" = "Күніне %@ дейін жұмсауға болады";
+"analytics.goal.until" = "Жалақыға дейінгі мақсат, %@";
+"analytics.goal.monthEnd" = "Ай соңына дейінгі мақсат";
+"analytics.goal.over" = "Бардан көп: күніне %@ жетеді";
+"analytics.whatIf.title" = "Егер…";
+"analytics.whatIf.empty.title" = "Есептейтін шот жоқ";
+"analytics.whatIf.empty.text" = "Шот қосып, оны балансқа есептеңіз";
+"analytics.whatIf.unchanged.short" = "Өзгеріссіз %@ жетпейді";
+"analytics.whatIf.unchanged.left" = "Өзгеріссіз %@ қалады";
+"analytics.whatIf.day.short" = "Жетпейді, %@";
+"analytics.whatIf.day.left" = "Қалады, %@";
+"analytics.whatIf.payday.short" = "Жалақыға дейін жетпейді";
+"analytics.whatIf.payday.left" = "Жалақыға қарай қалады";
+"analytics.whatIf.monthEnd.short" = "Ай соңына дейін жетпейді";
+"analytics.whatIf.monthEnd.left" = "Ай соңында қалады";
+"analytics.whatIf.chart" = "Ақша күн сайын";
+"analytics.whatIf.legend" = "ештеңе өзгермесе";
+"analytics.whatIf.perDay" = "Күндік шығыс";
+"analytics.whatIf.addPurchase" = "Сатып алу қосу";
+"analytics.whatIf.addIncome" = "Кіріс қосу";
+"analytics.whatIf.keepTo" = "Күніне %@ ұстану";
+"analytics.whatIf.goalNote" = "Мақсат «Аналитикада» және виджетте көрінеді";
+"analytics.whatIf.income" = "Кіріс";
+"analytics.whatIf.purchase" = "Сатып алу";
+"analytics.whatIf.notRecorded" = "Бұл тек болжам, жазбаларға ештеңе түспейді";
+"analytics.whatIf.date" = "Күні";
+"analytics.whatIf.name" = "Атауы";

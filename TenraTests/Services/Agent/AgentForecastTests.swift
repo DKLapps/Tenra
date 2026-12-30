@@ -75,6 +75,24 @@ struct AgentForecastTests {
         #expect(value["missing_rates"] == .array([]))
     }
 
+    /// "What if I spend 8 000 a day and buy a gift": the slider on Analytics and Ten say one number.
+    @Test func theSliderAndTenAgree() async throws {
+        let (toolkit, store) = Self.make()
+        let allowance = try #require(await DailyAllowance.value(store: store, payday: 10, now: Self.now))
+        let slider = WhatIfForecast(
+            value: allowance, perDay: 8_000,
+            changes: [.init(name: "Gift", amount: -20_000, date: FastDateParser.date(from: "2026-11-02")!)]
+        )
+        let output = await toolkit.execute(name: "forecast_balance", input: [
+            "until": "2026-11-10",
+            "spend_per_day": 8_000,
+            "extra_changes": [["label": "Gift", "amount": -20_000, "date": "2026-11-02"]],
+        ])
+        let value = try #require(output.value, "\(output.error ?? "")")
+        #expect(value["left_at_this_pace"] == .number(slider.left))
+        #expect(slider.left == 300_000 - 25_000 - 20_000 - 13 * 8_000)
+    }
+
     @Test func theDateMustBeAheadAndTheAccountsKnown() async {
         let (toolkit, store) = Self.make()
         _ = store

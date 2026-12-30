@@ -244,6 +244,8 @@ struct InsightsView: View {
                 categoriesViewModel: coordinator.categoriesViewModel,
                 accountsViewModel: coordinator.accountsViewModel
             )
+        case .whatIf:
+            WhatIfView()
         case .subscription(let seriesId):
             subscriptionPage(seriesId)
         }
@@ -344,6 +346,8 @@ enum InsightsPage: Hashable {
     case merchant(String)
     /// A subscription, by its series' id.
     case subscription(String)
+    /// "What if…": the money until payday with another pace.
+    case whatIf
 }
 
 // MARK: - Previews

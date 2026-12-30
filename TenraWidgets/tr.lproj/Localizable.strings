@@ -14,3 +14,4 @@
 "widget.sample.transport" = "Ulaşım";
 "widget.sample.coffee" = "Kahve";
 "widget.sample.shopping" = "Alışveriş";
+"widget.today.goal" = "günde en fazla %@";

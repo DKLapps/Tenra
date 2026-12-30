@@ -682,5 +682,25 @@
 			<string>Витрати на день з’являться за %d дня</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Ще %d платіж</string>
+			<key>few</key>
+			<string>Ще %d платежі</string>
+			<key>many</key>
+			<string>Ще %d платежів</string>
+			<key>other</key>
+			<string>Ще %d платежу</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

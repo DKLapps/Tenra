@@ -54,7 +54,7 @@ const INSIGHT_CARDS = [
     "cash_flow", "records", "balance_forecast", "account_activity", "money", "money_change", "savings_rate",
     "emergency_fund", "spending_forecast", "year_over_year", "idle_accounts", "price_increase", "large_expense", "by_day",
     "top_merchant", "average_check", "for_today", "net_worth", "health_score", "summary", "balance", "category",
-    "subscription",
+    "subscription", "what_if",
 ];
 
 /** Milestones (kind "m"): name → its values. "" for one without a value. */

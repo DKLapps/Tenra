@@ -14,3 +14,4 @@
 "widget.sample.transport" = "Transport";
 "widget.sample.coffee" = "Coffee";
 "widget.sample.shopping" = "Shopping";
+"widget.today.goal" = "up to %@ a day is fine";

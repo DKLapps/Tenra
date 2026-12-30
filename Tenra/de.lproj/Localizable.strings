@@ -2825,3 +2825,33 @@
 "analytics.attention.openSubscription" = "Abo öffnen";
 "analytics.attention.fine" = "Alles in Ordnung";
 "analytics.attention.hidden" = "Karte ausgeblendet";
+
+/* What if */
+"analytics.goal.remove" = "Ziel entfernen";
+"analytics.goal.upTo" = "Bis zu %@ pro Tag sind möglich";
+"analytics.goal.until" = "Ihr Ziel bis zum Gehalt am %@";
+"analytics.goal.monthEnd" = "Ihr Ziel bis zum Monatsende";
+"analytics.goal.over" = "Mehr als da ist: es reicht für %@ pro Tag";
+"analytics.whatIf.title" = "Was wäre, wenn…";
+"analytics.whatIf.empty.title" = "Kein Konto zum Rechnen";
+"analytics.whatIf.empty.text" = "Fügen Sie ein Konto hinzu, das im Saldo zählt";
+"analytics.whatIf.unchanged.short" = "Ohne Änderung fehlen %@";
+"analytics.whatIf.unchanged.left" = "Ohne Änderung bleiben %@";
+"analytics.whatIf.day.short" = "Bis %@ fehlen";
+"analytics.whatIf.day.left" = "Am %@ bleiben";
+"analytics.whatIf.payday.short" = "Bis zum Gehalt fehlen";
+"analytics.whatIf.payday.left" = "Bis zum Gehalt bleiben";
+"analytics.whatIf.monthEnd.short" = "Bis Monatsende fehlen";
+"analytics.whatIf.monthEnd.left" = "Am Monatsende bleiben";
+"analytics.whatIf.chart" = "Das Geld Tag für Tag";
+"analytics.whatIf.legend" = "wenn sich nichts ändert";
+"analytics.whatIf.perDay" = "Ausgaben pro Tag";
+"analytics.whatIf.addPurchase" = "Kauf hinzufügen";
+"analytics.whatIf.addIncome" = "Einnahme hinzufügen";
+"analytics.whatIf.keepTo" = "Bei %@ pro Tag bleiben";
+"analytics.whatIf.goalNote" = "Das Ziel steht dann in Einblicke und im Widget";
+"analytics.whatIf.income" = "Einnahme";
+"analytics.whatIf.purchase" = "Kauf";
+"analytics.whatIf.notRecorded" = "Nur ein Versuch, nichts wird gespeichert";
+"analytics.whatIf.date" = "Tag";
+"analytics.whatIf.name" = "Name";

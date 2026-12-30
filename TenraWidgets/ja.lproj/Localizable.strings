@@ -14,3 +14,4 @@
 "widget.sample.transport" = "交通";
 "widget.sample.coffee" = "コーヒー";
 "widget.sample.shopping" = "買い物";
+"widget.today.goal" = "1日%@まで使えます";

@@ -77,8 +77,8 @@ how the period goes, whether the money lasts until payday, what is worth a look.
   the first record, the categories without comparisons (under Expenses), when the rest comes, and the question about
   payday. No period menu. The soft paywall on the tab waits for the first conclusions too (`TabViews`).
 - **Pages** open by value: an `Insight`, or an `InsightsPage` (`.summary`, `.healthScore`, `.balance`,
-  `.category(key)`, `.merchant(name)`, `.subscription(seriesId)`), whose destinations stand outside the
-  part a format change rebuilds.
+  `.category(key)`, `.merchant(name)`, `.subscription(seriesId)`, `.whatIf`), whose destinations stand
+  outside the part a format change rebuilds.
 - **A merchant's row** opens its screen (`MerchantDetailView`; a brand by one of its points), as a
   category's row opens the category.
 - **Ready questions** open Ten with `AssistantTopic.question(text)`, asked at once.
@@ -94,7 +94,15 @@ how the period goes, whether the money lasts until payday, what is worth a look.
 usual day beside it is `everydayPace`, the chart's own. Someone without a repeating income names a
 payday (`PaydaySheet`, `AppSettings.payday`, a day of the month): it moves the horizon and records nothing.
 
-Pinned by `AnalyticsScreenTests`, `AttentionDismissalsTests`, `DailyAllowanceTests`.
+**"What if…"** (`WhatIfView`, `InsightsPage.whatIf`, from the card's button): a slider for the daily pace,
+purchases and income tried on (never recorded), the money until payday as a line with a step at each
+payment against "if nothing changes". `WhatIfForecast` counts from the same `DailyAllowance.Value`, so
+Ten's `forecast_balance` with `spend_per_day` and `extra_changes` gives the same `left_at_this_pace`
+(`AgentForecastTests.theSliderAndTenAgree`). "Keep to … a day" writes `AppSettings.spendingGoal`
+(`SpendingGoal`: the pace, its currency, the day it ends): the card and the widget show it large, with
+how much there is to spend under it, until payday, another base currency or "Remove the goal".
+
+Pinned by `WhatIfForecastTests`, `AnalyticsScreenTests`, `AttentionDismissalsTests`, `DailyAllowanceTests`.
 
 ## Balances are in each account's currency
 
