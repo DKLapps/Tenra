@@ -55,9 +55,9 @@ struct ScrollEdgeMockupTests {
 
     private func shoot<Content: View>(_ name: String, @ViewBuilder _ content: @escaping () -> Content) async throws {
         let device = UIDevice.current.name.replacingOccurrences(of: " ", with: "")
-        for old in [5, 4, 1, 2, 3, 6] {
+        for old in [7, 4, 8] {
             ScrollEdgeProbe.mode = old
-            for style in [UIUserInterfaceStyle.dark, .light] where style == .dark || [1, 3, 4].contains(old) {
+            for style in [UIUserInterfaceStyle.dark, .light] {
                 let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
                 let window = UIWindow(windowScene: scene)
                 window.overrideUserInterfaceStyle = style
@@ -65,7 +65,7 @@ struct ScrollEdgeMockupTests {
                 window.makeKeyAndVisible()
                 for _ in 0..<60 { try await Task.sleep(for: .milliseconds(50)) }
                 var log = ""
-                for step in ["mid"] {
+                for step in ["top", "mid", "end"] {
                     let page = scrollViews(window).filter { v in
                         let f = v.convert(v.bounds, to: window)
                         return !(v is UICollectionView) && f.midX > 0 && f.midX < window.bounds.width && f.height > 300 && f.minX > -1
@@ -107,7 +107,7 @@ struct ScrollEdgeMockupTests {
         }
     }
 
-    func pagedEmpty() async throws {
+    @Test func pagedEmpty() async throws {
         let insight = Insight(
             id: "p", type: .topSpendingCategory, title: "Топ категория расходов", subtitle: "Дом",
             metric: InsightMetric(value: 1, formattedValue: "1", currency: "KZT", unit: nil), trend: nil,

@@ -115,7 +115,7 @@ struct InsightDeepDiveView: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             // The pages scroll under the bars with their soft edge: inside the safe area the
             // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-            .probePager()
+            .ignoresSafeArea(.container, edges: .vertical)
         }
     }
 
@@ -153,7 +153,7 @@ struct InsightDeepDiveView: View {
             // comparison card of the tab bar at the end.
             .padding(.vertical, AppSpacing.md)
         }
-        .probePage()
+        .softPagerEdges()
     }
 
     private var displayCurrency: String { pagesCurrency ?? currency }

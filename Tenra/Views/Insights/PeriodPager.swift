@@ -6,10 +6,12 @@
 //  (`PagedCategoryBreakdownView`) and the category drill-down (`InsightDeepDiveView`).
 //  Both page with a `TabView(.page)` swipe (docs/domains/charts.md §Horizontal paging)
 //  plus the chevrons centred on the page's chart; this file holds the chevrons, the
-//  chart band they sit in, the empty page and the index arithmetic behind them.
+//  chart band they sit in, the empty page, the index arithmetic behind them and the
+//  pager's soft edge under the bars.
 //
 
 import SwiftUI
+import UIKit
 
 // MARK: - Index arithmetic
 
@@ -91,24 +93,67 @@ struct PeriodPagerEmptyState: View {
     }
 }
 
-/// Probe only. 5 = as in main; 1 = soft on the page; 2 = soft on the pager; 3 = both;
-/// 4 = the page alone, no pager; 6 = soft on the page, the pager's own effect hidden.
-enum ScrollEdgeProbe { static var mode = 5 }
+// MARK: - Soft edge under the bars
 
 extension View {
-    @ViewBuilder func probePager() -> some View {
-        switch ScrollEdgeProbe.mode {
-        case 2, 3: softScrollEdges().ignoresSafeArea(.container, edges: .vertical)
-        case 6: scrollEdgeEffectHidden(true, for: .all).ignoresSafeArea(.container, edges: .vertical)
-        default: ignoresSafeArea(.container, edges: .vertical)
+    /// On a page of a `TabView(.page)`: the pager draws the soft scroll edge under the bars.
+    ///
+    /// The bars take their edge from the pager's own collection view, not from the page's scroll
+    /// view, and `.softScrollEdges()` on the stack, the pager or the page does not reach it: on
+    /// iOS 27 it kept the hard plate with a line. On iOS 26 the edge as it comes is soft
+    /// (DesignKit's `softScrollEdges()` sets nothing there either).
+    @ViewBuilder
+    func softPagerEdges() -> some View {
+        #if compiler(>=6.4) // iOS 27 SDK (Xcode 27); Xcode 26 builds keep the system's edge
+        if #available(iOS 27, *) {
+            background { PagerEdgeStyle().accessibilityHidden(true) }
+        } else {
+            self
         }
+        #else
+        self
+        #endif
     }
+}
 
-    @ViewBuilder func probePage() -> some View {
-        switch ScrollEdgeProbe.mode {
-        case 1, 3: softScrollEdges()
-        case 6: scrollEdgeEffectHidden(false, for: .all).scrollEdgeEffectStyle(.soft, for: .all)
-        default: self
+/// An empty view inside a page that finds the pager above it and names its edges' style.
+private struct PagerEdgeStyle: UIViewRepresentable {
+    func makeUIView(context: Context) -> Finder { Finder() }
+    func updateUIView(_ view: Finder, context: Context) { view.nameEdges() }
+
+    final class Finder: UIView {
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            isUserInteractionEnabled = false
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            nameEdges()
+        }
+
+        func nameEdges() {
+            guard window != nil else { return }
+            var ancestor = superview
+            while let view = ancestor {
+                if let pager = view as? UICollectionView, pager.isPagingEnabled {
+                    if ScrollEdgeProbe.mode == 8 {
+                        pager.topEdgeEffect.isHidden = true
+                        pager.bottomEdgeEffect.isHidden = true
+                    } else {
+                        pager.topEdgeEffect.style = .soft
+                        pager.bottomEdgeEffect.style = .soft
+                    }
+                    return
+                }
+                ancestor = view.superview
+            }
         }
     }
 }
+
+/// Probe only. 7 = the fix; 4 = the page alone, no pager; 8 = the pager's own effect hidden.
+enum ScrollEdgeProbe { static var mode = 7 }

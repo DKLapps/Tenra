@@ -582,7 +582,6 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
         _index = State(initialValue: PeriodPaging.clamped(currentIndex, count: pages.count))
     }
 
-    @ViewBuilder
     var body: some View {
         if ScrollEdgeProbe.mode == 4 { pageContent(pages[index]) } else { pager }
     }
@@ -601,7 +600,7 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         // The pages scroll under the bars with their soft edge: inside the safe area the
         // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-        .probePager()
+        .ignoresSafeArea(.container, edges: .vertical)
     }
 
     // MARK: - Page content (hero + orb + list, scrolling together)
@@ -635,7 +634,7 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
             }
             .padding(.vertical, AppSpacing.md)
         }
-        .probePage()
+        .softPagerEdges()
     }
 
     // MARK: - Chart band (donut + centered side arrows)

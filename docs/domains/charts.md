@@ -90,6 +90,10 @@ navigation bar and over the tab bar, no soft edge is drawn and the tab bar does 
 scroll. The pages' own scroll views still take the bars' insets, so the first row starts under the
 bar and the last one scrolls clear of the tab bar.
 
+Each page also carries `.softPagerEdges()` (`PeriodPager.swift`). The bars take their edge from the
+pager's collection view, not from the page, and `.softScrollEdges()` does not reach it, on the stack,
+the pager or the page: on iOS 27 the top bar kept the hard plate with a line.
+
 ⚠️ Not on a pager with a `safeAreaBar` under it (the Wallet and bank notification guides,
 [backlog](../backlog/2026-12-30-guide-pages-cut-at-the-bars.md)): there iOS moves the pages up by half of
 the bottom inset, and the top of a page stays under the navigation bar (Apple forums, thread 856309).
