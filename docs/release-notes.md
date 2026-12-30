@@ -485,12 +485,12 @@ The steps are in [release.md](release.md); for this version:
 
 - **Order** (the owner, 2026-12-29): every task meant for 1.13 is finished first, then the owner checks the final
   build, then says yes to sending it. Nothing is submitted.
-- **Server** (step 2): deployed on 2026-12-30 from `49176c5` (Actions run 52701301051): it takes the counts of
-  PR 308 (`insight_card`, `insight_period`, `feature: analytics`). Nothing in `server/assistant` on `main` is newer.
-  A later stage of Analytics that adds a value needs a deploy of its own **before** its TestFlight build: the
-  Worker refuses a whole batch with one value it does not know. Write the date and the commit here.
-  The settings by section change Ten's guide (`prompt.ts`): the Worker is deployed from `main` once they are in it;
-  the guide names the new way only to a version that says `settings: sections`, 1.12 keeps the old one.
+- **Server** (step 2): deployed on 2026-12-30 from `62f4652` (Actions run 52770124666): it takes the counts of
+  PR 308 and PR 318 (`insight_card`, `insight_period`, `feature: analytics`), and Ten's guide names the settings by
+  section to a version that says `settings: sections` (1.12 keeps the old way). Nothing in `server/assistant` on
+  `main` is newer. A later stage of Analytics that adds a value needs a deploy of its own **before** its
+  TestFlight build: the Worker refuses a whole batch with one value it does not know. Write the date and the
+  commit here.
 - **Build** (step 3): 123 from `19d945d` (2026-12-30) is the last one in TestFlight; it does not go. After it 1.13
   also takes the card "Regular payments" (PR 301) and the right figures (PR 308), both in `main`, the rest of the
   Analytics plan ([plan](plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
