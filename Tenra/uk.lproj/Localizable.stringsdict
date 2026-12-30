@@ -622,5 +622,65 @@
 			<string>%d місяців</string>
 		</dict>
 	</dict>
+	<key>analytics.first.days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>За перший день</string>
+			<key>few</key>
+			<string>За перші %d дні</string>
+			<key>many</key>
+			<string>За перші %d днів</string>
+			<key>other</key>
+			<string>За перші %d дня</string>
+		</dict>
+	</dict>
+	<key>analytics.first.records</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d запис</string>
+			<key>few</key>
+			<string>%d записи</string>
+			<key>many</key>
+			<string>%d записів</string>
+			<key>other</key>
+			<string>%d запису</string>
+		</dict>
+	</dict>
+	<key>analytics.first.paceIn</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Витрати на день з’являться завтра</string>
+			<key>few</key>
+			<string>Витрати на день з’являться за %d дні</string>
+			<key>many</key>
+			<string>Витрати на день з’являться за %d днів</string>
+			<key>other</key>
+			<string>Витрати на день з’являться за %d дня</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -227,6 +227,16 @@ struct AssistantView: View {
         // its chat cannot be left: the home offers the questions instead.
         .onChange(of: coordinator.assistantTopic, initial: true) { _, topic in
             guard topic != nil, let topic = coordinator.consumeAssistantTopic() else { return }
+            if case .question(let text) = topic {
+                // A reply still coming keeps its chat: the question waits on the home.
+                guard !model.isBusy else {
+                    path = NavigationPath()
+                    topicQuestions = [text]
+                    return
+                }
+                start(.question(text, spoken: false))
+                return
+            }
             if model.startChat(suggesting: topic.questions) {
                 topicQuestions = []
                 draft = ""

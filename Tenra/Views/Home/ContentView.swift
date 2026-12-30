@@ -395,7 +395,7 @@ struct ContentView: View {
 
     /// Under the history card: a payment for Pro that did not go through, Ten's offer of the evening reminder once there is a record, the
     /// one-time iCloud ask for an older install, and the auto-capture card until an automation
-    /// records its first payment. "For today" is on Analytics (DailyAllowanceLink).
+    /// records its first payment. "For today" is on Analytics (UntilPaydayCard).
     @ViewBuilder
     private var setupCards: some View {
         let showsReminderOffer = SpendingReminder.shouldOffer(

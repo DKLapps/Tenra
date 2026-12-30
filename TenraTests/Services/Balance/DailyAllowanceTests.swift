@@ -56,4 +56,23 @@ struct DailyAllowanceTests {
         ))
         #expect(FastDateParser.string(from: horizon.date) == "2026-11-22")
     }
+
+    @Test("Without an income series the named payday is the horizon, on the last day of a shorter month")
+    func payday() throws {
+        func next(_ payday: Int?, _ day: String, _ incomes: [RecurringSeries] = []) throws -> String {
+            FastDateParser.string(from: try #require(DailyAllowance.horizon(
+                series: incomes, incomeCategories: ["Salary"], payday: payday,
+                today: FastDateParser.date(from: day)!, calendar: calendar
+            )).date)
+        }
+        #expect(try next(25, "2026-10-22") == "2026-10-25")
+        // Today's is behind: the next month's.
+        #expect(try next(22, "2026-10-22") == "2026-11-22")
+        #expect(try next(5, "2026-12-16") == "2027-01-05")
+        #expect(try next(31, "2027-01-31") == "2027-02-28")
+        #expect(try next(31, "2027-02-10") == "2027-02-28")
+        // A repeating income knows better.
+        #expect(try next(5, "2026-10-22", [series("Salary", start: "2026-01-25")]) == "2026-10-25")
+        #expect(try next(nil, "2026-10-22") == "2026-11-01")
+    }
 }

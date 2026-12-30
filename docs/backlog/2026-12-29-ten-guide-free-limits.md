@@ -17,6 +17,9 @@ Done when:
 - The guide and the rules (deposits and loans, personal debts, new assets, voice, statement import,
   "Tenra Pro adds") name the free limits, and tell 1.12 from 1.13 by the `state:` line: only 1.13
   sends `deposits N of M free`.
+- The guide's line on Analytics describes the new section of 1.13: the period and its chart, until payday,
+  what is worth a look, "What if…" with a daily goal, the week's review and purchases marked as one-off;
+  an eval case asks for "what if I spend 8 000 a day" (`forecast_balance` takes `spend_per_day`).
 - The assistant's evals pass and the server is deployed.
 - The nomination says the same (`push-nomination --submit`, on the owner's yes, together with 1.13's; the
   words are in `appstore/nomination.json`). The paywall copies do since 2026-12-29, the review notes since

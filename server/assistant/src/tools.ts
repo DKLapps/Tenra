@@ -120,7 +120,7 @@ const readTools: Tool[] = [
   {
     name: "forecast_balance",
     description:
-      "Projects the balance from today to a date: daily series, known obligations (loan payments, subscriptions, recurring payments) and, after keeping an optional cushion, the free amount and the daily allowance. Optional extra changes simulate 'what if I set aside 50 000 on the 1st'. Show the free amount, the daily allowance and how they change as metric blocks from this result; never write these figures in the text.",
+      "Projects the balance from today to a date: daily series, known obligations (loan payments, subscriptions, recurring payments) and, after keeping an optional cushion, the free amount and the daily allowance. usual_per_day is what an everyday day usually takes and left_at_usual_pace what stays on that date at this pace (below zero: what is missing), both null in the first week of records: use them for \"will it be enough\". Optional extra changes simulate 'what if I set aside 50 000 on the 1st'. Show the free amount, the daily allowance and how they change as metric blocks from this result; never write these figures in the text.",
     input_schema: object(
       {
         until: date,

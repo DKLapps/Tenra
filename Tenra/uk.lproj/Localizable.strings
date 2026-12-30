@@ -674,7 +674,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "Аналітика";
-"insights.all" = "Усі";
 "insights.spending" = "Витрати";
 "insights.income" = "Дохід";
 "insights.expenses" = "Витрати";
@@ -687,7 +686,6 @@
 "insights.topMonths.worst" = "10 найгірших місяців";
 "insights.emptyState.title" = "Ще немає аналітики";
 "insights.emptyState.description" = "Додайте кілька операцій, щоб побачити аналітику ваших фінансів";
-"insights.noInsightsForFilter" = "Немає аналітики для цієї категорії";
 "insights.topCategory" = "Головна категорія витрат";
 "insights.topMerchant" = "Головний продавець";
 "insights.spendingSpike" = "Виявлено незвичні витрати";
@@ -739,8 +737,6 @@
 "insights.byDay.footnote" = "Повсякденні витрати: без підписок та інших регулярних платежів, платежів за кредитами й разових великих покупок.";
 "insights.netCashFlow" = "Чистий грошовий потік";
 "insights.periodRecords" = "Рекорди";
-"insights.urgentNow" = "Важливе зараз";
-"insights.filter.urgent" = "Важливе";
 "insights.projectedBalance" = "Прогнозований баланс";
 "insights.in30Days" = "за 30 днів";
 "insights.recurringAndExpenses" = "Регулярні та звичайний місяць";
@@ -1292,7 +1288,6 @@
 "accessibility.category.label" = "Категорія";
 "accessibility.category.overBudget" = "Перевищення бюджету";
 "accessibility.insights.granularityPicker" = "Вибір періоду";
-"accessibility.insights.granularityPickerHint" = "Оберіть деталізацію: місяць, квартал або рік";
 "accessibility.transaction.history" = "Історія операцій";
 
 // MARK: - Bulk Selection
@@ -2780,3 +2775,76 @@
 "avatar.status.online" = "У мережі";
 "avatar.status.busy" = "Не турбувати";
 "avatar.status.offline" = "Не в мережі";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "Показати";
+"analytics.side.net" = "Різниця";
+"analytics.compare.more" = "на %1$@ більше, ніж до %2$@";
+"analytics.compare.less" = "на %1$@ менше, ніж до %2$@";
+"analytics.compare.same" = "Стільки ж, скільки до %@";
+"analytics.compare.later" = "Порівняння з’явиться в наступному періоді";
+"analytics.reading.day" = "До %@";
+"analytics.reading.projected" = "Прогноз до %@";
+"analytics.reading.before" = "минулого разу %@";
+"analytics.chart.label" = "%@ день за днем";
+"analytics.legend.projected" = "%1$@, до кінця ≈ %2$@";
+"analytics.thisWeek" = "Цей тиждень";
+"analytics.lastWeek" = "Минулий тиждень";
+"analytics.ask.expensesUp" = "Чому я витрачаю більше?";
+"analytics.ask.expensesDown" = "На чому я витрачаю менше?";
+"analytics.ask.save" = "Де заощадити?";
+"analytics.ask.incomeUp" = "Чому дохід зріс?";
+"analytics.ask.incomeDown" = "Чому дохід менший?";
+"analytics.ask.net" = "Скільки можна відкласти?";
+"analytics.payday.until" = "До зарплати %@";
+"analytics.payday.monthEnd" = "До кінця місяця";
+"analytics.payday.usual" = "Зазвичай іде %@ на день";
+"analytics.payday.short" = "Так не вистачить %@";
+"analytics.payday.enough" = "Так залишиться %@";
+"analytics.payday.short.payments" = "Після платежів не вистачає %@";
+"analytics.payday.set" = "Вказати день зарплати";
+"analytics.payday.ask" = "Коли приходить зарплата?";
+"analytics.payday.why" = "Покажу, скільки можна витрачати на день";
+"analytics.payday.name" = "Вказати день";
+"analytics.payday.change" = "Змінити день зарплати";
+"analytics.payday.remove" = "Прибрати день";
+"analytics.payday.footnote" = "Якщо в місяці немає такого дня, візьмемо останній";
+"analytics.attention.title" = "Варто уваги";
+"analytics.attention.calm" = "Усе спокійно, нічого термінового";
+"analytics.attention.over.title" = "%1$@: ліміт перевищено на %2$@";
+"analytics.attention.over.text" = "Витрачено %1$@ з %2$@";
+"analytics.attention.risk.title" = "%@: ліміту може не вистачити";
+"analytics.attention.risk.text" = "Зараз %1$@ з %2$@, до кінця строку вийде близько %3$@";
+"analytics.attention.above.title" = "%1$@: на %2$@ більше";
+"analytics.attention.above.text" = "%1$@ від початку місяця, за ті самі дні минулого було %2$@";
+"analytics.attention.rising.text" = "Було %1$@ на місяць, стало %2$@";
+"analytics.attention.price.title" = "%1$@ дорожче на %2$@";
+"analytics.attention.price.text" = "Тепер %1$@, за рік це плюс %2$@";
+"analytics.attention.check.title" = "%1$@: чек більший на %2$@";
+"analytics.attention.check.text" = "У середньому %1$@, за три місяці до цього було %2$@";
+"analytics.where.title" = "Куди пішли гроші";
+"analytics.where.categories" = "Категорії";
+"analytics.where.merchants" = "Магазини";
+"analytics.where.weekdays" = "Дні тижня";
+"analytics.where.empty" = "За цей період витрат поки немає";
+"analytics.where.merchantsLater" = "Магазини з’являться, коли в записів буде назва";
+"analytics.where.weekdaysLater" = "Дні тижня з’являться за кілька тижнів записів";
+"analytics.where.allCategories" = "Усі категорії";
+"analytics.where.allMerchants" = "Усі магазини";
+"analytics.where.same" = "як раніше";
+"analytics.reserve.title" = "Запас";
+"analytics.health.title" = "Фінансове здоров’я";
+"analytics.health.raise" = "Підніме бал: %@";
+"analytics.health.savings" = "відкладати %1$@ доходу, зараз %2$@";
+"analytics.health.budgets" = "вкластися в ліміти, зараз %1$d з %2$d";
+"analytics.health.recurring" = "регулярні платежі менше %1$@ доходу, зараз %2$@";
+"analytics.health.cushion" = "запас на 3 місяці";
+"analytics.health.cashFlow" = "витрачати менше, ніж надходить";
+"analytics.cushion.title" = "Подушка";
+"analytics.cushion.value" = "%@ міс.";
+"analytics.cushion.goal" = "ціль 3 місяці";
+"analytics.capital.title" = "Капітал";
+"analytics.capital.month" = "%@ за місяць";
+"analytics.figures.title" = "Усі показники";
+"analytics.first.soFar" = "Поки видно";
+"analytics.first.text" = "Прогноз з’явиться за два тижні, порівняння після повного місяця";

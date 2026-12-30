@@ -43,6 +43,8 @@ enum AssistantTopic: Equatable, Sendable {
     case asset(name: String)
     /// "For today" (its insight screen, InsightDetailView).
     case allowance
+    /// A ready question the person tapped (under the chart on Analytics): asked at once.
+    case question(String)
     /// Help with Tenra itself (Settings › Help, "Ask Ten about the app").
     case app
 
@@ -108,6 +110,8 @@ enum AssistantTopic: Equatable, Sendable {
                 String(localized: "assistant.topic.allowance.enough"),
                 String(localized: "assistant.topic.allowance.save"),
             ]
+        case .question(let text):
+            return [text]
         case .app:
             return [
                 String(localized: "assistant.howto.capture"),

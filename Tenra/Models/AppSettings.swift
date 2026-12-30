@@ -48,6 +48,10 @@ class AppSettings: Codable {
     /// someone or recording the screen. Applied at the root with `.amountsHidden(_:)`.
     var hidesAmounts: Bool
 
+    /// The day of the month the person is paid, named on Analytics ("When is your payday?"): what
+    /// "Until payday" runs to without a repeating income. Nil until named.
+    var payday: Int?
+
     // MARK: - Constants
 
     nonisolated static let defaultCurrency = "KZT"
@@ -68,7 +72,8 @@ class AppSettings: Codable {
         blurWallpaper: Bool = false,
         homeBackgroundOpacity: Double = 0.35,
         quickAccessCurrencies: [String] = ["USD", "EUR"],
-        hidesAmounts: Bool = false
+        hidesAmounts: Bool = false,
+        payday: Int? = nil
     ) {
         self.baseCurrency = baseCurrency
         self.wallpaperImageName = wallpaperImageName
@@ -77,6 +82,7 @@ class AppSettings: Codable {
         self.homeBackgroundOpacity = homeBackgroundOpacity
         self.quickAccessCurrencies = quickAccessCurrencies
         self.hidesAmounts = hidesAmounts
+        self.payday = payday
     }
 
     // MARK: - Codable
@@ -89,6 +95,7 @@ class AppSettings: Codable {
         case homeBackgroundOpacity
         case quickAccessCurrencies
         case hidesAmounts
+        case payday
     }
 
     required init(from decoder: Decoder) throws {
@@ -101,6 +108,7 @@ class AppSettings: Codable {
         homeBackgroundOpacity = (try? container.decodeIfPresent(Double.self, forKey: .homeBackgroundOpacity)) ?? 0.35
         quickAccessCurrencies = (try? container.decodeIfPresent([String].self, forKey: .quickAccessCurrencies)) ?? ["USD", "EUR"]
         hidesAmounts = (try? container.decodeIfPresent(Bool.self, forKey: .hidesAmounts)) ?? false
+        payday = try? container.decodeIfPresent(Int.self, forKey: .payday)
     }
 
     func encode(to encoder: Encoder) throws {
@@ -112,6 +120,7 @@ class AppSettings: Codable {
         try container.encode(homeBackgroundOpacity, forKey: .homeBackgroundOpacity)
         try container.encode(quickAccessCurrencies, forKey: .quickAccessCurrencies)
         try container.encode(hidesAmounts, forKey: .hidesAmounts)
+        try container.encodeIfPresent(payday, forKey: .payday)
     }
 
     // MARK: - In-place Update
@@ -129,6 +138,7 @@ class AppSettings: Codable {
         homeBackgroundOpacity = other.homeBackgroundOpacity
         quickAccessCurrencies = other.quickAccessCurrencies
         hidesAmounts = other.hidesAmounts
+        payday = other.payday
     }
 
     // MARK: - Factory Methods

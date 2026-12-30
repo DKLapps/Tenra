@@ -645,86 +645,135 @@ extension InsightsService {
 
     // MARK: - Spending Spike
 
-    /// Detects a category whose current-month spending exceeds 1.5× its 3-month historical average.
-    /// Silent until three full months are recorded: against a first month of a few days the third
-    /// week of using Tenra looked like a spike, and pushed.
-    nonisolated func generateSpendingSpike(baseCurrency: String, transactions: [Transaction], preAggregated: PreAggregatedData? = nil) -> Insight? {
-        let calendar = Calendar.current
-        let now = Date()
-        guard let threeMonthsAgo = calendar.date(byAdding: .month, value: -3, to: startOfMonth(calendar, for: now)),
-              let firstRecord = preAggregated?.firstDate ?? Self.firstRecordDate(in: transactions),
-              firstRecord <= threeMonthsAgo else { return nil }
+    /// The category that took far more than usual by this day of the month (`categoriesAboveUsual`):
+    /// the push, Ten's message and the card on Analytics name the same figure.
+    nonisolated func generateSpendingSpike(
+        baseCurrency: String,
+        transactions: [Transaction],
+        preAggregated: PreAggregatedData? = nil,
+        now: Date = Date()
+    ) -> Insight? {
+        guard let rise = Self.categoriesAboveUsual(
+            transactions: transactions, baseCurrency: baseCurrency, rates: RateSnapshot(),
+            firstRecord: preAggregated?.firstDate ?? Self.firstRecordDate(in: transactions), now: now
+        ).first else { return nil }
+        let multiplier = rise.usual > 0 ? rise.spent / rise.usual : 0
 
-        // Use preAggregated O(M) lookup when available; fall back to O(N) scan
-        let monthlyAggregates: [InMemoryCategoryMonthTotal]
-        if let preAggregated {
-            monthlyAggregates = preAggregated.categoryMonthTotalsInRange(from: threeMonthsAgo, to: now)
-        } else {
-            monthlyAggregates = Self.computeCategoryMonthTotals(
-                from: transactions, from: threeMonthsAgo, to: now, baseCurrency: baseCurrency
-            )
-        }
-        guard !monthlyAggregates.isEmpty else { return nil }
-
-        let currentComps = calendar.dateComponents([.year, .month], from: now)
-        let currentYear = currentComps.year ?? 0
-        let currentMonth = currentComps.month ?? 0
-
-        let byCategory = Dictionary(grouping: monthlyAggregates, by: { $0.categoryName })
-
-        let totalExpensesInWindow = monthlyAggregates.reduce(0.0) { $0 + $1.totalExpenses }
-
-        var spikeCategory: String? = nil
-        var spikeAmount: Double = 0
-        var spikeMultiplier: Double = 1.5
-
-        for (catName, records) in byCategory {
-            let current = records.first { $0.year == currentYear && $0.month == currentMonth }
-            let historical = records.filter { !($0.year == currentYear && $0.month == currentMonth) }
-            guard let currentAmount = current?.totalExpenses, currentAmount > 0, !historical.isEmpty else { continue }
-
-            let histAvg = historical.reduce(0.0) { $0 + $1.totalExpenses } / Double(historical.count)
-            guard totalExpensesInWindow > 0, histAvg / totalExpensesInWindow > 0.01 else { continue }
-
-            let multiplier = currentAmount / histAvg
-            if multiplier > spikeMultiplier {
-                spikeMultiplier = multiplier
-                spikeCategory = catName
-                spikeAmount = currentAmount
-            }
-        }
-
-        guard let catName = spikeCategory else { return nil }
-        let changePercent = (spikeMultiplier - 1) * 100
-
-        Self.logger.debug("⚡️ [Insights] SpendingSpike — '\(catName, privacy: .public)' ×\(String(format: "%.1f", spikeMultiplier), privacy: .public)")
+        Self.logger.debug("⚡️ [Insights] SpendingSpike — '\(rise.key, privacy: .public)' ×\(String(format: "%.1f", multiplier), privacy: .public)")
         return Insight(
             id: "spending_spike",
             type: .spendingSpike,
             title: String(localized: "insights.spendingSpike"),
-            subtitle: Self.categoryLabel(for: catName),
+            subtitle: Self.categoryLabel(for: rise.key),
             metric: InsightMetric(
-                value: spikeAmount,
-                formattedValue: Formatting.formatCurrencySmart(spikeAmount, currency: baseCurrency),
+                value: rise.spent,
+                formattedValue: Formatting.formatCurrencySmart(rise.spent, currency: baseCurrency),
                 currency: baseCurrency,
                 unit: nil
             ),
             trend: InsightTrend(
                 direction: .up,
-                changePercent: changePercent,
-                changeAbsolute: nil,
+                changePercent: (multiplier - 1) * 100,
+                changeAbsolute: rise.spent - rise.usual,
                 comparisonPeriod: String(localized: "insights.vsAverage")
             ),
-            severity: spikeMultiplier > 2 ? .critical : .warning,
+            severity: multiplier > 2 ? .critical : .warning,
             category: .spending,
             detailData: nil,
-            // Gauge vs the category's own historical average (norm tick).
+            // Gauge vs the category's own usual spending by this day (norm tick).
             cardVisual: .halfGauge(
-                value: spikeAmount,
-                norm: spikeAmount / spikeMultiplier,
-                color: spikeMultiplier > 2 ? AppColors.Status.negative : AppColors.Status.warning
-            )
+                value: rise.spent,
+                norm: rise.usual,
+                color: multiplier > 2 ? AppColors.Status.negative : AppColors.Status.warning
+            ),
+            subject: InsightSubject(key: rise.key, before: rise.lastMonth)
         )
+    }
+
+    /// A category that took more than usual by this day of the month.
+    struct CategoryRise: Equatable, Sendable {
+        let key: String
+        /// This month up to today.
+        let spent: Double
+        /// Last month up to the same day.
+        let lastMonth: Double
+        /// The average of the last three months up to the same day.
+        let usual: Double
+    }
+
+    nonisolated static let riseMultiplier = 1.5
+    /// A rise smaller than this share of what a month usually takes by this day is noise.
+    nonisolated static let riseMinimumShare = 0.03
+
+    /// The categories whose everyday spending by today is at least `riseMultiplier` of the last
+    /// three months' by the same day, and over last month's too; largest rise first. Series, loan
+    /// payments and one payment larger than the rest of its category together (rent by hand, a sofa)
+    /// raise no alarm by coming on another day. Empty until three full months are recorded.
+    nonisolated static func categoriesAboveUsual(
+        transactions: [Transaction],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        firstRecord: Date?,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> [CategoryRise] {
+        guard let month = calendar.dateInterval(of: .month, for: now),
+              let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)),
+              let firstRecord else { return [] }
+        let day = calendar.component(.day, from: now)
+        let isLastDay = tomorrow >= month.end
+        // This month's window, then the three before it, newest first; ends exclusive.
+        var windows: [(first: String, end: String)] = [
+            (FastDateParser.string(from: month.start), FastDateParser.string(from: tomorrow)),
+        ]
+        var earliest = month.start
+        for back in 1...3 {
+            guard let start = calendar.date(byAdding: .month, value: -back, to: month.start),
+                  let wholeEnd = calendar.date(byAdding: .month, value: 1, to: start),
+                  let sameDay = calendar.date(byAdding: .day, value: day, to: start) else { return [] }
+            windows.append((
+                FastDateParser.string(from: start),
+                FastDateParser.string(from: isLastDay ? wholeEnd : min(sameDay, wholeEnd))
+            ))
+            earliest = start
+        }
+        guard calendar.startOfDay(for: firstRecord) <= earliest else { return [] }
+
+        // By category and window: everything, and the amounts that can raise an alarm.
+        var total: [String: [Double]] = [:]
+        var amounts: [String: [[Double]]] = [:]
+        var usualTotal = 0.0
+        for tx in transactions where moneyBucket(tx.type) == .expense {
+            guard let window = windows.firstIndex(where: { tx.date >= $0.first && tx.date < $0.end }) else { continue }
+            let amount = resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
+            let key = categoryKey(for: tx)
+            total[key, default: [0, 0, 0, 0]][window] += amount
+            if window > 0 { usualTotal += amount / 3 }
+            guard tx.recurringSeriesId == nil, tx.type == .expense else { continue }
+            amounts[key, default: [[], [], [], []]][window].append(amount)
+        }
+
+        return amounts.compactMap { key, windows -> CategoryRise? in
+            let everyday = windows.map(withoutLumps)
+            let usual = (everyday[1] + everyday[2] + everyday[3]) / 3
+            guard usual > 0, everyday[0] >= usual * riseMultiplier,
+                  everyday[0] - usual >= usualTotal * riseMinimumShare,
+                  let sums = total[key], sums[0] > sums[1] else { return nil }
+            return CategoryRise(key: key, spent: sums[0], lastMonth: sums[1], usual: (sums[1] + sums[2] + sums[3]) / 3)
+        }
+        .filter { $0.spent > $0.usual }
+        // The name breaks ties, so the card does not change between passes.
+        .sorted { ($0.spent - $0.usual, $1.key) > ($1.spent - $1.usual, $0.key) }
+    }
+
+    /// The amounts' total without those larger than all the others together.
+    private nonisolated static func withoutLumps(_ amounts: [Double]) -> Double {
+        var rest = amounts.reduce(0, +)
+        for amount in amounts.sorted(by: >) {
+            guard amounts.count > 1, amount > rest - amount, rest > amount else { break }
+            rest -= amount
+        }
+        return amounts.count > 1 ? rest : 0
     }
 
     // MARK: - Large Transaction (audit 2026-07)
@@ -944,7 +993,8 @@ extension InsightsService {
             category: .spending,
             detailData: .formulaBreakdown(model),
             // Was / now: the average check of the 90 days before against the last 90.
-            cardVisual: .barPair(previous: before, current: after, color: AppColors.Status.warning, isProjection: false)
+            cardVisual: .barPair(previous: before, current: after, color: AppColors.Status.warning, isProjection: false),
+            subject: InsightSubject(key: best.key, before: before)
         )
     }
 
@@ -1104,7 +1154,9 @@ extension InsightsService {
                 series: .spending,
                 projectedValue: nil,
                 markExtremes: false
-            )
+            ),
+            // From the first month of the rise.
+            subject: bestSorted.first.map { InsightSubject(key: category, before: $0.totalExpenses) }
         )
     }
 

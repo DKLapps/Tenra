@@ -350,6 +350,14 @@ Tenra의 새로운 기능:
   outside the total balance counts neither on Home nor in Analytics. The Worker takes its
   new counts since 2026-12-30 ([domains/analytics.md](domains/analytics.md)).
 
+- **A new Analytics screen** (the owner, 2026-12-30, [domains/insights.md](domains/insights.md) §The screen):
+  the month day by day over the last one with where it ends, "Until payday" with the usual day and
+  whether the money lasts (the payday can be named by hand), at most three things worth a look, where
+  the money went against the same days before, the reserve, and the rest of the figures as a list. The
+  first week has a page of its own, and the soft paywall there waits for it. Check on the phone: hold a
+  finger on the chart and drag; the three sides; a category row opens its page and Back returns;
+  «Указать день зарплаты» moves the date.
+
 - **The consent before Ten's first cloud answer** (the owner, 2026-12-30) names everything that is sent: loans, deposits,
   regular payments, assets, merchants, the app's settings and the earlier messages of the chat were missing. The longer
   text scrolls on a small iPhone, the buttons stay in sight (DesignKit's `PromptSheet`). iPhone check: a fresh install,

@@ -576,6 +576,11 @@ final class FinanceToolkit: AgentToolExecuting {
         let extraTotal: Double
         let free: Double
         let dailyAllowance: Double
+        /// What an everyday day usually takes (`InsightsService.everydayPace`), of the money that counts
+        /// in the total balance; nil in the first week of recording.
+        let usualPerDay: Double?
+        /// What is left on the last day at that pace; below zero, what is missing.
+        var leftAtUsualPace: Double? { usualPerDay.map { free - $0 * Double(days) } }
         let series: [(date: String, balance: Double)]
         let missingRates: Set<String>
     }
@@ -615,6 +620,8 @@ final class FinanceToolkit: AgentToolExecuting {
             "extra_changes_total": .number(round(forecast.extraTotal)),
             "free_amount": .number(round(forecast.free)),
             "daily_allowance": .number(forecast.dailyAllowance),
+            "usual_per_day": forecast.usualPerDay.map { .number(round($0)) } ?? .null,
+            "left_at_usual_pace": forecast.leftAtUsualPace.map { .number(round($0)) } ?? .null,
             "series": .array(forecast.series.map { point -> JSONValue in
                 ["date": .string(point.date), "balance": .number(round(point.balance))]
             }),
@@ -720,6 +727,13 @@ final class FinanceToolkit: AgentToolExecuting {
 
         // Planned expenses not tied to a series, off the main actor.
         let snapshot = makeSnapshot()
+        let pinned = rates
+        let usualPerDay = await Task.detached(priority: .userInitiated) {
+            InsightsService.everydayPace(
+                transactions: snapshot.counted.transactions(snapshot.transactions),
+                baseCurrency: base, rates: pinned, now: moment
+            )
+        }.value
         let planned = await Task.detached(priority: .userInitiated) {
             snapshot.transactions.compactMap { transaction -> (date: String, label: String, amount: Double, currency: String, account: String, converted: Double?, category: String)? in
                 guard transaction.type == .expense, transaction.recurringSeriesId == nil,
@@ -784,6 +798,7 @@ final class FinanceToolkit: AgentToolExecuting {
             extraTotal: extraTotal,
             free: free,
             dailyAllowance: allowance,
+            usualPerDay: usualPerDay,
             series: series,
             missingRates: missingRates
         )

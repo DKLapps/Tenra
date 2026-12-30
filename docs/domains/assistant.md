@@ -48,7 +48,8 @@ account, deposit, loan, subscription, category, goal, debt and asset, and as a b
 glyph in an insight, History and For today on Analytics: the tab opens a **new chat** (the open
 one stays kept) with two or three questions about that object over the field
 (`AssistantViewModel.startChat(suggesting:)`, shown as the chat's suggestions until the first
-message); nothing is sent until the person picks one or types. While a reply is still coming its
+message); nothing is sent until the person picks one or types. A ready question tapped under the chart on
+Analytics is that pick: it is asked at once (`AssistantTopic.question`). While a reply is still coming its
 chat cannot be left, so the questions show on the assistant's home instead. "Go through it" on a
 Home notice; a PDF or CSV opened in Tenra from another app.
 

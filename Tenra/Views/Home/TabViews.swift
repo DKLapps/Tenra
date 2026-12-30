@@ -45,13 +45,19 @@ struct AnalyticsTab: View {
                 .navigationTitle(String(localized: "tab.analytics"))
                 .navigationBarTitleDisplayMode(.large)
                 // Aha-moment soft paywall (strategy §5): Insights is where users
-                // first *see* where their money goes. Dismissible, ≥3 logged tx,
+                // first *see* where their money goes. Dismissible, ≥3 logged tx, once a week
+                // is recorded and the section has its first conclusions (the owner, 2026-12-30),
                 // max 3 shows / 14-day cooldown, a day after the onboarding offer —
                 // enforced by PremiumManager.
                 .task {
                     guard premium.shouldShowSoftPaywall(
                         transactionCount: coordinator.transactionStore.transactions.count
                     ) else { return }
+                    let recorded = PeriodOverview.recordedDays(
+                        firstRecord: InsightsService.firstRecordDate(in: coordinator.transactionStore.transactions),
+                        now: Date()
+                    )
+                    guard recorded >= InsightsService.forecastMinHistoryDays else { return }
                     // Let the insights content render first — the paywall should
                     // interrupt a loaded aha-screen, not an empty loading state.
                     try? await Task.sleep(for: .milliseconds(800))

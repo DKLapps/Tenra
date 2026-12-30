@@ -69,12 +69,6 @@ extension InsightsService {
         let calendar = Calendar.current
         let now = Date()
         let rates = RateSnapshot()
-        guard let month = calendar.dateInterval(of: .month, for: now),
-              let pace = Self.everydayPace(transactions: transactions, baseCurrency: baseCurrency, rates: rates, now: now)
-        else { return nil }
-
-        let totalDaysInMonth = calendar.range(of: .day, in: .month, for: now)?.count ?? 30
-        let daysRemaining = totalDaysInMonth - calendar.component(.day, from: now)
 
         // Use preAggregated O(M) lookup when available; fall back to O(N) scan
         let currentMonthData: InMemoryMonthlyTotal?
@@ -83,15 +77,13 @@ extension InsightsService {
         } else {
             currentMonthData = Self.computeLastMonthlyTotals(1, from: transactions, baseCurrency: baseCurrency).first
         }
-        let spentSoFar = currentMonthData?.totalExpenses ?? 0
-
-        let planned = Self.plannedPayments(
-            transactions: transactions, recurringSeries: recurringSeries, categories: categories,
-            accounts: accounts, baseCurrency: baseCurrency, rates: rates, after: now, before: month.end
-        )
-        let avgDailySpend = pace
+        guard let month = Self.monthProjection(
+            transactions: transactions, recurringSeries: recurringSeries, categories: categories, accounts: accounts,
+            baseCurrency: baseCurrency, rates: rates, spentSoFar: currentMonthData?.totalExpenses ?? 0, now: now, calendar: calendar
+        ) else { return nil }
+        let (spentSoFar, avgDailySpend, daysRemaining, planned) = (month.spentSoFar, month.pace, month.daysLeft, month.planned)
         let projectedRemaining = avgDailySpend * Double(daysRemaining)
-        let forecast = spentSoFar + projectedRemaining + planned
+        let forecast = month.expenses
 
         // Against what a month usually brings, or this one if it already brought more: before
         // payday the income so far says nothing.
@@ -335,6 +327,70 @@ extension InsightsService {
         return max(0, everyday) / Double(days)
     }
 
+    /// Where the month ends: the one figure behind the forecast insight, the dotted end of the
+    /// Analytics chart (`PeriodOverview`) and, through the pace, "Until payday". Nil while there is no
+    /// pace yet (`everydayPace`).
+    nonisolated static func monthProjection(
+        transactions: [Transaction],
+        recurringSeries: [RecurringSeries],
+        categories: [CustomCategory],
+        accounts: [Account],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        spentSoFar: Double,
+        now: Date = Date(),
+        calendar: Calendar = .current
+    ) -> MonthProjection? {
+        guard let month = calendar.dateInterval(of: .month, for: now),
+              let pace = everydayPace(transactions: transactions, baseCurrency: baseCurrency, rates: rates, now: now, calendar: calendar)
+        else { return nil }
+        let days = calendar.range(of: .day, in: .month, for: now)?.count ?? 30
+        return MonthProjection(
+            spentSoFar: spentSoFar,
+            pace: pace,
+            daysLeft: days - calendar.component(.day, from: now),
+            planned: plannedPayments(
+                transactions: transactions, recurringSeries: recurringSeries, categories: categories,
+                accounts: accounts, baseCurrency: baseCurrency, rates: rates, after: now, before: month.end, calendar: calendar
+            ),
+            incomeToCome: plannedIncome(
+                transactions: transactions, recurringSeries: recurringSeries, categories: categories,
+                baseCurrency: baseCurrency, rates: rates, after: now, before: month.end, calendar: calendar
+            )
+        )
+    }
+
+    /// The income known to come after the day of `now` and before `end`: each occurrence of the
+    /// active income series, and the records with a future date outside a series.
+    nonisolated static func plannedIncome(
+        transactions: [Transaction],
+        recurringSeries: [RecurringSeries],
+        categories: [CustomCategory],
+        baseCurrency: String,
+        rates: RateSnapshot,
+        after now: Date,
+        before end: Date,
+        calendar: Calendar = .current
+    ) -> Double {
+        let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        let (today, endDay) = (FastDateParser.string(from: now), FastDateParser.string(from: end))
+        var total = 0.0
+        for series in recurringSeries where series.isActive && series.targetAccountId == nil && incomeCategories.contains(series.category) {
+            guard let start = FastDateParser.date(from: series.startDate) else { continue }
+            let amount = NSDecimalNumber(decimal: series.amount).doubleValue
+            var index = RecurringDateMath.firstIndex(after: now, start: start, frequency: series.frequency, calendar: calendar)
+            while let day = RecurringDateMath.occurrence(index, start: start, frequency: series.frequency, calendar: calendar), day < end {
+                total += rates.convert(amount, from: series.currency, to: baseCurrency) ?? 0
+                index += 1
+            }
+        }
+        for tx in transactions where tx.date > today && tx.date < endDay {
+            guard moneyBucket(tx.type) == .income, tx.recurringSeriesId == nil else { continue }
+            total += resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
+        }
+        return total
+    }
+
     private nonisolated static func isLoanPayment(_ tx: Transaction) -> Bool {
         tx.type == .loanPayment || tx.type == .loanEarlyRepayment
     }
@@ -565,4 +621,19 @@ extension InsightsService {
         return makeInsight(top, totalIncome, top.categoryName, .categoryBreakdown(breakdownItems))
     }
 
+}
+
+/// Where the running month ends: what is spent, the payments known to come and the everyday pace for
+/// the days left (`InsightsService.monthProjection`), in the base currency.
+nonisolated struct MonthProjection: Equatable, Sendable {
+    let spentSoFar: Double
+    /// An everyday day (`InsightsService.everydayPace`).
+    let pace: Double
+    /// Days after today.
+    let daysLeft: Int
+    let planned: Double
+    /// Income known to arrive before the month ends; 0 when none is known.
+    let incomeToCome: Double
+
+    var expenses: Double { spentSoFar + pace * Double(daysLeft) + planned }
 }

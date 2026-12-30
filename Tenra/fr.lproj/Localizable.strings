@@ -674,7 +674,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "Analyse";
-"insights.all" = "Tout";
 "insights.spending" = "Dépenses";
 "insights.income" = "Revenus";
 "insights.expenses" = "Dépenses";
@@ -687,7 +686,6 @@
 "insights.topMonths.worst" = "Top 10 des pires mois";
 "insights.emptyState.title" = "Pas encore d'analyse";
 "insights.emptyState.description" = "Ajoutez des opérations pour voir l'analyse de vos finances";
-"insights.noInsightsForFilter" = "Aucune analyse pour cette catégorie";
 "insights.topCategory" = "Première catégorie de dépenses";
 "insights.topMerchant" = "Premier commerçant";
 "insights.spendingSpike" = "Dépenses inhabituelles détectées";
@@ -739,8 +737,6 @@
 "insights.byDay.footnote" = "Dépenses courantes : sans abonnements ni autres paiements réguliers, remboursements de prêt et gros achats ponctuels.";
 "insights.netCashFlow" = "Flux net";
 "insights.periodRecords" = "Records";
-"insights.urgentNow" = "À surveiller";
-"insights.filter.urgent" = "Important";
 "insights.projectedBalance" = "Solde prévisionnel";
 "insights.in30Days" = "dans 30 jours";
 "insights.recurringAndExpenses" = "Récurrent + un mois ordinaire";
@@ -1292,7 +1288,6 @@
 "accessibility.category.label" = "Catégorie";
 "accessibility.category.overBudget" = "Budget dépassé";
 "accessibility.insights.granularityPicker" = "Sélecteur de période";
-"accessibility.insights.granularityPickerHint" = "Sélectionnez la granularité: mois, trimestre ou année";
 "accessibility.transaction.history" = "Historique des opérations";
 
 // MARK: - Bulk Selection
@@ -2780,3 +2775,76 @@
 "avatar.status.online" = "En ligne";
 "avatar.status.busy" = "Ne pas déranger";
 "avatar.status.offline" = "Hors ligne";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "Afficher";
+"analytics.side.net" = "Différence";
+"analytics.compare.more" = "%1$@ de plus qu’au %2$@";
+"analytics.compare.less" = "%1$@ de moins qu’au %2$@";
+"analytics.compare.same" = "Autant qu’au %@";
+"analytics.compare.later" = "La comparaison arrivera à la période suivante";
+"analytics.reading.day" = "Au %@";
+"analytics.reading.projected" = "Prévision au %@";
+"analytics.reading.before" = "%@ la dernière fois";
+"analytics.chart.label" = "%@ jour après jour";
+"analytics.legend.projected" = "%1$@, à la fin ≈ %2$@";
+"analytics.thisWeek" = "Cette semaine";
+"analytics.lastWeek" = "La semaine dernière";
+"analytics.ask.expensesUp" = "Pourquoi est-ce que je dépense plus ?";
+"analytics.ask.expensesDown" = "Où est-ce que je dépense moins ?";
+"analytics.ask.save" = "Où puis-je économiser ?";
+"analytics.ask.incomeUp" = "Pourquoi mes revenus augmentent-ils ?";
+"analytics.ask.incomeDown" = "Pourquoi mes revenus baissent-ils ?";
+"analytics.ask.net" = "Combien puis-je mettre de côté ?";
+"analytics.payday.until" = "Jusqu’à la paie du %@";
+"analytics.payday.monthEnd" = "Jusqu’à la fin du mois";
+"analytics.payday.usual" = "D’habitude, %@ par jour";
+"analytics.payday.short" = "À ce rythme, il manquera %@";
+"analytics.payday.enough" = "À ce rythme, il restera %@";
+"analytics.payday.short.payments" = "Après les paiements, il manque %@";
+"analytics.payday.set" = "Indiquer le jour de paie";
+"analytics.payday.ask" = "Quand recevez-vous votre salaire ?";
+"analytics.payday.why" = "Je vous montrerai combien dépenser par jour";
+"analytics.payday.name" = "Indiquer le jour";
+"analytics.payday.change" = "Modifier le jour de paie";
+"analytics.payday.remove" = "Retirer le jour";
+"analytics.payday.footnote" = "Si le mois n’a pas ce jour, le dernier compte";
+"analytics.attention.title" = "À regarder";
+"analytics.attention.calm" = "Tout va bien, rien d’urgent";
+"analytics.attention.over.title" = "%1$@ : limite dépassée de %2$@";
+"analytics.attention.over.text" = "%1$@ dépensés sur %2$@";
+"analytics.attention.risk.title" = "%@ : la limite risque de ne pas suffire";
+"analytics.attention.risk.text" = "Déjà %1$@ sur %2$@, environ %3$@ à la fin";
+"analytics.attention.above.title" = "%1$@ : %2$@ de plus";
+"analytics.attention.above.text" = "%1$@ ce mois-ci, %2$@ sur les mêmes jours du mois dernier";
+"analytics.attention.rising.text" = "Avant %1$@ par mois, maintenant %2$@";
+"analytics.attention.price.title" = "%1$@ coûte %2$@ de plus";
+"analytics.attention.price.text" = "Maintenant %1$@, soit %2$@ de plus par an";
+"analytics.attention.check.title" = "%1$@ : %2$@ de plus par achat";
+"analytics.attention.check.text" = "%1$@ en moyenne, %2$@ les trois mois précédents";
+"analytics.where.title" = "Où est passé l’argent";
+"analytics.where.categories" = "Catégories";
+"analytics.where.merchants" = "Commerces";
+"analytics.where.weekdays" = "Jours";
+"analytics.where.empty" = "Pas encore de dépenses sur cette période";
+"analytics.where.merchantsLater" = "Les commerces apparaissent quand vos entrées ont un nom";
+"analytics.where.weekdaysLater" = "Les jours apparaissent après quelques semaines";
+"analytics.where.allCategories" = "Toutes les catégories";
+"analytics.where.allMerchants" = "Tous les commerces";
+"analytics.where.same" = "comme avant";
+"analytics.reserve.title" = "Votre réserve";
+"analytics.health.title" = "Santé financière";
+"analytics.health.raise" = "Pour monter le score : %@";
+"analytics.health.savings" = "mettre de côté %1$@ des revenus, %2$@ aujourd’hui";
+"analytics.health.budgets" = "tenir vos limites, %1$d sur %2$d aujourd’hui";
+"analytics.health.recurring" = "paiements réguliers sous %1$@ des revenus, %2$@ aujourd’hui";
+"analytics.health.cushion" = "une réserve de 3 mois";
+"analytics.health.cashFlow" = "dépenser moins que ce qui rentre";
+"analytics.cushion.title" = "Matelas";
+"analytics.cushion.value" = "%@ mois";
+"analytics.cushion.goal" = "objectif : 3 mois";
+"analytics.capital.title" = "Patrimoine";
+"analytics.capital.month" = "%@ ce mois-ci";
+"analytics.figures.title" = "Tous les chiffres";
+"analytics.first.soFar" = "Pour l’instant";
+"analytics.first.text" = "La prévision arrive dans deux semaines, les comparaisons après un mois complet";

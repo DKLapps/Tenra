@@ -674,7 +674,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "분석";
-"insights.all" = "전체";
 "insights.spending" = "지출";
 "insights.income" = "수입";
 "insights.expenses" = "지출";
@@ -687,7 +686,6 @@
 "insights.topMonths.worst" = "최악의 달 상위 10개";
 "insights.emptyState.title" = "아직 분석 결과가 없어요";
 "insights.emptyState.description" = "거래를 추가하면 재무 분석을 볼 수 있어요";
-"insights.noInsightsForFilter" = "이 카테고리에 대한 분석이 없어요";
 "insights.topCategory" = "지출이 가장 많은 카테고리";
 "insights.topMerchant" = "지출이 가장 많은 가맹점";
 "insights.spendingSpike" = "이상 지출이 감지됐어요";
@@ -739,8 +737,6 @@
 "insights.byDay.footnote" = "일상 지출: 구독 및 기타 정기 결제, 대출 상환, 일회성 큰 구매는 제외됩니다.";
 "insights.netCashFlow" = "순 현금 흐름";
 "insights.periodRecords" = "기록";
-"insights.urgentNow" = "주의 필요";
-"insights.filter.urgent" = "중요";
 "insights.projectedBalance" = "예상 잔액";
 "insights.in30Days" = "30일 후";
 "insights.recurringAndExpenses" = "반복 + 평소 한 달";
@@ -1292,7 +1288,6 @@
 "accessibility.category.label" = "카테고리";
 "accessibility.category.overBudget" = "예산 초과";
 "accessibility.insights.granularityPicker" = "기간 선택기";
-"accessibility.insights.granularityPickerHint" = "단위 선택: 월, 분기, 연도";
 "accessibility.transaction.history" = "거래 내역";
 
 // MARK: - Bulk Selection
@@ -2780,3 +2775,76 @@
 "avatar.status.online" = "온라인";
 "avatar.status.busy" = "방해금지";
 "avatar.status.offline" = "오프라인";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "보기";
+"analytics.side.net" = "차액";
+"analytics.compare.more" = "%2$@까지보다 %1$@ 많아요";
+"analytics.compare.less" = "%2$@까지보다 %1$@ 적어요";
+"analytics.compare.same" = "%@까지와 같아요";
+"analytics.compare.later" = "비교는 다음 기간부터 나와요";
+"analytics.reading.day" = "%@까지";
+"analytics.reading.projected" = "%@까지 예상";
+"analytics.reading.before" = "지난번 %@";
+"analytics.chart.label" = "일별 %@";
+"analytics.legend.projected" = "%1$@, 끝날 때 약 %2$@";
+"analytics.thisWeek" = "이번 주";
+"analytics.lastWeek" = "지난주";
+"analytics.ask.expensesUp" = "왜 지출이 늘었어?";
+"analytics.ask.expensesDown" = "어디서 덜 썼어?";
+"analytics.ask.save" = "어디서 아낄 수 있어?";
+"analytics.ask.incomeUp" = "왜 수입이 늘었어?";
+"analytics.ask.incomeDown" = "왜 수입이 줄었어?";
+"analytics.ask.net" = "얼마나 저축할 수 있어?";
+"analytics.payday.until" = "%@ 월급날까지";
+"analytics.payday.monthEnd" = "월말까지";
+"analytics.payday.usual" = "보통 하루에 %@ 써요";
+"analytics.payday.short" = "이대로면 %@ 부족해요";
+"analytics.payday.enough" = "이대로면 %@ 남아요";
+"analytics.payday.short.payments" = "결제 후 %@ 부족해요";
+"analytics.payday.set" = "월급날 설정";
+"analytics.payday.ask" = "월급날이 언제예요?";
+"analytics.payday.why" = "하루에 얼마나 쓸 수 있는지 보여 드릴게요";
+"analytics.payday.name" = "날짜 고르기";
+"analytics.payday.change" = "월급날 바꾸기";
+"analytics.payday.remove" = "날짜 없애기";
+"analytics.payday.footnote" = "그 날이 없는 달은 말일로 계산해요";
+"analytics.attention.title" = "확인해 볼 것";
+"analytics.attention.calm" = "모두 괜찮아요. 급한 건 없어요";
+"analytics.attention.over.title" = "%1$@: 한도 %2$@ 초과";
+"analytics.attention.over.text" = "%2$@ 중 %1$@ 썼어요";
+"analytics.attention.risk.title" = "%@: 한도가 부족할 수 있어요";
+"analytics.attention.risk.text" = "지금 %2$@ 중 %1$@, 끝날 때 약 %3$@";
+"analytics.attention.above.title" = "%1$@: %2$@ 더 썼어요";
+"analytics.attention.above.text" = "이번 달 %1$@, 지난달 같은 기간 %2$@";
+"analytics.attention.rising.text" = "월 %1$@에서 %2$@로 늘었어요";
+"analytics.attention.price.title" = "%1$@: %2$@ 올랐어요";
+"analytics.attention.price.text" = "이제 %1$@, 1년에 %2$@ 더 내요";
+"analytics.attention.check.title" = "%1$@: 한 번에 %2$@ 더 써요";
+"analytics.attention.check.text" = "평균 %1$@, 그 전 3개월은 %2$@";
+"analytics.where.title" = "돈이 간 곳";
+"analytics.where.categories" = "카테고리";
+"analytics.where.merchants" = "가게";
+"analytics.where.weekdays" = "요일";
+"analytics.where.empty" = "이 기간에는 아직 지출이 없어요";
+"analytics.where.merchantsLater" = "기록에 이름이 있으면 가게가 나와요";
+"analytics.where.weekdaysLater" = "몇 주 기록하면 요일이 나와요";
+"analytics.where.allCategories" = "모든 카테고리";
+"analytics.where.allMerchants" = "모든 가게";
+"analytics.where.same" = "전과 같음";
+"analytics.reserve.title" = "여유 자금";
+"analytics.health.title" = "재정 건강";
+"analytics.health.raise" = "점수를 올리려면: %@";
+"analytics.health.savings" = "수입의 %1$@ 저축하기, 지금은 %2$@";
+"analytics.health.budgets" = "한도 지키기, 지금은 %2$d개 중 %1$d개";
+"analytics.health.recurring" = "정기 결제를 수입의 %1$@ 아래로, 지금은 %2$@";
+"analytics.health.cushion" = "3개월치 여유 자금";
+"analytics.health.cashFlow" = "들어오는 돈보다 적게 쓰기";
+"analytics.cushion.title" = "비상금";
+"analytics.cushion.value" = "%@개월";
+"analytics.cushion.goal" = "목표 3개월";
+"analytics.capital.title" = "순자산";
+"analytics.capital.month" = "%@ 이번 달";
+"analytics.figures.title" = "모든 수치";
+"analytics.first.soFar" = "지금까지";
+"analytics.first.text" = "예상은 2주 뒤, 비교는 한 달을 채운 뒤에 나와요";

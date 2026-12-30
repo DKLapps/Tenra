@@ -109,7 +109,9 @@ enum WidgetSnapshotBuilder {
         let amountsHidden = coordinator.transactionsViewModel.appSettings.hidesAmounts
         let base = store.baseCurrency
         let today = FastDateParser.string(from: now)
-        let allowance = await DailyAllowance.value(store: store, now: now)
+        let allowance = await DailyAllowance.value(
+            store: store, payday: coordinator.transactionsViewModel.appSettings.payday, now: now
+        )
 
         // Today's spending and the categories used most lately, off the main actor.
         let transactions = store.transactions

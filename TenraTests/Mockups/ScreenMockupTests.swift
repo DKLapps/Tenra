@@ -30,8 +30,9 @@ struct ScreenMockupTests {
     // after the device check); the year in review's pages, Ten's message about it and its
     // picture to share (docs/archive/plans/plan-release-1.9.md §3); Ten's trial offer on Home
     // (docs/plan-sales.md §5 D5); Home, Settings and an account's screen on glass and on the grey
-    // fill (`surfaces`); Home and the add form for someone without a record (`firstEntry`); Settings and its sections
-    // (`settingsSections`). A new screen in review gets a `@Test` here
+    // fill (`surfaces`); Home and the add form for someone without a record (`firstEntry`);
+    // Settings and its sections (`settingsSections`);
+    // Analytics (docs/plans/2026-12-30-analytics-screen.md). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
     // MARK: - Assets
@@ -727,6 +728,156 @@ struct ScreenMockupTests {
                     DSButton("Изменить", appearance: .secondary, size: .medium) {}
                 }
             }
+        }
+    }
+
+    // MARK: - Analytics (docs/plans/2026-12-30-analytics-screen.md)
+
+    /// A coordinator with a life to analyse, up to today: a salary of 650 000 ₸ on the 10th, rent on
+    /// the 1st, two subscriptions, food, transport and cafés that grew this month; or a first week.
+    private func analyticsCoordinator(days: Int, longNames: Bool = false, salary: Int = 650_000) async throws -> AppCoordinator {
+        let repo = UserDefaultsRepository(userDefaults: UserDefaults(suiteName: "mockups.analytics.\(UUID().uuidString)")!)
+        let coordinator = AppCoordinator(repository: repo)
+        await coordinator.initialize()
+        await coordinator.settingsViewModel.updateBaseCurrency("KZT")
+        await coordinator.accountsViewModel.addAccount(
+            name: "Kaspi Gold", initialBalance: 684_000, currency: "KZT", iconSource: .sfSymbol("creditcard")
+        )
+        let store = coordinator.transactionStore
+        let account = try #require(store.accounts.first?.id)
+        let food = longNames ? "Продукты и хозяйственные товары для всей семьи" : "Продукты"
+        for (index, category) in [
+            (food, "cart", "#34C759", TransactionType.expense), ("Кафе", "cup.and.saucer", "#FF9500", .expense),
+            ("Транспорт", "car", "#0A84FF", .expense), ("Жильё", "house", "#8E7CF0", .expense),
+            ("Подписки", "play.rectangle", "#FF2D55", .expense), ("Зарплата", "banknote", "#22c55e", .income),
+        ].enumerated() {
+            store.addCategory(CustomCategory(
+                id: "analytics-\(index)", name: category.0, iconSource: .sfSymbol(category.1), colorHex: category.2, type: category.3
+            ))
+        }
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let month = try #require(calendar.dateInterval(of: .month, for: today)).start
+        if days > 31 {
+            for (id, name, category, amount, first) in [
+                ("salary", "Зарплата", "Зарплата", salary, 10), ("rent", "Аренда", "Жильё", 180_000, 1),
+                ("music", "Яндекс Плюс", "Подписки", 2_990, 12),
+            ] {
+                let start = calendar.date(byAdding: .day, value: first - 1, to: calendar.date(byAdding: .month, value: -4, to: month)!)!
+                try await store.createSeries(RecurringSeries(
+                    id: id, amount: Decimal(amount), currency: "KZT", category: category, description: name,
+                    accountId: account, frequency: .monthly, startDate: DateFormatters.dateFormatter.string(from: start)
+                ))
+            }
+        }
+        for offset in stride(from: days - 1, through: 0, by: -1) {
+            let day = calendar.date(byAdding: .day, value: -offset, to: today)!
+            let text = DateFormatters.dateFormatter.string(from: day)
+            var rows: [(String, String, Double)] = [(food, ["Magnum", "Small", "Galmart"][offset % 3], Double(3_200 + offset * 1_370 % 5_100))]
+            if offset % 2 == 0 { rows.append(("Кафе", ["Coffee Boom", "Traveler's"][offset / 2 % 2], day >= month ? 5_200 : 2_400)) }
+            if offset % 3 == 0 { rows.append(("Транспорт", "Yandex Go", Double(1_300 + offset * 710 % 1_900))) }
+            for (index, row) in rows.enumerated() {
+                _ = try await store.add(Transaction(
+                    id: "a\(offset)-\(index)", date: text, description: row.1, amount: row.2, currency: "KZT",
+                    type: .expense, category: row.0, accountId: account
+                ))
+            }
+        }
+        await coordinator.insightsViewModel.refreshInsightsAndWait()
+        return coordinator
+    }
+
+    private func analyticsScreen(_ coordinator: AppCoordinator) -> some View {
+        NavigationStack { InsightsView(insightsViewModel: coordinator.insightsViewModel) }
+            .mockupEnvironment(coordinator)
+            .environment(coordinator.formatSettings)
+    }
+
+    /// The whole screen on today's date, a small iPhone, large text, hidden amounts, long names.
+    @Test func analytics() async throws {
+        let coordinator = try await analyticsCoordinator(days: 130)
+        try await render("analytics", height: 2700) { analyticsScreen(coordinator) }
+        try await render("analytics-small", width: 375, height: 667) { analyticsScreen(coordinator) }
+        try await render("analytics-large-text", width: 375, height: 2700) {
+            analyticsScreen(coordinator).environment(\.dynamicTypeSize, .accessibility2)
+        }
+        try await render("analytics-hidden", height: 1500) {
+            analyticsScreen(coordinator).environment(\.amountsHidden, true)
+        }
+        try await render("analytics-payday", height: 874) {
+            Color.clear.background(AppColors.Background.page)
+                .sheet(isPresented: .constant(true)) { PaydaySheet().mockupEnvironment(coordinator) }
+        }
+        // Little is left until payday: the rent and the usual days take more.
+        let short = try await analyticsCoordinator(days: 130, salary: 308_000)
+        try await render("analytics-short", height: 874) { analyticsScreen(short) }
+        let long = try await analyticsCoordinator(days: 130, longNames: true)
+        try await render("analytics-long", width: 375, height: 2300) { analyticsScreen(long) }
+    }
+
+    /// The first days, before any conclusion.
+    @Test func analyticsFirstDays() async throws {
+        let coordinator = try await analyticsCoordinator(days: 3)
+        try await render("analytics-first-days", height: 1100) { analyticsScreen(coordinator) }
+        try await render("analytics-first-days-small", width: 375, height: 667) { analyticsScreen(coordinator) }
+    }
+
+    /// The chart in the middle of a month (16 December), each side, with Ten's questions, and the
+    /// attention cards of every kind.
+    @Test func analyticsChart() async throws {
+        let coordinator = try await analyticsCoordinator(days: 1)
+        let calendar = Calendar.current
+        let now = Self.day(2026, 12, 16)
+        let rows = (0..<77).flatMap { offset -> [Tenra.Transaction] in
+            let day = calendar.date(byAdding: .day, value: -offset, to: now)!
+            let text = DateFormatters.dateFormatter.string(from: day)
+            func row(_ amount: Double, _ category: String, _ type: TransactionType = .expense) -> Tenra.Transaction {
+                Tenra.Transaction(
+                    id: "\(offset)-\(category)", date: text, description: category, amount: amount, currency: "KZT",
+                    type: type, category: category, accountId: "a"
+                )
+            }
+            let isDecember = calendar.component(.month, from: day) == 12
+            var rows = [row(Double(4_800 + offset * 3_170 % 9_000) * (isDecember ? 0.85 : 1), "Food")]
+            if calendar.component(.day, from: day) == 1 { rows.append(row(180_000, "Home")) }
+            if calendar.component(.day, from: day) == 10 { rows.append(row(650_000, "Salary", .income)) }
+            return rows
+        }
+        let overview = try #require(PeriodOverview.build(
+            granularity: .month, transactions: rows, firstRecord: Self.day(2026, 9, 1), baseCurrency: "KZT",
+            rates: RateSnapshot(),
+            projection: MonthProjection(spentSoFar: 306_000, pace: 9_100, daysLeft: 15, planned: 34_000, incomeToCome: 0),
+            now: now
+        ))
+        func insight(_ kind: InsightType, _ now: Double, _ before: Double, name: String, perYear: Double? = nil) -> Insight {
+            Insight(
+                id: "\(kind)", type: kind, title: "", subtitle: name,
+                metric: InsightMetric(value: now, formattedValue: "", currency: "KZT", unit: nil),
+                trend: nil, severity: .warning, category: .spending, detailData: nil,
+                subject: InsightSubject(key: name, before: before, perYear: perYear)
+            )
+        }
+        let items = AttentionItem.items(
+            from: [
+                insight(.spendingSpike, 48_300, 30_200, name: "Кафе"),
+                insight(.subscriptionPriceIncrease, 7_000, 6_000, name: "Яндекс Плюс", perYear: 12_000),
+                insight(.averageCheckGrowth, 9_400, 7_300, name: "Magnum"),
+            ],
+            categories: [CustomCategory(name: "Кафе", iconSource: .sfSymbol("cup.and.saucer"), colorHex: "#FF9500", type: .expense)],
+            series: [], baseCurrency: "KZT"
+        )
+        try await render("analytics-chart", height: 1500) {
+            NavigationStack {
+                ScrollView {
+                    VStack(spacing: AppSpacing.xxl) {
+                        PeriodOverviewSection(overview: overview, totals: overview.now, months: [], currency: "KZT", onAsk: { _ in })
+                        AttentionSection(items: items)
+                        AttentionSection(items: [])
+                    }
+                    .padding(.vertical, AppSpacing.lg)
+                }
+            }
+            .mockupEnvironment(coordinator)
         }
     }
 
