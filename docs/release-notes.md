@@ -493,10 +493,9 @@ The steps are in [release.md](release.md); for this version:
   build, then says yes to sending it. Nothing is submitted.
 - **Server** (step 2): deployed on 2026-12-30 after every stage of Analytics that adds a count (PR 308, 318 and
   319), from `main` right after its merge: the Worker refuses a whole batch with one value it does
-  not know. Before the TestFlight build check that nothing is newer: `git log <commit of the last green deploy in
-  Actions › Assistant server>..origin/main -- server/assistant` is empty.
-  The settings by section change Ten's guide (`prompt.ts`), deployed with PR 319:
-  the guide names the new way only to a version that says `settings: sections`, 1.12 keeps the old one.
+  not know. With it Ten's guide names the settings by section to a version that says `settings: sections`
+  (1.12 keeps the old way). Before the TestFlight build check that nothing is newer: `git log <commit of the last
+  green deploy in Actions › Assistant server>..origin/main -- server/assistant` is empty.
 - **Build** (step 3): 123 from `19d945d` (2026-12-30) is the last one in TestFlight; it does not go. After it 1.13
   also takes the card "Regular payments" (PR 301) and the right figures (PR 308), both in `main`, the rest of the
   Analytics plan ([plan](archive/plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
