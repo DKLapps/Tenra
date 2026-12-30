@@ -30,7 +30,7 @@ struct ScreenMockupTests {
     // after the device check); the year in review's pages, Ten's message about it and its
     // picture to share (docs/archive/plans/plan-release-1.9.md §3); Ten's trial offer on Home
     // (docs/plan-sales.md §5 D5); Home, Settings and an account's screen on glass and on the grey
-    // fill (`surfaces`). A new screen in review gets a `@Test` here
+    // fill (`surfaces`); Home and the add form for someone without a record (`firstEntry`). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
     // MARK: - Assets
@@ -1035,7 +1035,6 @@ struct ScreenMockupTests {
         CurrencyRateStore.shared.updateCurrentRates(ExchangeRates(
             pivot: "KZT", rates: ["USD": 520], date: Date(), providerName: "mockup"
         ))
-        FeatureTourState.markSeen(.addFormSave)
         let store = coordinator.transactionStore
         let base = coordinator.settingsViewModel.settings.baseCurrency
         let usual = CGSize(width: 402, height: 874), small = CGSize(width: 375, height: 812)
@@ -1071,6 +1070,52 @@ struct ScreenMockupTests {
     }
 
     /// A wallpaper of one colour.
+    /// Someone without a record, right after onboarding: Home with Ten's first-entry card, and the
+    /// add form that saves with "Save", on the usual iPhone, a small one and the smallest.
+    @Test func firstEntry() async throws {
+        let defaults = UserDefaults.standard
+        let kept = [EntrySaveStyle.key, FirstEntryCard.hiddenKey].map { ($0, defaults.object(forKey: $0)) }
+        defer { for (key, value) in kept { defaults.set(value, forKey: key) } }
+        defaults.removeObject(forKey: FirstEntryCard.hiddenKey)
+        defaults.set(true, forKey: EntrySaveStyle.key)
+
+        let repo = UserDefaultsRepository(userDefaults: UserDefaults(suiteName: "mockups.firstEntry.\(UUID().uuidString)")!)
+        let coordinator = AppCoordinator(repository: repo)
+        await coordinator.initialize()
+        let base = coordinator.settingsViewModel.settings.baseCurrency
+        await coordinator.accountsViewModel.addAccount(name: "Kaspi Gold", initialBalance: 150_000, currency: base, iconSource: .sfSymbol("creditcard"))
+        for (index, preset) in CategoryPreset.defaultExpense.enumerated() {
+            coordinator.categoriesViewModel.addCategory(CustomCategory(
+                id: "first-\(index)", name: String(localized: String.LocalizationValue(preset.nameKey)),
+                iconSource: preset.iconSource, colorHex: preset.colorHex, type: .expense, order: index
+            ))
+        }
+        let store = coordinator.transactionStore
+        let category = try #require(coordinator.categoriesViewModel.customCategories.first { $0.id == "first-0" })
+        let sizes = [CGSize(width: 402, height: 874), CGSize(width: 375, height: 812), CGSize(width: 375, height: 667)]
+        for size in sizes {
+            let suffix = "\(Int(size.width))x\(Int(size.height))"
+            try await render("first-entry-home-\(suffix)", width: size.width, height: size.height, homeIndicator: size.height > 700) {
+                ContentView()
+                    .mockupEnvironment(coordinator)
+                    .environment(HomePersistentState())
+                    .environment(coordinator.formatSettings)
+            }
+            try await render("first-entry-form-\(suffix)", width: size.width, height: size.height, homeIndicator: size.height > 700) {
+                PushedMockup {
+                    TransactionAddModal(
+                        category: category.name, type: .expense, currency: base, accounts: store.accounts,
+                        transactionsViewModel: coordinator.transactionsViewModel,
+                        categoriesViewModel: coordinator.categoriesViewModel,
+                        accountsViewModel: coordinator.accountsViewModel, transactionStore: store,
+                        prefill: .init(amount: 4_500, date: Date(), description: ""), onDismiss: {}
+                    )
+                }
+                .mockupEnvironment(coordinator)
+            }
+        }
+    }
+
     private static func plain(_ color: UIColor) -> UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: 402, height: 874)).image { context in
             color.setFill()

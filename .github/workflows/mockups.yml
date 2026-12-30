@@ -13,6 +13,10 @@ on:
         description: "Languages, space-separated (the app's .lproj codes)"
         default: "ru en"
         required: false
+      only:
+        description: "Only these tests of the suite, space-separated (firstEntry entryForms); empty: all of them"
+        default: ""
+        required: false
 
 # A newer request for the same branch replaces a render that has not finished.
 concurrency:
@@ -68,15 +72,19 @@ jobs:
       - name: Render
         env:
           LANGUAGES: ${{ inputs.languages || 'ru en' }}
+          ONLY: ${{ inputs.only }}
         run: |
           set -o pipefail
+          TESTS=()
+          for TEST_NAME in $ONLY; do TESTS+=("-only-testing:TenraTests/ScreenMockupTests/${TEST_NAME}()"); done
+          if [ ${#TESTS[@]} -eq 0 ]; then TESTS=(-only-testing:TenraTests/ScreenMockupTests); fi
           for LANG_CODE in $LANGUAGES; do
             mkdir -p "$RUNNER_TEMP/mockups/$LANG_CODE"
             TEST_RUNNER_MOCKUP_DIR="$RUNNER_TEMP/mockups/$LANG_CODE" xcodebuild test-without-building \
               -scheme Tenra \
               -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.id }}" \
               -derivedDataPath "$RUNNER_TEMP/dd" \
-              -only-testing:TenraTests/ScreenMockupTests \
+              "${TESTS[@]}" \
               -parallel-testing-enabled NO \
               -testLanguage "$LANG_CODE" \
               2>&1 | tee "render-$LANG_CODE.log" | grep -aE "Test case .* (passed|failed)|error:|\*\* TEST (SUCCEEDED|FAILED)" || true

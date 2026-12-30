@@ -3,7 +3,7 @@
 //  TenraUITests
 //
 //  Walks a fresh install through onboarding (welcome, currency, account, categories, Home with
-//  the category spotlight, the add form) and writes a PNG of each screen to SHOT_DIR, so the
+//  Ten's first-entry card) to the first expense, saved with "Save", and writes a PNG of each screen to SHOT_DIR, so the
 //  owner sees the flow without a Mac. Run by the Onboarding shots workflow
 //  (.github/workflows/onboarding-shots.yml); skipped anywhere SHOT_DIR is not set.
 //
@@ -59,16 +59,31 @@ final class OnboardingFlowShotsTests: XCTestCase {
         snap("04-categories")
         categoriesStart.tap()
 
-        // Home with the spotlight on the category grid
+        // Home with Ten's first-entry card
         let historyLink = app.descendants(matching: .any)["home.historyLink"].firstMatch
         XCTAssertTrue(historyLink.waitForExistence(timeout: 60), "Home did not show")
         sleep(4)
-        snap("05-home-spotlight")
+        snap("05-home-first-entry")
 
-        // The spotlight lifts on a tap; then Home as it stays.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+        // Its first category opens the add form, which saves with "Save".
+        let card = app.descendants(matching: .any)["home.firstEntryCard"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 10), "Ten's first-entry card did not show")
+        // By its name: the card's ✕ is a button of it too.
+        card.buttons[Bundle.localized("onboarding.preset.groceries", language: language)].firstMatch.tap()
         sleep(2)
-        snap("06-home")
+        snap("06-add-form")
+        let save = app.buttons[Bundle.localized("button.save", language: language)].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 15), "The add form has no Save button")
+        for digit in ["4", "5", "0"] { app.buttons[digit].firstMatch.tap() }
+        sleep(1)
+        snap("07-amount")
+        save.tap()
+
+        // The expense is there: the card is gone.
+        XCTAssertTrue(historyLink.waitForExistence(timeout: 20), "Home did not come back")
+        sleep(3)
+        XCTAssertFalse(card.exists, "Ten's first-entry card is still there after a record")
+        snap("08-home-after")
     }
 
     private func snap(_ name: String) {
@@ -85,8 +100,10 @@ private extension Bundle {
     /// The app's string for `key` in `language`, read from the app bundle's .lproj (the UI test
     /// runner does not hold the app's strings).
     static func localized(_ key: String, language: String) -> String {
-        let fallbacks = ["ru": ["onboarding.cta.start": "Начать", "onboarding.cta.next": "Далее"],
-                         "en": ["onboarding.cta.start": "Get started", "onboarding.cta.next": "Next"]]
+        let fallbacks = ["ru": ["onboarding.cta.start": "Начать", "onboarding.cta.next": "Далее", "button.save": "Сохранить",
+                                "onboarding.preset.groceries": "Продукты"],
+                         "en": ["onboarding.cta.start": "Get started", "onboarding.cta.next": "Next", "button.save": "Save",
+                                "onboarding.preset.groceries": "Groceries"]]
         return fallbacks[language]?[key] ?? key
     }
 }

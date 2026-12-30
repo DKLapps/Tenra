@@ -78,7 +78,8 @@
 "settings.background" = "Тло";
 "settings.merchantLogos" = "Логотипи магазинів";
 "home.hint.categories" = "Натисніть на категорію, щоб додати витрату";
-"transaction.hint.save" = "Натисніть на день, щоб зберегти витрату";
+"home.firstEntry.title" = "Запишемо першу витрату?";
+"home.firstEntry.message" = "На що ви витратили гроші востаннє? Виберіть і введіть суму.";
 "home.autoCapture.title" = "Нехай Tenra записує сама";
 "home.autoCapture.message" = "Налаштуйте автоматизацію Wallet один раз, і оплати Apple Pay з’являтимуться тут самі.";
 "home.autoCapture.action" = "Налаштувати";

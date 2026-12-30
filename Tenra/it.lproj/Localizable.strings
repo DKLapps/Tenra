@@ -78,7 +78,8 @@
 "settings.background" = "Sfondo";
 "settings.merchantLogos" = "Loghi degli esercenti";
 "home.hint.categories" = "Tocca una categoria per aggiungere una spesa";
-"transaction.hint.save" = "Tocca un giorno per salvare la spesa";
+"home.firstEntry.title" = "Registriamo la tua prima spesa?";
+"home.firstEntry.message" = "Per cosa hai speso l’ultima volta? Scegli e inserisci l’importo.";
 "home.autoCapture.title" = "Lascia che Tenra registri";
 "home.autoCapture.message" = "Configura una volta l’automazione Wallet e i pagamenti Apple Pay compariranno qui da soli.";
 "home.autoCapture.action" = "Configura";

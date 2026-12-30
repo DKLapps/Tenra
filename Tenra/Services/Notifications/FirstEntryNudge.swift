@@ -7,8 +7,9 @@
 //  next day). Scheduled once in the install's life, when the app leaves the front with no
 //  records yet, for the next day at the hour it was used (10:00 at the earliest, 20:00 at the
 //  latest); removed as soon as anything is recorded. It uses the permission Tenra already has,
-//  the quiet (provisional) one included, and never asks for one. A tap opens Home with the
-//  category grid lit again (ContentView's hint).
+//  the quiet (provisional) one included, and never asks for one. A tap opens Home with
+//  Ten's first-entry card (FirstEntryCard), or, once that is hidden, the category grid lit again
+//  (ContentView's hint).
 //
 
 import Foundation
@@ -78,7 +79,8 @@ enum FirstEntryNudge {
         center.remove([identifier])
     }
 
-    /// The reminder was tapped: Home lights the category grid again while nothing is recorded.
+    /// The reminder was tapped: Home lights the category grid again while nothing is recorded
+    /// and Ten's first-entry card is hidden.
     static func noteTapped(defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: FeatureTourState.Hint.homeCategories.rawValue)
     }

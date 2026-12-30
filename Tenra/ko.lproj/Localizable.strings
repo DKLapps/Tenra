@@ -78,7 +78,8 @@
 "settings.background" = "배경";
 "settings.merchantLogos" = "가맹점 로고";
 "home.hint.categories" = "카테고리를 탭해 지출을 추가하세요";
-"transaction.hint.save" = "날짜를 탭해 지출을 저장하세요";
+"home.firstEntry.title" = "첫 지출을 기록해 볼까요?";
+"home.firstEntry.message" = "최근에 어디에 돈을 쓰셨나요? 고르고 금액을 입력하세요.";
 "home.autoCapture.title" = "기록은 Tenra에게 맡기세요";
 "home.autoCapture.message" = "Wallet 자동화를 한 번 설정하면 Apple Pay 결제가 여기에 저절로 나타납니다.";
 "home.autoCapture.action" = "설정하기";

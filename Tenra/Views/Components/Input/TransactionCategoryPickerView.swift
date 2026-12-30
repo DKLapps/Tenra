@@ -9,6 +9,12 @@
 
 import SwiftUI
 
+/// A category handed to the picker from outside, and where from (`entry_source`).
+struct ExternalCategory: Equatable {
+    let name: String
+    let source: UsageEntrySource
+}
+
 // MARK: - TransactionCategoryPickerView
 
 struct TransactionCategoryPickerView: View {
@@ -17,16 +23,16 @@ struct TransactionCategoryPickerView: View {
 
     @State private var coordinator: TransactionCategoryPickerCoordinator
 
-    /// An expense category to open the add form for, set from outside (a widget's category on
-    /// Home); cleared once opened.
-    @Binding private var externalSelection: String?
+    /// An expense category to open the add form for, set from outside (a widget's category or
+    /// Ten's first-entry card on Home); cleared once opened.
+    @Binding private var externalSelection: ExternalCategory?
 
     // MARK: - Environment
 
     @Environment(TimeFilterManager.self) private var timeFilterManager
 
-    /// The open form's category came from outside (a widget), not a tap: `entry_source`.
-    @State private var selectionFromOutside = false
+    /// Where the open form's category came from: a tap in the grid, or outside.
+    @State private var selectionSource = UsageEntrySource.grid
 
     // MARK: - Initialization
 
@@ -36,7 +42,7 @@ struct TransactionCategoryPickerView: View {
         accountsViewModel: AccountsViewModel,
         transactionStore: TransactionStore,
         timeFilterManager: TimeFilterManager,
-        externalSelection: Binding<String?> = .constant(nil)
+        externalSelection: Binding<ExternalCategory?> = .constant(nil)
     ) {
         _externalSelection = externalSelection
         _coordinator = State(initialValue: TransactionCategoryPickerCoordinator(
@@ -57,7 +63,7 @@ struct TransactionCategoryPickerView: View {
                 baseCurrency: coordinator.baseCurrency,
                 gridColumns: nil, // Adaptive
                 onCategoryTap: { category, type in
-                    selectionFromOutside = false
+                    selectionSource = .grid
                     coordinator.handleCategorySelected(category, type: type)
                 },
                 emptyStateAction: coordinator.handleAddCategory
@@ -74,11 +80,11 @@ struct TransactionCategoryPickerView: View {
         .sheet(isPresented: $coordinator.showingAddCategory) {
             categoryEditSheet
         }
-        .onChange(of: externalSelection, initial: true) { _, name in
-            guard let name else { return }
+        .onChange(of: externalSelection, initial: true) { _, category in
+            guard let category else { return }
             externalSelection = nil
-            selectionFromOutside = true
-            coordinator.handleCategorySelected(name, type: .expense)
+            selectionSource = category.source
+            coordinator.handleCategorySelected(category.name, type: .expense)
         }
         // Recompute the display snapshot off-MainActor whenever an input changes
         // (`RefreshKey`: period bounds, transactions, categories, rates, base currency,
@@ -101,7 +107,7 @@ struct TransactionCategoryPickerView: View {
             categoriesViewModel: coordinator.categoriesViewModel,
             accountsViewModel: coordinator.accountsViewModel,
             transactionStore: coordinator.transactionStore,
-            usageSource: selectionFromOutside ? .quick : .grid,
+            usageSource: selectionSource,
             onDismiss: coordinator.dismissModal
         )
         .environment(timeFilterManager)

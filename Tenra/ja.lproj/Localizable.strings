@@ -78,7 +78,8 @@
 "settings.background" = "背景";
 "settings.merchantLogos" = "店舗のロゴ";
 "home.hint.categories" = "カテゴリをタップして支出を追加";
-"transaction.hint.save" = "日付をタップして支出を保存";
+"home.firstEntry.title" = "最初の支出を記録しましょうか？";
+"home.firstEntry.message" = "最近、何にお金を使いましたか？選んで金額を入力してください。";
 "home.autoCapture.title" = "記録はTenraにおまかせ";
 "home.autoCapture.message" = "Walletオートメーションを一度設定すれば、Apple Payの支払いがここに自動で表示されます。";
 "home.autoCapture.action" = "設定する";

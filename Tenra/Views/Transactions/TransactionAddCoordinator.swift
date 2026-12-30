@@ -32,7 +32,7 @@ final class TransactionAddCoordinator {
 
     /// What the person typed or picked. Not the account, its currency or the day: the account is
     /// Tenra's suggestion that arrives after the form opens and the cards pick by scrolling, and
-    /// the date buttons save.
+    /// the date buttons save (beside "Save" the day is one tap to pick again).
     private struct Entry: Equatable {
         let amount: Decimal?
         let description: String

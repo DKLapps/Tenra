@@ -78,7 +78,8 @@
 "settings.background" = "Фон";
 "settings.merchantLogos" = "Логотипы магазинов";
 "home.hint.categories" = "Нажмите на категорию, чтобы добавить расход";
-"transaction.hint.save" = "Нажмите на день, чтобы сохранить расход";
+"home.firstEntry.title" = "Запишем первую трату?";
+"home.firstEntry.message" = "На что потратили в последний раз? Выберите и введите сумму.";
 "home.autoCapture.title" = "Пусть Tenra записывает сама";
 "home.autoCapture.message" = "Настройте автоматизацию Wallet один раз, и оплаты Apple Pay будут появляться здесь сами.";
 "home.autoCapture.action" = "Настроить";
