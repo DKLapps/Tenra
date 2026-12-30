@@ -2,8 +2,8 @@
 //  FormInput.swift
 //  Tenra
 //
-//  What the forms compare to know whether the person typed anything ("Close without saving?",
-//  DesignKit's `.confirmsUnsavedChanges`).
+//  What the forms compare to know whether the person typed anything: then a missed swipe does not
+//  close them (DesignKit's `.holdsUnsavedChanges`).
 //
 
 import Foundation

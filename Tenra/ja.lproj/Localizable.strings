@@ -2761,9 +2761,3 @@
 "avatar.status.online" = "オンライン";
 "avatar.status.busy" = "おやすみモード";
 "avatar.status.offline" = "オフライン";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "保存せずに閉じますか？";
-"unsavedChanges.message" = "変更内容は失われます。";
-"unsavedChanges.close" = "閉じる";
-"unsavedChanges.stay" = "編集を続ける";

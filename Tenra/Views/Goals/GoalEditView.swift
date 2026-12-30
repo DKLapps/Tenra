@@ -27,7 +27,7 @@ struct GoalEditView: View {
     /// Empty: no account, contributions are marked by hand.
     @State private var linkedAccountId = ""
     @State private var alreadySavedText = ""
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Everything closing without saving would lose.

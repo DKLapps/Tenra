@@ -40,7 +40,7 @@ struct LoanEditView: View {
     // uses single-select dropdowns to mirror `SubscriptionEditView`'s style.
     @State private var defaultCategory: String? = nil
     @State private var defaultSubcategoryId: String? = nil
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Resolves the active `CustomCategory.id` for the picked default category —

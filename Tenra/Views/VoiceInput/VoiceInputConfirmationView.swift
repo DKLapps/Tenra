@@ -40,10 +40,8 @@ struct VoiceInputConfirmationView: View {
     @State private var amountWarning: String?
     @State private var categoryWarning: String?
     @State private var saveErrorMessage: String?
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
-    /// The cross was tapped: the form closes, or asks first with something typed.
-    @State private var isClosing = false
 
     // Debounce tasks для предотвращения избыточных вызовов валидации
     @State private var amountValidationTask: Task<Void, Never>?
@@ -223,7 +221,7 @@ struct VoiceInputConfirmationView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        isClosing = true
+                        dismiss()
                     } label: {
                         Image(symbol: "xmark")
                     }
@@ -336,7 +334,7 @@ struct VoiceInputConfirmationView: View {
             }
         }
         .softScrollEdges()
-        .confirmsUnsavedChanges(hasUnsavedInput, request: $isClosing)
+        .holdsUnsavedChanges(hasUnsavedInput)
     }
 
     private var canSave: Bool {

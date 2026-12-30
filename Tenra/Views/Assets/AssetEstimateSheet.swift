@@ -24,7 +24,6 @@ struct AssetEstimateSheet: View {
     @Environment(PremiumManager.self) private var premium
     @State private var showingPaywall = false
     @State private var saving = false
-    @State private var isClosing = false
     /// The characteristics the sheet opened with.
     @State private var opened: AssetAttributesDraft
 
@@ -52,14 +51,14 @@ struct AssetEstimateSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "button.close")) { isClosing = true }
+                    Button(String(localized: "button.close")) { dismiss() }
                 }
             }
         }
         .paywallSheet(isPresented: $showingPaywall, source: .assetEstimate, onUnlocked: {
             model.edit()
         })
-        .confirmsUnsavedChanges(hasUnsavedInput, request: $isClosing)
+        .holdsUnsavedChanges(hasUnsavedInput)
         .onChange(of: model.phase) { _, phase in
             // The search saves the characteristics into the asset first.
             if phase == .searching { opened = model.draft }

@@ -39,7 +39,7 @@ struct SubscriptionEditView: View {
     // Propagation alert (edit mode only)
     @State private var pendingSeries: RecurringSeries? = nil
     @State private var showingPropagationAlert = false
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Scope for propagating edits to linked transactions.

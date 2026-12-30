@@ -19,7 +19,7 @@ struct AssetValuationEditView: View {
     @State private var valueText = ""
     @State private var date = Date()
     @State private var note = ""
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private var isSale: Bool { valuation.source == .sale }

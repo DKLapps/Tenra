@@ -24,7 +24,7 @@ struct DebtEditView: View {
     @State private var hasDueDate = false
     @State private var dueDate = Calendar.current.date(byAdding: .month, value: 1, to: Date()) ?? Date()
     @State private var note = ""
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// Everything closing without saving would lose.

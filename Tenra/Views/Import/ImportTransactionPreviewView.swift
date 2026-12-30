@@ -68,9 +68,8 @@ struct ImportTransactionPreviewView: View {
     /// show (WalletStatementCheck): possibly declined.
     @State private var walletMissingIds: [String] = []
     @State private var showingWalletMissing = false
-    /// The person ticked a row or set something in one: closing asks first.
+    /// The person ticked a row or set something in one: a swipe does not close the preview.
     @State private var changedByHand = false
-    @State private var isClosing = false
 
     private struct ReconciliationBase: Equatable {
         let accountId: String
@@ -263,7 +262,7 @@ struct ImportTransactionPreviewView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        isClosing = true
+                        dismiss()
                     } label: {
                         Image(symbol: "xmark")
                     }
@@ -298,7 +297,7 @@ struct ImportTransactionPreviewView: View {
                 await suggestWithIntelligence()
             }
         }
-        .confirmsUnsavedChanges(changedByHand, request: $isClosing)
+        .holdsUnsavedChanges(changedByHand)
     }
 
     private var regularAccounts: [Account] { accountsViewModel.regularAccounts }
