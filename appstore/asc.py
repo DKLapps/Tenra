@@ -2066,6 +2066,16 @@ def push_metadata(app: str, apply: bool) -> None:
                     rows.append([locale, "keywords", "", "no room for: " + ", ".join(no_room)])
             if "description" in fields:
                 changes["description"] = fields["description"]
+            if "descriptionReplace" in fields:
+                text = attrs.get("description") or ""
+                for now, new in fields["descriptionReplace"]:
+                    if text.count(now) == 1:
+                        text = text.replace(now, new)
+                    elif new not in text:
+                        rows.append([locale, "description", now, "not found once in the description: left as is"])
+                if len(text) > TEXT_LIMITS["description"] or "\u2014" in text:
+                    sys.exit(f"{locale} description: over {TEXT_LIMITS['description']} characters or an em dash.")
+                changes["description"] = text
             if source:
                 # A new localization, or the empty one App Store Connect made with the language,
                 # takes what it lacks from `copyFrom`.
@@ -2073,7 +2083,7 @@ def push_metadata(app: str, apply: bool) -> None:
                 for field in ("description", "supportUrl", "marketingUrl", "whatsNew"):
                     if base.get(field) and not attrs.get(field) and field not in changes:
                         changes[field] = base[field]
-        elif any(k in fields for k in ("keywords", "keywordsAdd", "keywordsRemove", "description")):
+        elif any(k in fields for k in ("keywords", "keywordsAdd", "keywordsRemove", "description", "descriptionReplace")):
             rows.append([locale, "keywords, description", "", f"version {config['version']} is not in preparation"])
         changes = {k: v for k, v in changes.items() if attrs.get(k) != v}
         for field, value in changes.items():

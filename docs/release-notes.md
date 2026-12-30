@@ -23,7 +23,8 @@ What's new in Tenra:
 • A merchant's screen lets you pick the period: this month, this year or all time.
 • Repeating income, like a salary, is now saved as income. If earlier ones were saved as expenses, Home offers a list to fix them.
 • Turning a repeat off or resuming a subscription no longer adds or drops payments.
-• More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one.
+• A missed swipe no longer closes a form with what you typed. In a new expense, the account's card shows what will be left.
+• More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one, and the forecasts of your balance and of a budget.
 • Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
 ```
 
@@ -40,7 +41,8 @@ What's new in Tenra:
 • На экране продавца можно выбрать период: месяц, год или всё время.
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход. Если прежний записан расходом, на главной появится список, где это можно исправить.
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
-• Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
+• Случайный свайп больше не закрывает форму с тем, что вы ввели. В новом расходе на карточке счёта видно, сколько останется.
+• Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого, прогнозы баланса и бюджета.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 ```
 
@@ -57,7 +59,8 @@ What's new in Tenra:
 • На экране продавца можно выбрать период: месяц, год или всё время.
 • Повторяющийся доход, например зарплата, теперь сохраняется как доход. Если прежний записан расходом, на главной появится список, где это можно исправить.
 • Когда вы отключаете повтор или возобновляете подписку, лишние платежи больше не появляются, а нужные не пропадают.
-• Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого.
+• Случайный свайп больше не закрывает форму с тем, что вы ввели. В новом расходе на карточке счёта видно, сколько останется.
+• Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого, прогнозы баланса и бюджета.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
 ```
 
@@ -74,7 +77,8 @@ Neu in Tenra:
 • Auf der Seite eines Händlers wählst du den Zeitraum: Monat, Jahr oder gesamter Zeitraum.
 • Wiederkehrende Einnahmen wie ein Gehalt werden jetzt als Einnahme gespeichert. Wurden frühere als Ausgabe gespeichert, zeigt der Startbildschirm eine Liste zum Korrigieren.
 • Wenn du eine Wiederholung ausschaltest oder ein Abo fortsetzt, kommen keine Zahlungen mehr dazu und es fehlen keine.
-• Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen und der Vergleich mit denselben Tagen des Vormonats.
+• Ein versehentliches Wischen schließt kein Formular mehr, in dem du schon etwas eingegeben hast. Bei einer neuen Ausgabe zeigt die Karte des Kontos, was übrig bleibt.
+• Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen, der Vergleich mit denselben Tagen des Vormonats und die Prognosen für Saldo und Budget.
 • Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
 ```
 
@@ -91,7 +95,8 @@ Novedades de Tenra:
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos. Si los anteriores se guardaron como gastos, en Inicio verás una lista para corregirlos.
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
-• Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
+• Un deslizamiento sin querer ya no cierra un formulario con lo que has escrito. En un gasto nuevo, la tarjeta de la cuenta muestra cuánto quedará.
+• Cifras más exactas: el total anual de una categoría, la salud financiera, la comparación con los mismos días del mes anterior y las previsiones de saldo y de presupuesto.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 ```
 
@@ -108,7 +113,8 @@ Novedades de Tenra:
 • En la pantalla de un comercio puedes elegir el periodo: este mes, este año o todo el tiempo.
 • Los ingresos periódicos, como el sueldo, se guardan ahora como ingresos. Si los anteriores se guardaron como gastos, en Inicio verás una lista para corregirlos.
 • Al desactivar una repetición o reanudar una suscripción ya no aparecen ni desaparecen pagos.
-• Cifras más exactas: el total anual de una categoría, la salud financiera y la comparación con los mismos días del mes anterior.
+• Un deslizamiento accidental ya no cierra un formulario con lo que escribiste. En un gasto nuevo, la tarjeta de la cuenta muestra cuánto quedará.
+• Cifras más exactas: el total anual de una categoría, la salud financiera, la comparación con los mismos días del mes anterior y los pronósticos de saldo y de presupuesto.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
 ```
 
@@ -125,7 +131,8 @@ Nouveautés de Tenra :
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus. Si d’anciens ont été enregistrés comme dépenses, l’accueil propose une liste pour les corriger.
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
-• Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
+• Un balayage involontaire ne ferme plus un formulaire où vous avez saisi quelque chose. Pour une nouvelle dépense, la carte du compte montre ce qu’il restera.
+• Des chiffres plus justes : le total annuel d’une catégorie, la santé financière, la comparaison avec les mêmes jours du mois précédent et les prévisions de solde et de budget.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 ```
 
@@ -142,7 +149,8 @@ Nouveautés de Tenra :
 • L’écran d’un commerçant permet de choisir la période : ce mois, cette année ou toute la période.
 • Les revenus récurrents, comme un salaire, sont désormais enregistrés comme des revenus. Si d’anciens ont été enregistrés comme dépenses, l’accueil propose une liste pour les corriger.
 • Arrêter une répétition ou reprendre un abonnement n’ajoute plus et n’enlève plus de paiements.
-• Des chiffres plus justes : le total annuel d’une catégorie, la santé financière et la comparaison avec les mêmes jours du mois précédent.
+• Un balayage involontaire ne ferme plus un formulaire où vous avez saisi quelque chose. Pour une nouvelle dépense, la carte du compte montre ce qu’il restera.
+• Des chiffres plus justes : le total annuel d’une catégorie, la santé financière, la comparaison avec les mêmes jours du mois précédent et les prévisions de solde et de budget.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
 ```
 
@@ -159,7 +167,8 @@ Tenra'da yenilikler:
 • Satıcı ekranında dönemi seçebilirsiniz: bu ay, bu yıl veya tüm zamanlar.
 • Maaş gibi tekrarlanan gelirler artık gelir olarak kaydediliyor. Eskiler gider olarak kaydedildiyse ana ekranda düzeltmek için bir liste çıkar.
 • Bir tekrarı kapatınca ya da aboneliği sürdürünce artık fazladan ödeme eklenmiyor, ödeme de kaybolmuyor.
-• Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı ve geçen ayın aynı günleriyle karşılaştırma.
+• Yanlışlıkla kaydırmak artık yazdıklarınızla birlikte formu kapatmıyor. Yeni bir harcamada hesabın kartı ne kadar kalacağını gösterir.
+• Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı, geçen ayın aynı günleriyle karşılaştırma, bakiye ve bütçe tahminleri.
 • Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
 ```
 
@@ -176,7 +185,8 @@ Novidades no Tenra:
 • Na tela de um estabelecimento você escolhe o período: este mês, este ano ou todo o período.
 • Receitas recorrentes, como o salário, agora são salvas como receita. Se as anteriores foram salvas como despesa, a tela inicial mostra uma lista para corrigir.
 • Desligar uma repetição ou retomar uma assinatura não cria nem apaga mais pagamentos.
-• Números mais exatos: o total anual de uma categoria, a saúde financeira e a comparação com os mesmos dias do mês anterior.
+• Um deslize sem querer não fecha mais um formulário com o que você digitou. Em um novo gasto, o cartão da conta mostra quanto vai restar.
+• Números mais exatos: o total anual de uma categoria, a saúde financeira, a comparação com os mesmos dias do mês anterior e as previsões de saldo e de orçamento.
 • Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
 ```
 
@@ -193,7 +203,8 @@ Novità in Tenra:
 • Nella schermata di un esercente scegli il periodo: questo mese, quest’anno o sempre.
 • Le entrate ricorrenti, come lo stipendio, ora vengono salvate come entrate. Se quelle passate erano salvate come spese, nella Home trovi un elenco per correggerle.
 • Disattivare una ripetizione o riprendere un abbonamento non aggiunge né toglie più pagamenti.
-• Numeri più precisi: il totale annuale di una categoria, la salute finanziaria e il confronto con gli stessi giorni del mese scorso.
+• Uno scorrimento involontario non chiude più un modulo con ciò che hai scritto. In una nuova spesa la carta del conto mostra quanto resterà.
+• Numeri più precisi: il totale annuale di una categoria, la salute finanziaria, il confronto con gli stessi giorni del mese scorso e le previsioni di saldo e di budget.
 • Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
 ```
 
@@ -210,7 +221,8 @@ Novità in Tenra:
 • На екрані продавця можна вибрати період: місяць, рік або весь час.
 • Регулярний дохід, наприклад зарплата, тепер зберігається як дохід. Якщо попередній записано витратою, на головній з’явиться список, де це можна виправити.
 • Коли ви вимикаєте повтор або поновлюєте підписку, зайві платежі більше не з’являються, а потрібні не зникають.
-• Точніші числа: сума категорії за рік, оцінка фінансового здоров’я та порівняння місяця з тими самими днями минулого.
+• Випадковий свайп більше не закриває форму з тим, що ви ввели. У новій витраті на картці рахунку видно, скільки залишиться.
+• Точніші числа: сума категорії за рік, оцінка фінансового здоров’я, порівняння місяця з тими самими днями минулого, прогнози балансу й бюджету.
 • Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
 ```
 
@@ -227,7 +239,8 @@ Tenraの新機能:
 • 加盟店の画面で期間を選べます: 今月、今年、全期間。
 • 給与などの繰り返しの収入が、収入として保存されるようになりました。以前の収入が支出として保存されていた場合は、ホームのリストから修正できます。
 • 繰り返しをオフにしたり、サブスクリプションを再開したりしても、支払いが増えたり消えたりしなくなりました。
-• 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較。
+• うっかりスワイプしても、入力中のフォームが閉じなくなりました。新しい支出では、口座のカードに残る金額が表示されます。
+• 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較、残高と予算の予測。
 • カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
 ```
 
@@ -244,7 +257,8 @@ Tenra의 새로운 기능:
 • 가맹점 화면에서 기간을 고를 수 있습니다: 이번 달, 올해, 전체 기간.
 • 급여처럼 반복되는 수입이 이제 수입으로 저장됩니다. 이전 수입이 지출로 저장되었다면 홈의 목록에서 바로잡을 수 있습니다.
 • 반복을 끄거나 구독을 다시 시작해도 결제가 더 생기거나 사라지지 않습니다.
-• 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교.
+• 실수로 스와이프해도 입력 중인 양식이 닫히지 않습니다. 새 지출을 적을 때 계좌 카드에 남을 금액이 보입니다.
+• 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교, 잔액과 예산 예측.
 • 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
 ```
 
@@ -427,13 +441,17 @@ The steps are in [release.md](release.md); for this version:
   Analytics (PR 299), forms that close with no question (PR 302), the category screens' soft edge (PR 298
   and 303). It has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
   (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). Earlier builds do not
-  go. **To do before the submission:** the version in App Store Connect still has build 120, and What's New and
-  the App Review notes there are from 2026-12-29, before the free limits: `prepare-version` with build 123 puts
-  the build and today's texts. Nothing is submitted.
+  go. The owner checked 123 on the iPhone on 2026-12-30 and chose to fix the card "Regular payments" in
+  Analytics first, so one more build follows. **To do before the submission:** select that build
+  (`prepare-version` with its number); What's New, the App Review notes and the descriptions are in App Store
+  Connect since 2026-12-30, with the free limits. Nothing is submitted.
 - **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
   (`release-date --on`, before the submission), or as soon as Apple approves it.
-- **Phone checks** (step 4): the list above, not done yet.
-- **Texts** (step 5): What's New is above, the App Review notes below.
+- **Phone checks** (step 4): done by the owner on 123 (2026-12-30); on the next build only the card
+  "Regular payments".
+- **Texts** (step 5): What's New is above, the App Review notes below. The descriptions in eleven
+  languages said that deposits and loans need Tenra Pro: `appstore/metadata.json` has the new words
+  (`push-metadata --apply`).
 - **Store pictures** (step 6): taken again on 2026-12-25 in all 14 sets, with Ten as the drop, the grey
   cards, the accounts as cards; the header and the search art too (`screenshots/art/`). They go on the
   version with `push-version-screenshots`, on the custom pages with `push-custom-pages` and
@@ -451,7 +469,7 @@ New in 1.13:
 
 Ten, the in-app assistant, has a new look. The hanger button at the top right of Ten's screen (the last tab) opens Ten's wardrobe: three looks and several things to wear are open from the start, the rest open as the app is used (for example a first savings goal opens the Aquarium look, a first category budget opens the piggy bank). Nothing in the wardrobe is sold and nothing in it needs Tenra Pro.
 
-Accounts (Finances, Accounts) are shown as a stack of cards. In a transfer, a button swaps the two accounts, and the cards show what each will have.
+Accounts (Finances, Accounts) are shown as a stack of cards. In a transfer, a button swaps the two accounts, and the cards show what each will have. A form with something typed stays open after a swipe down; its close button closes it at once.
 
 A category with a budget shows how its current period is going. Finances has a card "Upcoming payments" once there is a subscription, a loan or a planned expense; it opens the list by day.
 
@@ -463,7 +481,7 @@ If notifications are allowed and nothing was recorded on the first day, one loca
 
 The assistant answers through Claude by Anthropic only after the person turns cloud answers on in the consent screen shown before the first question (Settings > Assistant has the same switch and screen). Nothing Ten prepares is saved until the person taps Save on its card.
 
-Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Every section is open without it, with free limits: 3 accounts, 1 deposit, 1 loan, 3 open personal debts, 1 asset, 10 voice records a month and 1 imported file. Tenra Pro lifts them; adding one more past a limit opens the paywall. Goals have no limit.
+Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Every section is open without it, with free limits: 3 accounts, 1 deposit, 1 loan, 3 open personal debts, 1 asset, 10 voice records a month, 1 imported file, and questions to Ten (30 in the first week, then 10 a month). Tenra Pro lifts them; adding one more past a limit opens the paywall. Goals have no limit. Only the estimate of an asset's price from listings needs Tenra Pro from the start.
 
-Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, how many accounts, deposits, loans, debts and assets are kept (0 to 4 or "5+"), the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id. No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
+Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id, there also with how many accounts, deposits, loans, debts and assets are kept (0 to 4 or "5+"). No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
 ```
