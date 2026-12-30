@@ -485,6 +485,18 @@ The steps are in [release.md](release.md); for this version:
   - the same page, the answer on deleting the app: EN "only the counts of what you used for free stay (Ten's
     answers, voice records, imported files)", RU «остаются только счётчики бесплатного: ответы Тэна, записи голосом,
     импортированные файлы»;
+  - `docs/public/privacy-policy.html` (the owner's yes, 2026-12-30), with the day in "Last updated": in §2, "How far people
+    get", after "(that it was made, never what is in it)": "the form for a new record opened, filled in, saved or closed,
+    what opened the app when it was not its icon (a reminder, a widget, a link or a file), the app's hints shown"; in §7
+    "except a count of Ten's free answers" becomes "except the counts of what you used for free (Ten's answers, voice
+    records and imported files)";
+  - `docs/public/terms-of-use.html` (the same yes), a new section after §4, the later ones move by one, with the day in
+    "Last updated": **5. Tenra Pro.** Tenra is free to use within limits on how many accounts, deposits, loans, personal
+    debts, assets, voice records, imported files and answers from Ten you can have. Tenra Pro lifts these limits. It is an
+    auto-renewable subscription, monthly or annual, sold through the App Store at the price shown before you buy. If a free
+    trial is offered, it turns into a paid subscription unless you cancel at least 24 hours before it ends. The
+    subscription renews until you cancel it in the subscriptions of your Apple Account; deleting the app does not cancel
+    it. Apple handles payments and refunds. We may change the free limits; what you already keep stays available.
   - [threads.md](threads.md) «Правда о приложении»: «с 1.13 открыты все разделы: бесплатно 3 счёта, по одному
     депозиту, кредиту и активу, 3 долга, 10 записей голосом в месяц, 1 файл; Tenra Pro снимает лимиты
     ([domains/premium.md](domains/premium.md), Free limits)», and the queued posts and replies of
