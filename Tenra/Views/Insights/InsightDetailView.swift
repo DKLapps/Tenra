@@ -582,7 +582,12 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
         _index = State(initialValue: PeriodPaging.clamped(currentIndex, count: pages.count))
     }
 
+    @ViewBuilder
     var body: some View {
+        if ScrollEdgeProbe.mode == 4 { pageContent(pages[index]) } else { pager }
+    }
+
+    private var pager: some View {
         // Outer pager owns the full screen; each page is its own ScrollView so
         // the hero and orb scroll together with the category list (they used to
         // be pinned above a list-only pager). TabView captures the horizontal
@@ -596,7 +601,7 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         // The pages scroll under the bars with their soft edge: inside the safe area the
         // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-        .ignoresSafeArea(.container, edges: .vertical)
+        .probePager()
     }
 
     // MARK: - Page content (hero + orb + list, scrolling together)
@@ -630,6 +635,7 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
             }
             .padding(.vertical, AppSpacing.md)
         }
+        .probePage()
     }
 
     // MARK: - Chart band (donut + centered side arrows)

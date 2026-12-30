@@ -91,5 +91,24 @@ struct PeriodPagerEmptyState: View {
     }
 }
 
-/// Probe only.
-enum ScrollEdgeProbe { static var old = false }
+/// Probe only. 5 = as in main; 1 = soft on the page; 2 = soft on the pager; 3 = both;
+/// 4 = the page alone, no pager; 6 = soft on the page, the pager's own effect hidden.
+enum ScrollEdgeProbe { static var mode = 5 }
+
+extension View {
+    @ViewBuilder func probePager() -> some View {
+        switch ScrollEdgeProbe.mode {
+        case 2, 3: softScrollEdges().ignoresSafeArea(.container, edges: .vertical)
+        case 6: scrollEdgeEffectHidden(true, for: .all).ignoresSafeArea(.container, edges: .vertical)
+        default: ignoresSafeArea(.container, edges: .vertical)
+        }
+    }
+
+    @ViewBuilder func probePage() -> some View {
+        switch ScrollEdgeProbe.mode {
+        case 1, 3: softScrollEdges()
+        case 6: scrollEdgeEffectHidden(false, for: .all).scrollEdgeEffectStyle(.soft, for: .all)
+        default: self
+        }
+    }
+}

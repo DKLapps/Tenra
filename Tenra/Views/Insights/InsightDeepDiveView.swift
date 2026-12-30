@@ -100,6 +100,8 @@ struct InsightDeepDiveView: View {
                 }
                 .padding(.vertical, AppSpacing.md)
             }
+        } else if ScrollEdgeProbe.mode == 4 {
+            pageContent(pages[index])
         } else {
             // The pager owns the screen; each page scrolls on its own, hero and orb
             // together with the rows (same layout as PagedCategoryBreakdownView). The
@@ -113,7 +115,7 @@ struct InsightDeepDiveView: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             // The pages scroll under the bars with their soft edge: inside the safe area the
             // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-            .ignoresSafeArea(.container, edges: .vertical)
+            .probePager()
         }
     }
 
@@ -151,6 +153,7 @@ struct InsightDeepDiveView: View {
             // comparison card of the tab bar at the end.
             .padding(.vertical, AppSpacing.md)
         }
+        .probePage()
     }
 
     private var displayCurrency: String { pagesCurrency ?? currency }

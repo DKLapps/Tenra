@@ -55,9 +55,9 @@ struct ScrollEdgeMockupTests {
 
     private func shoot<Content: View>(_ name: String, @ViewBuilder _ content: @escaping () -> Content) async throws {
         let device = UIDevice.current.name.replacingOccurrences(of: " ", with: "")
-        for old in [true, false] {
-            ScrollEdgeProbe.old = old
-            for style in [UIUserInterfaceStyle.dark, .light] where !(old && style == .light) {
+        for old in [5, 4, 1, 2, 3, 6] {
+            ScrollEdgeProbe.mode = old
+            for style in [UIUserInterfaceStyle.dark, .light] where style == .dark || [1, 3, 4].contains(old) {
                 let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
                 let window = UIWindow(windowScene: scene)
                 window.overrideUserInterfaceStyle = style
@@ -65,7 +65,7 @@ struct ScrollEdgeMockupTests {
                 window.makeKeyAndVisible()
                 for _ in 0..<60 { try await Task.sleep(for: .milliseconds(50)) }
                 var log = ""
-                for step in ["top", "mid", "end"] {
+                for step in ["mid"] {
                     let page = scrollViews(window).filter { v in
                         let f = v.convert(v.bounds, to: window)
                         return !(v is UICollectionView) && f.midX > 0 && f.midX < window.bounds.width && f.height > 300 && f.minX > -1
@@ -74,14 +74,17 @@ struct ScrollEdgeMockupTests {
                         let inset = page.adjustedContentInset
                         let end = max(-inset.top, page.contentSize.height + inset.bottom - page.bounds.height)
                         let y = step == "top" ? -inset.top : step == "mid" ? min(end, 190) : end
-                        page.setContentOffset(CGPoint(x: page.contentOffset.x, y: y), animated: step != "top")
+                        page.setContentOffset(CGPoint(x: page.contentOffset.x, y: y), animated: true)
                         for _ in 0..<30 { try await Task.sleep(for: .milliseconds(50)) }
                         log += "\(name) \(device) old=\(old) \(step): frame=\(page.convert(page.bounds, to: window)) inset=\(inset) size=\(page.contentSize) off=\(page.contentOffset)\n"
                     } else { log += "\(name) no page\n" }
+                    for v in scrollViews(window) {
+                        log += "   \(type(of: v)) \(v.convert(v.bounds, to: window).integral) top=\(v.topEdgeEffect.style) hidden=\(v.topEdgeEffect.isHidden) bottom=\(v.bottomEdgeEffect.style) hidden=\(v.bottomEdgeEffect.isHidden)\n"
+                    }
                     let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
                         _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
                     }
-                    let file = "\(device)-\(name)-\(old ? "old" : "new")-\(style == .dark ? "dark" : "light")-\(step)"
+                    let file = "\(device)-\(name)-\("m\(old)")-\(style == .dark ? "dark" : "light")-\(step)"
                     try #require(image.pngData()).write(to: URL(fileURLWithPath: "\(dir)/\(file).png"))
                 }
                 try? log.write(toFile: "\(dir)/\(device)-\(name)-\(old)-\(style.rawValue)-log.txt", atomically: true, encoding: .utf8)
@@ -104,7 +107,7 @@ struct ScrollEdgeMockupTests {
         }
     }
 
-    @Test func pagedEmpty() async throws {
+    func pagedEmpty() async throws {
         let insight = Insight(
             id: "p", type: .topSpendingCategory, title: "Топ категория расходов", subtitle: "Дом",
             metric: InsightMetric(value: 1, formattedValue: "1", currency: "KZT", unit: nil), trend: nil,
