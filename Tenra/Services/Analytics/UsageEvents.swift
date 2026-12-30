@@ -230,6 +230,8 @@ enum UsageEntrySource: String, Sendable {
     case grid
     /// A category handed in from outside: a widget's `tenra://add?category=`.
     case quick
+    /// A category on Ten's first-entry card on Home (FirstEntryCard).
+    case card
     /// A category's own page.
     case category
     /// An asset's page (its upkeep or sale).
@@ -255,13 +257,11 @@ enum UsageEntryMethod: String, Sendable, CaseIterable {
 /// The one-time hints in a spotlight (FeatureTourState).
 enum UsageHint: String, Sendable, CaseIterable {
     case homeCategories = "home_categories"
-    case addFormSave = "add_form_save"
     case voiceStopOrb = "voice_stop"
 
     init(_ hint: FeatureTourState.Hint) {
         switch hint {
         case .homeCategories: self = .homeCategories
-        case .addFormSave: self = .addFormSave
         case .voiceStopOrb: self = .voiceStopOrb
         }
     }

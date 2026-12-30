@@ -43,7 +43,8 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   icon. `entry_form` follows the add form (`TransactionAddModal`): `opened`, `typed` (the first
   amount), `saved`, `invalid` (validation refused it), `closed` (left without saving), once each
   per showing. `hint` `<hint>:shown|lifted` follows the one-time spotlights (`UsageHint`:
-  `home_categories`, `add_form_save`, `voice_stop`; `View.usageHint`). `nudge` `first_entry`:
+  `home_categories`, `voice_stop`; `View.usageHint`; the server still takes `add_form_save` from
+  TestFlight builds before "Save"). `nudge` `first_entry`:
   the reminder the day after install was scheduled (`FirstEntryNudge`, once).
 - **`active_week`** (since 1.11): sent on the second open of an ISO week, so once a week per
   install that opens the app at least twice that week (`usage.weekOpens` keeps the week and its
@@ -144,7 +145,7 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `voice`, `intent`, `wallet`, `other`; since 1.13: the saving path calls
   `UsageEvents.expectEntry` just before the save, valid for a minute and once), which only
   PostHog gets: the server's `entry` keeps its empty value. `entry_form` carries `entry_source`
-  (`grid`, `quick` for a widget's category, `category`, `asset`), PostHog only as well. Person properties on each: `plan`, `entries` (a range), `reminder`,
+  (`grid`, `quick` for a widget's category, `card` for Ten's first-entry card on Home, `category`, `asset`), PostHog only as well. Person properties on each: `plan`, `entries` (a range), `reminder`,
   `auto_capture`, `onboarding`, `app_language`, and since 1.13 how many accounts, deposits, loans,
   open debts and assets are kept (`kept_accounts`, `kept_deposits`, `kept_loans`, `kept_debts`,
   `kept_assets`: "0" to "4", then "5+"; PostHog only, left out until the data is loaded);

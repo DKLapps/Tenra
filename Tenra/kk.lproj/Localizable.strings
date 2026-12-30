@@ -78,7 +78,8 @@
 "settings.background" = "Фон";
 "settings.merchantLogos" = "Сатушы логотиптері";
 "home.hint.categories" = "Шығыс қосу үшін санатты басыңыз";
-"transaction.hint.save" = "Шығысты сақтау үшін күнді басыңыз";
+"home.firstEntry.title" = "Алғашқы шығысты жазайық па?";
+"home.firstEntry.message" = "Соңғы рет ақшаны неге жұмсадыңыз? Таңдап, соманы енгізіңіз.";
 "home.autoCapture.title" = "Tenra өзі жазып отырсын";
 "home.autoCapture.message" = "Wallet автоматтандыруын бір рет баптаңыз, сонда Apple Pay төлемдері осында өздігінен пайда болады.";
 "home.autoCapture.action" = "Баптау";

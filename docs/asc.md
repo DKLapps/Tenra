@@ -513,8 +513,10 @@ KZ-Discovery`; удачные запросы `add-keywords --campaign KZ-Categor
 
 ```bash
 gh api -X POST repos/DKLapps/Tenra/actions/workflows/mockups.yml/dispatches \
-  -f ref=<ветка> -f 'inputs[languages]=ru en'
+  -f ref=<ветка> -f 'inputs[languages]=ru en' -f 'inputs[only]=firstEntry entryForms'
 ```
+
+`only` рисует только названные тесты набора; пустой рисует все.
 
 Сам он не запускается (решение владельца 2026-12-22): рендер занимает общий Mac примерно на 40
 минут. Поэтому **кто меняет вид экрана, запускает макеты сам**, один раз, когда правка готова, и
@@ -527,8 +529,8 @@ gh api -X POST repos/DKLapps/Tenra/actions/workflows/mockups.yml/dispatches \
 
 Онбординг целиком, на настоящем приложении: Actions → **Onboarding shots** (`onboarding-shots.yml`,
 тоже только вручную, так же через `dispatches`). Ставит приложение начисто на симулятор, проходит приветствие, валюту, счёт, категории и
-Главную со спотлайтом (без RevenueCat) и кладёт PNG в артефакт `onboarding-shots` и в ветку
-`onboarding-shots/<ветка>` (`<язык>/01-welcome.png` … `06-home.png`). Вне workflow тест пропускается:
+Главную с карточкой Тэна, записывает по ней первую трату (без RevenueCat) и кладёт PNG в артефакт `onboarding-shots` и в ветку
+`onboarding-shots/<ветка>` (`<язык>/01-welcome.png` … `07-home-after.png`). Вне workflow тест пропускается:
 он включается переменной `SHOT_DIR`.
 
 ## Если что-то пошло не так

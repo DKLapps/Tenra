@@ -293,8 +293,9 @@ Tenra의 새로운 기능:
   cards over a gradient or a wallpaper let more of it through.
 - **Shorter onboarding, the trial offer straight after the categories** (the owner, 2026-12-29,
   [decisions/2026-12-29-trial-offer-ends-onboarding.md](decisions/2026-12-29-trial-offer-ends-onboarding.md)):
-  currency, account, categories, the trial paywall, then Home with the spotlight on the category
-  grid. The first expense step and the notification question left onboarding (builds 110 to 119
+  currency, account, categories, the trial paywall, then Home with Ten's first-entry card (the owner,
+  2026-12-30, [decisions/2026-12-30-first-entry-card-and-save.md](decisions/2026-12-30-first-entry-card-and-save.md)):
+  three of the person's categories to start from, and a "Save" button in the form for them. The first expense step and the notification question left onboarding (builds 110 to 119
   had no paywall in it either); Ten's trial card on Home comes from three records (was ten, or a
   week with three), a day after the onboarding offer at the earliest. New installs only, so not
   in What's New.
@@ -395,12 +396,18 @@ The rest:
 
 - **Onboarding** (delete the app, install the TestFlight build): welcome → currency → account →
   categories; «Начать» opens the paywall with prices and «Попробовать 2 недели бесплатно», with no
-  notification question before it; closing it opens Home once, the spotlight on the categories.
+  notification question before it; closing it opens Home with Ten's card «Запишем первую трату?».
   ✕ on any step opens Home with no paywall. A day later, after three records, Ten's trial card
   shows under the history; «Попробовать бесплатно» opens the same paywall.
+- **Ten's first-entry card** (a fresh install, before any record): under the accounts «Запишем первую
+  трату?» with three categories; a tap opens the form, where «Сохранить» is one blue button with
+  «Сегодня» beside it. Change the day to «Вчера»: nothing is saved until «Сохранить». After the first
+  record the card is gone and the form keeps «Сохранить». ✕ hides the card; the next time Home shows,
+  the category grid is lit. On a phone with records nothing changes: no card, and the form has
+  «Вчера», «Сегодня», «Дата».
 - **First-entry reminder**: on a fresh install finish onboarding, record nothing, send Tenra to
   the background; the next day at that hour (10:00 to 20:00) a notification from Ten comes; a tap
-  opens Home with the category grid lit. With one record made before, nothing comes.
+  opens Home with Ten's card «Запишем первую трату?». With one record made before, nothing comes.
 
 - **The fill** (light and dark): Home with no background, with a gradient and with a wallpaper;
   an account's screen; Settings; a card inside a sheet is visible against it. Over your own

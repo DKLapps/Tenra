@@ -78,7 +78,8 @@
 "settings.background" = "Arka Plan";
 "settings.merchantLogos" = "İşyeri logoları";
 "home.hint.categories" = "Harcama eklemek için bir kategoriye dokunun";
-"transaction.hint.save" = "Harcamayı kaydetmek için bir güne dokunun";
+"home.firstEntry.title" = "İlk harcamanı kaydedelim mi?";
+"home.firstEntry.message" = "En son neye para harcadın? Seç ve tutarı gir.";
 "home.autoCapture.title" = "Bırakın Tenra kaydetsin";
 "home.autoCapture.message" = "Wallet otomasyonunu bir kez kurun, Apple Pay ödemeleri burada kendiliğinden görünsün.";
 "home.autoCapture.action" = "Kur";

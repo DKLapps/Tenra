@@ -37,10 +37,13 @@ struct ContentView: View {
     /// The first launch's hint on the categories (showCategoryHintIfNeeded), DesignKit's
     /// spotlight: the rest of Home dims, the grid stays lit with the message beside it.
     @State private var categoryHint: FeatureTourState.Hint?
-    /// A widget's category to open the add form for (AppCoordinator.pendingQuickAdd).
-    @State private var quickAddCategory: String?
+    /// A category to open the add form for: a widget's (AppCoordinator.pendingQuickAdd) or one
+    /// picked on Ten's first-entry card.
+    @State private var quickAddCategory: ExternalCategory?
     /// The auto-capture card's ✕: hidden for good.
     @AppStorage(AutoCaptureSetupCard.hiddenKey) private var autoCaptureCardHidden = false
+    /// Ten's first-entry card's ✕: hidden for good.
+    @AppStorage(FirstEntryCard.hiddenKey) private var firstEntryCardHidden = false
     /// Ten's offer of the evening reminder, answered or not (SpendingReminder).
     @AppStorage(SpendingReminder.offerKey) private var reminderOffer = SpendingReminder.OfferState.notAsked.rawValue
     @AppStorage(SpendingReminder.enabledKey) private var reminderOn = false
@@ -195,7 +198,7 @@ struct ContentView: View {
                 guard let request, request.category != nil || !AssistantAvailability.isAvailable else { return }
                 _ = coordinator.consumePendingQuickAdd()
                 navigationPath = NavigationPath()
-                quickAddCategory = request.category
+                quickAddCategory = request.category.map { ExternalCategory(name: $0, source: .quick) }
             }
             // Reactive summary
             // Fires whenever transactions count, active filter, import state, or
@@ -296,6 +299,7 @@ struct ContentView: View {
                 accountsSection
                 // What Ten wrote first: here, not in the chat.
                 AssistantNoticesSection()
+                firstEntryCard
                 if coordinator.isFullyInitialized {
                     historyNavigationLink
                         .transition(.opacity)
@@ -342,6 +346,33 @@ struct ContentView: View {
         }
     }
 
+    /// What Ten's first-entry card offers; empty when it does not show (FirstEntryCard.choices),
+    /// before the full load too: the records are not counted yet.
+    private var firstEntryChoices: [CustomCategory] {
+        // The categories are read last, so Home follows them only for someone without records.
+        guard coordinator.isFullyInitialized, transactionStore.transactionsCount == 0, !firstEntryCardHidden else { return [] }
+        return FirstEntryCard.choices(
+            from: categoriesViewModel.customCategories,
+            recordCount: transactionStore.transactionsCount,
+            hidden: firstEntryCardHidden
+        )
+    }
+
+    @ViewBuilder
+    private var firstEntryCard: some View {
+        let choices = firstEntryChoices
+        if !choices.isEmpty {
+            FirstEntryCard(
+                categories: choices,
+                showsHeader: !AssistantAvailability.isAvailable || AssistantInbox.shared.unread.isEmpty,
+                onPick: { quickAddCategory = ExternalCategory(name: $0.name, source: .card) },
+                onHide: { withAnimation(AppAnimation.smooth) { firstEntryCardHidden = true } }
+            )
+            .screenPadding()
+            .transition(.opacity)
+        }
+    }
+
     private var historyNavigationLink: some View {
         NavigationLink(value: HomeDestination.history) {
             TransactionsSummaryCard(
@@ -367,7 +398,8 @@ struct ContentView: View {
             hasRecords: coordinator.transactionStore.transactionsCount > 0, offer: reminderOffer, enabled: reminderOn
         )
         let showsICloudAsk = !iCloudAskAnswered && coordinator.cloudSyncViewModel.shouldAskForICloud
-        let showsAutoCapture = !autoCaptureCardHidden && !WalletCaptureStore.shared.hasEverCaptured
+        // One thing at a time: Ten's first-entry card comes before it.
+        let showsAutoCapture = !autoCaptureCardHidden && !WalletCaptureStore.shared.hasEverCaptured && firstEntryChoices.isEmpty
         let showsTrialOffer = premium.trialOfferDue(
             transactionCount: coordinator.transactionStore.transactionsCount, done: trialOfferDone
         )
@@ -446,12 +478,17 @@ struct ContentView: View {
     /// over the categories saying a tap adds an expense, for a few seconds. Someone with a
     /// history found that long ago: the hint is only marked as seen.
     private func showCategoryHintIfNeeded() async {
-        guard coordinator.isFullyInitialized, !FeatureTourState.hasSeen(.homeCategories) else { return }
+        guard coordinator.isFullyInitialized else { return }
+        // Here, with the records counted: how this person's add form saves, once and for good.
+        EntrySaveStyle.decide(recordCount: transactionStore.transactionsCount)
+        guard !FeatureTourState.hasSeen(.homeCategories) else { return }
         guard transactionStore.transactionsCount == 0 else {
             FeatureTourState.markSeen(.homeCategories)
             return
         }
-        guard !categoriesViewModel.customCategories.isEmpty else { return }
+        // Ten's first-entry card already says where to start; the hint waits until it is hidden,
+        // for the next time Home shows.
+        guard firstEntryChoices.isEmpty, !categoriesViewModel.customCategories.isEmpty else { return }
         try? await Task.sleep(for: .seconds(1))
         guard !Task.isCancelled else { return }
         FeatureTourState.markSeen(.homeCategories)

@@ -34,8 +34,9 @@ struct TransactionAddModal: View {
     @State private var showingSubcategorySearch = false
     @State private var showingSubcategoryReorder = false
     @State private var showingCategoryHistory = false
-    /// The one-time hint on the save buttons (`FeatureTourState.Hint.addFormSave`).
-    @State private var saveHint: FeatureTourState.Hint?
+    /// "Save" with the day beside it for a newcomer, the day buttons for everyone who had records
+    /// before it came (`EntrySaveStyle`). Kept while the form is open.
+    @State private var saveStyle = EntrySaveStyle.current()
     /// The form's steps already counted (`entry_form`): each once per form.
     @State private var usageOpened = false
     @State private var usageTyped = false
@@ -133,7 +134,6 @@ struct TransactionAddModal: View {
         }
         .onDisappear {
             tabBarVisibility?.isHidden = false
-            saveHint = nil
             // Left without saving; a pushed category history is not leaving.
             if !usageSaved, !showingCategoryHistory { countForm(.closed) }
         }
@@ -142,10 +142,9 @@ struct TransactionAddModal: View {
         }
         .dateButtonsSafeArea(
             selectedDate: $bindableCoordinator.formData.selectedDate,
+            style: saveStyle,
             isDisabled: isSaving,
-            spotlightAnchor: FeatureTourState.Hint.addFormSave,
             onSave: { date in
-                saveHint = nil
                 coordinator.formData.selectedDate = date
                 Task { await saveTransaction() }
             }
@@ -168,11 +167,6 @@ struct TransactionAddModal: View {
                 countForm(.typed)
             }
         }
-        // The buttons lit, the rest dimmed, once; a tap on a button saves as usual, a tap
-        // elsewhere lifts it. After the keypad's last change, so it never takes a digit's tap.
-        .spotlight($saveHint, message: { _ in String(localized: "transaction.hint.save") })
-        .usageHint(saveHint)
-        .task(id: calc.amountText) { await showSaveHintIfNeeded() }
         .overlay(overlayContent)
         .navigationDestination(isPresented: $showingCategoryHistory) {
             categoryHistoryDestination
@@ -367,25 +361,6 @@ struct TransactionAddModal: View {
 
     private var categoryId: String? {
         categoryData?.id
-    }
-
-    /// A newcomer's first amount: after a pause in typing, the save buttons in a spotlight,
-    /// once ("Вчера / Сегодня / Дата" read as a date picker). Someone with a history is only
-    /// marked as having seen it.
-    private func showSaveHintIfNeeded() async {
-        guard !FeatureTourState.hasSeen(.addFormSave) else { return }
-        let hasTransactions = appCoordinator.transactionStore.transactionsCount > 0
-        guard !hasTransactions else {
-            FeatureTourState.markSeen(.addFormSave)
-            return
-        }
-        try? await Task.sleep(for: .seconds(1.5))
-        guard !Task.isCancelled, !isSaving,
-              FeatureTourState.shouldShowSaveHint(
-                  amount: calc.displayResult, hasTransactions: hasTransactions, seen: false
-              ) else { return }
-        FeatureTourState.markSeen(.addFormSave)
-        saveHint = .addFormSave
     }
 
     private func countForm(_ step: UsageEntryFormStep) {

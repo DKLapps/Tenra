@@ -78,7 +78,8 @@
 "settings.background" = "Background";
 "settings.merchantLogos" = "Merchant logos";
 "home.hint.categories" = "Tap a category to add an expense";
-"transaction.hint.save" = "Tap a day to save the expense";
+"home.firstEntry.title" = "Shall we log your first expense?";
+"home.firstEntry.message" = "What did you last spend money on? Pick one and enter the amount.";
 "home.autoCapture.title" = "Let Tenra log it for you";
 "home.autoCapture.message" = "Set up the Wallet automation once, and Apple Pay payments appear here on their own.";
 "home.autoCapture.action" = "Set up";

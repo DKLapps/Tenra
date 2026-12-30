@@ -188,11 +188,16 @@ what is still unused and where it could go):
   the result).
 - `.spotlight` with `FeatureTourState`: once, the first launch's hint on Home's categories for a
   person without transactions (`ContentView.showCategoryHintIfNeeded`): Home dims, the grid stays
-  lit (`.spotlightAnchor`) with the message beside it, a tap lifts it. The voice orb's hint is
-  the same (`VoiceInputView`), and so is the add form's: a newcomer's first amount, after a
-  1.5 s pause in typing (so it never takes a keypad tap), lights the day buttons that save
-  (`TransactionAddModal.showSaveHintIfNeeded`, `dateButtonsSafeArea(spotlightAnchor:)`; the
-  rule in `FeatureTourState.shouldShowSaveHint`). A tap on a button saves as usual.
+  lit (`.spotlightAnchor`) with the message beside it, a tap lifts it. It waits while Ten's
+  first-entry card shows. The voice orb's hint is the same (`VoiceInputView`).
+- `NoticeCard(choices:)`: Ten's first-entry card on Home (`FirstEntryCard`), only while nothing is
+  recorded: the first three expense categories as chips, each opening the add form. While it shows,
+  the auto-capture card and the hint on the categories wait; ✕ hides it for good. Written on the
+  phone, so it needs neither the consent nor Ten's answers.
+- `DateButtonsStyle.save` in the add form (`TransactionAddModal`): "Save" with the day in a menu for
+  someone who had no records when Home first loaded them, "Yesterday / Today / Date" for everyone
+  else. Decided once and kept (`EntrySaveStyle`), so nobody's buttons change; the other forms keep
+  the day buttons.
 - The onboarding welcome (`OnboardingWelcomeStep`): DesignKit's `LoopOnboardingHero` at 140 pt
   (`WelcomeHeroMetrics`), a fresh hero per slide (`.id` + `.blurReplace`), Ten
   (`ParticleCreature`) as the hero of its slide where the assistant runs. Slides: auto-capture,

@@ -78,7 +78,8 @@
 "settings.background" = "Hintergrund";
 "settings.merchantLogos" = "Händlerlogos";
 "home.hint.categories" = "Tippen Sie auf eine Kategorie, um eine Ausgabe hinzuzufügen";
-"transaction.hint.save" = "Tippen Sie auf einen Tag, um die Ausgabe zu speichern";
+"home.firstEntry.title" = "Erfassen wir Ihre erste Ausgabe?";
+"home.firstEntry.message" = "Wofür haben Sie zuletzt Geld ausgegeben? Wählen Sie aus und geben Sie den Betrag ein.";
 "home.autoCapture.title" = "Lassen Sie Tenra eintragen";
 "home.autoCapture.message" = "Richten Sie die Wallet-Automation einmal ein, und Apple Pay-Zahlungen erscheinen hier von selbst.";
 "home.autoCapture.action" = "Einrichten";

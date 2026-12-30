@@ -424,7 +424,6 @@ struct UsageEventsTests {
         #expect(UsageCounter.hint(.homeCategories, .lifted).wire.name == "hint" && UsageCounter.hint(.homeCategories, .lifted).wire.value == "home_categories:lifted")
         #expect(UsageCounter.hint(.voiceStopOrb, .shown).wire.name == "hint" && UsageCounter.hint(.voiceStopOrb, .shown).wire.value == "voice_stop:shown")
         #expect(UsageCounter.nudge.wire.name == "nudge" && UsageCounter.nudge.wire.value == "first_entry")
-        #expect(UsageHint(.addFormSave) == .addFormSave)
     }
 
     @Test("A link or a file says what opened the app")

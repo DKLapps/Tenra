@@ -78,7 +78,8 @@
 "settings.background" = "Arrière-plan";
 "settings.merchantLogos" = "Logos des commerçants";
 "home.hint.categories" = "Touchez une catégorie pour ajouter une dépense";
-"transaction.hint.save" = "Touchez un jour pour enregistrer la dépense";
+"home.firstEntry.title" = "On note votre première dépense ?";
+"home.firstEntry.message" = "Quelle est votre dernière dépense ? Choisissez et saisissez le montant.";
 "home.autoCapture.title" = "Laissez Tenra enregistrer";
 "home.autoCapture.message" = "Configurez l’automatisation Wallet une fois, et les paiements Apple Pay apparaîtront ici d’eux-mêmes.";
 "home.autoCapture.action" = "Configurer";

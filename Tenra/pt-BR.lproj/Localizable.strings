@@ -78,7 +78,8 @@
 "settings.background" = "Fundo";
 "settings.merchantLogos" = "Logotipos dos estabelecimentos";
 "home.hint.categories" = "Toque em uma categoria para adicionar um gasto";
-"transaction.hint.save" = "Toque em um dia para salvar o gasto";
+"home.firstEntry.title" = "Vamos registrar seu primeiro gasto?";
+"home.firstEntry.message" = "No que você gastou por último? Escolha e digite o valor.";
 "home.autoCapture.title" = "Deixe o Tenra registrar";
 "home.autoCapture.message" = "Configure a automação da Wallet uma vez, e os pagamentos com Apple Pay aparecem aqui sozinhos.";
 "home.autoCapture.action" = "Configurar";
