@@ -31,7 +31,7 @@ assistant is that tab's page (`AssistantTab`); elsewhere (Simulator, Mac, no App
 "Voice | Import". iOS 26+.
 
 **Entry points** (`AssistantEntryPoints`): the tab; "Ask Ten about the app" in Settings ›
-Assistant (`AssistantTopic.app`: how-to questions). **Ten's home** (`AssistantView`, owner's
+Help (`AssistantTopic.app`: how-to questions). **Ten's home** (`AssistantView`, owner's
 choice 2026-11-13: one thing on the screen): Ten at 220 pt with its greeting and one line on what it does,
 and under them one card, the first that applies: the message Ten wrote first
 (`AssistantNoticesSection`, the same card as on Home), else the insight that matters most now
@@ -327,8 +327,9 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   sealed chat can be read on the phone, says `assistant.thread.sealed` under its last turn, and
   goes no further to the model: the next question that needs it (a retry too) starts a new chat.
   A record drafted on the phone stays in it. Nothing is deleted.
-- **Settings → Assistant** (`SettingsAssistantSection`): "Ask Ten about the app", "Answers from the cloud" (the same
-  consent the chat asks for; turned off, the chat asks again), "Ten chats", "Ten's moments", and "What Ten knows about me"
+- **Settings › Assistant Ten** (`SettingsAssistantView`): "Answers from the cloud" (the same
+  consent the chat asks for; turned off, the chat asks again), "Ten's small talk", "Ten's moments", the voice (the
+  dictation language and the accounts learned for each category), and "What Ten knows about me"
   (`AssistantMemoryView`: edit on tap, Forget from the touch-and-hold menu, "+" adds by hand,
   "Forget all"). The consent text names the facts among what is sent.
 
@@ -448,7 +449,7 @@ automation records a payment (`Subjects.capturing`).
 A notice keeps a copy of its text with the amounts as dots (`hiddenBody`), shown while "hide
 amounts" is on. It also keeps what its words are written from (`AssistantNoticeText`: the format's
 key and its values: amounts, days, the week, and words the formats leave alone), so a change in
-Settings › Formats writes the kept notices again, read or not, each from its own values, never
+Settings › Dates and amounts writes the kept notices again, read or not, each from its own values, never
 from newer figures (`AssistantInbox.rewriteTexts`, from `AppCoordinator.rebuildFormattedText`).
 An insight's notice keeps its subtitle as words, its value as an amount and its change as words
 (`AssistantNotices.signalText`, read as the push is written: `assistant.notice.signal` and
@@ -807,7 +808,7 @@ summed off the main actor), the first payment that recorded itself while it is a
 that opened together in one ("Wear it" or "Later"; not the taqiya, which Ten wears that day anyway,
 and nothing before the person's first record).
 Each event's key once (`tenMoments.shown.v1`). Ten comes in his mood with a gesture and, while
-"Ten chats" is on, a line; Settings › Assistant › "Ten's moments" turns them off. Without Ten on
+"Ten's small talk" is on, a line; Settings › Assistant Ten › "Ten's moments" turns them off. Without Ten on
 the device (`AssistantAvailability`) the screens keep their confetti. Last month inside the
 budgets is also a message on Home (below), with the moments off too. Pinned by `TenMomentsTests`.
 
@@ -815,8 +816,8 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 
 - **Consent before the cloud** (App Review 5.1.2(i)): a screen at the first cloud question (what
   is sent, where, that nothing is stored; `assistant.consent.*` in all 12 languages), the toggle in
-  Settings → Assistant: switched on there, the same consent screen asks first
-  (`SettingsAssistantSection.cloudToggle`), switched off it turns the cloud off at once. The App Privacy label lists what Ten sends (published 2026-10-18).
+  Settings › Assistant Ten: switched on there, the same consent screen asks first
+  (`SettingsAssistantView.cloudToggle`), switched off it turns the cloud off at once. The App Privacy label lists what Ten sends (published 2026-10-18).
 - **Feedback is the person's own message to the owner**: Ten says where it goes when it asks
   ("I will pass it on to the developer"); it carries no id, no records and no chat. `POST
   /v1/feedback` itself never reaches Anthropic (§8); a complaint goes on to the model, as a

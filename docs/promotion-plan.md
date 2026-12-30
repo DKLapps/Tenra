@@ -222,8 +222,7 @@
   (`duplicate-offering`, `edit-paywall-ai`, `publish-paywall`, `create-targeting-rule`).
 - **Founding Users:** все, кто установил приложение до Pro, получают Pro навсегда (и на новом
   телефоне, по дате первой покупки в App Store).
-- **Промокоды:** создаются в App Store Connect (подписка → Offer Codes), вводятся в Настройки →
-  «Ввести код» (над разделом «О приложении», для бесплатных). Разовая выдача без кода: RevenueCat → клиент → grant entitlement.
+- **Промокоды:** создаются в App Store Connect (подписка → Offer Codes), вводятся в Настройки › Помощь › «Ввести код» (над разделом «О приложении», для бесплатных). Разовая выдача без кода: RevenueCat → клиент → grant entitlement.
 - **Деньги:** Small Business Program, комиссия 15%. Paid Apps Agreement активно с 05.10.2026
   (до этого покупки в проде не работали вовсе). Выплаты Apple сама переводит на счёт из ASC →
   Business (Kaspi, KZT), не позже 45 дней после конца финансового месяца Apple.

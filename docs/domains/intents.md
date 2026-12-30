@@ -109,11 +109,13 @@ left out, and that logging several at once is part of Tenra Pro
 
 ### 2.4 Discoverability
 
-- Settings → **Siri & Shortcuts** (`SettingsSiriSection`): the step-by-step guide to
-  the Wallet automation (§6.1) and, on iOS 27, a second row, the bank notifications' (§7.4). Right under it, Settings → **Wallet** (`SettingsWalletSection`):
-  To review, the merchants and cards lists (§6) and the merchant logos switch. No example
-  phrases and no `ShortcutsLink` (owner's decision, 2026-10-21): the system surfaces the App
-  Shortcuts itself (`TenraShortcuts`).
+- Settings › **Automatic recording** (`SettingsAutoCaptureView`): Check payments (§6.1), the
+  step-by-step guides to the Wallet automation (§6.1) and, on iOS 27, to the bank notifications' (§7.4),
+  the merchants' and the cards' lists (§6). Its row on the main page carries the number of payments to
+  check (`WalletReviewQueue.count`, the same lists the page shows), else "Working" while a payment has
+  recorded itself in the last 30 days (`WalletCaptureStore.Activity.isWorking`). No example phrases and no
+  `ShortcutsLink` (owner's decision, 2026-10-21): the system surfaces the App Shortcuts itself
+  (`TenraShortcuts`).
 - `VoiceInputConfirmationView` donates `LogTransactionIntent` after a successful in-app voice
   save (`LogTransactionIntent.donate(phrase:)`).
 - `TenraShortcuts` (`AppShortcutsProvider`) surfaces the shortcuts in Spotlight and Siri
@@ -191,7 +193,7 @@ Pinned by `TransactionDraftResolverTests`, `TransactionDraftCommitTests`,
 
 A bounded `NSFetchRequest` over `TransactionEntity`: `date` between the period start and now
 (today from midnight; "this week" from the first day of the week in `AppCalendar.current`, the day
-chosen in Settings › Formats or the region's, read from the App Group in a cold intent process;
+chosen in Settings › Dates and amounts or the region's, read from the App Group in a cold intent process;
 "this month" from the 1st),
 `type` in the types that `summaryContribution(isFuture: false)` counts as expense (expenses
 and loan payments, so Siri agrees with the home summary), from the accounts in the total balance
@@ -274,7 +276,7 @@ for declined payments. The plan it was built from (in 1.7): [archive/plans/plan-
 Where the setup is offered: Home's card under the history
 (`AutoCaptureSetupCard`, until `WalletCaptureStore.hasEverCaptured` or its ✕, key
 `home.autoCaptureCard.hidden`), and once Ten's message after the first entries for someone who
-hid the card ([assistant.md](assistant.md) §6). Settings → Siri & Shortcuts keeps the guides.
+hid the card ([assistant.md](assistant.md) §6). Settings › Automatic recording keeps the guides.
 
 ### 6.1 `LogWalletPaymentIntent` (silent)
 
@@ -329,7 +331,7 @@ not reviewed yet: editing an old payment's note must not undo what the user set 
 guessed account kept as it was stays a guess. An account fixed in the automation is remembered for
 the card at once. Guesses are never remembered on their own.
 
-**To review** (`WalletReviewView`, Settings → Wallet, also a sheet over `MainTabView`):
+**Check payments** (`WalletReviewView`, Settings › Automatic recording, also a sheet over `MainTabView`):
 `WalletCaptureStore.toReview` as `TransactionCard`s; tap edits (saving confirms), a long press
 or the toolbar confirms. Above them, DesignKit's `NoticeCard`s for the questions: a transfer two banks'
 notifications were merged into on a guess (§7.3; ✕ keeps it, "Not a transfer" puts the expense
@@ -364,7 +366,7 @@ the main actor through `SummaryCalculator`, keyed on the points and links counte
 `mutationVersion`, rates, base currency, the period and the day. Pinned by `MerchantHistoryTests`
 and `MerchantPeriodTests`.
 
-**The Wallet merchants list** (`MerchantCategoriesView`, Settings → Wallet → Merchants): the
+**The Wallet merchants list** (`MerchantCategoriesView`, Settings › Automatic recording › Merchant categories): the
 remembered merchants by name, the points of a brand folded into one row (the brand's name, the
 category when every remembered point shares it, "Points: N"), with the system search over the
 bank's text, the name the person gave it, the brand's name and the category and subcategories.
@@ -415,7 +417,7 @@ forgets a remembered merchant), drawn by `MerchantRowStyle`.
 **Wallet cards** (`WalletCardsView`): `CardAccountMemory.cards`, the account picked with
 a `UniversalRow` with `.picker` (`config: .settings`), a long press to forget.
 
-**Setup guide** (`WalletSetupGuideView`, the row of Settings → Siri & Shortcuts): a pager, one
+**Setup guide** (`WalletSetupGuideView`, the row of Settings › Automatic recording): a pager, one
 step per page (intro, the trigger, the cards, Tenra's action with a note on replacing "Add an
 expense", its four fields one by one, Show When Run, and the optional currency step), moved on
 with Next or a swipe; Shortcuts opens from the toolbar and from the last page's button. Each page
@@ -457,7 +459,7 @@ decided, empty = "no subcategory"), and the merchant as Wallet last wrote it, fo
   category reads as unknown, so the merchant is asked again.
 - Changing the category or subcategory of such a transaction in the app corrects an already
   remembered merchant (`TransactionEditCoordinator` → `correct`).
-- **Settings → Wallet → Merchants** (`MerchantCategoriesView`) lists the
+- **Settings › Automatic recording › Merchant categories** (`MerchantCategoriesView`) lists the
   remembered merchants with their category and subcategories, each with its logo (found or
   picked, while the Settings switch is on, as on its transaction rows) or else its category's
   icon. Tap to reassign
@@ -516,7 +518,7 @@ banks' wording).
 `WalletPaymentRecorder.record` (§6.1): duplicates, currency and queue, To review and its
 notification, learning on confirm. The "card" is the app plus the card's digits
 (`BankNotificationParser.cardName`: "Freedom •• 1234", or "Kaspi.kz" without a mask), so
-`CardAccountMemory` and Settings → Wallet → Cards hold one account per bank card. An income takes
+`CardAccountMemory` and Settings › Automatic recording › Card accounts hold one account per bank card. An income takes
 an income category from the sender's history (the merchant memory holds expense categories), no
 subscription matching. `BankNotification.isTransferLike` (a transfer or top-up word, or a bare
 signed amount; not a purchase or a payment) goes into `WalletPayment.isTransferLike`: such a
@@ -560,7 +562,7 @@ that cannot be deleted rolls the transfer back. Pinned by `OwnTransferPairingTes
 
 ### 7.4 Setup guide and "Check a notification"
 
-`BankNotificationGuideView` (Settings → Siri & Shortcuts and Home's auto-capture card,
+`BankNotificationGuideView` (Settings › Automatic recording and Home's auto-capture card,
 iOS 27 only: `BankNotificationGuideView.isAvailable`): the intro, the trigger (the bank apps, no
 filters), Tenra's action and its five fields from the **Notification** variable, running without a
 question, and a last page where a pasted notification shows what the parser finds (type, amount,

@@ -107,8 +107,8 @@ Bank and brand logos render through the provider chain with `IconSource.brandSer
 ## Merchant logos
 
 A transaction row shows its merchant's logo instead of the category icon (`TransactionCard`,
-after a subscription's and a loan's logo; the category stays the row's title), behind Settings →
-Wallet → "Merchant logos" (`MerchantLogoStore.enabledKey`, on by default). Archived plan:
+after a subscription's and a loan's logo; the category stays the row's title), behind Settings ›
+Appearance and formats › "Merchant logos" (`MerchantLogoStore.enabledKey`, on by default). Archived plan:
 [archive/plans/plan-auto-capture.md](../archive/plans/plan-auto-capture.md) §5.
 
 - `MerchantName.displayName` (`Services/Categories/`): the clean name from a bank's or Wallet's
@@ -156,7 +156,7 @@ Wallet → "Merchant logos" (`MerchantLogoStore.enabledKey`, on by default). Arc
     (`MerchantLogoStore.Entry.lookedUpOnline`).
 
   Any transaction whose description is the same merchant gets the logo, whatever recorded it.
-- The user's choices, in the merchant's sheet (Settings → Wallet → Merchants →
+- The user's choices, in the merchant's sheet (Settings › Automatic recording › Merchant categories →
   a merchant, `MerchantCategoryEditView`, an `EditableHeroSection` on top): an icon or logo of
   their own (`State.custom`, never replaced by a lookup), "Show logo" off (`State.hidden`: the
   category icon stays and no lookup runs; on again goes back to the lookup; the merchant's screen
