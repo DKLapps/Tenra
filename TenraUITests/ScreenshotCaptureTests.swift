@@ -15,8 +15,8 @@
 //
 //  Environment (set with TEST_RUNNER_ prefix on xcodebuild):
 //    SCREENSHOT_FRAMES         — "cpp" captures 02 and 09-12 (custom product pages), "ten"
-//                                Ten's 07, 13, 14, 17-19, "autocapture" 20-21, "home" 01;
-//                                default all
+//                                Ten's 07, 13, 14, 17-19, "autocapture" 20-21, "analytics" 03-05
+//                                and 20-21, "home" 01; default all
 //    SCREENSHOT_LANGUAGE       — AppleLanguages value for the app ("de", "es-MX", …)
 //    SCREENSHOT_LOCALE         — AppleLocale value ("de_DE", "es_MX", …)
 //    SCREENSHOT_DEMO_CURRENCY  — seeded dataset currency ("EUR", "MXN", …)
@@ -94,6 +94,14 @@ final class ScreenshotCaptureTests: XCTestCase {
             return
         }
 
+        if env["SCREENSHOT_FRAMES"] == "analytics" {
+            // Only Analytics (03-05) and auto-capture (20-21): after a change to those screens.
+            // Auto-capture first: a step Analytics misses then costs no other frame.
+            captureAutoCapture()
+            captureAnalytics()
+            return
+        }
+
         snap("01-home")
 
         if env["SCREENSHOT_FRAMES"] == "home" {
@@ -107,6 +115,33 @@ final class ScreenshotCaptureTests: XCTestCase {
         snap("06-history")
         goBack()
 
+        captureAnalytics()
+
+        // ── 2. Finances ──────────────────────────────────────────────────────
+        tabBarButton(at: 2).tap()
+        let accountsCard = app.descendants(matching: .any)["finances.accountsCard"].firstMatch
+        XCTAssertTrue(accountsCard.waitForExistence(timeout: 30), "Finances did not load")
+        sleep(2)
+        snap("02-finances")
+
+        // ── 8. Accounts / multi-currency total ───────────────────────────────
+        accountsCard.tap()
+        sleep(2)
+        snap("08-multicurrency")
+        goBack()
+
+        captureCustomPageFrames()
+        captureGoalsAndDebts()
+        captureTen()
+        // Last: it goes back to Home from Ten's chat, so a step it misses costs no other frame.
+        captureAutoCapture()
+    }
+
+    // MARK: - Analytics
+
+    /// 03-05: the screen's top, the top category's detail and the health score. Starts anywhere a
+    /// tab bar shows, ends on Analytics' root.
+    private func captureAnalytics() {
         // ── 3. Analytics / Insights ──────────────────────────────────────────
         tabBarButton(at: 1).tap()
         let healthBadge = app.descendants(matching: .any)["insights.healthScore"].firstMatch
@@ -146,25 +181,6 @@ final class ScreenshotCaptureTests: XCTestCase {
         sleep(2)
         snap("04-health-score")
         goBack()
-
-        // ── 2. Finances ──────────────────────────────────────────────────────
-        tabBarButton(at: 2).tap()
-        let accountsCard = app.descendants(matching: .any)["finances.accountsCard"].firstMatch
-        XCTAssertTrue(accountsCard.waitForExistence(timeout: 30), "Finances did not load")
-        sleep(2)
-        snap("02-finances")
-
-        // ── 8. Accounts / multi-currency total ───────────────────────────────
-        accountsCard.tap()
-        sleep(2)
-        snap("08-multicurrency")
-        goBack()
-
-        captureCustomPageFrames()
-        captureGoalsAndDebts()
-        captureTen()
-        // Last: it goes back to Home from Ten's chat, so a step it misses costs no other frame.
-        captureAutoCapture()
     }
 
     // MARK: - Auto-capture
