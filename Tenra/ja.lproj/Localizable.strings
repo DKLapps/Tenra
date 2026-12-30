@@ -1956,7 +1956,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "アシスタントはクラウドで動作します";
-"assistant.consent.message" = "回答のため、Anthropic のモデル Claude に問い合わせます。端末から送られるのは、質問と回答に必要な情報（合計、カテゴリ、口座名、貯金目標と貸し借り、あなたについて覚えている情報、必要な取引）だけです。データベース、レシート、明細はこの端末に残ります。Tenra のサーバーは質問も回答も保存せず、データがモデルの学習に使われることはありません。";
+"assistant.consent.message" = "回答のため、Anthropic のモデル Claude に問い合わせます。端末から送られるのは、質問、これまでのチャットのメッセージ、回答に必要な情報（合計、カテゴリ、口座、取引と店舗、ローン、預金、定期的な支払い、貯金目標、貸し借り、資産、アプリの設定、あなたについて覚えている情報）だけです。データベース、レシート、明細はこの端末に残ります。Tenra のサーバーは質問も回答も保存せず、データがモデルの学習に使われることはありません。";
 "assistant.consent.allow" = "オンにする";
 "assistant.consent.notNow" = "今はしない";
 

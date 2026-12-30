@@ -350,6 +350,11 @@ Tenra의 새로운 기능:
   outside the total balance counts neither on Home nor in Analytics. The Worker takes its
   new counts since 2026-12-30 ([domains/analytics.md](domains/analytics.md)).
 
+- **The consent before Ten's first cloud answer** (the owner, 2026-12-30) names everything that is sent: loans, deposits,
+  regular payments, assets, merchants, the app's settings and the earlier messages of the chat were missing. The longer
+  text scrolls on a small iPhone, the buttons stay in sight (DesignKit's `PromptSheet`). iPhone check: a fresh install,
+  the first question to Ten that needs the cloud: the text reads to the end, both buttons are visible.
+
 - **Four looks for Ten, each a character** (the owner, 2026-12-25,
   [decisions/2026-12-25-ten-looks-have-characters.md](decisions/2026-12-25-ten-looks-have-characters.md)): the
   Drop, the Slime, the Spark, and the Aquarium for a first goal or 7 days with records. Ten greets,

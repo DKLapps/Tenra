@@ -1956,7 +1956,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "O assistente funciona na nuvem";
-"assistant.consent.message" = "Para responder, ele consulta o Claude, um modelo da Anthropic. Só saem do celular a sua pergunta e o que ele consulta para responder: totais, categorias, nomes de contas, suas metas e dívidas, os fatos que ele lembra sobre você e as transações necessárias. Sua base, recibos e extratos ficam aqui. O servidor do Tenra não guarda perguntas nem respostas, e seus dados não são usados para treinar modelos.";
+"assistant.consent.message" = "Para responder, ele consulta o Claude, um modelo da Anthropic. Só saem do celular a sua pergunta, as mensagens anteriores do chat e o que ele consulta para responder: totais, categorias, contas, transações e estabelecimentos, empréstimos, depósitos, pagamentos recorrentes, metas, dívidas, bens, os ajustes do app e os fatos que ele lembra sobre você. Sua base, recibos e extratos ficam aqui. O servidor do Tenra não guarda perguntas nem respostas, e seus dados não são usados para treinar modelos.";
 "assistant.consent.allow" = "Ativar";
 "assistant.consent.notNow" = "Agora não";
 

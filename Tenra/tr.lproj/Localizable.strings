@@ -1956,7 +1956,7 @@
 
 /* AI assistant: consent before the first question goes to the cloud (App Review 5.1.2(i)) */
 "assistant.consent.title" = "Asistan bulutta çalışır";
-"assistant.consent.message" = "Cevap vermek için Anthropic’in modeli Claude’a danışır. Telefondan yalnızca sorun ve cevap için baktıkları çıkar: toplamlar, kategoriler, hesap adları, hedeflerin ve borçların, senin hakkında hatırladığı bilgiler ve gereken işlemler. Veritabanın, fişlerin ve ekstrelerin burada kalır. Tenra sunucusu soru ve cevap saklamaz, verilerin model eğitiminde kullanılmaz.";
+"assistant.consent.message" = "Cevap vermek için Anthropic’in modeli Claude’a danışır. Telefondan yalnızca sorun, sohbetin önceki mesajları ve cevap için baktıkları çıkar: toplamlar, kategoriler, hesaplar, işlemler ve işyerleri, krediler, mevduatlar, düzenli ödemeler, hedefler, borçlar, varlıklar, uygulama ayarları ve senin hakkında hatırladığı bilgiler. Veritabanın, fişlerin ve ekstrelerin burada kalır. Tenra sunucusu soru ve cevap saklamaz, verilerin model eğitiminde kullanılmaz.";
 "assistant.consent.allow" = "Aç";
 "assistant.consent.notNow" = "Şimdi değil";
 
