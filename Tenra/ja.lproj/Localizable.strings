@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "預金を追加して、利息の発生と元金組入れを管理しましょう";
 "account.balanceSection" = "残高";
 "account.includeInBalance" = "残高に含める";
-"account.includeInBalanceHint" = "この口座を残高の合計と分析に含めます。";
+"account.includeInBalanceHint" = "この口座を残高の合計、分析、予算に含めます。";
 "finances.categories.title" = "カテゴリ";
 "finances.categories.empty" = "カテゴリがありません";
 "finances.subcategories.title" = "サブカテゴリ";

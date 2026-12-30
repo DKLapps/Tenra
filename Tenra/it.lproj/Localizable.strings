@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Aggiungi un deposito per monitorare la maturazione e la capitalizzazione degli interessi";
 "account.balanceSection" = "Saldo";
 "account.includeInBalance" = "Includi nel saldo";
-"account.includeInBalanceHint" = "Conteggia questo conto nel saldo totale e nelle analisi.";
+"account.includeInBalanceHint" = "Conteggia questo conto nel saldo totale, nelle analisi e nei budget.";
 "finances.categories.title" = "Categorie";
 "finances.categories.empty" = "Nessuna categoria";
 "finances.subcategories.title" = "Sottocategorie";

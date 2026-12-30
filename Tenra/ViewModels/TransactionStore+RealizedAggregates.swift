@@ -5,9 +5,10 @@
 //  Full rebuild of the realized aggregates — `transactionIdsByCategoryName`,
 //  `categoryAggregatesByKey`, `accountAggregatesByAccountId` — off the main actor.
 //
-//  Runs when a future-dated transaction comes due (`recalculateLedgerIfDayChanged`) and
+//  Runs when a future-dated transaction comes due (`recalculateLedgerIfDayChanged`),
 //  when FX rates heal aggregates built against a cold rate cache
-//  (`bumpCurrencyRatesVersion`). Both used to rebuild on the main actor: a DateFormatter
+//  (`bumpCurrencyRatesVersion`) and when an account enters or leaves the total balance
+//  (`rebuildAccountById`). The first two used to rebuild on the main actor: a DateFormatter
 //  parse and a `startOfDay` per transaction, and a debounced-persist Task created per
 //  transaction (~19k Tasks queued on main) — a 0.6–0.9 s freeze just after Home appeared
 //  or on foreground, repeated on every rate update while `aggregatesAreFXStale` stayed set.
@@ -40,12 +41,15 @@ extension TransactionStore {
         let parsedDateByDateString: [String: Date]
         let baseCurrency: String
         let accountsCurrencyById: [String: String]
+        /// The accounts outside the total balance: not in the category totals.
+        let counted: CountedMoney
     }
 
     /// What one rebuild produces; assigned wholesale on the main actor.
     struct RealizedAggregates: Sendable {
         let transactionIdsByCategoryName: [String: [String]]
         let categoryAggregates: [String: CategoryAggregate]
+        let categoryAggregatesCounted: CountedMoney
         let categoryAggregatesAreFXStale: Bool
         let accountAggregates: [String: AccountAggregates]
         let accountAggregatesAreFXStale: Bool
@@ -56,7 +60,8 @@ extension TransactionStore {
     struct RealizedAggregatesStamp: Equatable {
         /// Transactions: every `apply` event, and the category-rename rewrite.
         let mutationVersion: Int
-        /// Account currencies (account totals are in the account's own currency).
+        /// Account currencies (account totals are in the account's own currency) and which
+        /// accounts are in the total balance (`CountedMoney`).
         /// `loadData()` bumps it as well, through `rebuildAccountById()`.
         let accountsMutationVersion: Int
         /// Category CRUD: renames re-key aggregate buckets, deletes drop them.
@@ -87,6 +92,7 @@ extension TransactionStore {
         let parsedDates = completedParsedDates(inputs.transactions, seed: inputs.parsedDateByDateString)
         let (categoryAggregates, categoryFXStale) = computeCategoryAggregates(
             transactions: inputs.transactions,
+            counted: inputs.counted,
             parsedDates: parsedDates,
             baseCurrency: inputs.baseCurrency,
             rates: rates
@@ -100,6 +106,7 @@ extension TransactionStore {
         return RealizedAggregates(
             transactionIdsByCategoryName: categoryNameBuckets(inputs.transactions),
             categoryAggregates: categoryAggregates,
+            categoryAggregatesCounted: inputs.counted,
             categoryAggregatesAreFXStale: categoryFXStale,
             accountAggregates: accountAggregates,
             accountAggregatesAreFXStale: accountFXStale
@@ -139,7 +146,8 @@ extension TransactionStore {
             transactions: transactions,
             parsedDateByDateString: parsedDateByDateString,
             baseCurrency: baseCurrency,
-            accountsCurrencyById: accountCurrencyById()
+            accountsCurrencyById: accountCurrencyById(),
+            counted: CountedMoney(accounts: accounts)
         )
     }
 
@@ -197,6 +205,7 @@ extension TransactionStore {
     private func assignRealizedAggregates(_ result: RealizedAggregates) {
         transactionIdsByCategoryName = result.transactionIdsByCategoryName
         categoryAggregatesByKey = result.categoryAggregates
+        categoryAggregatesCounted = result.categoryAggregatesCounted
         accountAggregatesByAccountId = result.accountAggregates
         aggregatesAreFXStale = result.categoryAggregatesAreFXStale || result.accountAggregatesAreFXStale
         aggregateMapsGeneration &+= 1

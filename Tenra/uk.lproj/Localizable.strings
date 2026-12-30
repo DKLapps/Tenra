@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Додайте депозит, щоб відстежувати нарахування відсотків і капіталізацію";
 "account.balanceSection" = "Баланс";
 "account.includeInBalance" = "Враховувати в балансі";
-"account.includeInBalanceHint" = "Враховувати цей рахунок у загальному балансі та аналітиці.";
+"account.includeInBalanceHint" = "Враховувати цей рахунок у загальному балансі, аналітиці та бюджетах.";
 "finances.categories.title" = "Категорії";
 "finances.categories.empty" = "Немає категорій";
 "finances.subcategories.title" = "Підкатегорії";

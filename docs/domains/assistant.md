@@ -153,7 +153,8 @@ Rules:
   listings that the phone multiplies (Ten knows no market prices and does no arithmetic); its
   valuation is `source: .assistant`, as `draft_asset`'s value of today.
 - Totals leave out accounts with "Include in balance" off, as Home does (`CountedMoney`), unless the
-  tool is asked for that account.
+  tool is asked for that account. So do the limits and `suggest_budgets`; an audit of categories or
+  merchants counts every record and only the money in the balance.
 - A result carries a `Decimal`, a currency and entity ids, **never** a formatted amount.
 - **Other currencies** are converted to the base one with the app's rates: `_base` fields
   (`amount_base`, `balance_base`, `monthly_base`, `saved_base`, `remaining_base`) and every total.

@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Adicione um depósito para acompanhar o rendimento de juros e a capitalização";
 "account.balanceSection" = "Saldo";
 "account.includeInBalance" = "Incluir no saldo";
-"account.includeInBalanceHint" = "Contar esta conta no seu saldo total e nas análises.";
+"account.includeInBalanceHint" = "Contar esta conta no seu saldo total, nas análises e nos orçamentos.";
 "finances.categories.title" = "Categorias";
 "finances.categories.empty" = "Sem categorias";
 "finances.subcategories.title" = "Subcategorias";

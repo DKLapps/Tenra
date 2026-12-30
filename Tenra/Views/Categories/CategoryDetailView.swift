@@ -91,7 +91,9 @@ struct CategoryDetailView: View {
         let bucket = transactionStore.transactionsByCategoryName[name] ?? []
         cachedTransactions = bucket.sorted { $0.date > $1.date }
 
-        let mine = cachedTransactions
+        // The chart's months leave out the accounts outside the total balance, as the totals do;
+        // the history below keeps every row.
+        let mine = CountedMoney(accounts: transactionStore.accounts).transactions(cachedTransactions)
         let isIncome = liveCategory.type == .income
         let baseCurrency = transactionsViewModel.appSettings.baseCurrency
         months = await Task.detached(priority: .userInitiated) {

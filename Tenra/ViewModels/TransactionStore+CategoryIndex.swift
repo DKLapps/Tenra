@@ -56,11 +56,7 @@ extension TransactionStore {
         let oldEligible = isAggregatable(old)
         let newEligible = isAggregatable(new)
 
-        let bucketAffecting = (old.category != new.category)
-            || (old.amount != new.amount)
-            || (old.currency != new.currency)
-            || (old.date != new.date)
-            || (old.type != new.type)
+        let bucketAffecting = movesAggregates(old: old, new: new)
 
         if oldEligible && newEligible && !bucketAffecting {
             // Same bucket, same id, same totals. Buckets hold ids and resolve through
@@ -71,6 +67,17 @@ extension TransactionStore {
 
         if oldEligible { categoryIndexRemove(old) }
         if newEligible { categoryIndexAdd(new) }
+    }
+
+    /// Whether an edit changes the row's bucket or its totals; another account does only when one
+    /// of the two is outside the total balance.
+    private func movesAggregates(old: Transaction, new: Transaction) -> Bool {
+        old.category != new.category
+            || (old.amount != new.amount)
+            || (old.currency != new.currency)
+            || (old.date != new.date)
+            || (old.type != new.type)
+            || categoryAggregatesCounted.isExcluded(old) != categoryAggregatesCounted.isExcluded(new)
     }
 
     // MARK: - Bulk Maintenance (`.bulkDeleted` / `.bulkUpdated`)
@@ -100,11 +107,7 @@ extension TransactionStore {
             let new = change.new
             let oldEligible = isAggregatable(old)
             let newEligible = isAggregatable(new)
-            let bucketAffecting = (old.category != new.category)
-                || (old.amount != new.amount)
-                || (old.currency != new.currency)
-                || (old.date != new.date)
-                || (old.type != new.type)
+            let bucketAffecting = movesAggregates(old: old, new: new)
             if oldEligible && newEligible && !bucketAffecting { continue }
             if oldEligible {
                 removals[old.category, default: []].insert(old.id)
@@ -139,14 +142,17 @@ extension TransactionStore {
     internal func rebuildCategoryIndexes() {
         ensureTransactionByIdInSync()
         let parsedDates = Self.completedParsedDates(transactions, seed: parsedDateByDateString)
+        let counted = CountedMoney(accounts: accounts)
         let (aggregates, fxStale) = Self.computeCategoryAggregates(
             transactions: transactions,
+            counted: counted,
             parsedDates: parsedDates,
             baseCurrency: baseCurrency,
             rates: RateSnapshot()
         )
         transactionIdsByCategoryName = Self.categoryNameBuckets(transactions)
         categoryAggregatesByKey = aggregates
+        categoryAggregatesCounted = counted
         aggregatesAreFXStale = fxStale
         aggregateMapsGeneration &+= 1
         scheduleAggregatePersist()
@@ -308,6 +314,9 @@ extension TransactionStore {
     /// paths patch many rows and schedule once (a persist Task per row is what made the
     /// old full rebuild queue ~19k Tasks on the main actor).
     private func applyAggregateDelta(tx: Transaction, sign: Int, schedulePersist: Bool = true) {
+        // An account outside the total balance: its rows are in the category's history, not in its
+        // totals and limits, as on Home and in Analytics.
+        guard !categoryAggregatesCounted.isExcluded(tx) else { return }
         // FastDateParser ≡ DateFormatters.dateFormatter (FastDateParserTests), ~50× cheaper.
         guard let date = parsedDateByDateString[tx.date] ?? FastDateParser.date(from: tx.date) else { return }
         // Realized actuals only: exclude future-dated tx so budget "spent" and category

@@ -3,8 +3,9 @@
 //  Tenra
 //
 //  An account with "Include in balance" off (`Account.includeInBalance`) is out of the figures on
-//  Home and in Analytics too, as the toggle's hint says: what is spent from it and what comes to it
-//  are not counted. History and the account's own screen keep every row.
+//  Home, in Analytics, in the categories and their limits too, as the toggle's hint says: what is
+//  spent from it and what comes to it are not counted. History and the account's own screen keep
+//  every row; so do the lists on a category's and a merchant's screen.
 //
 
 import Foundation

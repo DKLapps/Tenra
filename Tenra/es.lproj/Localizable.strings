@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Añade un depósito para seguir el devengo de intereses y la capitalización";
 "account.balanceSection" = "Saldo";
 "account.includeInBalance" = "Incluir en el saldo";
-"account.includeInBalanceHint" = "Incluye esta cuenta en tu saldo total y en el análisis.";
+"account.includeInBalanceHint" = "Incluye esta cuenta en tu saldo total, el análisis y los presupuestos.";
 "finances.categories.title" = "Categorías";
 "finances.categories.empty" = "Sin categorías";
 "finances.subcategories.title" = "Subcategorías";

@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "예금을 추가하면 이자 적립과 복리를 추적할 수 있어요";
 "account.balanceSection" = "잔액";
 "account.includeInBalance" = "잔액에 포함";
-"account.includeInBalanceHint" = "이 계좌를 총 잔액과 분석에 포함해요.";
+"account.includeInBalanceHint" = "이 계좌를 총 잔액, 분석, 예산에 포함해요.";
 "finances.categories.title" = "카테고리";
 "finances.categories.empty" = "카테고리 없음";
 "finances.subcategories.title" = "하위 카테고리";

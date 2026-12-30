@@ -72,9 +72,12 @@ nonisolated enum MerchantHistory {
     }
 
     /// The figures of several points at once (a brand) and of the operations linked to them.
+    /// - Parameter money: what the accounts outside the total balance paid is in the list, not in
+    ///   the figures (CountedMoney).
     static func summary(
         of selection: MerchantGroupStore.Selection,
         in transactions: [Transaction],
+        money: CountedMoney = CountedMoney(accounts: []),
         periodStart: Date,
         periodEnd: Date,
         baseCurrency: String,
@@ -90,12 +93,14 @@ nonisolated enum MerchantHistory {
             }
             .sorted { ($0.date, $0.createdAt, $0.id) > ($1.date, $1.createdAt, $1.id) }
 
+        let paid = money.transactions(mine)
+
         let inPeriod = SummaryCalculator.compute(
-            transactions: mine, filterStart: periodStart, filterEnd: periodEnd,
+            transactions: paid, filterStart: periodStart, filterEnd: periodEnd,
             baseCurrency: baseCurrency, now: now
         )
         let allTime = SummaryCalculator.compute(
-            transactions: mine, filterStart: .distantPast, filterEnd: .distantFuture,
+            transactions: paid, filterStart: .distantPast, filterEnd: .distantFuture,
             baseCurrency: baseCurrency, now: now
         )
 
@@ -107,8 +112,10 @@ nonisolated enum MerchantHistory {
         for tx in mine {
             guard let date = FastDateParser.date(from: tx.date),
                   tx.type.summaryContribution(isFuture: date > today) == .expense else { continue }
-            visitsAllTime += 1
-            if date >= periodStart, date < periodEnd { visitsInPeriod += 1 }
+            if !money.isExcluded(tx) {
+                visitsAllTime += 1
+                if date >= periodStart, date < periodEnd { visitsInPeriod += 1 }
+            }
             if lastVisit.map({ tx.date > $0 }) ?? true { lastVisit = tx.date }
             if !tx.category.isEmpty { categoryCounts[tx.category, default: 0] += 1 }
         }
@@ -117,11 +124,11 @@ nonisolated enum MerchantHistory {
             .key
 
         let calendar = Calendar.current
-        let months = CategoryMonthHistory.months(of: mine, income: false, baseCurrency: baseCurrency, now: now)
+        let months = CategoryMonthHistory.months(of: paid, income: false, baseCurrency: baseCurrency, now: now)
         let year = calendar.dateInterval(of: .year, for: now)
         let spentThisYear = year.map { interval in
             SummaryCalculator.compute(
-                transactions: mine, filterStart: interval.start, filterEnd: interval.end,
+                transactions: paid, filterStart: interval.start, filterEnd: interval.end,
                 baseCurrency: baseCurrency, now: now
             ).totalExpenses
         } ?? 0

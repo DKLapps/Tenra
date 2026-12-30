@@ -308,6 +308,7 @@ extension TransactionStore {
         transactionSubcategoryLinks: [TransactionSubcategoryLink],
         baseCurrency: String,
         accountsCurrencyById: [String: String],
+        counted: CountedMoney,
         needsColdStartCategoryAggregates: Bool,
         persistedCategoryAggregates: [CategoryAggregate] = [],
         needsColdStartAccountAggregates: Bool
@@ -325,6 +326,7 @@ extension TransactionStore {
             transactionSubcategoryLinks: transactionSubcategoryLinks,
             baseCurrency: baseCurrency,
             accountsCurrencyById: accountsCurrencyById,
+            counted: counted,
             needsColdStartCategoryAggregates: needsColdStartCategoryAggregates,
             persistedCategoryAggregates: persistedCategoryAggregates,
             needsColdStartAccountAggregates: needsColdStartAccountAggregates

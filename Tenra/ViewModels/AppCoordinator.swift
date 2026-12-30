@@ -492,6 +492,11 @@ class AppCoordinator {
         return candidates
     }
 
+    /// The transactions behind the totals: without the accounts outside the total balance.
+    private var countedTransactions: [Transaction] {
+        CountedMoney(accounts: transactionStore.accounts).transactions(transactionStore.transactions)
+    }
+
     /// "The plan for January", once a year in its first days (JanuaryPlan) for someone with
     /// enough expenses to plan from. Skipped once its key is posted (by the message itself or by
     /// the year review's button).
@@ -499,7 +504,7 @@ class AppCoordinator {
         guard isFullyInitialized, let year = JanuaryPlan.postingYear(on: now) else { return nil }
         let notice = AssistantNotices.januaryPlan(year: year, now: now)
         guard !AssistantInbox.shared.hasPosted(notice.id),
-              JanuaryPlan.isEligible(year: year, transactions: transactionStore.transactions)
+              JanuaryPlan.isEligible(year: year, transactions: countedTransactions)
         else { return nil }
         return notice
     }
@@ -519,7 +524,7 @@ class AppCoordinator {
         guard isFullyInitialized, let year = YearReviewWindow.year(on: now) else { return nil }
         let notice = AssistantNotices.yearReview(year: year, now: now)
         guard !AssistantInbox.shared.hasPosted(notice.id),
-              YearReviewBuilder.isEligible(year: year, transactions: transactionStore.transactions, now: now)
+              YearReviewBuilder.isEligible(year: year, transactions: countedTransactions, now: now)
         else { return nil }
         return notice
     }

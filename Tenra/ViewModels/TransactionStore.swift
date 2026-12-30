@@ -202,6 +202,11 @@ final class TransactionStore {
     /// See CLAUDE.md ⚠️ #6 — DO NOT use `Transaction.convertedAmount` as a base-currency proxy.
     @ObservationIgnored var categoryAggregatesByKey: [String: CategoryAggregate] = [:]
 
+    /// The accounts `categoryAggregatesByKey` leaves out, those outside the total balance
+    /// (CountedMoney). The deltas use it, not the accounts as they are now: until the rebuild
+    /// that follows a change of the toggle lands, a removed row takes out what was put in.
+    @ObservationIgnored var categoryAggregatesCounted = CountedMoney(accounts: [])
+
     /// True when at least one tx was added to aggregates while the FX-rate cache was cold.
     /// Cleared after `reconcileCategoryAggregatesForFX()` runs on the next `bumpCurrencyRatesVersion()`.
     @ObservationIgnored internal var aggregatesAreFXStale: Bool = false
@@ -584,6 +589,7 @@ final class TransactionStore {
             let coldCategories = needsColdStartCategoryAggregates
             let coldAccounts = needsColdStartAccountAggregates
             let currencies = accountsCurrencyById
+            let counted = CountedMoney(accounts: orderedAccounts)
             let built: (transactions: [Transaction], snapshot: LoadedIndexSnapshot)
             if attempt < 2 {
                 built = await Task.detached(priority: .userInitiated) {
@@ -597,6 +603,7 @@ final class TransactionStore {
                         transactionSubcategoryLinks: transactionLinksForBuild,
                         baseCurrency: currentBaseCurrency,
                         accountsCurrencyById: currencies,
+                        counted: counted,
                         needsColdStartCategoryAggregates: coldCategories,
                         persistedCategoryAggregates: loadedAggregates,
                         needsColdStartAccountAggregates: coldAccounts
@@ -613,6 +620,7 @@ final class TransactionStore {
                     transactionSubcategoryLinks: transactionLinksForBuild,
                     baseCurrency: currentBaseCurrency,
                     accountsCurrencyById: currencies,
+                    counted: counted,
                     needsColdStartCategoryAggregates: coldCategories,
                     persistedCategoryAggregates: loadedAggregates,
                     needsColdStartAccountAggregates: coldAccounts
@@ -1709,6 +1717,18 @@ final class TransactionStore {
         accountsMutationVersion &+= 1
         if !isAssigningLoadedRows {
             noteProvisionalChanges(\.accounts, from: previous, to: accountById)
+        }
+
+        // The toggle "Include in balance" moves the category totals and the limits.
+        let counted = CountedMoney(accounts: accounts)
+        guard counted != categoryAggregatesCounted else { return }
+        if isAssigningLoadedRows || !hasCompletedInitialLoad {
+            // The load builds the totals from these accounts.
+            categoryAggregatesCounted = counted
+        } else {
+            Task { [weak self] in
+                await self?.rebuildRealizedAggregates()
+            }
         }
     }
 

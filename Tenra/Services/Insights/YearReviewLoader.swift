@@ -23,6 +23,8 @@ enum YearReviewLoader {
         let ratesVersion: Int
         let baseCurrency: String
         let brands: MerchantBrands
+        /// The accounts outside the total balance are not reviewed.
+        let counted: CountedMoney
         /// "yyyy-MM-dd".
         let day: String
     }
@@ -44,6 +46,7 @@ enum YearReviewLoader {
             ratesVersion: store.currencyRatesVersion,
             baseCurrency: baseCurrency,
             brands: brands,
+            counted: CountedMoney(accounts: store.accounts),
             day: FastDateParser.string(from: now)
         )
     }
@@ -58,15 +61,17 @@ enum YearReviewLoader {
     ) async -> YearReview? {
         let key = key(year: year, store: store, baseCurrency: baseCurrency, brands: brands, now: now)
         if let cached, cached.key == key { return cached.review }
-        let transactions = store.transactions
-        let series = store.recurringSeries
+        // The accounts outside the total balance are not in it, as in Analytics.
+        let counted = CountedMoney(accounts: store.accounts)
+        let ledger = store.transactions
+        let allSeries = store.recurringSeries
         // One rate table for the whole walk (RateSnapshot).
         let rates = RateSnapshot()
         let review = await Task.detached(priority: .userInitiated) {
             YearReviewBuilder.build(
                 year: year,
-                transactions: transactions,
-                recurringSeries: series,
+                transactions: counted.transactions(ledger),
+                recurringSeries: counted.series(allSeries),
                 baseCurrency: baseCurrency,
                 rates: rates,
                 brands: brands,

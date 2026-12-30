@@ -73,6 +73,7 @@ extension TransactionStore {
     ///   - baseCurrency: current base currency used for category aggregate normalisation.
     ///   - accountsCurrencyById: account-id → currency map, used for account aggregate
     ///     leg conversion. Build on MainActor from `accounts` before detaching.
+    ///   - counted: the accounts outside the total balance, left out of the category totals.
     ///   - needsColdStartCategoryAggregates: pass `true` when CoreData had no
     ///     `CategoryAggregateEntity` rows (first launch / fresh install).
     ///   - persistedCategoryAggregates: the rows CoreData had. When they no longer describe
@@ -87,6 +88,7 @@ extension TransactionStore {
         transactionSubcategoryLinks: [TransactionSubcategoryLink],
         baseCurrency: String,
         accountsCurrencyById: [String: String],
+        counted: CountedMoney = CountedMoney(accounts: []),
         needsColdStartCategoryAggregates: Bool,
         persistedCategoryAggregates: [CategoryAggregate] = [],
         needsColdStartAccountAggregates: Bool
@@ -208,10 +210,12 @@ extension TransactionStore {
         if needsColdStartCategoryAggregates || !persistedCategoryAggregatesMatch(
             persistedCategoryAggregates,
             transactions: transactions,
+            counted: counted,
             parsedDates: parsedDates
         ) {
             let (cat, fxStale) = computeCategoryAggregates(
                 transactions: transactions,
+                counted: counted,
                 parsedDates: parsedDates,
                 baseCurrency: baseCurrency
             )
@@ -260,14 +264,17 @@ extension TransactionStore {
     /// was wrong when saved stays wrong. Until 1.5 an App Intent run before the full load
     /// (the Wallet automation) saved the one payment it added as the whole table, and every
     /// budget on the Categories screen then read 0. A table saved before a future-dated
-    /// transaction came due fails the check too, and the rebuild folds it in.
+    /// transaction came due fails the check too, and the rebuild folds it in. So does one saved
+    /// with an account that is outside the total balance now (`counted`), or by a version before
+    /// 1.13, which counted them all.
     nonisolated static func persistedCategoryAggregatesMatch(
         _ persisted: [CategoryAggregate],
         transactions: [Transaction],
+        counted: CountedMoney = CountedMoney(accounts: []),
         parsedDates: [String: Date]
     ) -> Bool {
         var expected: [String: Int32] = [:]
-        for tx in transactions where isAggregatableForLoad(tx) {
+        for tx in transactions where isAggregatableForLoad(tx) && !counted.isExcluded(tx) {
             guard let date = parsedDates[tx.date], LedgerPolicyRule.isRealized(date) else { continue }
             expected[tx.category, default: 0] += 1
         }
@@ -295,6 +302,7 @@ extension TransactionStore {
     /// `rates` is one frozen rate table for the whole walk — see RateSnapshot.
     nonisolated static func computeCategoryAggregates(
         transactions: [Transaction],
+        counted: CountedMoney = CountedMoney(accounts: []),
         parsedDates: [String: Date],
         baseCurrency: String,
         rates: RateSnapshot = RateSnapshot()
@@ -303,7 +311,7 @@ extension TransactionStore {
         aggregates.reserveCapacity(512)
         var fxStale = false
 
-        for tx in transactions where isAggregatableForLoad(tx) {
+        for tx in transactions where isAggregatableForLoad(tx) && !counted.isExcluded(tx) {
             guard let date = parsedDates[tx.date] else { continue }
             // Realized actuals only — exclude future-dated tx.
             guard LedgerPolicyRule.isRealized(date) else { continue }
