@@ -7,7 +7,7 @@
 //  remembered across merchants), visits and the average check in it, the last visit, its
 //  months as a chart and every transaction, whatever recorded it (Apple Pay, a statement,
 //  by hand).
-//  Opened from Settings → Wallet → Merchants and from the transaction of a remembered
+//  Opened from Settings › Automatic recording › Merchant categories and from the transaction of a remembered
 //  merchant, of one with a logo or a given name, of a brand's point or of an operation
 //  linked to a merchant (TransactionEditView); the menu edits the merchant
 //  (MerchantCategoryEditView), combines points of one brand (MerchantMergeView) and links
@@ -47,7 +47,7 @@ struct MerchantDetailView: View {
     @State private var showingSplitConfirmation = false
     /// The linked operation whose glyph was tapped: the dialog offers to unlink it.
     @State private var unlinking: String?
-    /// Settings → "Merchant logos" (on by default), as on the merchant's transaction rows.
+    /// Settings › Appearance and formats › "Merchant logos" (on by default), as on the merchant's transaction rows.
     @AppStorage(MerchantLogoStore.enabledKey) private var showsMerchantLogos = true
     /// The period of the hero and the figures, the same for every merchant's screen.
     @AppStorage(MerchantPeriod.storageKey) private var period: MerchantPeriod = .year

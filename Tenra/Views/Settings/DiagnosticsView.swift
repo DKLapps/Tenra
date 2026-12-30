@@ -2,7 +2,7 @@
 //  DiagnosticsView.swift
 //  Tenra
 //
-//  Settings → About → Diagnostics: the launch health check (database, saved settings, the
+//  Settings › Help › Diagnostics: the launch health check (database, saved settings, the
 //  App Store's products), what the Wallet and bank notification automations recorded, and the
 //  crash and performance reports MetricKit delivered, with a share button for the check and the
 //  reports. The owner's window into failures that would otherwise stay silent;

@@ -51,7 +51,7 @@ class SubscriptionNotificationScheduler {
         let calendar = Calendar.current
         let center = UNUserNotificationCenter.current()
         
-        // The amount as the app shows it (Settings › Formats, cents included); a format change
+        // The amount as the app shows it (Settings › Dates and amounts, cents included); a format change
         // reschedules these (AppCoordinator.rebuildFormattedText).
         let amountString = Formatting.formatCurrencySmart(
             NSDecimalNumber(decimal: series.amount).doubleValue,

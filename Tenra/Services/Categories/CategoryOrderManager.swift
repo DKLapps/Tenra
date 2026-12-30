@@ -14,7 +14,8 @@ nonisolated final class CategoryOrderManager: @unchecked Sendable {
     // MARK: - Storage Key
 
     private let userDefaults = UserDefaults.standard
-    private let storageKey = "categoryOrderMap"
+    static let storageKey = "categoryOrderMap"
+    private let storageKey = CategoryOrderManager.storageKey
 
     // MARK: - Singleton
 

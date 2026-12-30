@@ -73,7 +73,7 @@ struct AssistantNotice: Codable, Equatable, Identifiable, Sendable {
     /// `body` with its amounts as dots, shown while "hide amounts" is on. nil for a message
     /// without amounts and for one kept before the field existed (then the body shows).
     var hiddenBody: String? = nil
-    /// What `body` and `hiddenBody` are written from, so a change in Settings › Formats writes
+    /// What `body` and `hiddenBody` are written from, so a change in Settings › Dates and amounts writes
     /// them again (`AssistantInbox.rewriteTexts`). nil for an insight's message (its words come
     /// from the insight) and for one kept before the field existed.
     var text: AssistantNoticeText? = nil
@@ -128,7 +128,7 @@ extension AssistantNotice {
 }
 
 /// A message's words as a localized format and the values it is filled with, so the words can
-/// be written again in other formats: the amounts and the days follow Settings › Formats.
+/// be written again in other formats: the amounts and the days follow Settings › Dates and amounts.
 ///
 /// ⚠️ The format keys are stored with their values in every kept message: a key's arguments
 /// (their number, order or kind) never change; a new wording with other arguments takes a new
@@ -708,7 +708,7 @@ final class AssistantInbox {
         save()
     }
 
-    /// Settings › Formats changed: the kept messages, read or not, are written in the new
+    /// Settings › Dates and amounts changed: the kept messages, read or not, are written in the new
     /// formats, each from its OWN values (`text`), never from newer figures. A message without
     /// values (kept before they existed, or whose words they cannot write) takes the words of
     /// the fresh message with its key in `candidates` only when both are of the same day: a key

@@ -446,45 +446,54 @@ infinite-scroll trigger (`LoadMoreFooter`), so a long history renders a bounded 
 
 ### Settings
 
-A page of Home's stack (the gear pushes `HomeDestination.settings`; not a sheet), titled inline:
-`SettingsProHero` on top, full width, then a `ScrollView` of sections
-(`FormSection(header:)`, bold in sentence case;
-with a `footer:` of plain `Text` when it has one) with `UniversalRow(config: .settings)` rows:
-`accessory: .navigation {}`, `.action {}` (with `role: .destructive` for a destructive one),
-`.toggle($value)` or `.picker`, `.menu` (one row with an accessory instead of
-the twelve rows before). The list insets the rows, so `.settings` has no horizontal padding of
-its own. A form card's rows keep the default `config: .standard`: 12 pt above and below
-(DesignKit 8.6.0; 16 in 8.0.0), and the `FormSection` card pads them at the sides, its header
-12 pt above it.
+A page of Home's stack (the gear pushes `HomeDestination.settings`; not a sheet), titled inline: one
+short page of nine rows, the rest in sections behind them. `SettingsPage` lays out the page and every
+section: a `ScrollView` of `FormSection`s with `UniversalRow` rows (`.navigation`, `.action` with
+`role: .destructive` for a destructive one, `.toggle`, `.picker`). `SettingsRows.swift` has the two rows
+`UniversalRow` has no accessory for: `SettingsLinkRow` (a page of the site, an arrow instead of the
+chevron) and `SettingsCountRow` (a badge while the count is above zero, a value otherwise; one link in both
+states, so that the page it opened does not close when the count reaches zero).
 
-The sections go from the app as a whole to its features, then the data, then what can't be
-undone: the Tenra Pro hero, General (base currency, formats, background, voice language), insight
-alerts, Privacy, Assistant, Siri & Shortcuts (the Wallet automation guide), Wallet (To review,
-merchants, cards, the merchant logos switch), Backups, Export and import, Danger zone, restore
-and redeem (free users), About.
+**What the main page holds** (`SettingsView`): Tenra Pro's card, then Base currency (it opens the picker
+itself) and the eight sections. A row says what is worth knowing before it is opened: "Off in iOS" on
+Notifications, the payments to check or "Working" on Automatic recording, the day of the last backup on
+Data and backups, the version on About.
 
-- **Tenra Pro** (`SettingsProHero`): a `HeroSection` (crown, "Tenra Pro", the status `Badge` with
-  `.holographic()`, the plan and renewal date or the pitch) on DesignKit's drifting
-  `AuroraBackground`, which is the hero's own background (it scrolls with the page, reaches up
-  under the navigation bar and over a pull-down, and fades out by the hero's bottom, so no glass
-  section sits on the drift), and one full-width `DSButton`: "Get Tenra Pro" with the shine
-  sweeping across it once, opening the paywall (RevenueCat's: what Pro includes is listed there,
-  not here), or "Manage Subscription" for a subscriber; none for a Founding User. While the App Store cannot
-  charge for the renewal (`ProStatus.billingIssue`) the badge says "Payment failed", the subtitle
-  until when Pro stays, and "Check the card" (the Apple Account's payment method) stands above
-  "Manage Subscription"; Home shows the same as `BillingIssueCard`. The paywall
-  hangs on the hero, not on the button: buying removes it. Restore purchases and redeem a code
-  (StoreKit's offer-code sheet) are `SettingsPurchaseSection`, above About, for free users.
+| Section | View | Holds |
+|---|---|---|
+| Appearance and formats | `SettingsAppearanceView` | Dates and amounts, Home background, Merchant logos |
+| Notifications | `SettingsNotificationsView` | every notification Tenra sends by itself: the evening reminder, the statement reminder, insight alerts; first, a row to iOS Settings when notifications are off there |
+| Automatic recording | `SettingsAutoCaptureView` | Check payments, the Apple Pay and bank guides, Merchant categories, Card accounts |
+| Assistant Ten | `SettingsAssistantView` | the cloud, what Ten knows, small talk and moments, Dictation language, Forget usual accounts |
+| Privacy | `SettingsPrivacyView` | the lock, Ten and the cloud, usage statistics, the policy |
+| Data and backups | `SettingsDataView` | Backups, Import a statement, Export to CSV, Delete all data |
+| Help | `SettingsHelpView` | Ask Ten, support, restore and redeem (or Manage subscription), Support ID, Diagnostics |
+| About | `SettingsAboutView` | Rate Tenra, Terms of use, the version |
+
+**Where a new setting goes**: into the section of what it changes, never on the main page and never into a
+new section of one row. A row's hint says what is not clear from its title; its value says how it stands
+now. What can't be undone goes last on its page, in a card of its own. Where Ten is not on the device
+(`AssistantAvailability`) his section is called Voice and holds the two voice rows.
+
+- **A row's value** has half the row when the title is long: about 104 pt on a 375 pt iPhone, so a value is one
+  short word ("Auto", "7 days", "Colors") in all 12 languages, and what it means goes into the hint.
+- **Tenra Pro** (`SettingsProCard`): one card on DesignKit's drifting `AuroraBackground`: the crown, the
+  plan with its renewal date or what Pro lifts, and one small `DSButton`: "Get Pro" opens the paywall
+  (RevenueCat's: what Pro includes is listed there, not here), "Manage" the subscription's page; none for a
+  lifetime purchase and a Founding User. While the App Store cannot charge for the renewal
+  (`ProStatus.billingIssue`) the card says until when Pro stays and its button is "Check the card" (the
+  Apple Account's payment method); Home shows the same as `BillingIssueCard`. The button stands under
+  the text then and at the accessibility text sizes. The paywall hangs on the card, not on the button:
+  buying removes it.
 - **Wallet automation guide** (`WalletSetupGuideView`): a paged `TabView`, one step per page, the
   Next `DSButton` in a `safeAreaBar`; each page a picture (`WalletSetupIllustration`: the
   Shortcuts screen as a schema of `AppColors.Background` cards, grey bars for what the step does
   not name, the thing to tap on a pale accent with `selectionOutline`, decorative for VoiceOver),
   "Step N of M" in the accent, an `h3` title and `ArticleBody`. A screenshot in the asset catalog
   replaces a picture (docs/domains/intents.md §6.1).
-- **A choice from a list**: the voice language is `UniversalRow(config: .settings, accessory:
-  .picker(…))` (the chosen value in `bodySmall` secondary, pushing a `List` of checkmark rows
-  with system search when long); the base currency is a `NavigationLink` with
-  the same row, pushing `CurrencyPickerView`.
+- **A choice from a list**: the dictation language is `UniversalRow(accessory: .picker(…))` (the chosen value in `bodySmall` secondary, pushing a `List` of checkmark rows
+  with system search when long); the base currency is a `.navigation` row
+  pushing `CurrencyPickerView`.
 - **Formats** (`FormatsSettingsView`, docs/archive/plans/plan-formats.md §3.2): a preview `FormSection` (a
   day by `DateFormatters.day`, three `TransactionRow`s in the onboarding's categories, the week
   from its first day as `Badge`s, that day filled; rebuilt on `FormatSettings.version`, shown
@@ -500,15 +509,12 @@ and redeem (free users), About.
   region; "Use the region's format" is a secondary `DSButton`, only while `isCustomized`. A
   change rebuilds each tab's root inside its `NavigationStack` (`.id(formatSettings.version)`,
   TabViews; not Voice and Import), never the stack, and the roots open their pages through
-  value links registered outside the rebuilt part, so the open pages stay. On Settings itself
-  the Pro hero (renewal date) and Backups (size, `NumberDisplay.fileSize`) rebuild on the
-  version.
-- **Assistant** (`SettingsAssistantSection`): "Ask Ten about the app", the toggles "Answers from the cloud", "Ten chats" and "Ten's moments", and "What Ten
-  knows about me" (`AssistantMemoryView`: a `FormSection` of `ItemRow(style: .large)`
+  value links registered outside the rebuilt part, so the open pages stay. In Settings
+  the Pro card (renewal date) and the backups' day and size rebuild on the version.
+- **What Ten knows about me** (`AssistantMemoryView`): a `FormSection` of `ItemRow(style: .large)`
   without a chevron, since a row opens an editor sheet, and a long press edits or forgets;
   `ItemRowSkeleton(style: .large)` rows while loading; rows and skeletons pad themselves in the
-  section).
-
+  section.
 - **Backups** (`BackupRowView`): `ItemRow(style: .large)` with the date, the "Auto" badge, a
   `MetaLine` of counts and size, and the restore arrow as its accessory, in a
   `FormSection` where it pads itself; a tap restores, a long press shows Restore and
@@ -617,7 +623,7 @@ Rendering a money amount?
 ### Formats
 
 Dates and numbers follow the phone's region (1 234,56 ₸ and "3 ноября" in Kazakhstan, 1,234.56
-and "November 3" in the US) until the person picks their own in Settings › Formats
+and "November 3" in the US) until the person picks their own in Settings › Dates and amounts
 (`FormatsSettingsView`): the date style, the first day of the week, the separators, the currency
 symbol's place and cents. Each item follows the region until it is chosen. Free.
 
@@ -795,7 +801,7 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
 | Goal reached, debt settled | `.celebration(trigger:, playsHaptic: false)` when a contribution, an edit or the account's balance reaches the target, or a repayment covers the rest | the money sheet has already played the success haptic |
 | Detail histories (`GroupedTransactionList`, a goal's contributions, a debt's repayments), voice cards | `.dissolve` removal, opacity insertion | for deleting something the person owned, not every disappearance |
 | One-time hints | `.spotlight` + `FeatureTourState` | points at content the person can see, not at system chrome (tab bar, toolbar) |
-| Settings, Tenra Pro | `.shine` once each time the purchase row appears; `.holographic()` on the Active / Founder badge | foil only on the badge, so the row's taps stay the row's |
+| Settings, Tenra Pro | the card's `AuroraBackground` drifts | the card only: the rows under it stand on the page |
 | Toasts (`MessageBanner` over a screen), selection checkmarks in edit mode | `.transition(.popIn)` | edge-attached bars keep `.move(edge: .bottom)` |
 | A list replacing its skeleton (accounts, deposits, link payments, goals, debts, what Ten knows) | content `.transition(.skeletonReveal)`, skeleton `.transition(.opacity)`, `.animation(AppAnimation.smooth, value: <is loading>)` on the container | the Insights feed shows its skeleton until it is computed once (`InsightsViewModel.hasComputed`) and comes in through `.skeletonReveal`; later recomputes keep it, each section fading with `ContentRevealModifier` |
 | Finances cards | `PackedCircleIcons(style: .shelf)`: app icons in a row in a pocket, a light running across them; `FinanceCard` centres them in the card; 36 pt tiles in every card, the largest that fit and a "+N" for the rest, the row at the card's trailing edge | no `.orbit` |

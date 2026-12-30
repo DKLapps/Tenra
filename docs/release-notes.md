@@ -26,6 +26,7 @@ What's new in Tenra:
 • A missed swipe no longer closes a form with what you typed. In a new expense, the account's card shows what will be left.
 • More exact numbers: yearly category totals, the financial health score, and this month compared with the same days of the last one, and the forecasts of your balance and of a budget.
 • Cards and lists look calmer: a plain background instead of glass, so numbers and text are easier to read.
+• Settings are now a short page with clear sections. Delete all data also clears what Tenra remembered about merchants and cards.
 ```
 
 ## ru
@@ -44,6 +45,7 @@ What's new in Tenra:
 • Случайный свайп больше не закрывает форму с тем, что вы ввели. В новом расходе на карточке счёта видно, сколько останется.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого, прогнозы баланса и бюджета.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
+• Настройки стали короткой страницей с понятными разделами. «Удалить все данные» стирает и то, что Tenra запомнила о продавцах и картах.
 ```
 
 ## en-GB
@@ -62,6 +64,7 @@ What's new in Tenra:
 • Случайный свайп больше не закрывает форму с тем, что вы ввели. В новом расходе на карточке счёта видно, сколько останется.
 • Точнее числа: сумма категории за год, оценка финансового здоровья и сравнение месяца с теми же днями прошлого, прогнозы баланса и бюджета.
 • Карточки и списки стали спокойнее: ровный фон вместо стекла, цифры и текст читаются легче.
+• Настройки стали короткой страницей с понятными разделами. «Удалить все данные» стирает и то, что Tenra запомнила о продавцах и картах.
 ```
 
 ## de-DE
@@ -80,6 +83,7 @@ Neu in Tenra:
 • Ein versehentliches Wischen schließt kein Formular mehr, in dem du schon etwas eingegeben hast. Bei einer neuen Ausgabe zeigt die Karte des Kontos, was übrig bleibt.
 • Genauere Zahlen: Jahressummen der Kategorien, die Bewertung deiner Finanzen, der Vergleich mit denselben Tagen des Vormonats und die Prognosen für Saldo und Budget.
 • Karten und Listen wirken ruhiger: ein schlichter Hintergrund statt Glas, Zahlen und Text sind besser lesbar.
+• Die Einstellungen sind jetzt eine kurze Seite mit klaren Bereichen. „Alle Daten löschen“ entfernt auch, was Tenra sich zu Händlern und Karten gemerkt hat.
 ```
 
 ## es-ES
@@ -98,6 +102,7 @@ Novedades de Tenra:
 • Un deslizamiento sin querer ya no cierra un formulario con lo que has escrito. En un gasto nuevo, la tarjeta de la cuenta muestra cuánto quedará.
 • Cifras más exactas: el total anual de una categoría, la salud financiera, la comparación con los mismos días del mes anterior y las previsiones de saldo y de presupuesto.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
+• Los ajustes son ahora una página corta con secciones claras. «Eliminar todos los datos» borra también lo que Tenra recordaba de comercios y tarjetas.
 ```
 
 ## es-MX
@@ -116,6 +121,7 @@ Novedades de Tenra:
 • Un deslizamiento accidental ya no cierra un formulario con lo que escribiste. En un gasto nuevo, la tarjeta de la cuenta muestra cuánto quedará.
 • Cifras más exactas: el total anual de una categoría, la salud financiera, la comparación con los mismos días del mes anterior y los pronósticos de saldo y de presupuesto.
 • Las tarjetas y las listas se ven más tranquilas: un fondo liso en lugar de cristal, y las cifras se leen mejor.
+• Los ajustes son ahora una página corta con secciones claras. «Eliminar todos los datos» borra también lo que Tenra recordaba de comercios y tarjetas.
 ```
 
 ## fr-FR
@@ -134,6 +140,7 @@ Nouveautés de Tenra :
 • Un balayage involontaire ne ferme plus un formulaire où vous avez saisi quelque chose. Pour une nouvelle dépense, la carte du compte montre ce qu’il restera.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière, la comparaison avec les mêmes jours du mois précédent et les prévisions de solde et de budget.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
+• Les réglages tiennent désormais sur une page courte aux sections claires. « Supprimer toutes les données » efface aussi ce que Tenra avait retenu des commerçants et des cartes.
 ```
 
 ## fr-CA
@@ -152,6 +159,7 @@ Nouveautés de Tenra :
 • Un balayage involontaire ne ferme plus un formulaire où vous avez saisi quelque chose. Pour une nouvelle dépense, la carte du compte montre ce qu’il restera.
 • Des chiffres plus justes : le total annuel d’une catégorie, la santé financière, la comparaison avec les mêmes jours du mois précédent et les prévisions de solde et de budget.
 • Les cartes et les listes sont plus sobres : un fond uni au lieu du verre, et les chiffres se lisent mieux.
+• Les réglages tiennent désormais sur une page courte aux sections claires. « Supprimer toutes les données » efface aussi ce que Tenra avait retenu des commerçants et des cartes.
 ```
 
 ## tr
@@ -170,6 +178,7 @@ Tenra'da yenilikler:
 • Yanlışlıkla kaydırmak artık yazdıklarınızla birlikte formu kapatmıyor. Yeni bir harcamada hesabın kartı ne kadar kalacağını gösterir.
 • Daha doğru rakamlar: kategorinin yıllık toplamı, finansal sağlık puanı, geçen ayın aynı günleriyle karşılaştırma, bakiye ve bütçe tahminleri.
 • Kartlar ve listeler daha sade: cam yerine düz bir arka plan var, rakamlar ve metin daha kolay okunuyor.
+• Ayarlar artık anlaşılır bölümleri olan kısa bir sayfa. “Tüm verileri sil”, Tenra’nın satıcılar ve kartlar hakkında hatırladıklarını da siler.
 ```
 
 ## pt-BR
@@ -188,6 +197,7 @@ Novidades no Tenra:
 • Um deslize sem querer não fecha mais um formulário com o que você digitou. Em um novo gasto, o cartão da conta mostra quanto vai restar.
 • Números mais exatos: o total anual de uma categoria, a saúde financeira, a comparação com os mesmos dias do mês anterior e as previsões de saldo e de orçamento.
 • Os cartões e as listas ficaram mais discretos: um fundo liso no lugar do vidro, com números e textos mais fáceis de ler.
+• Os ajustes agora são uma página curta com seções claras. “Excluir todos os dados” também apaga o que o Tenra lembrava de estabelecimentos e cartões.
 ```
 
 ## it
@@ -206,6 +216,7 @@ Novità in Tenra:
 • Uno scorrimento involontario non chiude più un modulo con ciò che hai scritto. In una nuova spesa la carta del conto mostra quanto resterà.
 • Numeri più precisi: il totale annuale di una categoria, la salute finanziaria, il confronto con gli stessi giorni del mese scorso e le previsioni di saldo e di budget.
 • Schede ed elenchi sono più sobri: uno sfondo uniforme al posto del vetro, numeri e testo si leggono meglio.
+• Le impostazioni sono ora una pagina breve con sezioni chiare. «Elimina tutti i dati» cancella anche ciò che Tenra ricordava di esercenti e carte.
 ```
 
 ## uk
@@ -224,6 +235,7 @@ Novità in Tenra:
 • Випадковий свайп більше не закриває форму з тим, що ви ввели. У новій витраті на картці рахунку видно, скільки залишиться.
 • Точніші числа: сума категорії за рік, оцінка фінансового здоров’я, порівняння місяця з тими самими днями минулого, прогнози балансу й бюджету.
 • Картки та списки стали спокійнішими: рівний фон замість скла, цифри й текст легше читати.
+• Налаштування стали короткою сторінкою зі зрозумілими розділами. «Видалити всі дані» стирає й те, що Tenra запам’ятала про продавців і картки.
 ```
 
 ## ja
@@ -242,6 +254,7 @@ Tenraの新機能:
 • うっかりスワイプしても、入力中のフォームが閉じなくなりました。新しい支出では、口座のカードに残る金額が表示されます。
 • 数字がより正確になりました: カテゴリの年間合計、家計の健康スコア、先月の同じ日数との比較、残高と予算の予測。
 • カードとリストが落ち着いた見た目になりました。ガラスの代わりに無地の背景を使い、数字と文字が読みやすくなりました。
+• 設定が、わかりやすい項目に分かれた短いページになりました。「すべてのデータを削除」で、Tenraが覚えた店舗やカードの情報も消去されます。
 ```
 
 ## ko
@@ -260,6 +273,7 @@ Tenra의 새로운 기능:
 • 실수로 스와이프해도 입력 중인 양식이 닫히지 않습니다. 새 지출을 적을 때 계좌 카드에 남을 금액이 보입니다.
 • 숫자가 더 정확해졌습니다: 카테고리의 연간 합계, 재정 건강 점수, 지난달 같은 기간과의 비교, 잔액과 예산 예측.
 • 카드와 목록이 더 차분해졌습니다. 유리 대신 단색 배경을 사용해 숫자와 글자를 읽기 쉽습니다.
+• 설정이 항목별로 나뉜 짧은 페이지로 바뀌었습니다. ‘모든 데이터 삭제’를 누르면 Tenra가 기억한 가맹점과 카드 정보도 함께 지워집니다.
 ```
 
 ## In this version (since build 106)
@@ -270,9 +284,13 @@ Tenra의 새로운 기능:
   back, and it leans and squashes with the body ([domains/assistant.md](domains/assistant.md) §9).
 
 - **Wallet merchants by brand** (the owner's request, 2026-12-19): points combined into a brand show
-  as one row of Settings › Wallet › Merchants, opening the brand's points (`MerchantBrandView`); the
+  as one row of the merchants' list in Settings, opening the brand's points (`MerchantBrandView`); the
   list has the system search. A merchant's screen has its own period picker (Month, Year, All time)
   instead of the app's time filter ([domains/intents.md](domains/intents.md) §6.1).
+- **Settings by section** (the owner's choice, 2026-12-30, [decisions/2026-12-30-settings-by-section.md](decisions/2026-12-30-settings-by-section.md)):
+  Tenra Pro's card, the base currency and eight sections instead of one list of 33 rows. "Delete all data"
+  erases what Tenra keeps outside its records too, and its question says what goes and what stays
+  ([design-system.md](design-system.md) §4, Settings).
 - **A brand's logo on every point** (2026-12-20): a combined point without a logo of its own
   (a legal name like «riteyl grupp kazahs» in Zara) shows the brand's logo ([domains/logos.md](domains/logos.md)).
 - **Link payments**: the empty state is no longer squeezed to its icon's width (PR 226).
@@ -431,7 +449,14 @@ The rest:
   an account's screen; Settings; a card inside a sheet is visible against it. Over your own
   wallpaper look at the small grey text on the cards (weak over a night photo in the light theme:
   [backlog](backlog/2026-12-23-home-wallpaper-against-theme.md)).
-- **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
+- **Settings** (light and dark): each of the nine rows opens and comes back; Automatic recording shows the
+  number of payments to check, and after the last one is confirmed the page stays open; a choice in Dates
+  and amounts and in Home background shows at once; Import a statement takes a PDF and a CSV; Ten, asked
+  "where do I turn off notifications", names the new way.
+- **Delete all data** (on a phone with a fresh backup, or in the Simulator): the question lists what goes and
+  what stays; afterwards the merchants' and the cards' lists are empty, the widget shows no old figures, and
+  the backup restores everything.
+- **Wallet merchants**: Settings › Automatic recording › Merchant categories: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
   picked. The search finds a merchant by name, by a point's name and by category.
 - **Category screens under the bars**: Analytics › the top expense category, then a category in it: scroll,
@@ -464,6 +489,8 @@ The steps are in [release.md](release.md); for this version:
   PR 308 (`insight_card`, `insight_period`, `feature: analytics`). Nothing in `server/assistant` on `main` is newer.
   A later stage of Analytics that adds a value needs a deploy of its own **before** its TestFlight build: the
   Worker refuses a whole batch with one value it does not know. Write the date and the commit here.
+  The settings by section change Ten's guide (`prompt.ts`): the Worker is deployed from `main` once they are in it;
+  the guide names the new way only to a version that says `settings: sections`, 1.12 keeps the old one.
 - **Build** (step 3): 123 from `19d945d` (2026-12-30) is the last one in TestFlight; it does not go. After it 1.13
   also takes the card "Regular payments" (PR 301) and the right figures (PR 308), both in `main`, the rest of the
   Analytics plan ([plan](plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
@@ -519,6 +546,19 @@ The steps are in [release.md](release.md); for this version:
     trial is offered, it turns into a paid subscription unless you cancel at least 24 hours before it ends. The
     subscription renews until you cancel it in the subscriptions of your Apple Account; deleting the app does not cancel
     it. Apple handles payments and refunds. We may change the free limits; what you already keep stays available.
+  - the ways through Settings on the site, which name 1.12's until then. `docs/public/support.html`:
+    - "Settings, About" (the Support ID) becomes "Settings, Help";
+    - "in Settings, Backups" and "Open Settings, Backups" become "in Settings, Data and backups" and "Open Settings,
+      Data and backups, Backups";
+    - "in Settings, Assistant" becomes "in Settings, Assistant Ten";
+    - "Export data in Settings also gives" becomes "Export to CSV in Settings, Data and backups also gives";
+    - "Open Settings in Tenra and tap Restore purchases" becomes "Open Settings, Help in Tenra and tap Restore purchases";
+    - "Settings, Danger zone, Full data reset deletes your accounts, transactions, categories and chats from the app."
+      becomes "Settings, Data and backups, Delete all data deletes your accounts, transactions, categories and chats
+      from the app, and what Tenra remembered about merchants and cards."; "delete them in Settings, Backups" becomes
+      "delete them in Settings, Data and backups, Backups".
+  - `docs/public/privacy-policy.html`: "Settings › Backups" becomes "Settings › Data and backups › Backups" and
+    "Settings › Assistant" (twice) "Settings › Assistant Ten"; "Settings › Privacy" stays right;
   - [threads.md](threads.md) «Правда о приложении»: «с 1.13 открыты все разделы: бесплатно 3 счёта, по одному
     депозиту, кредиту и активу, 3 долга, 10 записей голосом в месяц, 1 файл; Tenra Pro снимает лимиты
     ([domains/premium.md](domains/premium.md), Free limits)», and the queued posts and replies of
@@ -541,9 +581,9 @@ Repeating income is now saved as income. Someone who has earlier repeating incom
 
 If notifications are allowed and nothing was recorded on the first day, one local reminder comes the day after install.
 
-The assistant answers through Claude by Anthropic only after the person turns cloud answers on in the consent screen shown before the first question (Settings > Assistant has the same switch and screen). Nothing Ten prepares is saved until the person taps Save on its card.
+The assistant answers through Claude by Anthropic only after the person turns cloud answers on in the consent screen shown before the first question (Settings > Assistant Ten has the same switch and screen). Nothing Ten prepares is saved until the person taps Save on its card.
 
-Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Every section is open without it, with free limits: 3 accounts, 1 deposit, 1 loan, 3 open personal debts, 1 asset, 10 voice records a month, 1 imported file, and questions to Ten (30 in the first week, then 10 a month). Tenra Pro lifts them; adding one more past a limit opens the paywall. Goals have no limit. Only the estimate of an asset's price from listings needs Tenra Pro from the start.
+Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Pro" button on the card at the top. Every section is open without it, with free limits: 3 accounts, 1 deposit, 1 loan, 3 open personal debts, 1 asset, 10 voice records a month, 1 imported file, and questions to Ten (30 in the first week, then 10 a month). Tenra Pro lifts them; adding one more past a limit opens the paywall. Goals have no limit. Only the estimate of an asset's price from listings needs Tenra Pro from the start.
 
 Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end, which kinds of cards are opened in Analytics and the period chosen there) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id, there also with how many accounts, deposits, loans, debts and assets are kept (0 to 4 or "5+"). No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
 ```

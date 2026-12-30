@@ -19,7 +19,7 @@ struct MerchantChoiceRow: View {
     let isSelected: Bool
     let action: () -> Void
 
-    /// Settings → "Merchant logos" (on by default), as on the merchant's transaction rows.
+    /// Settings › Appearance and formats › "Merchant logos" (on by default), as on the merchant's transaction rows.
     @AppStorage(MerchantLogoStore.enabledKey) private var showsMerchantLogos = true
 
     var body: some View {
