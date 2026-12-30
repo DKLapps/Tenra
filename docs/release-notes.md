@@ -459,11 +459,10 @@ The steps are in [release.md](release.md); for this version:
 - **Phone checks** (step 4): done by the owner on 123 (2026-12-30). On the final build: Analytics from top to
   bottom, the first-entry card and "Save" on a fresh install, and an update over 1.12.
 - **Texts** (step 5): What's New is above, the App Review notes below; both and the descriptions with the free
-  limits are in App Store Connect since 2026-12-30. `appstore/metadata.json` is ahead of it: it drops the one-time
-  purchase from six descriptions, says in ru, en-GB and uk where the records are kept, and gives the privacy
-  policy its address on `dklapps.github.io` in every locale (the store links the old host, which answers 404 and
-  redirects by a script). `push-metadata`, read the table with the support and marketing addresses, then
-  `push-metadata --apply`.
+  limits are in App Store Connect since 2026-12-30. So are, since the same day (`push-metadata --apply`, Actions run
+  52712318419), the descriptions without the one-time purchase (de, fr-FR, fr-CA, ja, ko, uk), the words on where the
+  records are kept (ru, en-GB, uk), the support address in the German text, and the addresses of the privacy policy and
+  of the support page on `dklapps.github.io` in every locale. `appstore/metadata.json` has the same.
 - **Store pictures** (step 6): the screenshots of 2026-12-25 are on the version in all 14 sets (10 of 10) and on the
   custom pages in preparation. Whether the header and the search art (`push-creatives --version 1.13 --pages`) are
   on the version is not confirmed: check before the submission.
