@@ -487,7 +487,9 @@ The steps are in [release.md](release.md); for this version:
     импортированные файлы»;
   - `docs/public/privacy-policy.html` (the owner's yes, 2026-12-30), with the day in "Last updated": in §2, "How far people
     get", after "(that it was made, never what is in it)": "the form for a new record opened, filled in, saved or closed,
-    what opened the app when it was not its icon (a reminder, a widget, a link or a file), the app's hints shown"; in §7
+    what opened the app when it was not its icon (a reminder, a widget, a link or a file), the app's hints shown"; in the PostHog item, after
+    "whether it was an expense or income": "and how it was made (in the form, by voice, through Ten, a shortcut or Apple
+    Pay)"; in §7
     "except a count of Ten's free answers" becomes "except the counts of what you used for free (Ten's answers, voice
     records and imported files)";
   - `docs/public/terms-of-use.html` (the same yes), a new section after §4, the later ones move by one, with the day in
