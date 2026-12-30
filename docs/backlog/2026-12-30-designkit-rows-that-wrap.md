@@ -10,7 +10,8 @@ updated: 2026-12-30
 
 Why: found on the settings by section (`UniversalRow`, seen on the renders of 2026-12-30 in ru, kk, de and it).
 
-Done when, in DesignKit, with Tenra on that version:
+Done when:
+- the four points below are in DesignKit and Tenra is on that version;
 - the title of a button row (`accessory: .action`) that wraps stays leading: the button centres it now, so Settings
   draws its one such row itself (`SettingsDestructiveRow`), which then goes;
 - at the accessibility text sizes the divider starts at the title: its inset stays 24 pt wide while the icon grows;
