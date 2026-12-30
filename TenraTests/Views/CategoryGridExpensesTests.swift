@@ -186,12 +186,12 @@ struct CategoryGridExpensesTests {
         #expect(allTime["Food"]?.subcategories.isEmpty == false)
     }
 
-    @Test("the refresh key follows the period's bounds, not its name")
+    @Test("the refresh key follows the period's bounds, not its name, and the counted accounts")
     func refreshKeyFollowsBounds() {
         func monthStart(_ year: Int, _ month: Int) -> Date {
             Calendar.current.date(from: DateComponents(year: year, month: month, day: 1))!
         }
-        func key(_ filter: TimeFilter) -> TransactionCategoryPickerCoordinator.RefreshKey {
+        func key(_ filter: TimeFilter, accounts: [Account] = []) -> TransactionCategoryPickerCoordinator.RefreshKey {
             TransactionCategoryPickerCoordinator.RefreshKey(
                 filterStart: filter.startDate,
                 filterEnd: filter.endDate,
@@ -201,6 +201,7 @@ struct CategoryGridExpensesTests {
                 categoriesVersion: 3,
                 ratesVersion: 2,
                 baseCurrency: "KZT",
+                counted: CountedMoney(accounts: accounts),
                 day: Calendar.current.startOfDay(for: Date())
             )
         }
@@ -214,5 +215,9 @@ struct CategoryGridExpensesTests {
 
         #expect(september.displayName == october.displayName)
         #expect(key(september) != key(october))
+
+        // An account taken out of the total balance changes the tiles too.
+        let shared = Account(id: "shared", name: "Shared", currency: "KZT", includeInBalance: false)
+        #expect(key(october) != key(october, accounts: [shared]))
     }
 }
