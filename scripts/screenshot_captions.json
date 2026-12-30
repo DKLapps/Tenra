@@ -7,7 +7,7 @@
       "frames": {
         "home":     { "title": "Budget für jede Kategorie", "subtitle": "Limits, Ausgaben und Restbudget direkt auf dem Startbildschirm" },
         "finances": { "title": "Alle Ihre Finanzen an einem Ort", "subtitle": "Konten, Festgeld, Abos und Kredite, ganz ohne Bankzugang" },
-        "insights": { "title": "Sehen Sie, wohin Ihr Geld fließt", "subtitle": "Saldo, Ausgaben und Netto-Cashflow pro Monat auf einen Blick" },
+        "insights": { "title": "Sehen Sie, wohin Ihr Geld fließt", "subtitle": "Ausgaben Tag für Tag und was bis zum Gehalt pro Tag bleibt" },
         "score":    { "title": "Ihre finanzielle Gesundheit im Blick", "subtitle": "Sparquote, Budgets und Notgroschen in einer verständlichen Zahl" },
         "topcat":   { "title": "Entdecken Sie Ihre größten Ausgaben", "subtitle": "Ausgabenkategorien mit anschaulicher Monatsübersicht" },
         "history":  { "title": "Jede Buchung unter Kontrolle", "subtitle": "Ausgaben, Einnahmen und Zinsen in einem übersichtlichen Verlauf" },
@@ -33,7 +33,7 @@
       "frames": {
         "home":     { "title": "Presupuesto para cada categoría", "subtitle": "Límites, gastos y saldo restante del mes, directo en la pantalla principal" },
         "finances": { "title": "Todas tus finanzas en un solo lugar", "subtitle": "Cuentas, depósitos, suscripciones y préstamos, sin conectar tu banco" },
-        "insights": { "title": "Mira a dónde se va tu dinero", "subtitle": "Saldo, gastos y flujo neto del mes, de un solo vistazo" },
+        "insights": { "title": "Mira a dónde se va tu dinero", "subtitle": "Tus gastos día a día y cuánto te queda hasta el sueldo" },
         "score":    { "title": "Tu salud financiera en un número", "subtitle": "Ahorros, presupuestos y colchón en una puntuación clara" },
         "topcat":   { "title": "Descubre tus mayores gastos", "subtitle": "Categorías de gasto con un desglose claro mes a mes" },
         "history":  { "title": "Cada movimiento bajo control", "subtitle": "Gastos, ingresos e intereses de depósitos en una sola lista" },
@@ -59,7 +59,7 @@
       "frames": {
         "home":     { "title": "Presupuesto para cada categoría", "subtitle": "Límites, gastos y saldo restante del mes, directo en la pantalla principal" },
         "finances": { "title": "Todas tus finanzas en un solo lugar", "subtitle": "Cuentas, depósitos, suscripciones y préstamos, sin conectar tu banco" },
-        "insights": { "title": "Mira a dónde se va tu dinero", "subtitle": "Saldo, gastos y flujo neto del mes, de un solo vistazo" },
+        "insights": { "title": "Mira a dónde se va tu dinero", "subtitle": "Tus gastos día a día y cuánto te queda hasta el sueldo" },
         "score":    { "title": "Tu salud financiera en un número", "subtitle": "Ahorros, presupuestos y colchón en una puntuación clara" },
         "topcat":   { "title": "Descubre tus mayores gastos", "subtitle": "Categorías de gasto con un desglose claro mes a mes" },
         "history":  { "title": "Cada movimiento bajo control", "subtitle": "Gastos, ingresos e intereses de depósitos en una sola lista" },
@@ -85,7 +85,7 @@
       "frames": {
         "home":     { "title": "Un budget pour chaque catégorie", "subtitle": "Limites, dépenses et solde du mois, dès l'écran d'accueil" },
         "finances": { "title": "Toutes vos finances au même endroit", "subtitle": "Comptes, dépôts, abonnements et crédits, sans connexion bancaire" },
-        "insights": { "title": "Voyez où part votre argent", "subtitle": "Solde, dépenses et flux net du mois, en un coup d'œil" },
+        "insights": { "title": "Voyez où part votre argent", "subtitle": "Vos dépenses jour par jour et ce qui reste jusqu'à la paie" },
         "score":    { "title": "Votre santé financière en une note", "subtitle": "Épargne, budgets et coussin de sécurité en un score clair" },
         "topcat":   { "title": "Découvrez vos plus grosses dépenses", "subtitle": "Catégories de dépenses avec répartition claire par mois" },
         "history":  { "title": "Chaque opération sous contrôle", "subtitle": "Dépenses, revenus et intérêts des dépôts, dans un seul fil" },
@@ -111,7 +111,7 @@
       "frames": {
         "home":     { "title": "Un budget pour chaque catégorie", "subtitle": "Limites, dépenses et solde du mois, dès l'écran d'accueil" },
         "finances": { "title": "Toutes vos finances au même endroit", "subtitle": "Comptes, dépôts, abonnements et crédits, sans connexion bancaire" },
-        "insights": { "title": "Voyez où part votre argent", "subtitle": "Solde, dépenses et flux net du mois, en un coup d'œil" },
+        "insights": { "title": "Voyez où part votre argent", "subtitle": "Vos dépenses jour par jour et ce qui reste jusqu'à la paie" },
         "score":    { "title": "Votre santé financière en une note", "subtitle": "Épargne, budgets et coussin de sécurité en un score clair" },
         "topcat":   { "title": "Découvrez vos plus grosses dépenses", "subtitle": "Catégories de dépenses avec répartition claire par mois" },
         "history":  { "title": "Chaque opération sous contrôle", "subtitle": "Dépenses, revenus et intérêts des dépôts, dans un seul fil" },
@@ -143,7 +143,7 @@
         "debts":   { "title": "Kim kime, ne zamana kadar borçlu", "subtitle": "Verilen ve alınan borçlar, geri ödemeleriyle" },
         "home":     { "title": "Her kategori için ayrı bütçe", "subtitle": "Limitler, harcamalar ve kalan, ana ekranda" },
         "finances": { "title": "Tüm finansların tek yerde", "subtitle": "Hesaplar, mevduatlar, abonelikler ve krediler, banka bağlantısı olmadan" },
-        "insights": { "title": "Paran nereye gidiyor, gör", "subtitle": "Bakiye, harcamalar ve aylık net akış, ilk bakışta" },
+        "insights": { "title": "Paran nereye gidiyor, gör", "subtitle": "Gün gün harcamaların ve maaşa kadar kalan paran" },
         "score":    { "title": "Finansal sağlığının tek puanı", "subtitle": "Birikim, bütçeler ve güvence fonu, anlaşılır tek skorda" },
         "topcat":   { "title": "En büyük harcamalarını keşfet", "subtitle": "Aylara göre net dağılımıyla harcama kategorileri" },
         "history":  { "title": "Her işlem kontrol altında", "subtitle": "Harcamalar, gelirler ve mevduat faizleri, tek akışta" },
@@ -164,7 +164,7 @@
       "frames": {
         "home":     { "title": "Orçamento para cada categoria", "subtitle": "Limites, gastos e quanto sobra no mês, direto na tela inicial" },
         "finances": { "title": "Todas as suas finanças em um só lugar", "subtitle": "Contas, poupança, assinaturas e empréstimos, sem conectar seu banco" },
-        "insights": { "title": "Veja para onde seu dinheiro vai", "subtitle": "Saldo, despesas e fluxo do mês, tudo em um olhar" },
+        "insights": { "title": "Veja para onde seu dinheiro vai", "subtitle": "Seus gastos dia a dia e quanto resta até o salário" },
         "score":    { "title": "A nota da sua saúde financeira", "subtitle": "Poupança, orçamentos e reserva de emergência em uma única nota" },
         "topcat":   { "title": "Descubra seus maiores gastos", "subtitle": "Categorias de despesas com análise clara mês a mês" },
         "history":  { "title": "Cada transação sob controle", "subtitle": "Gastos, receitas e rendimentos da poupança em uma só lista" },
@@ -190,7 +190,7 @@
       "frames": {
         "home":     { "title": "Un budget per ogni categoria", "subtitle": "Limiti, spese e quanto ti resta nel mese, subito in home" },
         "finances": { "title": "Tutte le tue finanze in un posto", "subtitle": "Conti, depositi, abbonamenti e prestiti, senza collegare la banca" },
-        "insights": { "title": "Scopri dove vanno i tuoi soldi", "subtitle": "Saldo, spese e flusso netto del mese, a colpo d'occhio" },
+        "insights": { "title": "Scopri dove vanno i tuoi soldi", "subtitle": "Le spese giorno per giorno e quanto resta fino allo stipendio" },
         "score":    { "title": "La tua salute finanziaria, in un voto", "subtitle": "Risparmi, budget e fondo di emergenza in un punteggio chiaro" },
         "topcat":   { "title": "Conosci le tue spese principali", "subtitle": "Categorie di spesa con ripartizione mensile chiara" },
         "history":  { "title": "Ogni movimento sotto controllo", "subtitle": "Spese, entrate e interessi sui depositi in un'unica cronologia" },
@@ -216,7 +216,7 @@
       "frames": {
         "home":     { "title": "Бюджет для кожної категорії", "subtitle": "Ліміти, витрати й залишок на місяць, одразу на головному екрані" },
         "finances": { "title": "Усі ваші фінанси в одному місці", "subtitle": "Рахунки, депозити, підписки й кредити, без доступу до банку" },
-        "insights": { "title": "Видно, куди йдуть гроші", "subtitle": "Баланс, витрати й чистий потік за місяць, з першого погляду" },
+        "insights": { "title": "Видно, куди йдуть гроші", "subtitle": "Витрати по днях і скільки можна витрачати до зарплати" },
         "score":    { "title": "Оцінка вашого фінансового здоров'я", "subtitle": "Заощадження, бюджети й подушка безпеки в одному зрозумілому балі" },
         "topcat":   { "title": "Дізнайтеся свої найбільші витрати", "subtitle": "Категорії витрат із наочною розбивкою за місяцями" },
         "history":  { "title": "Кожна операція під контролем", "subtitle": "Витрати, доходи й відсотки за депозитами в одній стрічці" },
@@ -242,7 +242,7 @@
       "frames": {
         "home":     { "title": "カテゴリごとに\n予算を管理", "subtitle": "今月の予算・支出・残りが、\nホーム画面でひと目でわかる" },
         "finances": { "title": "すべてのお金を\nこれひとつで", "subtitle": "口座・定期預金・サブスク・\nローンも、銀行連携なしで" },
-        "insights": { "title": "お金の行き先が\n見えてくる", "subtitle": "残高・支出・月々の収支を、\nひと目で確認" },
+        "insights": { "title": "お金の行き先が\n見えてくる", "subtitle": "日ごとの支出と、\n給料日までに使える金額" },
         "score":    { "title": "家計の健康状態を\nスコアで", "subtitle": "貯蓄・予算・もしもの備えを、\nひとつの数字に" },
         "topcat":   { "title": "一番の出費はどこ？", "subtitle": "カテゴリ別の支出を、\n月ごとにわかりやすく" },
         "history":  { "title": "すべての取引を\nこの手の中に", "subtitle": "支出・収入・預金利息まで、\nひとつの履歴で" },
@@ -268,7 +268,7 @@
       "frames": {
         "home":     { "title": "카테고리별 예산이\n한눈에", "subtitle": "한 달 한도, 지출, 남은 금액을 홈 화면에서 바로 확인해요" },
         "finances": { "title": "모든 자산을 한곳에서", "subtitle": "계좌, 예금, 구독, 대출을 은행 연동 없이 관리해요" },
-        "insights": { "title": "돈이 어디로\n가는지 보여요", "subtitle": "잔액, 지출, 한 달 순흐름을 그래프 하나로" },
+        "insights": { "title": "돈이 어디로\n가는지 보여요", "subtitle": "날마다 쓴 돈과\n월급날까지 쓸 수 있는 돈" },
         "score":    { "title": "내 금융 건강 점수", "subtitle": "저축, 예산, 비상금을 알기 쉬운 점수 하나로" },
         "topcat":   { "title": "가장 큰 지출을\n찾아보세요", "subtitle": "카테고리별 지출을\n월별로 한눈에 비교해요" },
         "history":  { "title": "모든 내역이 한 줄로", "subtitle": "지출, 수입, 예금 이자까지\n하나의 타임라인에" },
@@ -294,7 +294,7 @@
       "frames": {
         "home":     { "title": "A budget for every category", "subtitle": "Limits, spending, and what's left, right on your home screen" },
         "finances": { "title": "All your money in one place", "subtitle": "Accounts, deposits, subscriptions, and loans. No bank login required" },
-        "insights": { "title": "See exactly where your money goes", "subtitle": "Balance, spending, and net cash flow at a glance" },
+        "insights": { "title": "See exactly where your money goes", "subtitle": "Spending day by day, and how much is left until payday" },
         "score":    { "title": "Know your financial health", "subtitle": "Savings, budgets, and safety net in one simple score" },
         "topcat":   { "title": "Spot your biggest expenses", "subtitle": "A clear breakdown of spending by category, month over month" },
         "history":  { "title": "Every transaction, under control", "subtitle": "Expenses, income, and deposit interest in one feed" },
@@ -320,7 +320,7 @@
       "frames": {
         "home":     { "title": "Бюджет по каждой категории", "subtitle": "Лимиты, траты и остаток на месяц сразу на главном экране" },
         "finances": { "title": "Все ваши финансы в одном месте", "subtitle": "Счета, депозиты, подписки и кредиты без привязки банка" },
-        "insights": { "title": "Видно, куда уходят деньги", "subtitle": "Баланс, расходы и чистый поток за месяц с первого взгляда" },
+        "insights": { "title": "Видно, куда уходят деньги", "subtitle": "Траты по дням и сколько можно тратить до зарплаты" },
         "score":    { "title": "Оценка вашего финансового здоровья", "subtitle": "Сбережения, бюджеты и подушка в одном понятном балле" },
         "topcat":   { "title": "Узнайте свои главные траты", "subtitle": "Категории расходов с наглядной разбивкой по месяцам" },
         "history":  { "title": "Каждая операция под контролем", "subtitle": "Траты, доходы и проценты по депозитам в одной ленте" },
@@ -346,7 +346,7 @@
       "frames": {
         "home":     { "title": "Әр санатқа бюджет", "subtitle": "Айлық лимит, шығыс және қалдық бірден басты бетте" },
         "finances": { "title": "Барлық қаржыңыз бір жерде", "subtitle": "Шоттар, депозиттер, жазылымдар мен несиелер, банкті байланыстырмай" },
-        "insights": { "title": "Ақшаның қайда кететіні көрінеді", "subtitle": "Айлық баланс, шығыстар мен таза ағын бір қарағанда" },
+        "insights": { "title": "Ақшаның қайда кететіні көрінеді", "subtitle": "Күнделікті шығыс пен жалақыға дейін қанша жұмсауға болатыны" },
         "score":    { "title": "Қаржыңыз қаншалықты сау", "subtitle": "Жинақ, бюджеттер мен резервтік қор бір түсінікті баллда" },
         "topcat":   { "title": "Ең үлкен шығыстарды біліңіз", "subtitle": "Шығыс санаттары, айлар бойынша көрнекі бөлінісімен" },
         "history":  { "title": "Әр операция бақылауда", "subtitle": "Шығыстар, кірістер мен депозит пайыздары бір тізімде" },

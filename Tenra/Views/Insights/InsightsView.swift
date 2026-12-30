@@ -114,6 +114,14 @@ struct InsightsView: View {
         .accessibilityValue(insightsViewModel.currentGranularity.displayName)
     }
 
+    /// Not on the store's pictures, which stay long after the window closes.
+    private var showsYearReview: Bool {
+        #if DEBUG
+        if ScreenshotDemoMode.isActive { return false }
+        #endif
+        return YearReviewWindow.year(on: Date()) != nil
+    }
+
     // MARK: - Sections
 
     @ViewBuilder
@@ -144,7 +152,7 @@ struct InsightsView: View {
                 .screenPadding()
             // The year in review, from 15 December to 31 January (YearReviewLink). Outside the
             // window not even its empty frame, which would take the stack's spacing.
-            if YearReviewWindow.year(on: Date()) != nil {
+            if showsYearReview {
                 YearReviewLink()
                     .screenPadding()
             }

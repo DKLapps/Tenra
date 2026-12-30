@@ -99,6 +99,8 @@ enum ScreenshotDemoMode {
             "homeBackgroundMode": "none",
             "blurWallpaper": false,
             "homeBackgroundOpacity": 0.35,
+            // "Until payday" on Analytics runs to the demo's salary.
+            "payday": ScreenshotDemoDataset.payday,
             "quickAccessCurrencies": ["USD", "EUR"]
         ]
         if let data = try? JSONSerialization.data(withJSONObject: payload) {

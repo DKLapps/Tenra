@@ -114,6 +114,9 @@ enum ScreenshotDemoSeeder {
 
 struct ScreenshotDemoDataset {
 
+    /// The day of the month the demo's salary comes ("Until payday" on Analytics runs to it).
+    static let payday = 5
+
     let accounts: [Account]
     let categories: [CustomCategory]
     let transactions: [Transaction]
@@ -307,7 +310,7 @@ struct ScreenshotDemoDataset {
         /// What is left after the salary goes to the deposit, as a saver keeps it: one transfer
         /// from the card after the last salary, sized from the card's and the cash's balance
         /// (BalanceCalculationEngine, the app's own rule) so they hold about
-        /// `allowanceTargetEUR` a day until the month's end, on any capture date. Without it
+        /// `allowanceTargetEUR` a day until the next salary, on any capture date. Without it
         /// three months of surplus sat on the card. Never below a small rest on the card.
         mutating func buildSavingsTransfer() {
             let engine = BalanceCalculationEngine()
@@ -316,15 +319,15 @@ struct ScreenshotDemoDataset {
                 return engine.calculateBalance(account: AccountBalance.from(account), transactions: transactions)
             }
             let today = calendar.startOfDay(for: Date())
-            guard let monthEnd = calendar.dateInterval(of: .month, for: today)?.end,
-                  let daysLeft = calendar.dateComponents([.day], from: today, to: monthEnd).day else { return }
+            guard let payday = DailyAllowance.nextPayday(ScreenshotDemoDataset.payday, after: today, calendar: calendar),
+                  let daysLeft = calendar.dateComponents([.day], from: today, to: payday).day else { return }
             let card = balance(cardId)
             let everyday = card + balance(cashId)
             let target = local(Self.allowanceTargetEUR) * Double(max(daysLeft, 1))
             let amount = min(everyday - target, card - local(50))
             guard amount > 0 else { return }
-            // The day after the salary (the 5th), or the salary's own day when that is today.
-            guard let daysAgo = (0...31).first(where: { [5, 6].contains(dayOfMonth(daysAgo: $0)) }) else { return }
+            // The day after the salary, or the salary's own day when that is today.
+            guard let daysAgo = (0...31).first(where: { [ScreenshotDemoDataset.payday, ScreenshotDemoDataset.payday + 1].contains(dayOfMonth(daysAgo: $0)) }) else { return }
             let rounded = ScreenshotDemoCurrency.niceRound(amount, decimals: 0)
             transactions.append(Transaction(
                 id: "demo-tx-\(transactions.count)",
@@ -540,12 +543,13 @@ struct ScreenshotDemoDataset {
         mutating func buildTransactionHistory() {
             let monthlyLoanPayment = (accounts.first { $0.id == loanId }?.loanInfo?.monthlyPayment)
                 .map { NSDecimalNumber(decimal: $0).doubleValue } ?? local(280)
+            let lastMonth = calendar.date(byAdding: .month, value: -1, to: Date()) ?? Date()
 
             for daysAgo in stride(from: 95, through: 0, by: -1) {
                 let dom = dayOfMonth(daysAgo: daysAgo)
 
                 switch dom {
-                case 5:
+                case ScreenshotDemoDataset.payday:
                     addIncome(daysAgo: daysAgo, eurBase: 2800, description: lexicon.salary, category: lexicon.salary)
                 case 3:
                     addExpense(daysAgo: daysAgo, eurBase: 850, description: lexicon.rent, presetId: "housing")
@@ -564,6 +568,9 @@ struct ScreenshotDemoDataset {
                 case 20:
                     addTransfer(daysAgo: daysAgo, eurBase: 220, targetId: savingsId,
                                 targetCurrency: savingsCurrency, description: lexicon.savingsTransfer)
+                case 17 where calendar.isDate(date(daysAgo: daysAgo), equalTo: lastMonth, toGranularity: .month):
+                    // Last month's one bigger expense (travel has no budget to break): this month's line on Analytics parts from it.
+                    addExpense(daysAgo: daysAgo, eurBase: 180, description: "Airbnb", presetId: "travel")
                 case 22:
                     addExpense(daysAgo: daysAgo, eurBase: 25, description: lexicon.pharmacy, presetId: "health")
                 case 27:
