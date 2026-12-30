@@ -407,6 +407,9 @@ The rest:
 - **Income saved as expenses** (data from 1.12 with a repeating salary): Home shows the card; the
   list has every record ticked and what the accounts gain; untick one, press «Исправить»: the
   rest become income, the balance grows by that sum, the card stays for the one left.
+- **Forecasts in Analytics**: with a salary recorded by hand and rent as a repeating payment,
+  «Прогноз баланса» is close to what a usual month leaves, its rows add up, and no red card comes for
+  someone who saves; a rent budget paid in full on the 1st is not in «Прогноз перерасхода».
 - **Resume a subscription** paused for a while: no payments appear for the days of the pause.
 - **Sharing the year in review** (build 116, the app not in English): the last page ›
   «Поделиться»: the sheet's title is «Картинка для сторис» and its button «Поделиться», not

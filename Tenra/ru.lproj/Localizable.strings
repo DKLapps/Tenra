@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Важное";
 "insights.projectedBalance" = "Прогноз баланса";
 "insights.in30Days" = "через 30 дней";
-"insights.recurringAndExpenses" = "Подписки + средние расходы";
+"insights.recurringAndExpenses" = "Регулярные и обычный месяц";
 "insights.currentBalance" = "Текущий баланс";
 "insights.cashFlowTrend" = "Тренд денежных потоков";
 "insights.breakdown" = "Детализация";
@@ -790,11 +790,11 @@
 "insights.formula.projectedBalance.heroLabel" = "Ожидаемый баланс к концу периода";
 "insights.formula.projectedBalance.formulaHeader" = "Как считается";
 "insights.formula.projectedBalance.row.currentBalance" = "Текущий баланс";
-"insights.formula.projectedBalance.row.recurringNet" = "Чистый поток подписок за период";
-"insights.formula.projectedBalance.row.avgExpenses" = "Средние непостоянные расходы за период";
+"insights.formula.projectedBalance.row.recurringNet" = "Регулярные доходы минус платежи за период";
+"insights.formula.projectedBalance.row.everydayNet" = "Остальные доходы минус расходы, в среднем";
 "insights.formula.projectedBalance.row.horizon" = "Горизонт";
 "insights.formula.projectedBalance.row.projected" = "Прогнозный баланс";
-"insights.formula.projectedBalance.explainer" = "Текущий баланс + (чистый поток подписок − средние непостоянные расходы), масштабированные на выбранный период. Простая линейная проекция предполагает, что последние 3 периода повторятся. Используйте для раннего сигнала, не как точный прогноз.";
+"insights.formula.projectedBalance.explainer" = "Текущий баланс плюс регулярные доходы минус регулярные платежи, плюс остальные доходы минус расходы. Остальное берётся в среднем за последние 3 полных месяца и пересчитывается на выбранный период. Расчёт предполагает, что эти месяцы повторятся: это ранний сигнал, а не точный прогноз.";
 "insights.formula.projectedBalance.rec.growing" = "Тренд вверх: текущий паттерн прибавляет к балансу за период.";
 "insights.formula.projectedBalance.rec.dropping" = "Просадка на %@ за период. Найдите категории, которые подняли расходы. Там вмешательство даёт максимальный эффект.";
 "insights.wealth.growth.compare" = "%@ к %@";
