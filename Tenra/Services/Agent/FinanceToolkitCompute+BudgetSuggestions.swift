@@ -30,7 +30,8 @@ extension FinanceToolkitCompute {
         guard let first = months.first, let last = months.last else { return ["categories": []] }
         let rates = RateSnapshot()
         var spent: [String: [String: Double]] = [:]
-        for tx in s.transactions where tx.type == .expense {
+        // As the limits count: without the accounts outside the total balance.
+        for tx in s.transactions where tx.type == .expense && !s.counted.isExcluded(tx) {
             let month = String(tx.date.prefix(7))
             guard month >= first, month <= last else { continue }
             spent[tx.category, default: [:]][month, default: 0] += baseAmount(tx, base: s.baseCurrency, rates: rates)

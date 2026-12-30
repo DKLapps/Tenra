@@ -50,7 +50,8 @@ extension FinanceToolkitCompute {
             guard key.count >= CategorySuggestionService.minimumMerchantLength else { continue }
             var tally = tallies[key] ?? MerchantTally()
             tally.records += 1
-            tally.total += baseAmount(tx, base: s.baseCurrency, rates: rates)
+            // Every record is named; the money is that of the accounts in the total balance.
+            if !s.counted.isExcluded(tx) { tally.total += baseAmount(tx, base: s.baseCurrency, rates: rates) }
             tally.names[tx.description.trimmingCharacters(in: .whitespacesAndNewlines), default: 0] += 1
             tally.categories[tx.category, default: 0] += 1
             tallies[key] = tally

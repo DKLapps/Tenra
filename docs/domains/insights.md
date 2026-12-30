@@ -31,9 +31,12 @@ expenses, its series, and the next payment of a loan last paid from it. One filt
 [`CountedMoney`](../../Tenra/Services/Transactions/CountedMoney.swift), applied where the snapshot is
 built (`InsightsViewModel`, `BackgroundInsightsRefresher`), never in a generator. Transfers stay: they
 date an account's last use. The same filter is behind Home (summary card, its gradient, category
-tiles), the widget's "spent today", Siri's answer and Ten's totals (`FinanceToolkitCompute.matching`,
-unless asked for that account), so they name one number. History, an account's screen, a category's
-screen and the limits in Categories still count every row. Pinned by `CountedMoneyTests`; the owner's
+tiles), the limits and the totals in Categories, a category's and a merchant's screen, the year in
+review, the widget's "spent today", Siri's answer and Ten's totals (`FinanceToolkitCompute.matching`,
+unless asked for that account), so they name one number. History and an account's screen keep every
+row, and so do the lists on a category's and a merchant's screen. The category totals are kept in
+the database: how they follow the toggle is in [categories.md](categories.md). Pinned by
+`CountedMoneyTests` and `CountedMoneyEverywhereTests` (one amount in nine places); the owner's
 decision is [2026-12-30](../decisions/2026-12-30-uncounted-accounts-spending.md).
 
 ## The screen

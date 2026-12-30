@@ -28,6 +28,7 @@ struct YearReviewLink: View {
         let ratesVersion: Int
         let baseCurrency: String
         let brands: MerchantBrands
+        let counted: CountedMoney
         let day: Date
         let isFullyInitialized: Bool
     }
@@ -44,6 +45,7 @@ struct YearReviewLink: View {
             ratesVersion: store.currencyRatesVersion,
             baseCurrency: coordinator.transactionsViewModel.appSettings.baseCurrency,
             brands: MerchantGroupStore.shared.brands,
+            counted: CountedMoney(accounts: store.accounts),
             day: Calendar.current.startOfDay(for: today),
             isFullyInitialized: coordinator.isFullyInitialized
         )

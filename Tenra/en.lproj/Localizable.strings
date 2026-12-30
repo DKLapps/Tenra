@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Add a deposit to track interest accrual and capitalization";
 "account.balanceSection" = "Balance";
 "account.includeInBalance" = "Include in balance";
-"account.includeInBalanceHint" = "Count this account in your total balance and analytics.";
+"account.includeInBalanceHint" = "Count this account in your total balance, analytics and budgets.";
 "finances.categories.title" = "Categories";
 "finances.categories.empty" = "No categories";
 "finances.subcategories.title" = "Subcategories";

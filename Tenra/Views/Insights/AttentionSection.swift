@@ -60,10 +60,11 @@ struct AttentionSection: View {
 
     private func openLimit(of categoryId: String) {
         guard let category = coordinator.transactionStore.categoryById[categoryId] else { return }
-        // A limit counts every row of its category, the accounts outside the balance too.
         let currency = coordinator.transactionStore.baseCurrency
         let suggested = (category.budgetAmount ?? 0) > 0 ? nil : AttentionItem.suggestedLimit(
-            forCategory: category.name, transactions: coordinator.transactionStore.transactions,
+            forCategory: category.name,
+            transactions: CountedMoney(accounts: coordinator.transactionStore.accounts)
+                .transactions(coordinator.transactionStore.transactions),
             baseCurrency: currency, rates: RateSnapshot()
         )
         limitForm = LimitForm(category: category, suggested: suggested)

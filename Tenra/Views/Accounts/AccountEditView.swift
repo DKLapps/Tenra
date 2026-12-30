@@ -74,7 +74,7 @@ struct AccountEditView: View {
                         UniversalRow(
                             String(localized: "account.includeInBalance", defaultValue: "Include in balance"),
                             icon: "sum",
-                            hint: String(localized: "account.includeInBalanceHint", defaultValue: "Count this account in your total balance and analytics."),
+                            hint: String(localized: "account.includeInBalanceHint", defaultValue: "Count this account in your total balance, analytics and budgets."),
                             accessory: .toggle($includeInBalance)
                         )
                     }

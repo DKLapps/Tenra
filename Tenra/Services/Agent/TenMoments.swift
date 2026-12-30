@@ -296,11 +296,12 @@ final class TenMoments {
         guard wantsMoment || wantsNotice else { return }
         let categories = coordinator.transactionStore.categories
         let transactions = coordinator.transactionStore.transactions
+        let counted = CountedMoney(accounts: coordinator.transactionStore.accounts)
         let base = coordinator.transactionsViewModel.appSettings.baseCurrency
         let rates = RateSnapshot()
         Task {
             let kept = await Task.detached(priority: .utility) {
-                TenMomentRules.budgetMonthKept(categories: categories, transactions: transactions, baseCurrency: base, now: now, rates: rates)
+                TenMomentRules.budgetMonthKept(categories: categories, transactions: counted.transactions(transactions), baseCurrency: base, now: now, rates: rates)
             }.value
             guard kept else { return }
             if wantsNotice { inbox.post([AssistantNotices.budgetMonth(key: key, now: now)], now: now) }

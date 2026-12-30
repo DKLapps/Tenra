@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Faiz tahakkukunu ve kapitalizasyonu takip etmek için bir mevduat ekle";
 "account.balanceSection" = "Bakiye";
 "account.includeInBalance" = "Bakiyeye dahil et";
-"account.includeInBalanceHint" = "Bu hesabı toplam bakiyene ve analizlere dahil et.";
+"account.includeInBalanceHint" = "Bu hesabı toplam bakiyene, analizlere ve bütçelere dahil et.";
 "finances.categories.title" = "Kategoriler";
 "finances.categories.empty" = "Kategori yok";
 "finances.subcategories.title" = "Alt kategoriler";

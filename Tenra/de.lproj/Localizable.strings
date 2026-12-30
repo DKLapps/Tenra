@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Fügen Sie ein Sparkonto hinzu, um Zinsen und Kapitalisierung zu verfolgen";
 "account.balanceSection" = "Kontostand";
 "account.includeInBalance" = "In Kontostand einbeziehen";
-"account.includeInBalanceHint" = "Dieses Konto im Gesamtkontostand und in der Analyse berücksichtigen.";
+"account.includeInBalanceHint" = "Dieses Konto im Gesamtkontostand, in der Analyse und in Budgets berücksichtigen.";
 "finances.categories.title" = "Kategorien";
 "finances.categories.empty" = "Keine Kategorien";
 "finances.subcategories.title" = "Unterkategorien";

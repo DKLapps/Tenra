@@ -240,12 +240,14 @@ struct MerchantDetailView: View {
     private func refresh() async {
         let all = transactionStore.transactions
         let counted = selection
+        let money = CountedMoney(accounts: transactionStore.accounts)
         let range = period.dateRange()
         let baseCurrency = transactionsViewModel.appSettings.baseCurrency
         let computed = await Task.detached(priority: .userInitiated) {
             MerchantHistory.summary(
                 of: counted,
                 in: all,
+                money: money,
                 periodStart: range.start,
                 periodEnd: range.end,
                 baseCurrency: baseCurrency

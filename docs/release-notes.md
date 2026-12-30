@@ -347,7 +347,9 @@ Tenra의 새로운 기능:
 - **Right figures in Analytics** (the owner, 2026-12-30, [domains/insights.md](domains/insights.md)):
   a period under way is compared with the same days of the one before, an ordinary month is an
   average of full months, the month's forecast counts each regular payment once, and an account
-  outside the total balance counts neither on Home nor in Analytics. The Worker takes its
+  outside the total balance counts neither on Home, in Analytics, in Categories nor in a limit (check
+  on the phone: turn «Учитывать в балансе» off on an account with spending, a category shows the same
+  smaller sum on Home and in «Категории»). The Worker takes its
   new counts since 2026-12-30 ([domains/analytics.md](domains/analytics.md)).
 
 - **A new Analytics screen** (the owner, 2026-12-30, [domains/insights.md](domains/insights.md) §The screen):

@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Пайыз есептелуін және капиталдандыруды қадағалау үшін депозит қосыңыз";
 "account.balanceSection" = "Баланс";
 "account.includeInBalance" = "Балансқа қосу";
-"account.includeInBalanceHint" = "Бұл шотты жалпы баланс пен аналитикада ескеру.";
+"account.includeInBalanceHint" = "Бұл шотты жалпы баланста, аналитикада және бюджеттерде ескеру.";
 "finances.categories.title" = "Санаттар";
 "finances.categories.empty" = "Санаттар жоқ";
 "finances.subcategories.title" = "Ішкі санаттар";

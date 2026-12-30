@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Ajoutez un compte épargne pour suivre les intérêts et la capitalisation";
 "account.balanceSection" = "Solde";
 "account.includeInBalance" = "Inclure dans le solde";
-"account.includeInBalanceHint" = "Comptabiliser ce compte dans votre solde total et vos analyses.";
+"account.includeInBalanceHint" = "Comptabiliser ce compte dans votre solde total, vos analyses et vos budgets.";
 "finances.categories.title" = "Catégories";
 "finances.categories.empty" = "Aucune catégorie";
 "finances.subcategories.title" = "Sous-catégories";

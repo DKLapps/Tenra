@@ -41,6 +41,7 @@ Touch points that must keep indexes in sync:
 | `loadData()` | `TransactionStore` | `buildLoadSnapshot` off main (lookups, subcategory indexes, cold-start aggregates) |
 | `updateBaseCurrency(_:)` | `TransactionStore` | `rebuildCategoryIndexes` — synchronous: the old totals are in the wrong unit |
 | `bumpCurrencyRatesVersion()` | `TransactionStore` | if `aggregatesAreFXStale` → `rebuildRealizedAggregates()` off main |
+| an account enters or leaves the total balance (the toggle, a deletion) | `rebuildAccountById` | `rebuildRealizedAggregates()` off main |
 | day rollover with a matured tx | `recalculateLedgerIfDayChanged` | `rebuildRealizedAggregates()` off main, then `recalculateAll` |
 
 ### Full rebuilds run off the main actor
@@ -88,6 +89,8 @@ All amounts are stored in `baseCurrency`. Conversion happens once at `applyAggre
 - the converted amount falls back to the raw amount (proportional, not exact)
 - `aggregatesAreFXStale = true` is set
 - on the next `bumpCurrencyRatesVersion()` the whole index is rebuilt
+
+⚠️ **Accounts outside the total balance are not in the buckets** ([`CountedMoney`](../../Tenra/Services/Transactions/CountedMoney.swift), the owner's decision [2026-12-30](../decisions/2026-12-30-uncounted-accounts-spending.md)): the limits and a category's totals name the same amount as Home and Analytics. `transactionIdsByCategoryName` keeps every row, for the history. The deltas filter by `categoryAggregatesCounted`, the accounts the map was built without, not by the accounts as they are now: until the rebuild after a change of the toggle lands, a removed row takes out exactly what was put in. The warm-start check counts the same rows, so a table saved by 1.12, which counted every account, is rebuilt once. Pinned by `CountedMoneyEverywhereTests`.
 
 ⚠️ Per CLAUDE.md ⚠️ #6, `Transaction.convertedAmount` is in account currency — DO NOT use it as a base-currency proxy.
 

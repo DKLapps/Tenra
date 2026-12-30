@@ -961,7 +961,7 @@
 "deposit.emptyDescription" = "Добавьте депозит, чтобы отслеживать начисление процентов и капитализацию";
 "account.balanceSection" = "Баланс";
 "account.includeInBalance" = "Учитывать в балансе";
-"account.includeInBalanceHint" = "Учитывать этот счёт в общем балансе и аналитике.";
+"account.includeInBalanceHint" = "Учитывать этот счёт в общем балансе, аналитике и бюджетах.";
 "finances.categories.title" = "Категории";
 "finances.categories.empty" = "Нет категорий";
 "finances.subcategories.title" = "Подкатегории";

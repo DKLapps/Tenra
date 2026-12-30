@@ -70,7 +70,7 @@ extension FinanceToolkitCompute {
             guard known.contains(id) else {
                 if inPeriod {
                     lostRecords += 1
-                    lostTotal += baseAmount(tx, base: s.baseCurrency, rates: rates)
+                    if !s.counted.isExcluded(tx) { lostTotal += baseAmount(tx, base: s.baseCurrency, rates: rates) }
                 }
                 continue
             }
@@ -78,7 +78,8 @@ extension FinanceToolkitCompute {
             tally.recordsAllTime += 1
             if tally.lastDate.map({ tx.date > $0 }) ?? true { tally.lastDate = tx.date }
             if inPeriod {
-                let amount = baseAmount(tx, base: s.baseCurrency, rates: rates)
+                // Every record is counted; the money is that of the accounts in the total balance.
+                let amount = s.counted.isExcluded(tx) ? 0 : baseAmount(tx, base: s.baseCurrency, rates: rates)
                 tally.records += 1
                 tally.total += amount
                 typeTotals[income, default: 0] += amount
