@@ -460,7 +460,10 @@ The steps are in [release.md](release.md); for this version:
 - **Timing**: the featuring nomination names 1.13 and the window 05.01-26.01.2027
   ([plan-growth.md](plan-growth.md) §3). If the version comes out before 5 January, the nomination's start
   and its words "planned for January 2027" have to change; a new sending to Apple waits for the
-  owner's own yes.
+  owner's own yes. The nomination Apple has still says that deposits, loans, debts and assets are Pro; the
+  words with the free limits are in `appstore/nomination.json` and go with the same yes.
+- **On the release day**: Ten's guide on what is free
+  ([backlog](backlog/2026-12-29-ten-guide-free-limits.md)), then step 10.
 
 **App Review notes**, in English, set from this block by `asc.py review-notes --version 1.13 --apply`:
 
