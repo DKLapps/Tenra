@@ -151,6 +151,7 @@ struct InsightDeepDiveView: View {
             // comparison card of the tab bar at the end.
             .padding(.vertical, AppSpacing.md)
         }
+        .softPagerEdges()
     }
 
     private var displayCurrency: String { pagesCurrency ?? currency }

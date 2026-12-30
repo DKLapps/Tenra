@@ -630,6 +630,7 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
             }
             .padding(.vertical, AppSpacing.md)
         }
+        .softPagerEdges()
     }
 
     // MARK: - Chart band (donut + centered side arrows)
