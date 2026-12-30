@@ -19,7 +19,8 @@ name: App Store Connect
 # --submit sends them for review), app-events lists them;
 # push-nomination saves the featuring nomination of appstore/nomination.json as a draft
 # (--submit sends it to Apple), nominations lists them, review-notes the version's App Review notes, prepare-review
-# a draft review submission with the version and the custom pages, never submitted.
+# a draft review submission with the version and the custom pages, submitted only with --submit in
+# args (the owner's yes).
 # Run: Actions → App Store Connect → Run workflow, or Claude through the GitHub API. The result is
 # in the run's summary. Same API key as TestFlight: the ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8
 # repository secrets (docs/asc.md).

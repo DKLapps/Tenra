@@ -19,9 +19,11 @@
                                                     descriptions whole
     python3 appstore/asc.py push-metadata [--apply] the texts in appstore/metadata.json: name and
                                                     subtitle (a version in preparation), promotional
-                                                    text, keywords, description; creates a missing
-                                                    locale from its `copyFrom`. Without --apply it
-                                                    only shows what would change
+                                                    text, keywords, description, the address of the
+                                                    privacy policy; moves the support and marketing
+                                                    addresses off the site's old host; creates a
+                                                    missing locale from its `copyFrom`. Without
+                                                    --apply it only shows what would change
     python3 appstore/asc.py certificates [--revoke-development [--keep 1] [--apply]]
                                                     the team's signing certificates. Every TestFlight
                                                     run on a fresh runner has Xcode create a
@@ -1935,6 +1937,7 @@ def metadata(app: str, version: str | None, descriptions: bool = False) -> None:
 
 
 METADATA = Path(__file__).resolve().parent / "metadata.json"
+OLD_SITE_HOST, SITE_HOST = "dkicekeeper.github.io", "dklapps.github.io"
 TEXT_LIMITS = {"name": 30, "subtitle": 30, "promotionalText": 170, "keywords": 100, "description": 4000}
 
 
@@ -1988,12 +1991,35 @@ def edited_keywords(current: str, fields: dict) -> tuple[str, list[str]]:
     return ",".join(words), no_room
 
 
+def app_info_changes(attrs: dict, fields: dict, policy: str | None, base: dict | None = None) -> dict:
+    """What to write to a locale of the app info: name and subtitle from its `fields`, and the
+    address of the privacy policy, the locale's own or the file's (`policy`). `base` is the
+    `copyFrom` locale of a localization that does not exist yet: it gives the name, and the
+    address only when the file has none."""
+    wanted = {k: fields[k] for k in ("name", "subtitle") if k in fields}
+    address = fields.get("privacyPolicyUrl", policy)
+    if address:
+        wanted["privacyPolicyUrl"] = address
+    if base is not None:
+        wanted = {"name": base.get("name"), "privacyPolicyUrl": base.get("privacyPolicyUrl"), **wanted}
+    return {k: v for k, v in wanted.items() if v and attrs.get(k) != v}
+
+
+def on_the_new_host(address: str | None) -> str | None:
+    """The same page on the host the site lives on: the old one answers 404 and moves people on by
+    a script, which Apple's checks do not run."""
+    if not address:
+        return address
+    parts = urllib.parse.urlsplit(address)
+    return parts._replace(netloc=SITE_HOST).geturl() if parts.netloc.lower() == OLD_SITE_HOST else address
+
+
 def push_metadata(app: str, apply: bool) -> None:
-    """The store texts of appstore/metadata.json. Name and subtitle live in the app info and change
-    only while a version is in preparation; promotional text changes any time; keywords and
-    description belong to the version named in the file. A locale missing in App Store Connect is
-    created from its `copyFrom` (description, URLs, What's New, privacy policy). Without `apply`
-    nothing is written."""
+    """The store texts of appstore/metadata.json. Name, subtitle and the privacy policy's address
+    live in the app info and change only while a version is in preparation; promotional text changes
+    any time; keywords, description, the support and marketing addresses belong to the version named
+    in the file. A locale missing in App Store Connect is created from its `copyFrom` (description,
+    URLs, What's New). Without `apply` nothing is written."""
     config = metadata_config()
     in_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     shown = lambda field, text: f"({len(text)} characters)" if field == "keywords" and in_actions else text
@@ -2019,21 +2045,19 @@ def push_metadata(app: str, apply: bool) -> None:
     existing, _ = get_all(f"/v1/appStoreVersions/{record['id']}/appStoreVersionLocalizations", {"limit": 50})
     version_locs = {item["attributes"]["locale"]: item for item in existing}
 
-    rows = []
+    policy = config.get("privacyPolicyUrl")
+    rows, addresses = [], []
     for locale, fields in config["locales"].items():
         source = fields.get("copyFrom")
-        # App info: name and subtitle.
-        wanted = {k: fields[k] for k in ("name", "subtitle") if k in fields}
+        # App info: name, subtitle, the privacy policy's address.
         current = info_locs.get(locale)
-        if wanted and not info:
-            rows.append([locale, "name, subtitle", "", "needs a version in preparation"])
-        elif info and (wanted or (current is None and source)):
+        if not info:
+            if policy or any(k in fields for k in ("name", "subtitle", "privacyPolicyUrl")):
+                rows.append([locale, "name, subtitle, privacyPolicyUrl", "", "needs a version in preparation"])
+        else:
             attrs = current["attributes"] if current else {}
-            changes = {k: v for k, v in wanted.items() if attrs.get(k) != v}
-            if current is None:
-                base = info_locs.get(source, {}).get("attributes", {}) if source else {}
-                changes = {"name": base.get("name"), "privacyPolicyUrl": base.get("privacyPolicyUrl"), **changes}
-                changes = {k: v for k, v in changes.items() if v}
+            base = None if current else info_locs.get(source, {}).get("attributes", {})
+            changes = app_info_changes(attrs, fields, policy, base)
             for field, value in changes.items():
                 rows.append([locale, field, attrs.get(field) or "", value])
             if apply and changes:
@@ -2057,6 +2081,7 @@ def push_metadata(app: str, apply: bool) -> None:
             rows.append([locale, "version texts", "", f"no {locale} yet: created while a version is in preparation"])
             continue
         attrs = current["attributes"] if current else {}
+        addresses.append([locale, attrs.get("supportUrl") or "", attrs.get("marketingUrl") or ""])
         changes = {}
         if "promotionalText" in fields:
             changes["promotionalText"] = fields["promotionalText"]
@@ -2085,6 +2110,10 @@ def push_metadata(app: str, apply: bool) -> None:
                 for field in ("description", "supportUrl", "marketingUrl", "whatsNew"):
                     if base.get(field) and not attrs.get(field) and field not in changes:
                         changes[field] = base[field]
+            for field in ("supportUrl", "marketingUrl"):
+                address = changes.get(field) or attrs.get(field)
+                if address:
+                    changes[field] = on_the_new_host(address)
         elif any(k in fields for k in ("keywords", "keywordsAdd", "keywordsRemove", "description", "descriptionReplace")):
             rows.append([locale, "keywords, description", "", f"version {config['version']} is not in preparation"])
         changes = {k: v for k, v in changes.items() if attrs.get(k) != v}
@@ -2100,6 +2129,8 @@ def push_metadata(app: str, apply: bool) -> None:
                     "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": record["id"]}}}}})
     title = f"Store texts, {config['version']}" + ("" if apply else " (dry run: --apply writes them)")
     table(title, ["Locale", "Field", "Now", "New"], [[r[0], r[1], str(r[2]).replace("|", "/"), str(r[3]).replace("|", "/")] for r in rows])
+    table(f"Support and marketing addresses of {config['version']}, as they were before this run",
+          ["Locale", "Support", "Marketing"], addresses)
 
 
 def store_pages(app: str, version: str | None) -> None:

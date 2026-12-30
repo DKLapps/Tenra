@@ -1,6 +1,7 @@
 {
-  "comment": "Store texts per locale for `asc.py push-metadata` (docs/asc.md): name and subtitle (30 characters, app info, only while a version is in preparation), promotionalText (170, any time), keywords (100, the whole field) or keywordsAdd / keywordsRemove (words changed in the field as it is), description (whole) or descriptionReplace ([now, new] pairs: a part of the description as it is). copyFrom fills what a new localization needs (description, support and marketing URLs, What's New, privacy policy URL) from another locale and takes its screenshots and iOS 27 art, unless screenshotsFrom names the folder of screenshots/final and screenshots/art to take them from (asc.py screenshot_source). en-GB: texts from ru, frames and art from kk, the Kazakh set composed only for it (App Store Connect has no Kazakh; decision D9, docs/archive/plans/plan-ads-readiness.md A6 item 0). No em dashes. Status: 1.13, the free limits and where the records are kept, as the privacy policy says (2026-12-30); the store shows no promotional text.",
+  "comment": "Store texts per locale for `asc.py push-metadata` (docs/asc.md): name and subtitle (30 characters, app info, only while a version is in preparation), promotionalText (170, any time), keywords (100, the whole field) or keywordsAdd / keywordsRemove (words changed in the field as it is), description (whole) or descriptionReplace ([now, new] pairs: a part of the description as it is). copyFrom fills what a new localization needs (description, support and marketing URLs, What's New, privacy policy URL) from another locale and takes its screenshots and iOS 27 art, unless screenshotsFrom names the folder of screenshots/final and screenshots/art to take them from (asc.py screenshot_source). en-GB: texts from ru, frames and art from kk, the Kazakh set composed only for it (App Store Connect has no Kazakh; decision D9, docs/archive/plans/plan-ads-readiness.md A6 item 0). privacyPolicyUrl is the address for every locale (one of its own wins). keywordsAdd that did not fit (the field is full) are reported as \"no room for\" and are not in the store: swap them for weaker words at the next ASO pass. No em dashes. Status: 1.13, the free limits, no one-time purchase, and where the records are kept, as the privacy policy says (2026-12-30); the store shows no promotional text.",
   "version": "1.13",
+  "privacyPolicyUrl": "https://dklapps.github.io/Tenra/privacy-policy.html",
   "locales": {
     "en-US": {
       "subtitle": "Expenses that log themselves",
@@ -25,6 +26,12 @@
         "финансы",
         "подписки",
         "контроль"
+      ],
+      "descriptionReplace": [
+        [
+          "Данные хранятся на вашем устройстве.",
+          "Записи хранятся на вашем устройстве."
+        ]
       ]
     },
     "uk": {
@@ -38,6 +45,14 @@
         [
           "Безкоштовно: щоденний облік витрат і до 3 рахунків. Pro відкриває безліміт рахунків, голосове введення, імпорт PDF/CSV, депозити та кредити.",
           "Безкоштовно: щоденний облік витрат і бюджети, а також 3 рахунки, 1 депозит, 1 кредит, 1 актив, 3 особисті борги, 10 голосових записів на місяць і 1 імпорт. Tenra Pro знімає ці ліміти."
+        ],
+        [
+          "Підписка або довічна ліцензія на ваш вибір.",
+          "Є місячна підписка та річна, з 14 днями безкоштовно."
+        ],
+        [
+          "Ваші дані зберігаються локально та у вашому iCloud.",
+          "Ваші записи зберігаються на вашому пристрої, а резервна копія у вашому iCloud."
         ]
       ]
     },
@@ -59,6 +74,10 @@
         [
           "Ihre Daten verlassen Ihr Gerät nur, wenn Sie das iCloud-Backup aktivieren.",
           "Fragen an Ten gehen erst nach Ihrer Zustimmung in die Cloud, und die anonyme Nutzungsstatistik können Sie in den Einstellungen abschalten."
+        ],
+        [
+          "Wählen Sie das Jahres-Abo mit 14 Tagen kostenloser Testphase – oder den einmaligen Lifetime-Kauf, ganz ohne Abo.",
+          "Wählen Sie das Jahres-Abo mit 14 Tagen kostenloser Testphase oder das Monats-Abo."
         ]
       ]
     },
@@ -119,6 +138,10 @@
         [
           "Vos données restent sur votre appareil et dans votre iCloud.",
           "Vos opérations sont enregistrées sur votre appareil, avec une sauvegarde dans votre propre iCloud."
+        ],
+        [
+          " Une licence à vie est également disponible si vous préférez payer une seule fois.",
+          ""
         ]
       ]
     },
@@ -145,6 +168,10 @@
         [
           "Vos données restent sur votre appareil et dans votre iCloud.",
           "Vos opérations sont enregistrées sur votre appareil, avec une sauvegarde dans votre propre iCloud."
+        ],
+        [
+          " Une licence à vie est également disponible si vous préférez payer une seule fois.",
+          ""
         ]
       ]
     },
@@ -229,6 +256,10 @@
         [
           "はい。iCloud同期に対応しており、同じApple IDでそのままお使いいただけます。",
           "はい。新しい端末で同じApple Accountにサインインすると、iCloudのバックアップから復元できます。"
+        ],
+        [
+          "月額プラン・年額プラン（14日間の無料トライアル付き）・買い切りプランをご用意しています。",
+          "月額プランと年額プラン（14日間の無料トライアル付き）をご用意しています。"
         ]
       ]
     },
@@ -247,6 +278,10 @@
         [
           "데이터는 내 기기와 내 iCloud에만 저장돼요.",
           "기록은 내 기기에 저장되고, 백업은 내 iCloud에 보관돼요."
+        ],
+        [
+          "14일 무료 체험 후 구독하거나, 한 번 결제로 평생 이용하세요.",
+          "연간 구독은 14일 동안 무료로 체험할 수 있어요."
         ]
       ]
     },
@@ -255,7 +290,13 @@
       "screenshotsFrom": "kk",
       "name": "Tenra: Учёт расходов и бюджет",
       "subtitle": "Траты записываются сами",
-      "keywords": "финансы,деньги,доходы,кошелек,трекер,выписка,подписки,долги,копилка,кредит,ии,помощник,қаржы,шығын"
+      "keywords": "финансы,деньги,доходы,кошелек,трекер,выписка,подписки,долги,копилка,кредит,ии,помощник,қаржы,шығын",
+      "descriptionReplace": [
+        [
+          "Данные хранятся на вашем устройстве.",
+          "Записи хранятся на вашем устройстве."
+        ]
+      ]
     }
   }
 }
