@@ -878,7 +878,8 @@ final class TransactionStore {
                 targetAmount: transaction.targetAmount,
                 recurringSeriesId: transaction.recurringSeriesId,
                 recurringOccurrenceId: transaction.recurringOccurrenceId,
-                createdAt: transaction.createdAt
+                createdAt: transaction.createdAt,
+                isOneOff: transaction.isOneOff
             )
         } else {
             tx = transaction
@@ -926,7 +927,8 @@ final class TransactionStore {
                     targetAmount: tx.targetAmount,
                     recurringSeriesId: tx.recurringSeriesId,
                     recurringOccurrenceId: tx.recurringOccurrenceId,
-                    createdAt: tx.createdAt
+                    createdAt: tx.createdAt,
+                    isOneOff: tx.isOneOff
                 )
             } else {
                 return tx
@@ -1061,6 +1063,15 @@ final class TransactionStore {
         // Apply event
         try await apply(event)
 
+    }
+
+    /// Marks a purchase as one-off, or takes the mark off (the week's review, the edit form). Past
+    /// `validate`, as links to a subscription go: nothing else changes, and a category renamed or
+    /// deleted since would refuse it.
+    func setOneOff(_ isOneOff: Bool, transactionId: String) async throws {
+        guard let old = transactionById[transactionId] else { throw TransactionStoreError.transactionNotFound }
+        guard old.isOneOff != isOneOff else { return }
+        try await apply(TransactionEvent.updated(old: old, new: old.withOneOff(isOneOff)))
     }
 
     /// Updates several existing transactions as ONE `.bulkUpdated` event: one state pass,

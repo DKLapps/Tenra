@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "Усі показники";
 "analytics.first.soFar" = "Поки видно";
 "analytics.first.text" = "Прогноз з’явиться за два тижні, порівняння після повного місяця";
+"analytics.attention.setLimit" = "Задати ліміт";
+"analytics.attention.changeLimit" = "Змінити ліміт";
+"analytics.attention.openSubscription" = "Відкрити підписку";
+"analytics.attention.fine" = "Усе гаразд";
+"analytics.attention.hidden" = "Картку приховано";
+
+/* What if */
+"analytics.goal.remove" = "Прибрати ціль";
+"analytics.goal.upTo" = "Можна до %@ на день";
+"analytics.goal.until" = "Ціль до зарплати %@";
+"analytics.goal.monthEnd" = "Ціль до кінця місяця";
+"analytics.goal.over" = "Більше, ніж є: вистачить на %@ на день";
+"analytics.whatIf.title" = "А якщо…";
+"analytics.whatIf.empty.title" = "Немає рахунку для розрахунку";
+"analytics.whatIf.empty.text" = "Додайте рахунок і враховуйте його в балансі";
+"analytics.whatIf.unchanged.short" = "Без змін не вистачить %@";
+"analytics.whatIf.unchanged.left" = "Без змін залишиться %@";
+"analytics.whatIf.day.short" = "До %@ не вистачить";
+"analytics.whatIf.day.left" = "До %@ залишиться";
+"analytics.whatIf.payday.short" = "До зарплати не вистачить";
+"analytics.whatIf.payday.left" = "До зарплати залишиться";
+"analytics.whatIf.monthEnd.short" = "До кінця місяця не вистачить";
+"analytics.whatIf.monthEnd.left" = "До кінця місяця залишиться";
+"analytics.whatIf.chart" = "Гроші день за днем";
+"analytics.whatIf.legend" = "якщо нічого не міняти";
+"analytics.whatIf.perDay" = "Витрати на день";
+"analytics.whatIf.addPurchase" = "Додати покупку";
+"analytics.whatIf.addIncome" = "Додати дохід";
+"analytics.whatIf.keepTo" = "Триматися %@ на день";
+"analytics.whatIf.goalNote" = "Ціль з’явиться в «Аналітиці» та у віджеті";
+"analytics.whatIf.income" = "Дохід";
+"analytics.whatIf.purchase" = "Покупка";
+"analytics.whatIf.notRecorded" = "Це лише прикидка, у записи нічого не потрапить";
+"analytics.whatIf.date" = "День";
+"analytics.whatIf.name" = "Назва";
+
+/* Week in review */
+"analytics.week.title" = "Розбір тижня";
+"analytics.week.skip" = "Пропустити";
+"analytics.week.ask" = "Це була разова покупка?";
+"analytics.week.oneOff" = "Разова";
+"analytics.week.often" = "Так буває часто";
+"analytics.week.note" = "Разова покупка не потрапить у прогнози";
+"analytics.week.usual.merchant" = "Зазвичай тут близько %@ за раз";
+"analytics.week.usual.category" = "%1$@: зазвичай близько %2$@ за раз";
+"analytics.week.usual.all" = "Звичайна покупка у вас близько %@";
+"analytics.week.done.title" = "Тиждень розібрано";
+"analytics.week.done.pace" = "Звичайний день тепер %1$@, був %2$@";
+"analytics.week.done.left" = "Разові покупки більше не впливають на прогнози";
+"analytics.week.done.same" = "Прогнози залишилися такими самими";
+"analytics.week.done.list" = "Разові покупки";
+"analytics.week.done.takeBack" = "Враховувати";
+"transaction.oneOff" = "Разова покупка";

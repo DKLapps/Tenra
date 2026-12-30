@@ -6,8 +6,8 @@
 //  about the person's money in UserDefaults and in files of its own. The payments the Wallet and
 //  bank notification automations recorded, the merchants with their categories, brands, names and
 //  logos, the cards with their accounts, the account each category is paid from, the merchants of
-//  subscriptions, the order of the lists, Ten's messages on Home, the searches, the reminders
-//  that name a payment, and the CSV files made for an export or an import.
+//  subscriptions, the order of the lists, Ten's messages on Home, the answers given in Analytics,
+//  the searches, the reminders that name a payment, and the CSV files made for an export or an import.
 //
 //  What stays is what the dialog names (`alert.deleteAllData.message`): the backups, the app's
 //  settings, Ten's wardrobe (TenWardrobeStore, with the moments already shown) and Tenra Pro with
@@ -30,6 +30,8 @@ struct RememberedDataEraser {
     private let learnedAccounts: VoiceLearningStore
     private let accountOrder: AccountOrderManager
     private let inbox: AssistantInbox
+    private let dismissals: AttentionDismissals
+    private let weekAnswers: WeekReviewAnswers
     /// The pictures the person chose as logos.
     private let logosDirectory: URL
     /// Where an export and an imported file's copy are kept.
@@ -47,6 +49,8 @@ struct RememberedDataEraser {
         learnedAccounts: VoiceLearningStore? = nil,
         accountOrder: AccountOrderManager? = nil,
         inbox: AssistantInbox? = nil,
+        dismissals: AttentionDismissals? = nil,
+        weekAnswers: WeekReviewAnswers? = nil,
         logosDirectory: URL = UserLogoStore.directory,
         temporaryDirectory: URL = FileManager.default.temporaryDirectory
     ) {
@@ -60,6 +64,8 @@ struct RememberedDataEraser {
         self.learnedAccounts = learnedAccounts ?? .shared
         self.accountOrder = accountOrder ?? .shared
         self.inbox = inbox ?? .shared
+        self.dismissals = dismissals ?? .shared
+        self.weekAnswers = weekAnswers ?? .shared
         self.logosDirectory = logosDirectory
         self.temporaryDirectory = temporaryDirectory
     }
@@ -90,6 +96,8 @@ struct RememberedDataEraser {
         learnedAccounts.reset()
         accountOrder.clearAllOrders()
         inbox.clear()
+        dismissals.clear()
+        weekAnswers.clear()
         Self.looseKeys.forEach(defaults.removeObject(forKey:))
         eraseFiles()
     }

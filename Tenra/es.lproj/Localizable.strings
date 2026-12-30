@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "Todas las cifras";
 "analytics.first.soFar" = "Hasta ahora";
 "analytics.first.text" = "La previsión llega en dos semanas, las comparaciones tras un mes completo";
+"analytics.attention.setLimit" = "Fijar límite";
+"analytics.attention.changeLimit" = "Cambiar límite";
+"analytics.attention.openSubscription" = "Abrir suscripción";
+"analytics.attention.fine" = "Está bien";
+"analytics.attention.hidden" = "Tarjeta oculta";
+
+/* What if */
+"analytics.goal.remove" = "Quitar objetivo";
+"analytics.goal.upTo" = "Puedes gastar hasta %@ al día";
+"analytics.goal.until" = "Tu objetivo hasta el sueldo del %@";
+"analytics.goal.monthEnd" = "Tu objetivo hasta fin de mes";
+"analytics.goal.over" = "Más de lo que hay: alcanza para %@ al día";
+"analytics.whatIf.title" = "¿Y si…?";
+"analytics.whatIf.empty.title" = "No hay cuenta para calcular";
+"analytics.whatIf.empty.text" = "Añade una cuenta e inclúyela en el saldo";
+"analytics.whatIf.unchanged.short" = "Sin cambios faltarán %@";
+"analytics.whatIf.unchanged.left" = "Sin cambios sobrarán %@";
+"analytics.whatIf.day.short" = "Faltarán el %@";
+"analytics.whatIf.day.left" = "Quedarán el %@";
+"analytics.whatIf.payday.short" = "Faltarán para el sueldo";
+"analytics.whatIf.payday.left" = "Quedarán al cobrar";
+"analytics.whatIf.monthEnd.short" = "Faltarán a fin de mes";
+"analytics.whatIf.monthEnd.left" = "Quedarán a fin de mes";
+"analytics.whatIf.chart" = "El dinero día a día";
+"analytics.whatIf.legend" = "si nada cambia";
+"analytics.whatIf.perDay" = "Gasto al día";
+"analytics.whatIf.addPurchase" = "Añadir compra";
+"analytics.whatIf.addIncome" = "Añadir ingreso";
+"analytics.whatIf.keepTo" = "Mantener %@ al día";
+"analytics.whatIf.goalNote" = "El objetivo aparecerá en Análisis y en el widget";
+"analytics.whatIf.income" = "Ingreso";
+"analytics.whatIf.purchase" = "Compra";
+"analytics.whatIf.notRecorded" = "Es solo una prueba, no se registra nada";
+"analytics.whatIf.date" = "Día";
+"analytics.whatIf.name" = "Nombre";
+
+/* Week in review */
+"analytics.week.title" = "Repaso de la semana";
+"analytics.week.skip" = "Omitir";
+"analytics.week.ask" = "¿Fue una compra puntual?";
+"analytics.week.oneOff" = "Puntual";
+"analytics.week.often" = "Pasa a menudo";
+"analytics.week.note" = "Una compra puntual no entra en las previsiones";
+"analytics.week.usual.merchant" = "Aquí suele ser cerca de %@ por visita";
+"analytics.week.usual.category" = "%1$@: suele ser cerca de %2$@ cada vez";
+"analytics.week.usual.all" = "Tu compra habitual ronda %@";
+"analytics.week.done.title" = "Semana repasada";
+"analytics.week.done.pace" = "Tu día habitual es ahora de %1$@, antes %2$@";
+"analytics.week.done.left" = "Las compras puntuales ya no cuentan en las previsiones";
+"analytics.week.done.same" = "Las previsiones siguen igual";
+"analytics.week.done.list" = "Compras puntuales";
+"analytics.week.done.takeBack" = "Volver a contar";
+"transaction.oneOff" = "Compra puntual";

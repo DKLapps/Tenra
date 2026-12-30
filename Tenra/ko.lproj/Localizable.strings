@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "모든 수치";
 "analytics.first.soFar" = "지금까지";
 "analytics.first.text" = "예상은 2주 뒤, 비교는 한 달을 채운 뒤에 나와요";
+"analytics.attention.setLimit" = "한도 정하기";
+"analytics.attention.changeLimit" = "한도 바꾸기";
+"analytics.attention.openSubscription" = "구독 열기";
+"analytics.attention.fine" = "괜찮아요";
+"analytics.attention.hidden" = "카드를 숨겼어요";
+
+/* What if */
+"analytics.goal.remove" = "목표 없애기";
+"analytics.goal.upTo" = "하루 %@까지 쓸 수 있어요";
+"analytics.goal.until" = "%@ 월급날까지 목표";
+"analytics.goal.monthEnd" = "월말까지 목표";
+"analytics.goal.over" = "남은 돈보다 많아요. 하루 %@면 충분해요";
+"analytics.whatIf.title" = "만약에…";
+"analytics.whatIf.empty.title" = "계산할 계좌가 없어요";
+"analytics.whatIf.empty.text" = "계좌를 추가하고 잔액에 포함해 주세요";
+"analytics.whatIf.unchanged.short" = "그대로면 %@ 부족해요";
+"analytics.whatIf.unchanged.left" = "그대로면 %@ 남아요";
+"analytics.whatIf.day.short" = "%@까지 부족한 돈";
+"analytics.whatIf.day.left" = "%@에 남는 돈";
+"analytics.whatIf.payday.short" = "월급날까지 부족한 돈";
+"analytics.whatIf.payday.left" = "월급날에 남는 돈";
+"analytics.whatIf.monthEnd.short" = "월말까지 부족한 돈";
+"analytics.whatIf.monthEnd.left" = "월말에 남는 돈";
+"analytics.whatIf.chart" = "날짜별 돈";
+"analytics.whatIf.legend" = "아무것도 안 바꾸면";
+"analytics.whatIf.perDay" = "하루 지출";
+"analytics.whatIf.addPurchase" = "지출 추가";
+"analytics.whatIf.addIncome" = "수입 추가";
+"analytics.whatIf.keepTo" = "하루 %@ 지키기";
+"analytics.whatIf.goalNote" = "목표는 분석과 위젯에 보여요";
+"analytics.whatIf.income" = "수입";
+"analytics.whatIf.purchase" = "지출";
+"analytics.whatIf.notRecorded" = "시험 삼아 넣는 것이라 기록되지 않아요";
+"analytics.whatIf.date" = "날짜";
+"analytics.whatIf.name" = "이름";
+
+/* Week in review */
+"analytics.week.title" = "한 주 돌아보기";
+"analytics.week.skip" = "건너뛰기";
+"analytics.week.ask" = "한 번뿐인 지출이었나요?";
+"analytics.week.oneOff" = "한 번뿐";
+"analytics.week.often" = "자주 있어요";
+"analytics.week.note" = "한 번뿐인 지출은 예측에 넣지 않아요";
+"analytics.week.usual.merchant" = "여기서는 보통 한 번에 약 %@";
+"analytics.week.usual.category" = "%1$@: 보통 한 번에 약 %2$@";
+"analytics.week.usual.all" = "평소 지출은 약 %@";
+"analytics.week.done.title" = "한 주를 다 봤어요";
+"analytics.week.done.pace" = "평소 하루 지출은 이제 %1$@, 전에는 %2$@였어요";
+"analytics.week.done.left" = "한 번뿐인 지출은 이제 예측에 영향을 주지 않아요";
+"analytics.week.done.same" = "예측은 그대로예요";
+"analytics.week.done.list" = "한 번뿐인 지출";
+"analytics.week.done.takeBack" = "되돌리기";
+"transaction.oneOff" = "한 번뿐인 지출";

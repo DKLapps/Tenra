@@ -38,7 +38,7 @@ decision is [2026-12-30](../decisions/2026-12-30-uncounted-accounts-spending.md)
 
 ## The screen
 
-`InsightsView`, since 1.13 ([plan](../plans/2026-12-30-analytics-screen.md)), around three questions:
+`InsightsView`, since 1.13 ([plan](../archive/plans/2026-12-30-analytics-screen.md)), around three questions:
 how the period goes, whether the money lasts until payday, what is worth a look. Top to bottom:
 
 | Section | What it says | Follows the period menu |
@@ -66,13 +66,21 @@ how the period goes, whether the money lasts until payday, what is worth a look.
   rose, a limit at risk, a category that keeps rising, a check that grew, in that order; each
   category, subscription or shop once. Its figures come from the insights (`Insight.subject` holds
   what an insight is about and the figure it is compared with), so a push names the same ones.
+- **The buttons** (`AttentionItem.Action`) open and change nothing by themselves: "Set a limit" the
+  category's form with a limit to start from (`suggestedLimit`: an ordinary month, rounded up),
+  "Change the limit" the same form, "Open subscription" its screen. **"It's fine"**
+  (`AttentionDismissals`, on the phone, cleared with the data) hides the card until a new reason: a
+  limit's or the month's next period, a price above the answered one, a category or a check that grew
+  by another tenth. The push about it stays quiet as well (`audible`, in both places that hand insights
+  to `InsightSignalService`).
 - **The first week** (`recordedDays` < 7): `FirstDaysSection` in place of the sections: the sums since
   the first record, the categories without comparisons (under Expenses), when the rest comes, and the question about
   payday. No period menu. The soft paywall on the tab waits for the first conclusions too (`TabViews`).
 - **Pages** open by value: an `Insight`, or an `InsightsPage` (`.summary`, `.healthScore`, `.balance`,
-  `.category(key)`), whose destinations stand outside the part a format change rebuilds.
-- **A merchant's row** opens its screen (`InsightsPage.merchant`, `MerchantDetailView`; a brand by one
-  of its points), as a category's row opens the category.
+  `.category(key)`, `.merchant(name)`, `.subscription(seriesId)`, `.whatIf`, `.weekReview`), whose
+  destinations stand outside the part a format change rebuilds.
+- **A merchant's row** opens its screen (`MerchantDetailView`; a brand by one of its points), as a
+  category's row opens the category.
 - **Ready questions** open Ten with `AssistantTopic.question(text)`, asked at once.
 - The available balance opens `total_wealth` under the row's own title (`InsightDetailView(insight:currency:title:)`):
   its total is computed from the SAME account filter as `availableBalance` (`!isLoan && includeInBalance`).
@@ -86,7 +94,40 @@ how the period goes, whether the money lasts until payday, what is worth a look.
 usual day beside it is `everydayPace`, the chart's own. Someone without a repeating income names a
 payday (`PaydaySheet`, `AppSettings.payday`, a day of the month): it moves the horizon and records nothing.
 
-Pinned by `AnalyticsScreenTests`, `DailyAllowanceTests`.
+**"What if…"** (`WhatIfView`, `InsightsPage.whatIf`, from the card's button): a slider for the daily pace,
+purchases and income tried on (never recorded), the money until payday as a line with a step at each
+payment against "if nothing changes". `WhatIfForecast` counts from the same `DailyAllowance.Value`, so
+Ten's `forecast_balance` with `spend_per_day` and `extra_changes` gives the same `left_at_this_pace`
+(`AgentForecastTests.theSliderAndTenAgree`). "Keep to … a day" writes `AppSettings.spendingGoal`
+(`SpendingGoal`: the pace, its currency, the day it ends): the card and the widget show it large, with
+how much there is to spend under it, until payday, another base currency or "Remove the goal".
+
+Pinned by `WhatIfForecastTests`, `AnalyticsScreenTests`, `AttentionDismissalsTests`, `DailyAllowanceTests`.
+
+### The week's review
+
+In the first three days of a week (`AppCalendar`), "The week in review" is the last of the three cards of
+"Worth a look" (`WeekReviewCard`), when last week had purchases far above the usual. `WeekReview.make` (pure,
+in the pass) compares each with what came before that week, over 90 days: the merchant's visits (3 or more:
+twice their median), else its category's purchases (three times), else everything (10 or more: four times),
+and only when the difference is over 3 % of a month's spending. Repeating payments, loan payments and
+purchases already marked are not asked about. `WeekReviewAnswers.remaining` leaves out what this week was
+answered or skipped and what the two cards above name already, and asks at most four.
+
+- **"One-off"** sets `Transaction.isOneOff` (CoreData v20, `TransactionStore.setOneOff`): the purchase stays
+  in every sum of what was spent, in budgets and in the categories; nothing predicts from it: the usual day
+  (`everydayPace`: the chart's end, "Until payday", "What if…", Ten), the ordinary month of the balance
+  forecast (`everydayMonth`), a limit's pace (`projectedSpent`) and the limit suggested, a category above usual,
+  the average check, "By day" and the large expense.
+- **"It happens often"** changes no record: the place is remembered with that amount and asked about again only
+  over 10 % above it.
+- **Taking it back**: the last page of the review lists what was marked, and the form of a marked purchase has a
+  "One-off purchase" switch. The last page also says the usual day before and after.
+- The questions are taken when the page opens (`WeekReviewView`), so an answer does not change the ones on it.
+  Every `Transaction` made from another one passes `isOneOff` on.
+
+Pinned by `WeekReviewTests` (the plan's example, the mark and its undo, a v19 store) and
+`BulkTransactionPersistenceTests.theOneOffMarkIsKeptInCoreData`.
 
 ## Balances are in each account's currency
 

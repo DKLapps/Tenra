@@ -546,5 +546,37 @@
 			<string>Күндік шығыс %d күннен кейін шығады</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Тағы %d төлем</string>
+			<key>other</key>
+			<string>Тағы %d төлем</string>
+		</dict>
+	</dict>
+	<key>analytics.week.questions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d сұрақ, шамамен бір минут</string>
+			<key>other</key>
+			<string>%d сұрақ, шамамен бір минут</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

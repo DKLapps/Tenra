@@ -356,7 +356,12 @@ Tenra의 새로운 기능:
   the money went against the same days before, the reserve, and the rest of the figures as a list. The
   first week has a page of its own, and the soft paywall there waits for it. Check on the phone: hold a
   finger on the chart and drag; the three sides; a category row opens its page and Back returns;
-  «Указать день зарплаты» moves the date.
+  «Указать день зарплаты» moves the date. The cards have buttons: a limit opens the category's form
+  filled in, a subscription its screen, «Всё в порядке» hides the card until a new reason. «А если…» on
+  "Until payday": drag the slider and the line follows; add a purchase; «Держаться … в день» shows on the
+  card and in the widget «На сегодня», «Убрать цель» takes it off. «Разбор недели» comes in the first three
+  days of a week, when last week had a purchase far above the usual: «Разовая» on one, the last page
+  says how the usual day changed and «Учитывать» counts it again; the purchase itself stays in the expenses.
 
 - **The consent before Ten's first cloud answer** (the owner, 2026-12-30) names everything that is sent: loans, deposits,
   regular payments, assets, merchants, the app's settings and the earlier messages of the chat were missing. The longer
@@ -378,7 +383,8 @@ Tenra의 새로운 기능:
   ✕ and Back close at once, with no question (his word of 2026-12-30); the add form, the transfer, the background's slider and the charts go back from the
   screen's edge only and no longer zoom out of a card
   ([design-system.md](design-system.md) §4 Closing a form).
-- **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
+- **The database** goes from v19 (1.12) to v20: one new field, the one-off mark, added by itself at the
+  first start (`WeekReviewTests.aV19StoreOpensAndKeepsTheMark`). The wardrobe and the looks
   are kept in UserDefaults and in the backup's `ten.json`.
 - **Free limits** (the owner's decision, [2026-12-29](decisions/2026-12-29-free-limits.md)): every
   section is open, Pro lifts how many ([domains/premium.md](domains/premium.md), Free limits); and
@@ -485,15 +491,14 @@ The steps are in [release.md](release.md); for this version:
 
 - **Order** (the owner, 2026-12-29): every task meant for 1.13 is finished first, then the owner checks the final
   build, then says yes to sending it. Nothing is submitted.
-- **Server** (step 2): deployed on 2026-12-30 from `62f4652` (Actions run 52770124666): it takes the counts of
-  PR 308 and PR 318 (`insight_card`, `insight_period`, `feature: analytics`), and Ten's guide names the settings by
-  section to a version that says `settings: sections` (1.12 keeps the old way). Nothing in `server/assistant` on
-  `main` is newer. A later stage of Analytics that adds a value needs a deploy of its own **before** its
-  TestFlight build: the Worker refuses a whole batch with one value it does not know. Write the date and the
-  commit here.
+- **Server** (step 2): deployed on 2026-12-30 after every stage of Analytics that adds a count (PR 308, 318 and
+  319), from `main` right after its merge: the Worker refuses a whole batch with one value it does
+  not know. With it Ten's guide names the settings by section to a version that says `settings: sections`
+  (1.12 keeps the old way). Before the TestFlight build check that nothing is newer: `git log <commit of the last
+  green deploy in Actions › Assistant server>..origin/main -- server/assistant` is empty.
 - **Build** (step 3): 123 from `19d945d` (2026-12-30) is the last one in TestFlight; it does not go. After it 1.13
   also takes the card "Regular payments" (PR 301) and the right figures (PR 308), both in `main`, the rest of the
-  Analytics plan ([plan](plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
+  Analytics plan ([plan](archive/plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
   with "Save". On 18 January the owner decides what to leave out if something is not ready. 1.13 has to be out
   before the end of January: 1.12 crashes on 1 and 2 February with a budget that resets on the 30th or 31st
   (fixed by PR 282).
@@ -504,7 +509,7 @@ The steps are in [release.md](release.md); for this version:
   before the nomination starts on 5 January. The owner names the day: `release-date --on` before the submission,
   or the release button in App Store Connect after the approval.
 - **Phone checks** (step 4): done by the owner on 123 (2026-12-30). On the final build: Analytics from top to
-  bottom, the first-entry card and "Save" on a fresh install, and an update over 1.12.
+  bottom by its entry above, the first-entry card and "Save" on a fresh install, and an update over 1.12.
 - **Texts** (step 5): What's New is above, the App Review notes below; both and the descriptions with the free
   limits are in App Store Connect since 2026-12-30. So are, since the same day (`push-metadata --apply`, Actions run
   52712318419), the descriptions without the one-time purchase (de, fr-FR, fr-CA, ja, ko, uk), the words on where the

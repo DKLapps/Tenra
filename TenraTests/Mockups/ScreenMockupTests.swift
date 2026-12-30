@@ -32,7 +32,7 @@ struct ScreenMockupTests {
     // (docs/plan-sales.md §5 D5); Home, Settings and an account's screen on glass and on the grey
     // fill (`surfaces`); Home and the add form for someone without a record (`firstEntry`);
     // Settings and its sections (`settingsSections`);
-    // Analytics (docs/plans/2026-12-30-analytics-screen.md). A new screen in review gets a `@Test` here
+    // Analytics (docs/archive/plans/2026-12-30-analytics-screen.md). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
     // MARK: - Assets
@@ -731,7 +731,7 @@ struct ScreenMockupTests {
         }
     }
 
-    // MARK: - Analytics (docs/plans/2026-12-30-analytics-screen.md)
+    // MARK: - Analytics (docs/archive/plans/2026-12-30-analytics-screen.md)
 
     /// A coordinator with a life to analyse, up to today: a salary of 650 000 ₸ on the 10th, rent on
     /// the 1st, two subscriptions, food, transport and cafés that grew this month; or a first week.
@@ -813,6 +813,64 @@ struct ScreenMockupTests {
         try await render("analytics-short", height: 874) { analyticsScreen(short) }
         let long = try await analyticsCoordinator(days: 130, longNames: true)
         try await render("analytics-long", width: 375, height: 2300) { analyticsScreen(long) }
+    }
+
+    /// "What if…": today's plan, and "Until payday" with a goal.
+    @Test func analyticsWhatIf() async throws {
+        let coordinator = try await analyticsCoordinator(days: 130)
+        try await render("analytics-what-if", height: 1200) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(coordinator)
+        }
+        try await render("analytics-what-if-small", width: 375, height: 667) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(coordinator)
+        }
+        // The usual days take more than there is, and a goal that lasts.
+        let short = try await analyticsCoordinator(days: 130, salary: 308_000)
+        try await render("analytics-what-if-short", height: 1200) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(short)
+        }
+        await short.settingsViewModel.updateSpendingGoal(SpendingGoal(perDay: 6_000, currency: "KZT", until: "2099-01-01"))
+        try await render("analytics-what-if-goal", height: 1200) {
+            PushedMockup { WhatIfView() }.mockupEnvironment(short)
+        }
+        try await render("analytics-goal", height: 420) {
+            NavigationStack {
+                ScrollView { UntilPaydayCard().screenPadding() }
+            }
+            .mockupEnvironment(short)
+        }
+    }
+
+    /// "The week in review": a question, a long name, and the last page.
+    @Test func analyticsWeekReview() async throws {
+        let coordinator = try await analyticsCoordinator(days: 130)
+        let category = coordinator.transactionStore.categories.first { $0.type == .expense }?.name ?? ""
+        func question(_ id: String, _ name: String, _ amount: Double, basis: WeekReview.Basis = .merchant, visits: Bool = true) -> WeekReview.Question {
+            let days = [("2026-11-24", 6_900.0), ("2026-11-28", 7_400), ("2026-12-02", 7_200), ("2026-12-07", 7_300), ("2026-12-11", amount)]
+            return WeekReview.Question(
+                transactionId: id, name: name, categoryKey: category, merchant: id, day: "2026-12-11", amount: amount,
+                basis: basis, usual: 7_300, visits: visits ? days.map { .init(day: $0.0, amount: $0.1) } : []
+            )
+        }
+        let questions = [
+            question("1", "Magnum", 28_600), question("2", "Строительный гипермаркет «Леруа Мерлен», Алматы", 1_284_600, basis: .category),
+            question("3", "Wildberries", 64_000, basis: .all, visits: false),
+        ]
+        func page(_ questions: [WeekReview.Question], marked: [WeekReview.Question] = []) -> some View {
+            PushedMockup { WeekReviewView(questions: questions, week: "2026-12-07", currency: "KZT", marked: marked) }
+                .mockupEnvironment(coordinator)
+        }
+        try await render("analytics-week-review", height: 874) { page(questions) }
+        try await render("analytics-week-review-small", width: 375, height: 667) { page([questions[1], questions[0]]) }
+        try await render("analytics-week-review-large-text", width: 375, height: 1400) {
+            page(questions).environment(\.dynamicTypeSize, .accessibility2)
+        }
+        try await render("analytics-week-review-all", height: 874) { page([questions[2]]) }
+        try await render("analytics-week-review-done", height: 874) { page([], marked: questions) }
+        try await render("analytics-week-review-card", height: 420) {
+            NavigationStack { ScrollView { AttentionSection(items: [], reviewQuestions: 4) } }
+                .mockupEnvironment(coordinator)
+        }
     }
 
     /// The first days, before any conclusion.

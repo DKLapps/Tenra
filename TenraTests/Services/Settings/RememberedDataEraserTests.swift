@@ -31,6 +31,8 @@ struct RememberedDataEraserTests {
         let learned: VoiceLearningStore
         let order: AccountOrderManager
         let inbox: AssistantInbox
+        let dismissals: AttentionDismissals
+        let weekAnswers: WeekReviewAnswers
 
         @MainActor
         init() throws {
@@ -47,6 +49,8 @@ struct RememberedDataEraserTests {
             learned = VoiceLearningStore(defaults: defaults)
             order = AccountOrderManager(userDefaults: defaults)
             inbox = AssistantInbox(defaults: defaults)
+            dismissals = AttentionDismissals(defaults: defaults)
+            weekAnswers = WeekReviewAnswers(defaults: defaults)
             for folder in [logos, temporary] {
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             }
@@ -61,6 +65,7 @@ struct RememberedDataEraserTests {
                 defaults: defaults, captures: captures, cards: cards, merchantCategories: categories,
                 merchantGroups: groups, merchantLogos: merchantLogos, subscriptionMerchants: subscriptions,
                 learnedAccounts: learned, accountOrder: order, inbox: inbox,
+                dismissals: dismissals, weekAnswers: weekAnswers,
                 logosDirectory: logos, temporaryDirectory: temporary
             )
         }
@@ -85,6 +90,22 @@ struct RememberedDataEraserTests {
             learned.recordSave(category: "Cafe", accountId: "account")
             order.setOrder(1, for: "account")
             inbox.markPosted("signal:cafe")
+            dismissals.dismiss(AttentionItem(
+                kind: .overLimit, subject: "Cafe", name: "Cafe", icon: nil, tint: nil, now: 120, before: 100,
+                currency: "KZT", periodStart: nil,
+                insight: Insight(
+                    id: "limit", type: .budgetOverspend, title: "", subtitle: "",
+                    metric: InsightMetric(value: 120, formattedValue: "", currency: "KZT", unit: nil),
+                    trend: nil, severity: .critical, category: .budget, detailData: nil
+                )
+            ))
+            weekAnswers.answer(
+                WeekReview.Question(
+                    transactionId: "tx", name: "STARBUCKS 12", categoryKey: "Cafe", merchant: "starbucks",
+                    day: "2026-12-10", amount: 3_500, basis: .merchant, usual: 1_200, visits: []
+                ),
+                week: "2026-12-07", often: true
+            )
             for key in RememberedDataEraser.looseKeys { defaults.set("something", forKey: key) }
             for file in ["transactions.csv", "statement.PDF"] {
                 try Data("1".utf8).write(to: temporary.appending(path: file))
@@ -105,7 +126,7 @@ struct RememberedDataEraserTests {
         try fixture.fill()
         // One key per store, two for the merchants' logos and names, and the loose ones: a store
         // that wrote nothing would make the check below pass for nothing.
-        #expect(fixture.left.count == 10 + RememberedDataEraser.looseKeys.count)
+        #expect(fixture.left.count == 12 + RememberedDataEraser.looseKeys.count)
 
         fixture.eraser.erase()
 

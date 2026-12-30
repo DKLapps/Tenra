@@ -113,6 +113,9 @@ struct Transaction: Identifiable, Codable, Equatable, Sendable {
     let recurringSeriesId: String? // Связь с периодической серией
     let recurringOccurrenceId: String? // Связь с конкретным occurrence
     let createdAt: TimeInterval // Timestamp создания транзакции для сортировки
+    /// The person said this purchase is not one they usually make (the week's review on Analytics):
+    /// it counts as spent, and no pace or forecast is made of it.
+    let isOneOff: Bool
     
     nonisolated init(
         id: String,
@@ -132,7 +135,8 @@ struct Transaction: Identifiable, Codable, Equatable, Sendable {
         targetAmount: Double? = nil,
         recurringSeriesId: String? = nil,
         recurringOccurrenceId: String? = nil,
-        createdAt: TimeInterval? = nil
+        createdAt: TimeInterval? = nil,
+        isOneOff: Bool = false
     ) {
         self.id = id
         self.date = date
@@ -153,12 +157,13 @@ struct Transaction: Identifiable, Codable, Equatable, Sendable {
         self.recurringOccurrenceId = recurringOccurrenceId
         // Если createdAt не передан, используем текущее время
         self.createdAt = createdAt ?? Date().timeIntervalSince1970
+        self.isOneOff = isOneOff
     }
     
     // Кастомный decoder для обратной совместимости
     enum CodingKeys: String, CodingKey {
         case id, date, time, description, amount, currency, convertedAmount, type, category, subcategory
-        case accountId, targetAccountId, accountName, targetAccountName, targetCurrency, targetAmount, recurringSeriesId, recurringOccurrenceId, createdAt
+        case accountId, targetAccountId, accountName, targetAccountName, targetCurrency, targetAmount, recurringSeriesId, recurringOccurrenceId, createdAt, isOneOff
     }
     
     init(from decoder: Decoder) throws {
@@ -182,6 +187,7 @@ struct Transaction: Identifiable, Codable, Equatable, Sendable {
         targetAmount = try container.decodeIfPresent(Double.self, forKey: .targetAmount)
         recurringSeriesId = try container.decodeIfPresent(String.self, forKey: .recurringSeriesId)
         recurringOccurrenceId = try container.decodeIfPresent(String.self, forKey: .recurringOccurrenceId)
+        isOneOff = try container.decodeIfPresent(Bool.self, forKey: .isOneOff) ?? false
         // Для обратной совместимости: если createdAt отсутствует, используем дату транзакции
         if let existingCreatedAt = try? container.decodeIfPresent(TimeInterval.self, forKey: .createdAt) {
             createdAt = existingCreatedAt
@@ -218,6 +224,7 @@ struct Transaction: Identifiable, Codable, Equatable, Sendable {
         try container.encodeIfPresent(recurringSeriesId, forKey: .recurringSeriesId)
         try container.encodeIfPresent(recurringOccurrenceId, forKey: .recurringOccurrenceId)
         try container.encode(createdAt, forKey: .createdAt)
+        if isOneOff { try container.encode(isOneOff, forKey: .isOneOff) }
     }
 }
 

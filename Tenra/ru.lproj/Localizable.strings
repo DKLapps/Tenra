@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "Все показатели";
 "analytics.first.soFar" = "Пока видно";
 "analytics.first.text" = "Прогноз появится через две недели, сравнения после полного месяца";
+"analytics.attention.setLimit" = "Задать лимит";
+"analytics.attention.changeLimit" = "Изменить лимит";
+"analytics.attention.openSubscription" = "Открыть подписку";
+"analytics.attention.fine" = "Всё в порядке";
+"analytics.attention.hidden" = "Карточка скрыта";
+
+/* What if */
+"analytics.goal.remove" = "Убрать цель";
+"analytics.goal.upTo" = "Можно до %@ в день";
+"analytics.goal.until" = "Цель до зарплаты %@";
+"analytics.goal.monthEnd" = "Цель до конца месяца";
+"analytics.goal.over" = "Больше, чем есть: хватит на %@ в день";
+"analytics.whatIf.title" = "А если…";
+"analytics.whatIf.empty.title" = "Нет счёта для расчёта";
+"analytics.whatIf.empty.text" = "Добавьте счёт и учитывайте его в балансе";
+"analytics.whatIf.unchanged.short" = "Без изменений не хватит %@";
+"analytics.whatIf.unchanged.left" = "Без изменений останется %@";
+"analytics.whatIf.day.short" = "К %@ не хватит";
+"analytics.whatIf.day.left" = "К %@ останется";
+"analytics.whatIf.payday.short" = "До зарплаты не хватит";
+"analytics.whatIf.payday.left" = "К зарплате останется";
+"analytics.whatIf.monthEnd.short" = "До конца месяца не хватит";
+"analytics.whatIf.monthEnd.left" = "К концу месяца останется";
+"analytics.whatIf.chart" = "Деньги день за днём";
+"analytics.whatIf.legend" = "если ничего не менять";
+"analytics.whatIf.perDay" = "Траты в день";
+"analytics.whatIf.addPurchase" = "Добавить покупку";
+"analytics.whatIf.addIncome" = "Добавить доход";
+"analytics.whatIf.keepTo" = "Держаться %@ в день";
+"analytics.whatIf.goalNote" = "Цель появится в «Аналитике» и в виджете";
+"analytics.whatIf.income" = "Доход";
+"analytics.whatIf.purchase" = "Покупка";
+"analytics.whatIf.notRecorded" = "Это только прикидка, в записи ничего не попадёт";
+"analytics.whatIf.date" = "День";
+"analytics.whatIf.name" = "Название";
+
+/* Week in review */
+"analytics.week.title" = "Разбор недели";
+"analytics.week.skip" = "Пропустить";
+"analytics.week.ask" = "Это была разовая покупка?";
+"analytics.week.oneOff" = "Разовая";
+"analytics.week.often" = "Так бывает часто";
+"analytics.week.note" = "Разовая покупка не попадёт в прогнозы";
+"analytics.week.usual.merchant" = "Обычно здесь около %@ за раз";
+"analytics.week.usual.category" = "%1$@: обычно около %2$@ за раз";
+"analytics.week.usual.all" = "Обычная покупка у вас около %@";
+"analytics.week.done.title" = "Неделя разобрана";
+"analytics.week.done.pace" = "Обычный день теперь %1$@, был %2$@";
+"analytics.week.done.left" = "Разовые покупки больше не влияют на прогнозы";
+"analytics.week.done.same" = "Прогнозы остались прежними";
+"analytics.week.done.list" = "Разовые покупки";
+"analytics.week.done.takeBack" = "Учитывать";
+"transaction.oneOff" = "Разовая покупка";

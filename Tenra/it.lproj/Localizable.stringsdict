@@ -546,5 +546,37 @@
 			<string>La spesa al giorno arriva tra %d giorni</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d altro pagamento</string>
+			<key>other</key>
+			<string>%d altri pagamenti</string>
+		</dict>
+	</dict>
+	<key>analytics.week.questions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d domanda, circa un minuto</string>
+			<key>other</key>
+			<string>%d domande, circa un minuto</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

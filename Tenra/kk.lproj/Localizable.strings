@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "Барлық көрсеткіштер";
 "analytics.first.soFar" = "Әзірге көрінетіні";
 "analytics.first.text" = "Болжам екі аптадан кейін, салыстыру толық айдан кейін шығады";
+"analytics.attention.setLimit" = "Лимит қою";
+"analytics.attention.changeLimit" = "Лимитті өзгерту";
+"analytics.attention.openSubscription" = "Жазылымды ашу";
+"analytics.attention.fine" = "Бәрі дұрыс";
+"analytics.attention.hidden" = "Карточка жасырылды";
+
+/* What if */
+"analytics.goal.remove" = "Мақсатты алып тастау";
+"analytics.goal.upTo" = "Күніне %@ дейін жұмсауға болады";
+"analytics.goal.until" = "Жалақыға дейінгі мақсат, %@";
+"analytics.goal.monthEnd" = "Ай соңына дейінгі мақсат";
+"analytics.goal.over" = "Бардан көп: күніне %@ жетеді";
+"analytics.whatIf.title" = "Егер…";
+"analytics.whatIf.empty.title" = "Есептейтін шот жоқ";
+"analytics.whatIf.empty.text" = "Шот қосып, оны балансқа есептеңіз";
+"analytics.whatIf.unchanged.short" = "Өзгеріссіз %@ жетпейді";
+"analytics.whatIf.unchanged.left" = "Өзгеріссіз %@ қалады";
+"analytics.whatIf.day.short" = "Жетпейді, %@";
+"analytics.whatIf.day.left" = "Қалады, %@";
+"analytics.whatIf.payday.short" = "Жалақыға дейін жетпейді";
+"analytics.whatIf.payday.left" = "Жалақыға қарай қалады";
+"analytics.whatIf.monthEnd.short" = "Ай соңына дейін жетпейді";
+"analytics.whatIf.monthEnd.left" = "Ай соңында қалады";
+"analytics.whatIf.chart" = "Ақша күн сайын";
+"analytics.whatIf.legend" = "ештеңе өзгермесе";
+"analytics.whatIf.perDay" = "Күндік шығыс";
+"analytics.whatIf.addPurchase" = "Сатып алу қосу";
+"analytics.whatIf.addIncome" = "Кіріс қосу";
+"analytics.whatIf.keepTo" = "Күніне %@ ұстану";
+"analytics.whatIf.goalNote" = "Мақсат «Аналитикада» және виджетте көрінеді";
+"analytics.whatIf.income" = "Кіріс";
+"analytics.whatIf.purchase" = "Сатып алу";
+"analytics.whatIf.notRecorded" = "Бұл тек болжам, жазбаларға ештеңе түспейді";
+"analytics.whatIf.date" = "Күні";
+"analytics.whatIf.name" = "Атауы";
+
+/* Week in review */
+"analytics.week.title" = "Апта шолуы";
+"analytics.week.skip" = "Өткізіп жіберу";
+"analytics.week.ask" = "Бұл бір реттік сатып алу ма?";
+"analytics.week.oneOff" = "Бір реттік";
+"analytics.week.often" = "Жиі болады";
+"analytics.week.note" = "Бір реттік сатып алу болжамдарға кірмейді";
+"analytics.week.usual.merchant" = "Әдетте мұнда бір келгенде шамамен %@";
+"analytics.week.usual.category" = "%1$@: әдетте бір ретте шамамен %2$@";
+"analytics.week.usual.all" = "Әдеттегі сатып алуыңыз шамамен %@";
+"analytics.week.done.title" = "Апта қаралды";
+"analytics.week.done.pace" = "Әдеттегі күн енді %1$@, бұрын %2$@ болған";
+"analytics.week.done.left" = "Бір реттік сатып алулар енді болжамдарға әсер етпейді";
+"analytics.week.done.same" = "Болжамдар өзгерген жоқ";
+"analytics.week.done.list" = "Бір реттік сатып алулар";
+"analytics.week.done.takeBack" = "Есепке алу";
+"transaction.oneOff" = "Бір реттік сатып алу";

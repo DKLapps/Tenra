@@ -178,6 +178,17 @@ struct TransactionEditView: View {
                             )
                         }
 
+                        // A one-off purchase (the week's review on Analytics): the mark comes off here.
+                        if coordinator.transaction.isOneOff {
+                            FormSection(footer: String(localized: "analytics.week.note")) {
+                                UniversalRow(
+                                    String(localized: "transaction.oneOff"),
+                                    accessory: .toggle($bindableCoordinator.formData.isOneOff)
+                                )
+                            }
+                            .screenPadding()
+                        }
+
                         // 5. Description
                         FormTextField(
                             text: $bindableCoordinator.formData.descriptionText,

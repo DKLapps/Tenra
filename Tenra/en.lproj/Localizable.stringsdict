@@ -546,5 +546,37 @@
 			<string>Spending per day comes in %d days</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d more payment</string>
+			<key>other</key>
+			<string>%d more payments</string>
+		</dict>
+	</dict>
+	<key>analytics.week.questions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d question, about a minute</string>
+			<key>other</key>
+			<string>%d questions, about a minute</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

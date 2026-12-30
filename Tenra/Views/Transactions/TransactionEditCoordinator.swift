@@ -25,6 +25,8 @@ struct EditTransactionFormData {
     var recurring: RecurringOption
     /// The merchant the payment is linked to by hand (`TransactionMerchantRow`); nil: none.
     var linkedMerchant: String?
+    /// A purchase the forecasts leave out (`Transaction.isOneOff`).
+    var isOneOff: Bool = false
 
     // UI-only state
     var showingSubcategorySearch: Bool = false
@@ -79,6 +81,7 @@ final class TransactionEditCoordinator {
         let targetAccountId: String?
         let recurring: RecurringOption
         let linkedMerchant: String?
+        let isOneOff: Bool
 
         init(_ form: EditTransactionFormData) {
             amount = FormInput.amount(form.amountText)
@@ -90,6 +93,7 @@ final class TransactionEditCoordinator {
             targetAccountId = form.selectedTargetAccountId
             recurring = form.recurring
             linkedMerchant = form.linkedMerchant
+            isOneOff = form.isOneOff
         }
     }
 
@@ -213,7 +217,8 @@ final class TransactionEditCoordinator {
             selectedDate: parsedDate,
             selectedCurrency: transaction.currency,
             recurring: initialRecurring,
-            linkedMerchant: linkedMerchant
+            linkedMerchant: linkedMerchant,
+            isOneOff: transaction.isOneOff
         )
         self.formData = formData
         self.opened = Entry(formData)
@@ -356,7 +361,8 @@ final class TransactionEditCoordinator {
             targetAmount: conversion.targetAmount,
             recurringSeriesId: finalRecurringSeriesId,
             recurringOccurrenceId: finalRecurringOccurrenceId,
-            createdAt: transaction.createdAt
+            createdAt: transaction.createdAt,
+            isOneOff: formData.isOneOff
         )
 
         do {

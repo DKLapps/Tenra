@@ -546,5 +546,37 @@
 			<string>Günlük harcama %d gün sonra görünecek</string>
 		</dict>
 	</dict>
+	<key>analytics.whatIf.morePayments</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d ödeme daha</string>
+			<key>other</key>
+			<string>%d ödeme daha</string>
+		</dict>
+	</dict>
+	<key>analytics.week.questions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d soru, yaklaşık bir dakika</string>
+			<key>other</key>
+			<string>%d soru, yaklaşık bir dakika</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -29,7 +29,8 @@ extension Transaction {
             targetAmount: targetAmount,
             recurringSeriesId: recurringSeriesId,
             recurringOccurrenceId: recurringOccurrenceId,
-            createdAt: createdAt
+            createdAt: createdAt,
+            isOneOff: isOneOff
         )
     }
 
@@ -53,7 +54,8 @@ extension Transaction {
             targetAmount: targetAmount,
             recurringSeriesId: recurringSeriesId,
             recurringOccurrenceId: recurringOccurrenceId,
-            createdAt: createdAt
+            createdAt: createdAt,
+            isOneOff: isOneOff
         )
     }
 
@@ -78,7 +80,33 @@ extension Transaction {
             targetAmount: targetAmount,
             recurringSeriesId: recurringSeriesId,
             recurringOccurrenceId: recurringOccurrenceId,
-            createdAt: createdAt
+            createdAt: createdAt,
+            isOneOff: isOneOff
+        )
+    }
+
+    /// Same transaction, marked as a one-off purchase or no longer one.
+    nonisolated func withOneOff(_ isOneOff: Bool) -> Transaction {
+        Transaction(
+            id: id,
+            date: date,
+            description: description,
+            amount: amount,
+            currency: currency,
+            convertedAmount: convertedAmount,
+            type: type,
+            category: category,
+            subcategory: subcategory,
+            accountId: accountId,
+            targetAccountId: targetAccountId,
+            accountName: accountName,
+            targetAccountName: targetAccountName,
+            targetCurrency: targetCurrency,
+            targetAmount: targetAmount,
+            recurringSeriesId: recurringSeriesId,
+            recurringOccurrenceId: recurringOccurrenceId,
+            createdAt: createdAt,
+            isOneOff: isOneOff
         )
     }
 }

@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "Tüm göstergeler";
 "analytics.first.soFar" = "Şimdilik";
 "analytics.first.text" = "Tahmin iki hafta sonra, karşılaştırmalar tam bir ay sonra gelir";
+"analytics.attention.setLimit" = "Limit koy";
+"analytics.attention.changeLimit" = "Limiti değiştir";
+"analytics.attention.openSubscription" = "Aboneliği aç";
+"analytics.attention.fine" = "Sorun yok";
+"analytics.attention.hidden" = "Kart gizlendi";
+
+/* What if */
+"analytics.goal.remove" = "Hedefi kaldır";
+"analytics.goal.upTo" = "Günde en fazla %@ harcayabilirsin";
+"analytics.goal.until" = "%@ maaşına kadar hedefin";
+"analytics.goal.monthEnd" = "Ay sonuna kadar hedefin";
+"analytics.goal.over" = "Olandan fazla: günde %@ yeter";
+"analytics.whatIf.title" = "Ya olursa…";
+"analytics.whatIf.empty.title" = "Hesaplanacak hesap yok";
+"analytics.whatIf.empty.text" = "Bir hesap ekle ve bakiyeye kat";
+"analytics.whatIf.unchanged.short" = "Değişmezse %@ eksik";
+"analytics.whatIf.unchanged.left" = "Değişmezse %@ kalır";
+"analytics.whatIf.day.short" = "%@ günü eksik";
+"analytics.whatIf.day.left" = "%@ günü kalan";
+"analytics.whatIf.payday.short" = "Maaşa kadar eksik";
+"analytics.whatIf.payday.left" = "Maaşa kadar kalan";
+"analytics.whatIf.monthEnd.short" = "Ay sonuna kadar eksik";
+"analytics.whatIf.monthEnd.left" = "Ay sonunda kalan";
+"analytics.whatIf.chart" = "Gün gün para";
+"analytics.whatIf.legend" = "hiçbir şey değişmezse";
+"analytics.whatIf.perDay" = "Günlük harcama";
+"analytics.whatIf.addPurchase" = "Alışveriş ekle";
+"analytics.whatIf.addIncome" = "Gelir ekle";
+"analytics.whatIf.keepTo" = "Günde %@ ile kal";
+"analytics.whatIf.goalNote" = "Hedef, Analiz’de ve widget’ta görünecek";
+"analytics.whatIf.income" = "Gelir";
+"analytics.whatIf.purchase" = "Alışveriş";
+"analytics.whatIf.notRecorded" = "Bu yalnızca bir deneme, kayda geçmez";
+"analytics.whatIf.date" = "Gün";
+"analytics.whatIf.name" = "İsim";
+
+/* Week in review */
+"analytics.week.title" = "Haftanın özeti";
+"analytics.week.skip" = "Geç";
+"analytics.week.ask" = "Bu tek seferlik bir alışveriş miydi?";
+"analytics.week.oneOff" = "Tek seferlik";
+"analytics.week.often" = "Sık oluyor";
+"analytics.week.note" = "Tek seferlik alışveriş tahminlere girmez";
+"analytics.week.usual.merchant" = "Burada genelde her seferinde yaklaşık %@";
+"analytics.week.usual.category" = "%1$@: genelde her seferinde yaklaşık %2$@";
+"analytics.week.usual.all" = "Olağan alışverişin yaklaşık %@";
+"analytics.week.done.title" = "Hafta gözden geçirildi";
+"analytics.week.done.pace" = "Olağan günün artık %1$@, önce %2$@ idi";
+"analytics.week.done.left" = "Tek seferlik alışverişler artık tahminleri etkilemiyor";
+"analytics.week.done.same" = "Tahminler aynı kaldı";
+"analytics.week.done.list" = "Tek seferlik alışverişler";
+"analytics.week.done.takeBack" = "Yeniden say";
+"transaction.oneOff" = "Tek seferlik alışveriş";

@@ -84,7 +84,9 @@ final class BackgroundInsightsRefresher {
         case cancelled
         case computed(
             result: (results: [InsightGranularity: (insights: [Insight], periodPoints: [PeriodDataPoint])], sharedInsights: [Insight]),
-            transactionsCount: Int
+            transactionsCount: Int,
+            categories: [CustomCategory],
+            series: [RecurringSeries]
         )
     }
 
@@ -152,7 +154,7 @@ final class BackgroundInsightsRefresher {
             sharedInsights: nil
         )
         guard !Task.isCancelled else { return .cancelled }
-        return .computed(result: result, transactionsCount: transactions.count)
+        return .computed(result: result, transactionsCount: transactions.count, categories: categories, series: series)
     }
 
     /// Loads recurring series straight from CoreData (no TransactionStore in a BG task)
@@ -224,9 +226,12 @@ final class BackgroundInsightsRefresher {
             return false
         case .empty:
             return true
-        case .computed(let result, let transactionsCount):
+        case .computed(let result, let transactionsCount, let categories, let series):
             if let monthInsights = result.results[.month]?.insights {
-                await InsightSignalService.shared.processInsights(monthInsights)
+                let audible = AttentionDismissals.shared.audible(
+                    monthInsights, categories: categories, series: series, baseCurrency: baseCurrency
+                )
+                await InsightSignalService.shared.processInsights(audible)
             }
             guard !Task.isCancelled else { return false }
             if let weekPoints = result.results[.week]?.periodPoints {

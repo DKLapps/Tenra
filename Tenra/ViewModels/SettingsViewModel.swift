@@ -237,6 +237,16 @@ final class SettingsViewModel {
         }
     }
 
+    /// "Keep to … a day" from "What if…" on Analytics; nil takes it off.
+    func updateSpendingGoal(_ goal: SpendingGoal?) async {
+        settings.spendingGoal = goal
+        do {
+            try await storageService.saveSettings(settings)
+        } catch {
+            await showError(error.localizedDescription)
+        }
+    }
+
     /// The day of the month the person is paid (Analytics, "When is your payday?").
     func updatePayday(_ day: Int?) async {
         settings.payday = day
@@ -321,8 +331,9 @@ final class SettingsViewModel {
 
         do {
             try await resetCoordinator.resetAllData()
-            // The one setting that says something about the person's money.
+            // The two settings that say something about the person's money.
             if settings.payday != nil { await updatePayday(nil) }
+            if settings.spendingGoal != nil { await updateSpendingGoal(nil) }
             // The widgets show today's figures and the categories until they are redrawn.
             if let coordinator { await WidgetSnapshotBuilder.refresh(coordinator: coordinator) }
             coordinator?.resetOnboarding()

@@ -148,7 +148,8 @@ enum OwnTransferMerger {
             targetAccountId: to,
             targetCurrency: incoming.convertedAmount == nil ? incoming.currency : target.currency,
             targetAmount: incoming.convertedAmount ?? incoming.amount,
-            createdAt: outgoing.createdAt
+            createdAt: outgoing.createdAt,
+            isOneOff: outgoing.isOneOff
         )
         let saved: Transaction
         do {

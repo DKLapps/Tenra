@@ -56,7 +56,7 @@ this file is the full index.
 
 | File | Purpose |
 |------|---------|
-| [architecture.md](architecture.md) | MVVM + Coordinator, TransactionStore, BalanceCoordinator, Repository, CoreData v19, backups |
+| [architecture.md](architecture.md) | MVVM + Coordinator, TransactionStore, BalanceCoordinator, Repository, CoreData v20, backups |
 | [concurrency.md](concurrency.md) | Swift 6 concurrency, CoreData threading and write order on fresh contexts, `@Observable` rules, DataSnapshot |
 | [design-system.md](design-system.md) | Tenra on DesignKit: the bridge and hooks, what stays in Tenra, screen patterns, amount formatting, dates and category styling, effects in use (tokens and components: DesignKit's own docs) |
 | [gotchas.md](gotchas.md) | SwiftUI layout, performance hot paths, previews, ignorable console warnings |
@@ -100,7 +100,6 @@ this file is the full index.
 | [backlog/](backlog/) | Open items and ideas not planned yet, a file per task |
 | [decisions/](decisions/) | Decisions that stand, a file per decision |
 | [plans/](plans/) | New designs and plans in flight |
-| [plans/2026-12-30-analytics-screen.md](plans/2026-12-30-analytics-screen.md) | Plan in work, approved 2026-12-30 for 1.13: Analytics' new screen, buttons on its cards, "What if…", the week's review |
 | [plans/2026-12-10-ten-full-agent.md](plans/2026-12-10-ten-full-agent.md) | Plan in work, approved 2026-12-11: Ten as a full agent in the app (the dialog with Ten in the navigation bar, every action of the app with what Ten does now, the action catalog, change sets with Undo, category audit v2 first) |
 | [plan-assistant-ios27.md](plan-assistant-ios27.md) | Plan, not started: Ten on Apple's models (Private Cloud Compute, on device) behind a router, and Siri on iOS 27 |
 | [plan-ten-gamification.md](plan-ten-gamification.md) | Plan in work: Ten's emotions in the app's big moments (in the store since 1.10), the wardrobe in five places and four looks with characters of their own (1.13, all free), what is left of the wardrobe ([task](backlog/2026-12-24-ten-wardrobe-rest.md)), and separate 3D characters, sold later, not started (decisions R1-R7, O1-O4; prototypes in §14) |

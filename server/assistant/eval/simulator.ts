@@ -257,7 +257,8 @@ function forecastBalance(input: Input) {
   return {
     currency: BASE_CURRENCY, today: TODAY, until, days, start_balance: round(start), obligations, obligations_total: round(obligationsTotal),
     cushion, extra_changes_total: round(extraTotal), free_amount: round(free), daily_allowance: allowance,
-    usual_per_day: USUAL_PER_DAY, left_at_usual_pace: round(free - USUAL_PER_DAY * days), series,
+    usual_per_day: USUAL_PER_DAY, left_at_usual_pace: round(free - USUAL_PER_DAY * days),
+    left_at_this_pace: typeof input.spend_per_day === "number" ? round(free - Math.max(0, input.spend_per_day) * days) : null, series,
   };
 }
 

@@ -30,6 +30,8 @@ extension TransactionEntity {
     @NSManaged public nonisolated var date: Date?
     @NSManaged public nonisolated var descriptionText: String?
     @NSManaged public nonisolated var id: String?
+    /// A purchase marked as one-off in the week's review (v20).
+    @NSManaged public nonisolated var isOneOff: Bool
     /// Stored series ID string — survives RecurringSeriesEntity deletion (mirrors accountId pattern).
     @NSManaged public nonisolated var recurringSeriesId: String?
     @NSManaged public nonisolated var subcategory: String?

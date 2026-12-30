@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "All figures";
 "analytics.first.soFar" = "So far";
 "analytics.first.text" = "The forecast comes in two weeks, comparisons after a full month";
+"analytics.attention.setLimit" = "Set a limit";
+"analytics.attention.changeLimit" = "Change the limit";
+"analytics.attention.openSubscription" = "Open subscription";
+"analytics.attention.fine" = "It’s fine";
+"analytics.attention.hidden" = "The card is hidden";
+
+/* What if */
+"analytics.goal.remove" = "Remove the goal";
+"analytics.goal.upTo" = "You can spend up to %@ a day";
+"analytics.goal.until" = "Your goal until payday on %@";
+"analytics.goal.monthEnd" = "Your goal until the end of the month";
+"analytics.goal.over" = "More than you have: %@ a day would last";
+"analytics.whatIf.title" = "What if…";
+"analytics.whatIf.empty.title" = "No account to count from";
+"analytics.whatIf.empty.text" = "Add an account and count it in the balance";
+"analytics.whatIf.unchanged.short" = "Without changes, %@ short";
+"analytics.whatIf.unchanged.left" = "Without changes, %@ left";
+"analytics.whatIf.day.short" = "Short by %@";
+"analytics.whatIf.day.left" = "Left on %@";
+"analytics.whatIf.payday.short" = "Short by payday";
+"analytics.whatIf.payday.left" = "Left by payday";
+"analytics.whatIf.monthEnd.short" = "Short by the end of the month";
+"analytics.whatIf.monthEnd.left" = "Left by the end of the month";
+"analytics.whatIf.chart" = "The money day by day";
+"analytics.whatIf.legend" = "if nothing changes";
+"analytics.whatIf.perDay" = "Spending per day";
+"analytics.whatIf.addPurchase" = "Add a purchase";
+"analytics.whatIf.addIncome" = "Add income";
+"analytics.whatIf.keepTo" = "Keep to %@ a day";
+"analytics.whatIf.goalNote" = "The goal will show in Analytics and in the widget";
+"analytics.whatIf.income" = "Income";
+"analytics.whatIf.purchase" = "Purchase";
+"analytics.whatIf.notRecorded" = "This is only a try, nothing is recorded";
+"analytics.whatIf.date" = "Day";
+"analytics.whatIf.name" = "Name";
+
+/* Week in review */
+"analytics.week.title" = "Week in review";
+"analytics.week.skip" = "Skip";
+"analytics.week.ask" = "Was this a one‑off purchase?";
+"analytics.week.oneOff" = "One-off";
+"analytics.week.often" = "It happens often";
+"analytics.week.note" = "A one-off purchase stays out of forecasts";
+"analytics.week.usual.merchant" = "Usually about %@ a visit here";
+"analytics.week.usual.category" = "%1$@: usually about %2$@ at a time";
+"analytics.week.usual.all" = "Your usual purchase is about %@";
+"analytics.week.done.title" = "The week is sorted";
+"analytics.week.done.pace" = "Your usual day is now %1$@, it was %2$@";
+"analytics.week.done.left" = "One-off purchases no longer count in forecasts";
+"analytics.week.done.same" = "The forecasts stay as they were";
+"analytics.week.done.list" = "One-off purchases";
+"analytics.week.done.takeBack" = "Count again";
+"transaction.oneOff" = "One-off purchase";

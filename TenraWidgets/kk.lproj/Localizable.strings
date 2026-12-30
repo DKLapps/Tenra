@@ -14,3 +14,4 @@
 "widget.sample.transport" = "Көлік";
 "widget.sample.coffee" = "Кофе";
 "widget.sample.shopping" = "Сатып алулар";
+"widget.today.goal" = "күніне %@ дейін болады";

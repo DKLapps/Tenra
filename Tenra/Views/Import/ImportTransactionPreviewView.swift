@@ -953,7 +953,8 @@ struct ImportTransactionPreviewRow: View {
                 targetAccountName: isOutgoing ? transferAccount.name : ownAccount?.name,
                 targetCurrency: transaction.currency,
                 targetAmount: transaction.amount,
-                createdAt: transaction.createdAt
+                createdAt: transaction.createdAt,
+                isOneOff: transaction.isOneOff
             )
         }
         return Transaction(
@@ -974,7 +975,8 @@ struct ImportTransactionPreviewRow: View {
             targetAmount: transaction.targetAmount,
             recurringSeriesId: transaction.recurringSeriesId,
             recurringOccurrenceId: transaction.recurringOccurrenceId,
-            createdAt: transaction.createdAt
+            createdAt: transaction.createdAt,
+            isOneOff: transaction.isOneOff
         )
     }
 

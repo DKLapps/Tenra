@@ -749,7 +749,7 @@ extension InsightsService {
             let key = categoryKey(for: tx)
             total[key, default: [0, 0, 0, 0]][window] += amount
             if window > 0 { usualTotal += amount / 3 }
-            guard tx.recurringSeriesId == nil, tx.type == .expense else { continue }
+            guard tx.recurringSeriesId == nil, !tx.isOneOff, tx.type == .expense else { continue }
             amounts[key, default: [[], [], [], []]][window].append(amount)
         }
 
@@ -802,7 +802,7 @@ extension InsightsService {
             let amountBase = resolveAmount(tx, baseCurrency: baseCurrency)
             baselineTotal += amountBase
             baselineCount += 1
-            if d >= thirtyDaysAgo, tx.recurringSeriesId == nil,
+            if d >= thirtyDaysAgo, tx.recurringSeriesId == nil, !tx.isOneOff,
                amountBase > (candidate?.amountBase ?? 0) {
                 candidate = (tx, amountBase, d)
             }
@@ -905,7 +905,7 @@ extension InsightsService {
         var merchants: [String: MerchantChecks] = [:]
         // Descriptions repeat: each is normalized once.
         var keyByDescription: [String: String] = [:]
-        for tx in transactions where tx.type == .expense && tx.recurringSeriesId == nil {
+        for tx in transactions where tx.type == .expense && tx.recurringSeriesId == nil && !tx.isOneOff {
             guard let date = txDateMap?[tx.date] ?? FastDateParser.date(from: tx.date),
                   date >= earlierStart, date <= today else { continue }
             let key: String
@@ -1224,7 +1224,7 @@ extension InsightsService {
 
         // The window's everyday expenses.
         var expenses: [(day: Date, category: String, amount: Double)] = []
-        for tx in transactions where tx.type == .expense && tx.recurringSeriesId == nil {
+        for tx in transactions where tx.type == .expense && tx.recurringSeriesId == nil && !tx.isOneOff {
             guard let date = txDateMap?[tx.date] ?? FastDateParser.date(from: tx.date),
                   LedgerPolicyRule.isRealized(date) else { continue }
             let day = calendar.startOfDay(for: date)

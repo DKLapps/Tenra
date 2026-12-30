@@ -2848,3 +2848,56 @@
 "analytics.figures.title" = "Tous les chiffres";
 "analytics.first.soFar" = "Pour l’instant";
 "analytics.first.text" = "La prévision arrive dans deux semaines, les comparaisons après un mois complet";
+"analytics.attention.setLimit" = "Fixer une limite";
+"analytics.attention.changeLimit" = "Modifier la limite";
+"analytics.attention.openSubscription" = "Ouvrir l’abonnement";
+"analytics.attention.fine" = "Tout va bien";
+"analytics.attention.hidden" = "Carte masquée";
+
+/* What if */
+"analytics.goal.remove" = "Retirer l’objectif";
+"analytics.goal.upTo" = "Vous pouvez dépenser jusqu’à %@ par jour";
+"analytics.goal.until" = "Votre objectif jusqu’à la paie du %@";
+"analytics.goal.monthEnd" = "Votre objectif jusqu’à la fin du mois";
+"analytics.goal.over" = "Plus que ce qu’il y a : cela suffit pour %@ par jour";
+"analytics.whatIf.title" = "Et si…";
+"analytics.whatIf.empty.title" = "Aucun compte à prendre en compte";
+"analytics.whatIf.empty.text" = "Ajoutez un compte et incluez-le dans le solde";
+"analytics.whatIf.unchanged.short" = "Sans changement, il manquera %@";
+"analytics.whatIf.unchanged.left" = "Sans changement, il restera %@";
+"analytics.whatIf.day.short" = "Manque au %@";
+"analytics.whatIf.day.left" = "Reste au %@";
+"analytics.whatIf.payday.short" = "Manque avant la paie";
+"analytics.whatIf.payday.left" = "Reste à la paie";
+"analytics.whatIf.monthEnd.short" = "Manque à la fin du mois";
+"analytics.whatIf.monthEnd.left" = "Reste à la fin du mois";
+"analytics.whatIf.chart" = "L’argent jour après jour";
+"analytics.whatIf.legend" = "si rien ne change";
+"analytics.whatIf.perDay" = "Dépenses par jour";
+"analytics.whatIf.addPurchase" = "Ajouter un achat";
+"analytics.whatIf.addIncome" = "Ajouter un revenu";
+"analytics.whatIf.keepTo" = "Rester à %@ par jour";
+"analytics.whatIf.goalNote" = "L’objectif s’affichera dans Analyse et dans le widget";
+"analytics.whatIf.income" = "Revenu";
+"analytics.whatIf.purchase" = "Achat";
+"analytics.whatIf.notRecorded" = "C’est un simple essai, rien n’est enregistré";
+"analytics.whatIf.date" = "Jour";
+"analytics.whatIf.name" = "Nom";
+
+/* Week in review */
+"analytics.week.title" = "Bilan de la semaine";
+"analytics.week.skip" = "Passer";
+"analytics.week.ask" = "Était-ce un achat ponctuel ?";
+"analytics.week.oneOff" = "Ponctuel";
+"analytics.week.often" = "Cela arrive souvent";
+"analytics.week.note" = "Un achat ponctuel n’entre pas dans les prévisions";
+"analytics.week.usual.merchant" = "Ici, c’est environ %@ par visite d’habitude";
+"analytics.week.usual.category" = "%1$@ : environ %2$@ à chaque fois d’habitude";
+"analytics.week.usual.all" = "Votre achat habituel est d’environ %@";
+"analytics.week.done.title" = "La semaine est passée en revue";
+"analytics.week.done.pace" = "Votre journée habituelle est maintenant de %1$@, avant %2$@";
+"analytics.week.done.left" = "Les achats ponctuels ne comptent plus dans les prévisions";
+"analytics.week.done.same" = "Les prévisions restent les mêmes";
+"analytics.week.done.list" = "Achats ponctuels";
+"analytics.week.done.takeBack" = "Compter à nouveau";
+"transaction.oneOff" = "Achat ponctuel";

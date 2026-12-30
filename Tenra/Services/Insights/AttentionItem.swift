@@ -26,6 +26,22 @@ struct AttentionItem: Identifiable, Equatable {
         case checkUp
     }
 
+    /// What its button opens; nothing changes until the person saves.
+    enum Action: Equatable {
+        /// The category's form, with a limit to start from.
+        case setLimit(categoryId: String)
+        case changeLimit(categoryId: String)
+        case openSubscription(seriesId: String)
+
+        var title: String {
+            switch self {
+            case .setLimit:         String(localized: "analytics.attention.setLimit")
+            case .changeLimit:      String(localized: "analytics.attention.changeLimit")
+            case .openSubscription: String(localized: "analytics.attention.openSubscription")
+            }
+        }
+    }
+
     let kind: Kind
     /// The category's name (or synthetic key), the series' id or the merchant's key.
     let subject: String
@@ -40,6 +56,9 @@ struct AttentionItem: Identifiable, Equatable {
     /// The third figure of its text: where the limit's period ends at this pace, a price's year.
     var further: Double? = nil
     let currency: String
+    /// The first day of the period it speaks of: a limit's, or the month; nil without one.
+    var periodStart: Date? = nil
+    var action: Action? = nil
     /// Its insight, which a tap opens for a price and a check; a category opens its own page.
     let insight: Insight
 
@@ -89,8 +108,16 @@ struct AttentionItem: Identifiable, Equatable {
         categories: [CustomCategory],
         series: [RecurringSeries],
         baseCurrency: String,
-        limit: Int = limit
+        limit: Int = limit,
+        now: Date = Date(),
+        isHidden: (AttentionItem) -> Bool = { _ in false }
     ) -> [AttentionItem] {
+        let month = Calendar.current.dateInterval(of: .month, for: now)?.start
+        // A limit is the category's own: loan payments and interest have none.
+        let limitAction: (String) -> Action? = { name in
+            guard let category = categories.first(where: { $0.name == name && $0.type == .expense }) else { return nil }
+            return (category.budgetAmount ?? 0) > 0 ? .changeLimit(categoryId: category.id) : .setLimit(categoryId: category.id)
+        }
         var found: [AttentionItem] = []
         for insight in insights {
             switch insight.type {
@@ -102,7 +129,10 @@ struct AttentionItem: Identifiable, Equatable {
                         subject: budget.categoryName, name: budget.categoryName,
                         icon: budget.iconSource, tint: budget.color,
                         now: budget.spent, before: budget.budgetAmount, further: budget.projectedSpend,
-                        currency: baseCurrency, insight: insight
+                        currency: baseCurrency,
+                        periodStart: categories.first { $0.name == budget.categoryName }
+                            .map { CategoryBudgetService.periodStart(of: $0, now: now) },
+                        action: limitAction(budget.categoryName), insight: insight
                     ))
                 }
             case .spendingSpike, .categoryTrend:
@@ -113,7 +143,7 @@ struct AttentionItem: Identifiable, Equatable {
                     subject: subject.key, name: InsightsService.categoryLabel(for: subject.key),
                     icon: style.icon, tint: style.tint,
                     now: insight.metric.value, before: subject.before,
-                    currency: baseCurrency, insight: insight
+                    currency: baseCurrency, periodStart: month, action: limitAction(subject.key), insight: insight
                 ))
             case .subscriptionPriceIncrease:
                 guard let subject = insight.subject else { continue }
@@ -123,7 +153,8 @@ struct AttentionItem: Identifiable, Equatable {
                     kind: .priceUp, subject: subject.key, name: insight.subtitle,
                     icon: logo ?? .sfSymbol("repeat"), tint: logo == nil ? AppColors.accent : nil,
                     now: insight.metric.value, before: subject.before, further: subject.perYear,
-                    currency: insight.metric.currency ?? baseCurrency, insight: insight
+                    currency: insight.metric.currency ?? baseCurrency,
+                    action: payment?.isSubscription == true ? .openSubscription(seriesId: subject.key) : nil, insight: insight
                 ))
             case .averageCheckGrowth:
                 guard let subject = insight.subject else { continue }
@@ -142,9 +173,30 @@ struct AttentionItem: Identifiable, Equatable {
         return found.enumerated()
             .sorted { ($0.element.kind.rawValue, $0.offset) < ($1.element.kind.rawValue, $1.offset) }
             .map(\.element)
-            .filter { named.insert($0.subject).inserted }
+            .filter { !isHidden($0) && named.insert($0.subject).inserted }
             .prefix(limit)
             .map { $0 }
+    }
+
+    /// A limit to start from: what the category takes in an ordinary month, over the last three full
+    /// ones, rounded up to two figures (47 300 → 48 000); nil without a full month.
+    static func suggestedLimit(
+        forCategory name: String, transactions: [Transaction], baseCurrency: String,
+        rates: RateSnapshot, now: Date = Date(), calendar: Calendar = .current
+    ) -> Double? {
+        guard let month = calendar.dateInterval(of: .month, for: now),
+              let earliest = calendar.date(byAdding: .month, value: -3, to: month.start) else { return nil }
+        let (from, to) = (FastDateParser.string(from: earliest), FastDateParser.string(from: month.start))
+        var months: Set<Substring> = []
+        var total = 0.0
+        for tx in transactions where tx.type == .expense && !tx.isOneOff && tx.category == name && tx.date >= from && tx.date < to {
+            months.insert(tx.date.prefix(7))
+            total += InsightsService.resolveAmountToBase(tx, baseCurrency: baseCurrency, rates: rates).amount
+        }
+        guard !months.isEmpty, total > 0 else { return nil }
+        let average = total / Double(months.count)
+        let step = pow(10, max(0, floor(log10(average)) - 1))
+        return (average / step).rounded(.up) * step
     }
 
     /// A category's symbol and colour, the system ones for loan payments and interest.

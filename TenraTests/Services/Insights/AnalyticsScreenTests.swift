@@ -2,7 +2,7 @@
 //  AnalyticsScreenTests.swift
 //  TenraTests
 //
-//  The figures of the Analytics screen on one worked example (docs/plans/2026-12-30-analytics-screen.md):
+//  The figures of the Analytics screen on one worked example (docs/archive/plans/2026-12-30-analytics-screen.md):
 //  16 December 2026, a salary of 500 000 ₸ on the 5th, rent of 150 000 ₸ on the 1st, 4 000 ₸ of food
 //  a day since 1 August, and cafés of 1 000 ₸ a day until December, 3 000 ₸ a day in it.
 //
@@ -226,5 +226,101 @@ struct AnalyticsScreenTests {
         #expect(HealthRaise.part(of: score(savings: 100, budgets: 100, cushion: 100)) == nil)
         // A share of regular payments anyone lives with is no advice.
         #expect(HealthRaise.part(of: score(savings: 100, budgets: 100, cushion: 100, recurring: 60, recurringPercent: 25)) == nil)
+    }
+}
+
+// MARK: - "It's fine" and the buttons
+
+@MainActor
+struct AttentionDismissalsTests {
+
+    private let defaults = UserDefaults(suiteName: "attention-\(UUID().uuidString)")!
+    private static let today = FastDateParser.date(from: "2026-12-16")!
+
+    private func item(_ kind: AttentionItem.Kind, now: Double, before: Double = 1, period: String? = nil) -> AttentionItem {
+        AttentionItem(
+            kind: kind, subject: "Cafe", name: "Cafe", icon: nil, tint: nil, now: now, before: before, currency: "KZT",
+            periodStart: period.flatMap(FastDateParser.date),
+            insight: Insight(
+                id: "x", type: .spendingSpike, title: "", subtitle: "",
+                metric: InsightMetric(value: now, formattedValue: "", currency: "KZT", unit: nil),
+                trend: nil, severity: .warning, category: .spending, detailData: nil
+            )
+        )
+    }
+
+    @Test("A limit and a month above usual come back in their next period only")
+    func nextPeriod() {
+        let answers = AttentionDismissals(defaults: defaults)
+        for kind in [AttentionItem.Kind.overLimit, .limitAtRisk, .aboveUsual] {
+            answers.dismiss(item(kind, now: 100, period: "2026-12-01"), now: Self.today)
+            // It grows on: the same reason.
+            #expect(answers.hides(item(kind, now: 300, period: "2026-12-01")))
+            #expect(!answers.hides(item(kind, now: 100, period: "2027-01-01")))
+        }
+        // One answer is about one thing: a limit at risk that is passed is another.
+        #expect(!AttentionDismissals(defaults: UserDefaults(suiteName: UUID().uuidString)!).hides(item(.overLimit, now: 1)))
+    }
+
+    @Test("A price comes back when it rises again, a habit when it grows by a tenth")
+    func grew() {
+        let answers = AttentionDismissals(defaults: defaults)
+        answers.dismiss(item(.priceUp, now: 7_000), now: Self.today)
+        #expect(answers.hides(item(.priceUp, now: 7_000)))
+        #expect(!answers.hides(item(.priceUp, now: 8_000)))
+        answers.dismiss(item(.rising, now: 40_000), now: Self.today)
+        #expect(answers.hides(item(.rising, now: 42_000)))
+        #expect(!answers.hides(item(.rising, now: 44_000)))
+    }
+
+    @Test("The answer outlives a restart and goes with the data")
+    func kept() {
+        let card = item(.priceUp, now: 7_000)
+        AttentionDismissals(defaults: defaults).dismiss(card, now: Self.today)
+        let answers = AttentionDismissals(defaults: defaults)
+        #expect(answers.hides(card))
+        answers.clear()
+        #expect(!answers.hides(card))
+        #expect(!AttentionDismissals(defaults: defaults).hides(card))
+    }
+
+    @Test("An answered card makes room for the next one, and its push stays quiet")
+    func makesRoom() {
+        let categories = [
+            CustomCategory(id: "cafe", name: "Cafe", colorHex: "#f97316", type: .expense),
+            CustomCategory(id: "food", name: "Food", colorHex: "#22c55e", type: .expense, budgetAmount: 90_000),
+        ]
+        func insight(_ type: InsightType, _ key: String) -> Insight {
+            Insight(
+                id: "\(type)", type: type, title: "", subtitle: key,
+                metric: InsightMetric(value: 48_000, formattedValue: "", currency: "KZT", unit: nil),
+                trend: nil, severity: .warning, category: .spending, detailData: nil,
+                subject: InsightSubject(key: key, before: 30_000)
+            )
+        }
+        let insights = [insight(.spendingSpike, "Cafe"), insight(.categoryTrend, "Food")]
+        let answers = AttentionDismissals(defaults: defaults)
+        func shown() -> [AttentionItem] {
+            AttentionItem.items(from: insights, categories: categories, series: [], baseCurrency: "KZT", limit: 1, now: Self.today, isHidden: answers.hides)
+        }
+        #expect(shown().map(\.action) == [.setLimit(categoryId: "cafe")])
+        answers.dismiss(shown()[0], now: Self.today)
+        #expect(shown().map(\.action) == [.changeLimit(categoryId: "food")])
+    }
+
+    @Test("The limit starts from an ordinary month, rounded up")
+    func suggestedLimit() {
+        func row(_ day: String, _ amount: Double) -> Transaction {
+            Transaction(id: day, date: day, description: "", amount: amount, currency: "KZT", type: .expense, category: "Cafe", accountId: "a")
+        }
+        let limit = AttentionItem.suggestedLimit(
+            forCategory: "Cafe",
+            transactions: [row("2026-09-10", 40_000), row("2026-10-10", 50_100), row("2026-11-10", 51_800), row("2026-12-10", 900_000)],
+            baseCurrency: "KZT", rates: RateSnapshot(), now: Self.today
+        )
+        #expect(limit == 48_000)
+        #expect(AttentionItem.suggestedLimit(
+            forCategory: "Taxi", transactions: [], baseCurrency: "KZT", rates: RateSnapshot(), now: Self.today
+        ) == nil)
     }
 }

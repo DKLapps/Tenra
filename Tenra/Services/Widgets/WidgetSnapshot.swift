@@ -65,6 +65,9 @@ nonisolated struct WidgetSnapshot: Codable, Equatable, Sendable {
     var allowance: Double?
     /// The income the allowance runs to (`yyyy-MM-dd`); nil for the month's end.
     var incomeDay: String?
+    /// "Keep to … a day" (SpendingGoal) and the first day it no longer covers (`yyyy-MM-dd`).
+    var goal: Double? = nil
+    var goalUntil: String? = nil
     /// Realized expenses today, in `currency` (the summary rule, SummaryContribution).
     var spentToday: Double
     /// The most used expense categories of the last 30 days, at most four.
@@ -113,6 +116,8 @@ enum WidgetSnapshotBuilder {
             store: store, payday: coordinator.transactionsViewModel.appSettings.payday, now: now
         )
 
+        let goal = coordinator.transactionsViewModel.appSettings.spendingGoal.flatMap { $0.isActive(on: now, currency: base) ? $0 : nil }
+
         // Today's spending and the categories used most lately, off the main actor.
         let transactions = store.transactions
         let counted = CountedMoney(accounts: store.accounts)
@@ -154,6 +159,8 @@ enum WidgetSnapshotBuilder {
             amountsHidden: amountsHidden,
             allowance: allowance?.amount,
             incomeDay: allowance?.income.map { FastDateParser.string(from: $0) },
+            goal: goal?.perDay,
+            goalUntil: goal?.until,
             spentToday: spent,
             categories: Array(ranked),
             formats: .init(FormatSettings.snapshot)

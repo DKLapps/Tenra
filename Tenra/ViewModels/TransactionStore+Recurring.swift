@@ -112,7 +112,8 @@ extension TransactionStore {
                 targetAmount: first.targetAmount,
                 recurringSeriesId: series.id,
                 recurringOccurrenceId: occurrence.id,
-                createdAt: first.createdAt
+                createdAt: first.createdAt,
+                isOneOff: first.isOneOff
             )
             try await apply(TransactionEvent.updated(old: first, new: linked))
             recurringStore.appendOccurrences([occurrence])
@@ -309,7 +310,8 @@ extension TransactionStore {
                     targetAmount: tx.targetAmount,
                     recurringSeriesId: nil,
                     recurringOccurrenceId: nil,
-                    createdAt: tx.createdAt
+                    createdAt: tx.createdAt,
+                    isOneOff: tx.isOneOff
                 )
                 detached.append(TransactionChange(old: tx, new: converted))
             }
@@ -727,7 +729,8 @@ extension TransactionStore {
                 targetAmount: tx.targetAmount,
                 recurringSeriesId: seriesId,
                 recurringOccurrenceId: tx.recurringOccurrenceId,
-                createdAt: tx.createdAt
+                createdAt: tx.createdAt,
+                isOneOff: tx.isOneOff
             )
             linked.append(TransactionChange(old: tx, new: updated))
         }
@@ -773,7 +776,8 @@ extension TransactionStore {
                 targetAmount: tx.targetAmount,
                 recurringSeriesId: nil,
                 recurringOccurrenceId: nil,
-                createdAt: tx.createdAt
+                createdAt: tx.createdAt,
+                isOneOff: tx.isOneOff
             )
             unlinked.append(TransactionChange(old: tx, new: updated))
         }

@@ -15,7 +15,8 @@ struct CategoryEditView: View {
     let type: TransactionType
     let onSave: (CustomCategory) -> Void
     let onCancel: () -> Void
-    /// What the person told Ten about a new category: its name and, for expenses, a budget.
+    /// What the person told Ten about a new category: its name and, for expenses, a budget; for an
+    /// existing one without a limit, the limit to start from (Analytics, "Set a limit").
     var prefill: AgentFormPrefill? = nil
 
     @State private var name: String = ""
@@ -125,7 +126,7 @@ struct CategoryEditView: View {
                 if let amount = category.budgetAmount {
                     budgetAmount = String(Int(amount))
                 } else {
-                    budgetAmount = ""
+                    budgetAmount = type == .expense ? prefill?.amount.map { String(NSDecimalNumber(decimal: $0).intValue) } ?? "" : ""
                 }
                 selectedPeriod = category.budgetPeriod
                 resetDay = category.budgetResetDay

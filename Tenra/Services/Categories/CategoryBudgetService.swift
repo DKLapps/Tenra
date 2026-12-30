@@ -88,10 +88,13 @@ struct CategoryBudgetService {
     /// Budget period start date. Kept for back-compat with callers that need
     /// to display the period boundaries (e.g. BudgetSettingsSection preview).
     func budgetPeriodStart(for category: CustomCategory) -> Date {
-        let now = Date()
+        Self.periodStart(of: category, now: Date())
+    }
+
+    nonisolated static func periodStart(of category: CustomCategory, now: Date) -> Date {
         switch category.budgetPeriod {
-        case .weekly:  return Self.weeklyPeriod(now: now).start
-        case .monthly: return monthlyPeriod(resetDay: category.budgetResetDay, now: now).start
+        case .weekly:  return weeklyPeriod(now: now).start
+        case .monthly: return monthlyBounds(resetDay: category.budgetResetDay, now: now).start
         case .yearly:  return Calendar.current.dateInterval(of: .year, for: now)?.start ?? now
         }
     }
@@ -343,8 +346,8 @@ extension CategoryBudgetService {
     /// payments already planned in the rest of it, and its everyday pace for the days left.
     ///
     /// Everyday leaves out what does not come again in the period: a series' own rows (the next
-    /// one is planned), and a payment larger than all the others together, such as rent recorded
-    /// by hand. The pace counts only after a quarter of the period (at least 7 days), and with
+    /// one is planned), a purchase marked as one-off, and a payment larger than all the others
+    /// together, such as rent recorded by hand. The pace counts only after a quarter of the period (at least 7 days), and with
     /// spending on `projectionMinSpendingDays` days: rent paid on the 1st used to be spread over
     /// the month and "projected" four times the budget.
     nonisolated static func projectedSpent(
@@ -371,7 +374,7 @@ extension CategoryBudgetService {
             ).amount
             if day > now {
                 planned += amount
-            } else if tx.recurringSeriesId == nil {
+            } else if tx.recurringSeriesId == nil, !tx.isOneOff {
                 amounts.append(amount)
                 spendingDays.insert(tx.date)
             }

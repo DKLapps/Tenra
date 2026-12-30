@@ -130,7 +130,8 @@ class LoansViewModel {
                 targetAmount: tx.targetAmount,
                 recurringSeriesId: tx.recurringSeriesId,
                 recurringOccurrenceId: tx.recurringOccurrenceId,
-                createdAt: tx.createdAt
+                createdAt: tx.createdAt,
+                isOneOff: tx.isOneOff
             )
             try? await transactionStore.update(converted)
         }
@@ -294,7 +295,8 @@ class LoansViewModel {
             targetAmount: transaction.targetAmount,
             recurringSeriesId: transaction.recurringSeriesId,
             recurringOccurrenceId: transaction.recurringOccurrenceId,
-            createdAt: transaction.createdAt
+            createdAt: transaction.createdAt,
+            isOneOff: transaction.isOneOff
         )
     }
 
@@ -393,7 +395,8 @@ class LoansViewModel {
                 targetAmount: tx.targetAmount,
                 recurringSeriesId: tx.recurringSeriesId,
                 recurringOccurrenceId: tx.recurringOccurrenceId,
-                createdAt: tx.createdAt
+                createdAt: tx.createdAt,
+                isOneOff: tx.isOneOff
             )
             try await transactionStore.update(updated)
         }

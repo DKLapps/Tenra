@@ -606,6 +606,8 @@ the app's): system fonts, the accent from its own asset catalog, its own `Locali
   History); "Ask Ten" offers the `.allowance` topic. Whole units on the card: the allowance rounds
   down, what is set aside rounds up (`DailyAllowance.value`); the breakdown is exact, so its rows
   add up.
+  - **A goal** ("Keep to 8 000 ₸ a day", set in "What if…", [insights.md](insights.md) §The screen): the snapshot carries `goal`
+    and `goalUntil`; while it runs the widget shows it in place of the allowance, and the allowance under it.
   - **Until when** (`DailyAllowance.horizon`): the next occurrence of an active income series within
     45 days, else the payday the person named (`AppSettings.payday`, a day of the month; a shorter
     month's last day), else the month's end.
