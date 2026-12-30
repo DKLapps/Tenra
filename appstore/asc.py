@@ -96,7 +96,7 @@
     python3 appstore/asc.py iap-prices [--product tenra.pro.lifetime] [--territory KAZ,USA]
                                                     a one-time purchase's base territory, manual
                                                     prices and what the storefronts charge
-    python3 appstore/asc.py release-date --version 1.7 [--on 2027-01-05T09:00+05:00 | --at-once] [--apply]
+    python3 appstore/asc.py release-date --version 1.7 [--on 2027-01-05T09:00+05:00 | --at-once | --manual] [--apply]
                                                     when an approved version goes out: not before
                                                     that hour, or as soon as Apple approves it
     python3 appstore/asc.py review-notes --version 1.7 [--apply]
@@ -503,16 +503,16 @@ def prepare_version(app: str, version: str, number: str | None, minutes: int) ->
     select_build(app, version_id, version, number, minutes)
 
 
-def release_date(app: str, version: str, moment: str | None, at_once: bool, apply: bool) -> None:
+def release_date(app: str, version: str, moment: str | None, at_once: bool, apply: bool, manual: bool = False) -> None:
     """When the version goes to the App Store once Apple approves it: `--on` a full hour with its
     offset (it waits for that hour even when approved earlier; approved later, it goes out then),
-    or `--at-once`. Without either it shows what is set, without --apply what would change."""
+    `--at-once`, or `--manual` (it waits for "Release this version" in App Store Connect). Without any it shows what is set, without --apply what would change."""
     record = store_version(app, version)
     attributes = record["attributes"]
     print(f"Version {version} ({attributes.get('appVersionState')}): {attributes.get('releaseType')} "
           f"{attributes.get('earliestReleaseDate') or ''}".rstrip())
-    if moment and at_once:
-        sys.exit("Either --on or --at-once.")
+    if bool(moment) + at_once + manual > 1:
+        sys.exit("One of --on, --at-once and --manual.")
     if moment:
         when = datetime.fromisoformat(moment)
         if when.tzinfo is None or when.minute or when.second:
@@ -522,6 +522,8 @@ def release_date(app: str, version: str, moment: str | None, at_once: bool, appl
         wanted = {"releaseType": "SCHEDULED", "earliestReleaseDate": when.isoformat(timespec="seconds")}
     elif at_once:
         wanted = {"releaseType": "AFTER_APPROVAL", "earliestReleaseDate": None}
+    elif manual:
+        wanted = {"releaseType": "MANUAL", "earliestReleaseDate": None}
     else:
         return
     print(f"Wanted: {wanted['releaseType']} {wanted['earliestReleaseDate'] or ''}".rstrip())
@@ -2543,7 +2545,8 @@ def main(argv: list[str]) -> None:
         version = option("--version")
         if not version:
             sys.exit("release-date needs --version X.Y [--on 2027-01-05T09:00+05:00 | --at-once] [--apply]")
-        release_date(app, version, option("--on"), "--at-once" in args, "--apply" in args)
+        release_date(app, version, option("--on"), "--at-once" in args, "--apply" in args,
+                     "--manual" in args)
     elif command == "prepare-review":
         version = option("--version")
         if not version:

@@ -34,7 +34,7 @@
           "keywords": []
         },
         "en-US": {
-          "promotionalText": "A calendar of your subscriptions with service logos and a reminder before each charge. See what you spend every month. No bank login, data stays on your device.",
+          "promotionalText": "A calendar of your subscriptions with service logos and a reminder before each charge. See what you spend every month. No bank login, records are kept on your device.",
           "keywords": ["bill"]
         },
         "fr-FR": {
@@ -42,15 +42,15 @@
           "keywords": ["facture", "charges"]
         },
         "de-DE": {
-          "promotionalText": "Ein Kalender Ihrer Abos mit Logos und Erinnerung vor jeder Abbuchung. Sehen Sie, was jeden Monat abgeht. Ohne Bankzugang, Ihre Daten bleiben auf dem Gerät.",
+          "promotionalText": "Ein Kalender Ihrer Abos mit Logos und Erinnerung vor jeder Abbuchung. Sehen Sie, was jeden Monat abgeht. Ohne Bankzugang, Ihre Buchungen liegen auf dem Gerät.",
           "keywords": ["kosten"]
         },
         "es-ES": {
-          "promotionalText": "Un calendario de tus suscripciones con logos y aviso antes de cada cobro. Mira cuánto gastas cada mes. Sin conectar tu banco, tus datos quedan en tu móvil.",
+          "promotionalText": "Un calendario de tus suscripciones con logos y aviso antes de cada cobro. Mira cuánto gastas cada mes. Sin conectar tu banco, tus registros se guardan en tu móvil.",
           "keywords": []
         },
         "es-MX": {
-          "promotionalText": "Un calendario de tus suscripciones con logos y aviso antes de cada cobro. Mira cuánto gastas cada mes. Sin conectar tu banco, tus datos quedan en tu celular.",
+          "promotionalText": "Un calendario de tus suscripciones con logos y aviso antes de cada cobro. Mira cuánto gastas cada mes. Sin conectar tu banco, tus registros se guardan en tu celular.",
           "keywords": []
         },
         "fr-CA": {
@@ -58,7 +58,7 @@
           "keywords": ["facture", "charges"]
         },
         "tr": {
-          "promotionalText": "Aboneliklerin logolarıyla bir takvimde, her ödemeden önce hatırlatma. Her ay ne kadar gittiğini gör. Banka bağlantısı yok, verilerin cihazında kalır.",
+          "promotionalText": "Aboneliklerin logolarıyla bir takvimde, her ödemeden önce hatırlatma. Her ay ne kadar gittiğini gör. Banka bağlantısı yok, kayıtların cihazında saklanır.",
           "keywords": ["abonelik", "fatura"]
         },
         "pt-BR": {
@@ -78,7 +78,7 @@
           "keywords": ["固定費"]
         },
         "ko": {
-          "promotionalText": "서비스 로고와 함께 구독을 캘린더로 보고, 결제 전에 알림을 받아요. 매달 얼마가 나가는지 한눈에. 은행 연동 없이, 데이터는 기기에만.",
+          "promotionalText": "서비스 로고와 함께 구독을 캘린더로 보고, 결제 전에 알림을 받아요. 매달 얼마가 나가는지 한눈에. 은행 연동 없이, 기록은 기기에 저장돼요.",
           "keywords": ["고정비"]
         },
         "en-GB": {
@@ -93,59 +93,59 @@
       "frames": ["voice", "draft", "history", "home", "insights", "finances"],
       "locales": {
         "ru": {
-          "promotionalText": "Скажите «потратил 5000 на продукты», и операция записана с категорией и счётом. Без привязки банка, данные только на вашем устройстве.",
+          "promotionalText": "Скажите «потратил 5000 на продукты», и операция записана с категорией и счётом. Без привязки банка, записи хранятся на вашем устройстве.",
           "keywords": []
         },
         "en-US": {
-          "promotionalText": "Say \"spent 20 dollars on groceries\" and it's logged with the right category and account. No bank login, your data stays on your device.",
+          "promotionalText": "Say \"spent 20 dollars on groceries\" and it's logged with the right category and account. No bank login, your records are kept on your device.",
           "keywords": []
         },
         "fr-FR": {
-          "promotionalText": "Dites « 20 euros de courses » et c'est enregistré, avec la bonne catégorie et le bon compte. Sans connexion bancaire, vos données restent sur l'appareil.",
+          "promotionalText": "Dites « 20 euros de courses » et c'est enregistré, avec la bonne catégorie et le bon compte. Sans connexion bancaire, vos opérations sont enregistrées sur l'appareil.",
           "keywords": []
         },
         "de-DE": {
-          "promotionalText": "Sagen Sie „20 Euro für Lebensmittel“, und es ist mit Kategorie und Konto gebucht. Ohne Bankzugang, Ihre Daten bleiben auf Ihrem Gerät.",
+          "promotionalText": "Sagen Sie „20 Euro für Lebensmittel“, und es ist mit Kategorie und Konto gebucht. Ohne Bankzugang, Ihre Buchungen liegen auf Ihrem Gerät.",
           "keywords": []
         },
         "es-ES": {
-          "promotionalText": "Di «20 euros en el súper» y queda registrado con su categoría y cuenta. Sin conectar tu banco, tus datos se quedan en tu dispositivo.",
+          "promotionalText": "Di «20 euros en el súper» y queda registrado con su categoría y cuenta. Sin conectar tu banco, tus registros se guardan en tu dispositivo.",
           "keywords": []
         },
         "es-MX": {
-          "promotionalText": "Di «gasté 200 pesos en el súper» y queda registrado con su categoría y cuenta. Sin conectar tu banco, tus datos se quedan en tu celular.",
+          "promotionalText": "Di «gasté 200 pesos en el súper» y queda registrado con su categoría y cuenta. Sin conectar tu banco, tus registros se guardan en tu celular.",
           "keywords": []
         },
         "fr-CA": {
-          "promotionalText": "Dites « 20 dollars d'épicerie » et c'est enregistré, avec la bonne catégorie et le bon compte. Sans connexion bancaire, vos données restent sur l'appareil.",
+          "promotionalText": "Dites « 20 dollars d'épicerie » et c'est enregistré, avec la bonne catégorie et le bon compte. Sans connexion bancaire, vos opérations sont enregistrées sur l'appareil.",
           "keywords": []
         },
         "tr": {
-          "promotionalText": "\"Markete 450 lira harcadım\" de, doğru kategori ve hesapla kaydedilsin. Banka bağlantısı yok, verilerin cihazında kalır.",
+          "promotionalText": "\"Markete 450 lira harcadım\" de, doğru kategori ve hesapla kaydedilsin. Banka bağlantısı yok, kayıtların cihazında saklanır.",
           "keywords": []
         },
         "pt-BR": {
-          "promotionalText": "Diga \"gastei 50 reais no mercado\" e pronto: registrado com a categoria e a conta certas. Sem conectar o banco, seus dados ficam no seu aparelho.",
+          "promotionalText": "Diga \"gastei 50 reais no mercado\" e pronto: registrado com a categoria e a conta certas. Sem conectar o banco, seus registros são guardados no seu aparelho.",
           "keywords": []
         },
         "it": {
-          "promotionalText": "Di' \"15 euro di benzina\" ed è registrato con la categoria e il conto giusti. Senza collegare la banca, i tuoi dati restano sul dispositivo.",
+          "promotionalText": "Di' \"15 euro di benzina\" ed è registrato con la categoria e il conto giusti. Senza collegare la banca, le tue operazioni sono salvate sul dispositivo.",
           "keywords": []
         },
         "uk": {
-          "promotionalText": "Скажіть «витратив 250 гривень на продукти», і операцію записано з категорією та рахунком. Без підключення банку, дані лише на вашому пристрої.",
+          "promotionalText": "Скажіть «витратив 250 гривень на продукти», і операцію записано з категорією та рахунком. Без підключення банку, записи зберігаються на вашому пристрої.",
           "keywords": []
         },
         "ja": {
-          "promotionalText": "「コンビニで500円使った」と話すだけで、カテゴリと口座つきで記録。銀行連携なし、データはあなたの端末だけに保存されます。",
+          "promotionalText": "「コンビニで500円使った」と話すだけで、カテゴリと口座つきで記録。銀行連携なし、記録はお使いの端末に保存されます。",
           "keywords": ["音声"]
         },
         "ko": {
-          "promotionalText": "\"점심 12,000원 썼어\"라고 말하면 카테고리와 계좌까지 기록돼요. 은행 연동 없이, 데이터는 내 기기에만 저장돼요.",
+          "promotionalText": "\"점심 12,000원 썼어\"라고 말하면 카테고리와 계좌까지 기록돼요. 은행 연동 없이, 기록은 내 기기에 저장돼요.",
           "keywords": []
         },
         "en-GB": {
-          "promotionalText": "Скажите «потратил 5000 на продукты», и операция записана с категорией и счётом. Без привязки банка, данные только на вашем устройстве.",
+          "promotionalText": "Скажите «потратил 5000 на продукты», и операция записана с категорией и счётом. Без привязки банка, записи хранятся на вашем устройстве.",
           "keywords": []
         }
       }

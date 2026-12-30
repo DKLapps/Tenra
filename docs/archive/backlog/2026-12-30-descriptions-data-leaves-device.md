@@ -1,5 +1,5 @@
 ---
-status: ready
+status: done
 type: content
 priority: 2
 size: s
