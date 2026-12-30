@@ -210,9 +210,9 @@ python3 appstore/asc.py push-retention-message [--apply]
 python3 appstore/asc.py iap-prices [--product tenra.pro.lifetime] [--territory KAZ,USA]
                                                 # разовая покупка: базовая страна, цены, заданные
                                                 # вручную, и цена витрин, которые идут за базовой
-python3 appstore/asc.py release-date --version 1.7 [--on 2027-01-05T09:00+05:00 | --at-once] [--apply]
-                                                # когда одобренная версия выйдет: не раньше часа или
-                                                # сразу; без --apply только показывает
+python3 appstore/asc.py release-date --version 1.7 [--on 2027-01-05T09:00+05:00 | --at-once | --manual] [--apply]
+                                                # когда одобренная версия выйдет: не раньше часа, сразу
+                                                # или по кнопке; без --apply только показывает
 python3 appstore/asc.py review-notes --version 1.7 [--apply]   # заметки для App Review из release-notes.md
 python3 appstore/asc.py prepare-review --version 1.7 [--build N] [--submit]
                                                 # черновик отправки на проверку: версия, спецстраницы

@@ -445,8 +445,9 @@ The steps are in [release.md](release.md); for this version:
   Analytics first, so one more build follows. **To do before the submission:** select that build
   (`prepare-version` with its number); What's New, the App Review notes and the descriptions are in App Store
   Connect since 2026-12-30, with the free limits. Nothing is submitted.
-- **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
-  (`release-date --on`, before the submission), or as soon as Apple approves it.
+- **Release date** (step 9): set to manual (`release-date --manual`) since 2026-12-30, so that 1.13 cannot go out
+  before the nomination starts on 5 January. The owner names the day: `release-date --on` before the submission,
+  or the release button in App Store Connect after the approval.
 - **Phone checks** (step 4): done by the owner on 123 (2026-12-30); on the next build only the card
   "Regular payments".
 - **Texts** (step 5): What's New is above, the App Review notes below. The descriptions in eleven

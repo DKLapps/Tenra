@@ -87,8 +87,8 @@ in [asc.md](asc.md). Which version is where: [promotion-plan.md](promotion-plan.
 - The App Privacy form, agreements, tax and bank details in App Store Connect, the review contact.
 - Secrets, paid plans, prices (a dry run is shown first).
 - A manual release date, if one is wanted: `prepare-version` makes versions that release themselves
-  after approval, `release-date --on … --apply` before the submission holds one until an hour;
-  "Manually release" is switched on in App Store Connect.
+  after approval; before the submission `release-date --on … --apply` holds one until an hour and
+  `--manual --apply` until someone releases it in App Store Connect.
 
 ## Traps
 
