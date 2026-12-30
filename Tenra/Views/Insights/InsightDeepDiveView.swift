@@ -146,6 +146,7 @@ struct InsightDeepDiveView: View {
                     comparisonSection(page.period)
                 }
             }
+            .padding(.vertical, AppSpacing.md)
         }
     }
 
