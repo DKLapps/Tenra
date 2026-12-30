@@ -498,12 +498,11 @@ The steps are in [release.md](release.md); for this version:
   not know. With it Ten's guide names the settings by section to a version that says `settings: sections`
   (1.12 keeps the old way). Before the TestFlight build check that nothing is newer: `git log <commit of the last
   green deploy in Actions › Assistant server>..origin/main -- server/assistant` is empty.
-- **Build** (step 3): 123 from `19d945d` (2026-12-30) is the last one in TestFlight; it does not go. After it 1.13
-  also takes the card "Regular payments" (PR 301) and the right figures (PR 308), both in `main`, the rest of the
-  Analytics plan ([plan](archive/plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
-  with "Save". On 18 January the owner decides what to leave out if something is not ready. 1.13 has to be out
-  before the end of January: 1.12 crashes on 1 and 2 February with a budget that resets on the 30th or 31st
-  (fixed by PR 282).
+- **Build** (step 3): 124 from `eb927c8` (2026-12-30, DesignKit 9.34.1), the final one: after 123 it takes the
+  whole Analytics plan (PR 301, 308, 318, 319, 321; [plan](archive/plans/2026-12-30-analytics-screen.md)), Settings by
+  section and the complete "Delete all data" (PR 317), Ten's first-entry card with "Save" (PR 311) and the new
+  words of Ten's consent (PR 316). 1.13 has to be out before the end of January: 1.12 crashes on 1 and 2 February
+  with a budget that resets on the 30th or 31st (fixed by PR 282).
 - **To do with the final build, before the submission**: `prepare-version` with its number; What's New and the App
   Review notes with what came after 123, then `review-notes --apply`; the store pictures of Analytics again if its
   screen changes.
