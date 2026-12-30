@@ -427,7 +427,8 @@ nonisolated final class InsightsService {
         insights.append(contentsOf: generateRecurringInsights(
             baseCurrency: baseCurrency,
             granularity: granularity,
-            recurringSeries: snapshot.recurringSeries
+            recurringSeries: snapshot.recurringSeries,
+            categories: snapshot.categories
         ))
 
         insights.append(contentsOf: generateCashFlowInsightsFromPeriodPoints(

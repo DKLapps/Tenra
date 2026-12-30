@@ -13,8 +13,20 @@ extension InsightsService {
 
     // MARK: - Recurring Insights
 
-    nonisolated func generateRecurringInsights(baseCurrency: String, granularity: InsightGranularity? = nil, recurringSeries: [RecurringSeries]) -> [Insight] {
-        let activeSeries = recurringSeries.filter { $0.isActive }
+    /// What goes out regularly: a repeating salary is income, and a repeating transfer to an own
+    /// account spends nothing.
+    nonisolated static func isRecurringPayment(_ series: RecurringSeries, incomeCategories: Set<String>) -> Bool {
+        series.targetAccountId == nil && !incomeCategories.contains(series.category)
+    }
+
+    nonisolated func generateRecurringInsights(
+        baseCurrency: String,
+        granularity: InsightGranularity? = nil,
+        recurringSeries: [RecurringSeries],
+        categories: [CustomCategory]
+    ) -> [Insight] {
+        let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        let activeSeries = recurringSeries.filter { $0.isActive && Self.isRecurringPayment($0, incomeCategories: incomeCategories) }
         guard !activeSeries.isEmpty else {
             Self.logger.debug("🔁 [Insights] Recurring — SKIPPED (no active series)")
             return []
