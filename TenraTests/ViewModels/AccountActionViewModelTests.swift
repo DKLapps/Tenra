@@ -292,7 +292,7 @@ struct AccountActionViewModelTests {
         }
     }
 
-    @Test("closing asks about a typed amount, a description or subcategories, not about the cards")
+    @Test("a swipe is held for a typed amount, a description or subcategories, not for the cards")
     func unsavedInput() {
         withTransfer { vm in
             #expect(!vm.hasUnsavedInput)

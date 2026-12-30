@@ -2751,9 +2751,3 @@
 "avatar.status.online" = "Çevrimiçi";
 "avatar.status.busy" = "Rahatsız etmeyin";
 "avatar.status.offline" = "Çevrimdışı";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "Kaydetmeden kapatılsın mı?";
-"unsavedChanges.message" = "Değişiklikler kaybolacak.";
-"unsavedChanges.close" = "Kapat";
-"unsavedChanges.stay" = "Düzenlemeye devam et";

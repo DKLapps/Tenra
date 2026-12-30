@@ -24,7 +24,7 @@ struct LoanPayAllView: View {
     @State private var paymentDate: Date = Date()
     @State private var selectedSourceAccountId: String = ""
     @State private var amountOverrides: [String: String] = [:]
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     private func defaultAmount(for loan: Account) -> Decimal {

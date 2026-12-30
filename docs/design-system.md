@@ -263,15 +263,16 @@ The owner's rule of 2026-12-29 (after the App Store review of 19 Dec 2026 on for
 the finger): **no screen with something typed closes by a missed swipe.**
 
 - **Nothing typed**: the screen closes by any gesture, at once.
-- **Something typed or picked**: the swipe down, ✕, the back button and the swipe from the edge ask
-  "Close without saving?" (Close, Keep editing). A sheet over `EditSheetContainer` passes
-  `hasChanges:`; a form with a bar of its own has DesignKit's `.confirmsUnsavedChanges(_:request:)`,
-  its ✕ sets `request`. `MoneyEntrySheet` has it inside. A `dismiss()` after a save never asks.
+- **Something typed or picked**: a sheet stays under a swipe down, and a pushed form goes back by a
+  swipe from its edge, not from its middle. ✕ and the back button close at once, with **no question**
+  (the owner's word of 2026-12-30: that the screen does not go by a swipe is enough). A sheet over
+  `EditSheetContainer` passes `hasChanges:`; a form with a bar of its own has DesignKit's
+  `.holdsUnsavedChanges(_:)`. `MoneyEntrySheet` has it inside.
 - **What counts as a change** is compared with what the form opened with (`FormBaseline`, or the
   coordinator's `hasUnsavedInput` / `hasUnsavedChanges`, which have tests). What Tenra fills in by
   itself is none: a suggested account, its currency, a kind's icon. On a new record the account
   cards are none either: they pick by scrolling. The day is none where the date buttons save it.
-  Amounts are compared as numbers (`FormInput.amount`). A filter or a period sheet does not ask.
+  Amounts are compared as numbers (`FormInput.amount`). A filter or a period sheet holds nothing.
 - **Something dragged sideways** (the background's slider, account and category cards, a chart, a
   pager) on a pushed screen: `.backSwipeFromEdge()`, so going back works from the edge and by the
   button only. iOS 26 goes back by a swipe from anywhere otherwise.
@@ -280,7 +281,7 @@ the finger): **no screen with something typed closes by a missed swipe.**
   deposit, a subscription.
 - **Every sheet has a ✕** (or its own close button); a form shown both ways takes `isSheet:`
   (`AccountActionView`, `LinkPaymentsView`).
-- Ten's chat keeps the typed question instead of asking (`AssistantViewModel.draft`).
+- Ten's chat keeps the typed question (`AssistantViewModel.draft`).
 
 ### Entity edit sheet (hero form)
 

@@ -20,7 +20,6 @@ struct CSVColumnMappingView: View {
     // MARK: - State
 
     @State private var mapping = CSVColumnMapping()
-    @State private var isClosing = false
 
     // MARK: - Body
 
@@ -44,7 +43,7 @@ struct CSVColumnMappingView: View {
         }
         .softScrollEdges()
         // Every column starts unset: one picked by hand is what closing loses.
-        .confirmsUnsavedChanges(mapping != CSVColumnMapping(), request: $isClosing, onClose: onCancel)
+        .holdsUnsavedChanges(mapping != CSVColumnMapping())
     }
 
     // MARK: - Sections
@@ -174,7 +173,7 @@ struct CSVColumnMappingView: View {
         Group {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
-                    isClosing = true
+                    onCancel()
                 } label: {
                     Image(symbol: "xmark")
                 }

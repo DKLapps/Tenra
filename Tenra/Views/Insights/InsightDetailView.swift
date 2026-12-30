@@ -594,6 +594,9 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
+        // The pages scroll under the bars with their soft edge: inside the safe area the
+        // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
+        .ignoresSafeArea(.container, edges: .vertical)
     }
 
     // MARK: - Page content (hero + orb + list, scrolling together)
@@ -627,6 +630,7 @@ struct PagedCategoryBreakdownView<CategoryDestination: View>: View {
             }
             .padding(.vertical, AppSpacing.md)
         }
+        .softPagerEdges()
     }
 
     // MARK: - Chart band (donut + centered side arrows)

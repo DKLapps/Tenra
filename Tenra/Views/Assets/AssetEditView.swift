@@ -65,7 +65,7 @@ struct AssetEditView: View {
     }
     /// Where it is and what it is like, as typed.
     @State private var attributesDraft = AssetAttributesDraft()
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// A home or a car kept in the local currency (plan A8): they are often priced in dollars, and

@@ -2751,9 +2751,3 @@
 "avatar.status.online" = "Желіде";
 "avatar.status.busy" = "Мазаламаңыз";
 "avatar.status.offline" = "Желіде емес";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "Сақтамай жабылсын ба?";
-"unsavedChanges.message" = "Өзгерістер жоғалады.";
-"unsavedChanges.close" = "Жабу";
-"unsavedChanges.stay" = "Қалу";

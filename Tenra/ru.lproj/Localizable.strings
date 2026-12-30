@@ -2751,9 +2751,3 @@
 "avatar.status.online" = "В сети";
 "avatar.status.busy" = "Не беспокоить";
 "avatar.status.offline" = "Не в сети";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "Закрыть без сохранения?";
-"unsavedChanges.message" = "Изменения пропадут.";
-"unsavedChanges.close" = "Закрыть";
-"unsavedChanges.stay" = "Остаться";

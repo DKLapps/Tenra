@@ -323,8 +323,8 @@ Tenra의 새로운 기능:
 - **The piggy bank is alive** (it opens with a first budget): it lives beside Ten, can be petted, and catches a
   coin when a goal has grown since Ten's home was last open.
 - **Forms do not close by a missed swipe** (the owner's choice, 2026-12-29, after the App Store review of
-  19 Dec; DesignKit's `.confirmsUnsavedChanges`): with something typed, the swipe, ✕ and Back ask "Close
-  without saving?"; the add form, the transfer, the background's slider and the charts go back from the
+  19 Dec; DesignKit's `.holdsUnsavedChanges`): with something typed a sheet stays under a swipe down, and
+  ✕ and Back close at once, with no question (his word of 2026-12-30); the add form, the transfer, the background's slider and the charts go back from the
   screen's edge only and no longer zoom out of a card
   ([design-system.md](design-system.md) §4 Closing a form).
 - **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
@@ -347,8 +347,8 @@ Tenra의 새로운 기능:
    swipe to other accounts, type an amount, swap the accounts, one in another currency; save and check both
    balances against what the cards promised.
 5. **Forms and misses**: type an amount in a new expense and swipe sideways beside the account cards, then
-   from the left edge: only the edge asks "Close without saving?". The same with a sheet pulled down (edit an
-   operation, a new account). With nothing typed everything closes at once. Move the background's slider and
+   from the left edge: only the edge goes back, at once and with no question. Pull down a sheet with something changed (edit an
+   operation, a new account): it stays, and ✕ closes it at once. Move the background's slider and
    a chart with quick, careless swipes.
    **Free limits, without Pro**: add a first deposit, then "+" again: the paywall; close it with ✕, and no form opens. The row under the list says how many are free.
 6. **Budget pace, upcoming payments, talking to Ten**: the three points below.
@@ -395,6 +395,9 @@ The rest:
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
   picked. The search finds a merchant by name, by a point's name and by category.
+- **Category screens under the bars**: Analytics › the top expense category, then a category in it: scroll,
+  the rows go softly under the top bar and the tab bar, with no straight cut; the last row scrolls clear
+  of the tab bar; swipe and tap the arrows between months.
 - **Merchant period**: the picker under the hero switches the amount, visits and average check;
   the choice stays for the next merchant. Light and dark, a large text size, English and Russian.
 
@@ -419,13 +422,14 @@ The steps are in [release.md](release.md); for this version:
 - **Server** (step 2): deployed on 2026-12-24 from `9e11f9e` (Actions run 51626147227), the last change of
   `server/assistant` in `main`: it takes the `moment: wardrobe` count. Nothing after it adds a value;
   nothing is waiting to be deployed.
-- **Build** (step 3): 121 from `6524c8d` (2026-12-29, DesignKit 9.29.0): 120 with forms that ask before
-  they close with something typed (PR 292). 120 (from `6fdbe6d`, DesignKit 9.28.0) was 119 with the trial offer back in
-  onboarding, straight after the categories (PR 289). 119 (from `5e6dd6f`) was 118 with the new transfer
-  form (PR 285). 121 has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
-  (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). 118 to 120 do not
-  go. **To do before the submission:** the version in App Store Connect still has build 120; give it the newest build.
-  What's New and the notes below are there since 2026-12-29 and fit 121 as they are; nothing is submitted.
+- **Build** (step 3): 123 from `19d945d` (2026-12-30, DesignKit 9.32.0), the last one for 1.13: the free limits
+  (PR 294), the amount in the middle of the forms and the new transfer form (PR 297), the two forecasts in
+  Analytics (PR 299), forms that close with no question (PR 302), the category screens' soft edge (PR 298
+  and 303). It has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
+  (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). Earlier builds do not
+  go. **To do before the submission:** the version in App Store Connect still has build 120, and What's New and
+  the App Review notes there are from 2026-12-29, before the free limits: `prepare-version` with build 123 puts
+  the build and today's texts. Nothing is submitted.
 - **Release date** (step 9): the owner chooses: 5 January, the first day of the nomination
   (`release-date --on`, before the submission), or as soon as Apple approves it.
 - **Phone checks** (step 4): the list above, not done yet.
