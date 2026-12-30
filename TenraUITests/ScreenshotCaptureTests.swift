@@ -146,7 +146,7 @@ final class ScreenshotCaptureTests: XCTestCase {
         tabBarButton(at: 1).tap()
         let healthBadge = app.descendants(matching: .any)["insights.healthScore"].firstMatch
         // A slow CI simulator needs minutes for the first Insights pass over the demo data.
-        XCTAssertTrue(healthBadge.waitForExistence(timeout: 180), "Insights did not load")
+        XCTAssertTrue(healthBadge.waitForExistence(timeout: 300), "Insights did not load")
         sleep(2)
         snap("03-insights")
 
