@@ -664,15 +664,11 @@
 "insights.budgetOver" = "예산 초과";
 "insights.budgetHeadroom" = "남은 예산";
 "insights.projectedOverspend" = "예상 초과 지출";
-"insights.categoriesOverBudget" = "예산을 초과한 카테고리 %d개";
-"insights.categoriesAtRisk" = "위험한 카테고리 %d개";
-"insights.categoriesUnderBudget" = "정상 카테고리 %d개";
 "insights.totalRecurring" = "월 반복 비용";
 "insights.totalRecurring.week" = "주간 반복";
 "insights.totalRecurring.month" = "월 반복 비용";
 "insights.totalRecurring.quarter" = "분기 반복";
 "insights.totalRecurring.year" = "연간 반복";
-"insights.activeRecurring" = "활성 반복 %d개";
 "insights.perMonth" = "월별";
 "insights.perWeek" = "주별";
 "insights.perQuarter" = "분기별";
@@ -723,7 +719,6 @@
 "insights.other" = "기타";
 "insights.noSubcategory" = "하위 카테고리 없음";
 "insights.spendingTrend" = "지출 추이";
-"insights.daysLeft" = "%d일 남음";
 
 // Granularity picker
 "insights.granularity.week" = "주 단위";
@@ -736,7 +731,7 @@
 "insights.granularity.quarter.short" = "분기";
 "insights.granularity.year.short" = "연";
 "insights.granularity.allTime.short" = "전체";
-"insights.bucket.week.label" = "최근 7일";
+"insights.bucket.week.label" = "이번 주";
 "insights.formula.value.months" = "%.1f개월";
 "insights.formula.howCalculated" = "계산 방법";
 "insights.formula.value.days" = "%d일";
@@ -756,7 +751,7 @@
 "insights.formula.emergencyFund.heroLabel" = "잔액으로 버틸 수 있는 지출 개월수";
 "insights.formula.emergencyFund.formulaHeader" = "계산 방법";
 "insights.formula.emergencyFund.row.balance" = "총 잔액";
-"insights.formula.emergencyFund.row.avgExpenses" = "월 평균 지출 (최근 3개월)";
+"insights.formula.emergencyFund.row.avgExpenses" = "월평균 지출(지난 3개월, 이번 달 제외)";
 "insights.formula.emergencyFund.row.monthsCovered" = "버틸 수 있는 개월수";
 "insights.formula.emergencyFund.explainer" = "내일 당장 수입이 끊겨도 계좌로 평소 지출을 얼마나 버틸 수 있는지예요. 대부분의 재무 전문가가 최소 3개월을 권장하고, 6개월이면 든든한 완충이 돼요.";
 "insights.formula.emergencyFund.rec.good" = "3개월 기준을 넘겼어요. 남는 돈을 금리가 더 높은 계좌에 두거나 장기 목표로 돌려 보세요.";
@@ -765,11 +760,12 @@
 "insights.formula.spendingForecast.heroLabel" = "이번 달 예상 총 지출";
 "insights.formula.spendingForecast.formulaHeader" = "계산 방법";
 "insights.formula.spendingForecast.row.spentSoFar" = "이번 달 지금까지 지출";
-"insights.formula.spendingForecast.row.avgDaily" = "일 평균 지출 (최근 30일)";
+"insights.formula.spendingForecast.row.avgDaily" = "하루 평소 지출";
 "insights.formula.spendingForecast.row.daysLeft" = "남은 일수";
 "insights.formula.spendingForecast.row.projectedRest" = "이번 달 남은 기간 예상";
+"insights.formula.spendingForecast.row.planned" = "이번 달 남은 결제";
 "insights.formula.spendingForecast.row.total" = "예측 총액";
-"insights.formula.spendingForecast.explainer" = "지금까지 지출 + (일 평균 × 남은 일수) + 예정된 반복 결제예요. 반복 결제는 남은 일수에 비례해 계산하므로, 오늘이 25일일 때 28일 구독이 이중으로 계산되지 않아요.";
+"insights.formula.spendingForecast.explainer" = "지금까지 쓴 금액 + 하루 평소 지출 × 남은 일수 + 이번 달 남은 결제예요. 반복 결제는 해당 날짜에 한 번만 계산하고, 큰 구매 한 건을 남은 날에 나눠 넣지 않아요.";
 "insights.formula.spendingForecast.rec.overrun" = "수입을 %@만큼 초과할 것으로 보여요. 재량 지출을 미리 점검하거나, 필수가 아닌 구매는 다음 달로 미뤄 보세요.";
 "insights.formula.spendingForecast.rec.onTrack" = "예측상 %@의 여유가 남아요. 계획에 없던 구매를 피해 이 여유를 지키거나, 지금 저축으로 옮겨 보세요.";
 "insights.formula.spendingForecast.rec.noIncome" = "이번 달에 아직 기록된 수입이 없어요. 예측은 참고용일 뿐이에요.";
@@ -783,7 +779,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "작년 같은 달";
 "insights.formula.yearOverYear.row.absDelta" = "절대 변화";
 "insights.formula.yearOverYear.row.delta" = "변화율";
-"insights.formula.yearOverYear.explainer" = "이번 달 총 지출을 1년 전 같은 달과 비교해요. 계절적 변동과 진짜 추세 변화를 구분하는 데 유용해요. 12월은 항상 지출이 많지만, 올해 12월이 작년보다 더 무거운지 알 수 있어요.";
+"insights.formula.yearOverYear.explainer" = "이번 달 지금까지의 지출을 1년 전 같은 달의 같은 날짜까지와 비교해요. 실제 변화와 계절 영향을 구분하는 데 도움이 돼요. 12월은 늘 지출이 많지만, 올해는 작년보다 더 많을까요?";
 "insights.formula.yearOverYear.rec.down" = "전년 대비 지출이 눈에 띄게 줄었어요. 의도한 게 아니라면 어떤 카테고리가 줄었는지 살펴보세요. 놓친 반복 결제가 숨어 있을 수도 있어요.";
 "insights.formula.yearOverYear.rec.up" = "지출이 %@ 늘었어요. 두 달의 상위 카테고리를 비교해 보세요. 새 구독 하나, 추가된 월세 주기, 큰 구매 하나가 원인인 경우가 많아요.";
 "insights.formula.yearOverYear.rec.flat" = "작년 대비 변화가 크지 않아요. 지출 패턴이 안정적이에요. 다음 달에도 같은 지표를 추적해 변화를 잡아 보세요.";
@@ -809,7 +805,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "현재 총액 (월 환산)";
 "insights.formula.subscriptionGrowth.row.addedCount" = "이후 추가된 구독";
 "insights.formula.subscriptionGrowth.row.delta" = "변화";
-"insights.formula.subscriptionGrowth.explainer" = "활성 구독의 월 환산액을 모두 더한 뒤, 비교 구간이 시작될 때 이미 존재하던 구독만으로 계산한 같은 총액과 비교해요. 비교 구간은 단위 선택에 따라 조정돼요.";
+"insights.formula.subscriptionGrowth.explainer" = "지금 있는 반복 결제의 월 비용을 더해 비교 기간이 시작될 때 있던 결제와 비교해요. 그 뒤에 해지한 결제도 포함돼요. 수입은 계산하지 않아요. 기간의 길이는 선택한 기간에 따라 달라져요.";
 "insights.formula.subscriptionGrowth.rec.growing" = "반복 지출이 월 %@ 늘었어요. 적극적으로 쓰지 않는 새 구독이 있는지 점검하세요. 반복 결제는 해가 갈수록 쌓여요.";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "반복 지출을 줄였어요. 새 서비스의 유혹 속에서도 이 절제를 유지하세요. 아낀 현금 흐름을 저축이나 부채 상환으로 돌려 보세요.";
 "insights.formula.subscriptionGrowth.rec.stable" = "반복 지출이 거의 그대로예요. 구성이 안정적이에요. 안 쓰는 서비스가 조용히 남지 않도록 주기적으로 점검하세요.";
@@ -820,7 +816,6 @@
 "insights.formula.categoryTrend.row.month" = "월";
 "insights.formula.categoryTrend.row.delta" = "지난달 vs 그 이전 달";
 "insights.formula.categoryTrend.explainer" = "비교 구간(단위에 따라 조정됨) 동안의 월별 카테고리 총액을 살펴, 연속으로 가장 오래 증가한 카테고리를 찾아내요. 예산 초과로 드러나기 전에 서서히 늘어나는 지출을 잡는 데 유용해요.";
-"insights.formula.categoryTrend.rec" = "%@가 %d개월 연속 늘고 있어요. 최근 거래를 이전 달과 비교해 보세요. 반복 거래 하나 또는 습관 변화가 대개 원인이에요.";
 "insights.granularity.prev.week" = "이전 주 대비";
 "insights.granularity.prev.month" = "이전 달 대비";
 "insights.granularity.prev.quarter" = "이전 분기 대비";
@@ -841,12 +836,10 @@
 "insights.savings" = "저축";
 "insights.savingsRate" = "저축률";
 "insights.emergencyFund" = "비상금";
-"insights.monthsCovered" = "%d개월 지속 가능";
 "insights.months" = "개월";
 
 // Spending
 "insights.categoryTrend" = "지출 추이";
-"insights.categoryTrend.risingMonths" = "%d개월째 증가 중";
 "insights.subscriptionGrowth" = "구독 증가";
 
 // Forecasting
@@ -862,7 +855,6 @@
 "insights.healthGrade.fair" = "보통";
 "insights.healthGrade.needsAttention" = "주의 필요";
 "insights.accountDormancy.title" = "잠자는 돈";
-"insights.accountDormancy.subtitle" = "계좌가 30일 이상 미사용, 예금이라면 수익이 생겼을 것";
 
 "notification.weeklyDigest.title" = "주간 요약";
 "notification.weeklyDigest.body.withComparison" = "%1$@: 지출 %2$@ (전주 대비 %3$@)";
@@ -1206,7 +1198,6 @@
 "error.recurring.seriesNotFound" = "반복 항목을 찾을 수 없어요";
 
 // MARK: - Insights
-"insights.remaining" = "남음";
 "insights.chart.line" = "선";
 "insights.chart.bar" = "막대";
 "insights.today" = "오늘";
@@ -1381,7 +1372,7 @@
 "insights.health.howItWorks" = "계산 방식";
 "insights.health.explainer" = "금융 건강의 다섯 가지 측면을 반영한 0-100점 가중 점수예요. 점수가 높을수록 금융이 더 든든해요.";
 "insights.health.periodContext.months" = "최근 %d개월 활동을 기준으로 해요. 상단의 단위 선택기는 다른 분석을 바꾸지만 이 점수에는 영향을 주지 않아요.";
-"insights.health.periodContext.singleMonth" = "이번 달 활동을 기준으로 해요. 상단의 단위 선택기는 다른 분석을 바꾸지만 이 점수에는 영향을 주지 않아요.";
+"insights.health.periodContext.singleMonth" = "한 달 활동을 기준으로 해요. 상단의 단위 선택기는 다른 분석을 바꾸지만 이 점수에는 영향을 주지 않아요.";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "설정된 예산이 없어요. 25% 가중치가 나머지 네 항목에 재분배돼요.";
 
@@ -1391,7 +1382,7 @@
 
 "insights.health.component.budgetAdherence.title" = "예산 준수";
 "insights.health.component.budgetAdherence.short" = "예산";
-"insights.health.component.budgetAdherence.explainer" = "이번 달에 카테고리 예산을 얼마나 지키는지예요.";
+"insights.health.component.budgetAdherence.explainer" = "지금 카테고리 예산을 얼마나 지키고 있는지예요.";
 
 "insights.health.component.recurringRatio.title" = "반복 지출 비율";
 "insights.health.component.recurringRatio.short" = "반복";
@@ -1403,7 +1394,7 @@
 
 "insights.health.component.cashFlow.title" = "현금 흐름";
 "insights.health.component.cashFlow.short" = "현금 흐름";
-"insights.health.component.cashFlow.explainer" = "최근 기간에 수입이 지출을 얼마나 초과하는지예요.";
+"insights.health.component.cashFlow.explainer" = "지난달 한 달 동안 수입이 지출을 얼마나 넘었는지예요.";
 
 "insights.health.currentValue" = "현재 값";
 "insights.health.target" = "목표";
@@ -1419,7 +1410,6 @@
 "insights.health.rec.savingsRate.healthy" = "훌륭해요. 이 속도를 유지하세요. 20% 이상이 장기적으로 권장되는 수준이에요.";
 
 "insights.health.rec.budgetAdherence.empty" = "예산이 설정돼 있지 않아요. 카테고리에 예산을 설정하면 이 항목이 점수에 반영돼요.";
-"insights.health.rec.budgetAdherence.partial" = "카테고리 %d개가 예산을 초과했어요. 열어서 과다 지출의 원인을 찾아보세요.";
 "insights.health.rec.budgetAdherence.full" = "모든 카테고리가 예산 내에 있어요. 훌륭해요.";
 
 "insights.health.rec.recurringRatio.high" = "구독과 반복 결제가 수입의 %.0f%%예요. 50%% 미만을 목표로, 필요 없는 것을 검토해 해지하세요.";

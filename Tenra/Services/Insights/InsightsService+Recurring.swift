@@ -104,7 +104,7 @@ extension InsightsService {
             id: "total_recurring",
             type: .totalRecurringCost,
             title: granularity?.totalRecurringTitle ?? String(localized: "insights.totalRecurring"),
-            subtitle: String(format: String(localized: "insights.activeRecurring"), activeSeries.count),
+            subtitle: String(format: NSLocalizedString("insights.activeRecurring", comment: "Count with plural forms in Localizable.stringsdict"), activeSeries.count),
             metric: InsightMetric(
                 value: periodTotal,
                 formattedValue: Formatting.formatCurrencySmart(periodTotal, currency: baseCurrency),
@@ -293,6 +293,10 @@ extension InsightsService {
                     comparisonPeriod: String(
                         format: String(localized: "insights.priceIncrease.was"),
                         Formatting.formatCurrencySmart(baseline, currency: newCharge.currency)
+                    ),
+                    hiddenComparisonPeriod: String(
+                        format: String(localized: "insights.priceIncrease.was"),
+                        Formatting.hiddenAmount(currency: newCharge.currency)
                     )
                 ),
                 severity: severity,
@@ -319,16 +323,24 @@ extension InsightsService {
 
     // MARK: - Subscription Growth
 
-    /// Compares current monthly recurring total with the total a granularity-scaled
-    /// lookback ago (week→1mo, month→3mo, quarter→6mo, year→12mo, allTime→12mo).
+    /// Compares the monthly total of the recurring payments running now with those that ran a
+    /// granularity-scaled lookback ago (week→1mo, month→3mo, quarter→6mo, year→12mo, allTime→12mo).
+    /// Then counts a series stopped since (`lastGeneratedDate`), so swapping one subscription for
+    /// another at the same price is no growth, and cancelling one shows as a fall.
     nonisolated func generateSubscriptionGrowth(
         baseCurrency: String,
         granularity: InsightGranularity,
         recurringSeries: [RecurringSeries],
-        seriesMonthlyEquivalents: [String: Double]? = nil
+        categories: [CustomCategory],
+        transactions: [Transaction],
+        seriesMonthlyEquivalents: [String: Double]? = nil,
+        now: Date = Date()
     ) -> Insight? {
-        let activeSeries = recurringSeries.filter { $0.isActive }
-        guard activeSeries.count >= 2 else { return nil }
+        let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        let payments = recurringSeries.filter { Self.isRecurringPayment($0, incomeCategories: incomeCategories) }
+        // Started already: one that begins next month is not paid yet.
+        let today = DateFormatters.dateFormatter.string(from: now)
+        let activeSeries = payments.filter { $0.isActive && $0.startDate <= today }
 
         let lookbackMonths: Int
         switch granularity {
@@ -340,23 +352,36 @@ extension InsightsService {
         }
 
         let calendar = Calendar.current
-        let now = Date()
         guard let lookbackDate = calendar.date(byAdding: .month, value: -lookbackMonths, to: now) else { return nil }
-
-        let dateFormatter = DateFormatters.dateFormatter
+        // Stored days sort as text.
+        let lookbackDay = DateFormatters.dateFormatter.string(from: lookbackDate)
 
         let currentTotal = activeSeries.reduce(0.0) { $0 + seriesMonthlyEquivalent($1, baseCurrency: baseCurrency, cache: seriesMonthlyEquivalents) }
-        let prevSeries = activeSeries.filter { series in
-            guard let start = dateFormatter.date(from: series.startDate) else { return false }
-            return start < lookbackDate
+        // The day a stopped series ended: kept on it since 1.13; before that, the end of the period
+        // its last charge paid for (a yearly plan runs for the year).
+        let undated = Set(payments.filter { !$0.isActive && $0.lastGeneratedDate == nil }.map(\.id))
+        var lastCharge: [String: String] = [:]
+        if !undated.isEmpty {
+            for tx in transactions where tx.date <= today {
+                guard let id = tx.recurringSeriesId, undated.contains(id) else { continue }
+                lastCharge[id] = max(lastCharge[id] ?? tx.date, tx.date)
+            }
         }
-        let newSeries = activeSeries.filter { series in
-            guard let start = dateFormatter.date(from: series.startDate) else { return false }
-            return start >= lookbackDate
+        let prevSeries = payments.filter { series in
+            guard series.startDate < lookbackDay else { return false }
+            if series.isActive { return true }
+            if let end = series.lastGeneratedDate { return end >= lookbackDay }
+            guard let last = lastCharge[series.id].flatMap(FastDateParser.date(from:)),
+                  let start = FastDateParser.date(from: series.startDate),
+                  let end = RecurringDateMath.occurrence(afterPeriodOf: last, start: start, frequency: series.frequency, calendar: calendar)
+            else { return false }
+            return end >= lookbackDate
         }
+        let newSeries = activeSeries.filter { $0.startDate >= lookbackDay }
+        guard Set((activeSeries + prevSeries).map(\.id)).count >= 2 else { return nil }
         let prevTotal = prevSeries.reduce(0.0) { $0 + seriesMonthlyEquivalent($1, baseCurrency: baseCurrency, cache: seriesMonthlyEquivalents) }
 
-        guard prevTotal > 0, currentTotal > 0 else { return nil }
+        guard prevTotal > 0 else { return nil }
         let changePercent = ((currentTotal - prevTotal) / prevTotal) * 100
         guard abs(changePercent) > 5 else { return nil }
 
@@ -369,11 +394,11 @@ extension InsightsService {
         )
 
         let recommendation: String
+        var recommendationAmounts: [String] = []
         if changePercent > 10 {
-            recommendation = String(
-                format: String(localized: "insights.formula.subscriptionGrowth.rec.growing"),
-                Formatting.formatCurrencySmart(currentTotal - prevTotal, currency: baseCurrency)
-            )
+            let amount = Formatting.formatCurrencySmart(currentTotal - prevTotal, currency: baseCurrency)
+            recommendation = String(format: String(localized: "insights.formula.subscriptionGrowth.rec.growing"), amount)
+            recommendationAmounts = [amount]
         } else if changePercent < -10 {
             recommendation = String(localized: "insights.formula.subscriptionGrowth.rec.shrinking")
         } else {
@@ -402,7 +427,8 @@ extension InsightsService {
             ],
             explainerKey: "insights.formula.subscriptionGrowth.explainer",
             recommendation: recommendation,
-            baseCurrency: baseCurrency
+            baseCurrency: baseCurrency,
+            recommendationAmounts: recommendationAmounts
         )
 
         Self.logger.debug("🔁 [Insights] SubscriptionGrowth — \(String(format: "%+.1f%%", changePercent), privacy: .public), lookback=\(lookbackMonths)mo")

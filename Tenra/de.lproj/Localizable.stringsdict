@@ -338,5 +338,165 @@
 			<string>%lld Zahlungen</string>
 		</dict>
 	</dict>
+	<key>insights.categoriesOverBudget</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Kategorie über Budget</string>
+			<key>other</key>
+			<string>%d Kategorien über Budget</string>
+		</dict>
+	</dict>
+	<key>insights.categoriesAtRisk</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Kategorie gefährdet</string>
+			<key>other</key>
+			<string>%d Kategorien gefährdet</string>
+		</dict>
+	</dict>
+	<key>insights.categoriesUnderBudget</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Kategorie im Plan</string>
+			<key>other</key>
+			<string>%d Kategorien im Plan</string>
+		</dict>
+	</dict>
+	<key>insights.activeRecurring</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@payments@</string>
+		<key>payments</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d wiederkehrende Zahlung</string>
+			<key>other</key>
+			<string>%d wiederkehrende Zahlungen</string>
+		</dict>
+	</dict>
+	<key>insights.daysLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@days@</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Tag übrig</string>
+			<key>other</key>
+			<string>%d Tage übrig</string>
+		</dict>
+	</dict>
+	<key>insights.monthsCovered</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@months@</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Monat abgedeckt</string>
+			<key>other</key>
+			<string>%d Monate abgedeckt</string>
+		</dict>
+	</dict>
+	<key>insights.categoryTrend.risingMonths</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@months@</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>steigt seit %d Monat</string>
+			<key>other</key>
+			<string>steigt seit %d Monaten</string>
+		</dict>
+	</dict>
+	<key>insights.accountDormancy.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@accounts@</string>
+		<key>accounts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Konto 30+ Tage inaktiv, könnte auf einem Festgeld Zinsen bringen</string>
+			<key>other</key>
+			<string>%d Konten 30+ Tage inaktiv, könnten auf einem Festgeld Zinsen bringen</string>
+		</dict>
+	</dict>
+	<key>insights.health.rec.budgetAdherence.partial</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Kategorie liegt über dem Budget. Öffnen Sie sie, um die Quelle der Mehrausgaben zu finden.</string>
+			<key>other</key>
+			<string>%d Kategorien liegen über dem Budget. Öffnen Sie sie, um die Quelle der Mehrausgaben zu finden.</string>
+		</dict>
+	</dict>
+	<key>insights.formula.categoryTrend.rec</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$@ steigt seit %2$#@months@ in Folge. Vergleichen Sie die neuesten Transaktionen mit früheren Monaten. Meist erklärt eine einzelne wiederkehrende Transaktion oder eine geänderte Gewohnheit die Serie.</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d Monat</string>
+			<key>other</key>
+			<string>%d Monaten</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

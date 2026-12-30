@@ -55,6 +55,19 @@ nonisolated struct InsightFormulaModel: Hashable, Sendable {
     let explainerKey: String        // "insights.formula.<insight>.explainer"
     let recommendation: String      // ready-to-render localized copy
     let baseCurrency: String        // for currency-kind rows
+    /// The amounts inside `recommendation`, as they stand in it: drawn as "••••" while the
+    /// person hides amounts (`recommendation(amountsHidden:)`).
+    var recommendationAmounts: [String] = []
+
+    /// The recommendation to show: with its amounts covered while amounts are hidden.
+    func recommendation(amountsHidden: Bool) -> String {
+        guard amountsHidden else { return recommendation }
+        let cover = Formatting.hiddenAmount(currency: baseCurrency)
+        // The longest first: "14 000 ₸" also stands inside "514 000 ₸".
+        return recommendationAmounts
+            .sorted { $0.count > $1.count }
+            .reduce(recommendation) { $0.replacingOccurrences(of: $1, with: cover) }
+    }
 
     // Color is not Hashable; hash and compare by id only.
     static func == (lhs: InsightFormulaModel, rhs: InsightFormulaModel) -> Bool {

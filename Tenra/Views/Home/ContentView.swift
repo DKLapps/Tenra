@@ -83,6 +83,7 @@ struct ContentView: View {
         let isFullyInitialized: Bool
         let ratesVersion: Int   // bumps when CurrencyConverter.prewarm lands fresh rates
         let baseCurrency: String // re-denominates all totals when the user switches base
+        let counted: CountedMoney // the accounts outside the total balance: their money does not count
     }
     private var summaryTrigger: SummaryTrigger {
         // mutationVersion is @ObservationIgnored, so touch the observable transactions
@@ -98,7 +99,8 @@ struct ContentView: View {
             isImporting: transactionStore.isImporting,
             isFullyInitialized: coordinator.isFullyInitialized,
             ratesVersion: transactionStore.currencyRatesVersion,
-            baseCurrency: viewModel.appSettings.baseCurrency
+            baseCurrency: viewModel.appSettings.baseCurrency,
+            counted: CountedMoney(accounts: transactionStore.accounts)
         )
     }
 
@@ -220,7 +222,8 @@ struct ContentView: View {
                     }
                 }
                 // Capture Sendable value-type snapshots on @MainActor before leaving.
-                let snapshot     = Array(transactionStore.transactions)
+                let ledger       = transactionStore.transactions
+                let counted      = CountedMoney(accounts: transactionStore.accounts)
                 let filterRange  = timeFilterManager.currentFilter.dateRange()
                 let filterStart  = filterRange.start
                 let filterEnd    = filterRange.end
@@ -229,6 +232,7 @@ struct ContentView: View {
                 // Both summary and category weights are computed in one Task.detached so the
                 // transactions array is iterated only twice on the same background thread.
                 let (summary, categoryWeights) = await Task.detached(priority: .userInitiated) {
+                    let snapshot = counted.transactions(ledger)
                     let s = SummaryCalculator.compute(
                         transactions: snapshot,
                         filterStart: filterStart,

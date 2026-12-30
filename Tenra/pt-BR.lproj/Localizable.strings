@@ -664,15 +664,11 @@
 "insights.budgetOver" = "Acima do orçamento";
 "insights.budgetHeadroom" = "Folga no orçamento";
 "insights.projectedOverspend" = "Estouro projetado";
-"insights.categoriesOverBudget" = "%d categorias acima do orçamento";
-"insights.categoriesAtRisk" = "%d categorias em risco";
-"insights.categoriesUnderBudget" = "%d categorias dentro do previsto";
 "insights.totalRecurring" = "Custos recorrentes mensais";
 "insights.totalRecurring.week" = "Recorrentes semanais";
 "insights.totalRecurring.month" = "Custos recorrentes mensais";
 "insights.totalRecurring.quarter" = "Recorrentes trimestrais";
 "insights.totalRecurring.year" = "Recorrentes anuais";
-"insights.activeRecurring" = "%d recorrentes ativos";
 "insights.perMonth" = "por mês";
 "insights.perWeek" = "por semana";
 "insights.perQuarter" = "por trimestre";
@@ -723,7 +719,6 @@
 "insights.other" = "Outros";
 "insights.noSubcategory" = "Sem subcategoria";
 "insights.spendingTrend" = "Tendência de gastos";
-"insights.daysLeft" = "%d dias restantes";
 
 // Granularity picker
 "insights.granularity.week" = "Por semanas";
@@ -736,7 +731,7 @@
 "insights.granularity.quarter.short" = "Trimestre";
 "insights.granularity.year.short" = "Ano";
 "insights.granularity.allTime.short" = "Tudo";
-"insights.bucket.week.label" = "Últimos 7 dias";
+"insights.bucket.week.label" = "Esta semana";
 "insights.formula.value.months" = "%.1f meses";
 "insights.formula.howCalculated" = "Como é calculado";
 "insights.formula.value.days" = "%d dias";
@@ -756,7 +751,7 @@
 "insights.formula.emergencyFund.heroLabel" = "Meses de despesas que seu saldo cobre";
 "insights.formula.emergencyFund.formulaHeader" = "Como é calculado";
 "insights.formula.emergencyFund.row.balance" = "Saldo total";
-"insights.formula.emergencyFund.row.avgExpenses" = "Despesa mensal média (últimos 3 meses)";
+"insights.formula.emergencyFund.row.avgExpenses" = "Gasto mensal médio (3 meses completos)";
 "insights.formula.emergencyFund.row.monthsCovered" = "Meses cobertos";
 "insights.formula.emergencyFund.explainer" = "Por quanto tempo suas contas cobrem os gastos regulares se a renda parasse amanhã. 3+ meses é o mínimo que a maioria dos planejadores recomenda; 6 meses é um colchão confortável.";
 "insights.formula.emergencyFund.rec.good" = "Você já passou do limite de 3 meses. Considere deixar o excedente em uma conta com maior rendimento ou direcioná-lo para metas de longo prazo.";
@@ -765,11 +760,12 @@
 "insights.formula.spendingForecast.heroLabel" = "Gasto total projetado neste mês";
 "insights.formula.spendingForecast.formulaHeader" = "Como é calculado";
 "insights.formula.spendingForecast.row.spentSoFar" = "Gasto até agora neste mês";
-"insights.formula.spendingForecast.row.avgDaily" = "Gasto diário médio (últimos 30 dias)";
+"insights.formula.spendingForecast.row.avgDaily" = "Gasto cotidiano por dia";
 "insights.formula.spendingForecast.row.daysLeft" = "Dias restantes";
 "insights.formula.spendingForecast.row.projectedRest" = "Projetado para o resto do mês";
+"insights.formula.spendingForecast.row.planned" = "Pagamentos que ainda faltam";
 "insights.formula.spendingForecast.row.total" = "Total previsto";
-"insights.formula.spendingForecast.explainer" = "Gasto até agora + (média diária × dias restantes) + recorrentes pendentes. Os recorrentes são rateados pelos dias restantes, então uma assinatura no dia 28 não conta em dobro se hoje é dia 25.";
+"insights.formula.spendingForecast.explainer" = "O que você já gastou + gasto cotidiano × dias restantes + os pagamentos que ainda faltam neste mês. Pagamentos recorrentes contam uma vez, no dia deles, e uma compra grande não é distribuída pelos dias que faltam.";
 "insights.formula.spendingForecast.rec.overrun" = "No ritmo atual, você vai ultrapassar a renda em %@. Revise os gastos não essenciais ou adie compras opcionais para o próximo mês.";
 "insights.formula.spendingForecast.rec.onTrack" = "A previsão deixa uma folga de %@. Garanta essa folga evitando compras fora do planejado, ou mande o valor para a poupança agora.";
 "insights.formula.spendingForecast.rec.noIncome" = "Nenhuma receita registrada neste mês: a previsão é apenas informativa.";
@@ -783,7 +779,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "Mesmo mês do ano passado";
 "insights.formula.yearOverYear.row.absDelta" = "Variação absoluta";
 "insights.formula.yearOverYear.row.delta" = "Variação percentual";
-"insights.formula.yearOverYear.explainer" = "Compara o total de despesas do mês atual com o mesmo mês do ano anterior. Útil para separar aumento real de oscilação sazonal: em dezembro sempre se gasta mais, mas *este* dezembro está mais pesado que o do ano passado?";
+"insights.formula.yearOverYear.explainer" = "Compara os gastos deste mês até hoje com os mesmos dias do mesmo mês do ano passado. Ajuda a separar uma mudança real da época do ano: dezembro sempre custa mais, mas este está pesando mais que o anterior?";
 "insights.formula.yearOverYear.rec.down" = "Os gastos caíram bastante em relação ao ano passado. Se não foi intencional, verifique quais categorias esfriaram: às vezes um recorrente que deixou de ser registrado se esconde aqui.";
 "insights.formula.yearOverYear.rec.up" = "Os gastos subiram %@. Compare as principais categorias dos dois meses: uma assinatura nova, um ciclo extra de aluguel ou uma compra grande costumam explicar o salto.";
 "insights.formula.yearOverYear.rec.flat" = "Variação modesta em relação ao ano passado: seu padrão de gastos está estável. Acompanhe a mesma métrica no próximo mês para detectar qualquer desvio.";
@@ -809,7 +805,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "Total agora (equivalente mensal)";
 "insights.formula.subscriptionGrowth.row.addedCount" = "Assinaturas adicionadas desde então";
 "insights.formula.subscriptionGrowth.row.delta" = "Variação";
-"insights.formula.subscriptionGrowth.explainer" = "Soma o equivalente mensal de cada assinatura ativa e compara com o mesmo total calculado apenas com as assinaturas que já existiam no início da janela de comparação. A janela escala com o seletor de granularidade.";
+"insights.formula.subscriptionGrowth.explainer" = "Soma o custo mensal dos pagamentos recorrentes que você tem agora e compara com os que tinha no início da janela, incluindo os cancelados desde então. Receitas não contam. A janela depende do período escolhido.";
 "insights.formula.subscriptionGrowth.rec.growing" = "O gasto recorrente cresceu %@/mês. Revise as assinaturas novas e veja quais você não usa de verdade: cobranças recorrentes se acumulam ao longo dos anos.";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "Você reduziu o gasto recorrente: mantenha a disciplina quando novos serviços tentarem você. Direcione o dinheiro liberado para poupança ou dívidas.";
 "insights.formula.subscriptionGrowth.rec.stable" = "O gasto recorrente se manteve praticamente estável. O conjunto está estável; revise periodicamente para que serviços sem uso não continuem cobrando em silêncio.";
@@ -820,7 +816,6 @@
 "insights.formula.categoryTrend.row.month" = "Mês";
 "insights.formula.categoryTrend.row.delta" = "Último mês vs anterior";
 "insights.formula.categoryTrend.explainer" = "Analisamos os totais mensais por categoria na janela de comparação (que escala com a granularidade) e destacamos a categoria com a maior sequência de aumentos mensais consecutivos. Útil para pegar o crescimento lento antes que ele vire estouro de orçamento.";
-"insights.formula.categoryTrend.rec" = "%1$@ está subindo há %2$d meses seguidos. Compare as transações mais recentes com os meses anteriores: uma única transação recorrente ou uma mudança de hábito costuma explicar a sequência.";
 "insights.granularity.prev.week" = "vs semana anterior";
 "insights.granularity.prev.month" = "vs mês anterior";
 "insights.granularity.prev.quarter" = "vs trimestre anterior";
@@ -841,12 +836,10 @@
 "insights.savings" = "Poupança";
 "insights.savingsRate" = "Taxa de poupança";
 "insights.emergencyFund" = "Reserva de emergência";
-"insights.monthsCovered" = "%d meses cobertos";
 "insights.months" = "meses";
 
 // Spending
 "insights.categoryTrend" = "Tendência de gastos";
-"insights.categoryTrend.risingMonths" = "Subindo há %d meses";
 "insights.subscriptionGrowth" = "Crescimento das assinaturas";
 
 // Forecasting
@@ -862,7 +855,6 @@
 "insights.healthGrade.fair" = "Razoável";
 "insights.healthGrade.needsAttention" = "Precisa de atenção";
 "insights.accountDormancy.title" = "Dinheiro parado";
-"insights.accountDormancy.subtitle" = "contas paradas há 30+ dias: poderiam render em um depósito";
 
 "notification.weeklyDigest.title" = "Resumo da semana";
 "notification.weeklyDigest.body.withComparison" = "%1$@: gastos %2$@ (%3$@ vs. semana anterior)";
@@ -1206,7 +1198,6 @@
 "error.recurring.seriesNotFound" = "Série recorrente não encontrada";
 
 // MARK: - Insights
-"insights.remaining" = "restante";
 "insights.chart.line" = "Linha";
 "insights.chart.bar" = "Barras";
 "insights.today" = "Hoje";
@@ -1381,7 +1372,7 @@
 "insights.health.howItWorks" = "Como é calculada";
 "insights.health.explainer" = "Uma nota ponderada de 0 a 100 que avalia cinco aspectos da saúde financeira. Quanto mais alta, maior a resiliência financeira.";
 "insights.health.periodContext.months" = "Com base na atividade dos últimos %d meses. O seletor de granularidade no topo altera as outras análises, mas não esta nota.";
-"insights.health.periodContext.singleMonth" = "Com base na atividade deste mês. O seletor de granularidade no topo altera as outras análises, mas não esta nota.";
+"insights.health.periodContext.singleMonth" = "Com base em um mês de atividade. O seletor de granularidade no topo altera as outras análises, mas não esta nota.";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "Nenhum orçamento configurado: o peso de 25% é redistribuído entre os outros quatro componentes.";
 
@@ -1391,7 +1382,7 @@
 
 "insights.health.component.budgetAdherence.title" = "Cumprimento do orçamento";
 "insights.health.component.budgetAdherence.short" = "Orçamentos";
-"insights.health.component.budgetAdherence.explainer" = "Quantos dos orçamentos das suas categorias você respeita neste mês.";
+"insights.health.component.budgetAdherence.explainer" = "Quantos dos orçamentos das suas categorias você está respeitando agora.";
 
 "insights.health.component.recurringRatio.title" = "Proporção de recorrentes";
 "insights.health.component.recurringRatio.short" = "Recorrentes";
@@ -1403,7 +1394,7 @@
 
 "insights.health.component.cashFlow.title" = "Fluxo de caixa";
 "insights.health.component.cashFlow.short" = "Fluxo de caixa";
-"insights.health.component.cashFlow.explainer" = "Quanto a sua renda supera as suas despesas no período mais recente.";
+"insights.health.component.cashFlow.explainer" = "Quanto a sua renda superou as suas despesas no último mês completo.";
 
 "insights.health.currentValue" = "Valor atual";
 "insights.health.target" = "Meta";
@@ -1419,7 +1410,6 @@
 "insights.health.rec.savingsRate.healthy" = "Excelente: mantenha o ritmo. 20% ou mais é o nível recomendado para resiliência de longo prazo.";
 
 "insights.health.rec.budgetAdherence.empty" = "Os orçamentos não estão configurados. Defina-os nas suas categorias: este componente então passará a contar na nota.";
-"insights.health.rec.budgetAdherence.partial" = "%d categorias estão acima do orçamento. Abra-as para encontrar a origem do gasto excessivo.";
 "insights.health.rec.budgetAdherence.full" = "Todas as categorias estão dentro do orçamento: excelente.";
 
 "insights.health.rec.recurringRatio.high" = "Assinaturas e pagamentos recorrentes representam %.0f%% da sua renda. Busque ficar abaixo de 50%%: revise e cancele o que você não precisa.";

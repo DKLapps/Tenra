@@ -15,6 +15,7 @@ struct InsightFormulaCard: View {
     /// Hide the hero value row when the metric is already shown above the card
     /// (InsightDetailView renders it in the shared HeroSection header).
     var showsHero: Bool = true
+    @Environment(\.amountsHidden) private var amountsHidden
 
     var body: some View {
         CalculationCard(
@@ -28,7 +29,7 @@ struct InsightFormulaCard: View {
             rows: model.formulaRows.map { calculationRow($0) },
             explanation: String(localized: String.LocalizationValue(model.explainerKey)),
             // "For today" has none: an empty one would draw an empty box.
-            recommendation: model.recommendation.isEmpty ? nil : model.recommendation
+            recommendation: model.recommendation.isEmpty ? nil : model.recommendation(amountsHidden: amountsHidden)
         )
     }
 
