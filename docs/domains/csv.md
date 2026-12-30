@@ -79,6 +79,10 @@ Both `CSVImporter.parseCSVLine` and `CSVParsingService.parseCSVLine` use **index
 
 Batches of 500 are flushed by `flushBatch()`, and the last one after the loop (unless cancelled), so a skipped last row (invalid, duplicate, no rate) never drops the rows before it.
 
+## Free limit
+
+Without Pro one file is free, ever, shared with statements (`FreeUsageStore.importsLeft`), spent once rows were imported ([premium.md](premium.md), Free limits).
+
 ## Localization
 
 Strings in the CSV mapping views come from `String(localized:)` keys (`csvMapping.*`, e.g. `csvMapping.accountMappingTitle`), never inline literals.

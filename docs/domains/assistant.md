@@ -151,6 +151,8 @@ Rules:
   already kept is not. `draft_asset_valuation` takes a value, or an area and a price per unit from
   listings that the phone multiplies (Ten knows no market prices and does no arithmetic); its
   valuation is `source: .assistant`, as `draft_asset`'s value of today.
+- Totals leave out accounts with "Include in balance" off, as Home does (`CountedMoney`), unless the
+  tool is asked for that account.
 - A result carries a `Decimal`, a currency and entity ids, **never** a formatted amount.
 - **Other currencies** are converted to the base one with the app's rates: `_base` fields
   (`amount_base`, `balance_base`, `monthly_base`, `saved_base`, `remaining_base`) and every total.
@@ -168,7 +170,7 @@ Rules:
 **FastPath** (`AgentFastPath`): a message the voice parser reads as incomes or expenses (each part
 with an amount and a category; no question, plan, transfer, repeat or budget in any of the 12
 languages) is drafted on the phone by `makeDraft`, with no cloud and no consent. Typed, it is free;
-spoken, it spends one free action. When no keyword named a category (the parser put it in "Other",
+spoken, it spends one of the month's free voice records, and a free action once they are used up (§11). When no keyword named a category (the parser put it in "Other",
 `AgentFastPath.guessesCategory`), the message goes to the model, which knows the person's
 categories, if the cloud is allowed, the country is served (no `regionUnavailable` this session)
 and Pro or a free action is left; otherwise the phone's draft in "Other" stands. The model learns about it with the next question
@@ -325,8 +327,8 @@ enum AgentBlock {                // AgentReply.swift; source = a tool result's r
   sealed chat can be read on the phone, says `assistant.thread.sealed` under its last turn, and
   goes no further to the model: the next question that needs it (a retry too) starts a new chat.
   A record drafted on the phone stays in it. Nothing is deleted.
-- **Settings → Assistant** (`SettingsAssistantSection`): "Cloud answers" (the same consent the
-  chat asks for; turned off, the chat asks again), "Ten chats", and "What Ten knows about me"
+- **Settings → Assistant** (`SettingsAssistantSection`): "Ask Ten about the app", "Answers from the cloud" (the same
+  consent the chat asks for; turned off, the chat asks again), "Ten chats", "Ten's moments", and "What Ten knows about me"
   (`AssistantMemoryView`: edit on tap, Forget from the touch-and-hold menu, "+" adds by hand,
   "Forget all"). The consent text names the facts among what is sent.
 
@@ -341,11 +343,13 @@ action spent: quicker than a chat, though Ten reads and values assets too), and 
 asset is bought with (`Kind.loanAsset`, `AssistantNotices.loansWithoutAsset`: an annuity of
 `loanAssetMinMonths` or more still owed, no asset linking it; once a loan, ever, the owner's
 decision D7; its button is "Add asset" and opens a new asset with the loan, the paywall first
-without Pro), and last month inside every monthly budget (`Kind.budgetMonth`, in the first week
+when the free place is taken and there is no Pro), and last month inside every monthly budget (`Kind.budgetMonth`, in the first week
 of the next month, from the same check as Ten's moment, `TenMoments.checkNoticed`; Ten
 celebrating). Last week's summary shows Ten proud of a week more than 20% cheaper than the one
 before (`AssistantNotices.digestMood`), pleased with a cheaper one, concerned by a much dearer
-one. A mood a later version wrote reads as the plain face. Each has a key and never repeats. They show only on Home
+one. A mood a later version wrote reads as the plain face. Each has a key and does not repeat while the key is kept: 90 days
+(`AssistantInbox.rememberDays`), too short for the once-ever and half-yearly ones
+([backlog](../backlog/2026-12-30-ten-messages-repeat-after-90-days.md)). They show only on Home
 (`AssistantNoticesSection`, under the accounts): the newest unread one with Ten in its mood and the
 count of the rest; "Go through it" opens the assistant with a question and a `<notice>` block (one
 free action), "Hide" shows the next. Works without notification permission. A push of an insight
@@ -473,8 +477,8 @@ once every store has loaded), and
 ## 7. The tab, the chat, voice and attachments
 
 - **Navigation** (owner's decisions, 2026-10-14): the tab's root is the assistant's home
-  (`AssistantView`: Ten, ready questions or questions about the screen, recent chats, the
-  composer); each chat is a page over it (`AssistantChatView`), and "Ask Ten" on another screen
+  (`AssistantView`: Ten, one card, a row of chips over the composer; the latest chats are a page of
+  their own, §1); each chat is a page over it (`AssistantChatView`), and "Ask Ten" on another screen
   opens a new, empty one directly (§1 Entry points). The chat has "back" and, in the middle of
   the navigation bar, Ten (`.compact`, 52 pt) in a 64 pt glass circle with a glass capsule over
   its bottom edge: "Тэн" at rest, the step it is on while it works (`AssistantStep.title`), the
@@ -509,7 +513,8 @@ once every store has loaded), and
 - **Open in Tenra**: `CFBundleDocumentTypes` (PDF, CSV, `Alternate`),
   `LSSupportsOpeningDocumentsInPlace = NO`, `onOpenURL` → `AppCoordinator.pendingAttachment` → the
   assistant's tab (without the assistant, the import tab); the copy in `Documents/Inbox` is deleted
-  after reading. A Share Extension would need an App Group, which the app does not have.
+  after reading. There is no Share Extension; the App Group it would need is there
+  (`group.dakacom.Tenra`, [intents.md](intents.md) §8).
 
 **"Не то" under an answer** (`AgentReplyReport`, `AssistantReplyReportSheet`, the owner's
 decision 2026-11-25, 1.10; the server takes it since 2026-11-25): under the latest answer the model wrote (`Entry.fromModel`, never a
@@ -572,11 +577,11 @@ The app runs the agent loop, because the tools run on the phone: one server call
   accounts and categories with ids, `subcategories` (per category the names of its first 12
   subcategories, 120 in all, or "none": a record may take one in `subcategory`), the held assets with ids (always a line, "none" when empty), `valuation: listings` (this version runs `estimate_asset_value`), `screens` (the `open`
   destinations this version adds to the first eight, and the form kinds of `create`), `changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause,
-  resume), review (confirm), categories (rename, merge, delete, subcategory, plan), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)` (what this version changes in what is
+  resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)` (what this version changes in what is
   saved; `records` lets a record carry a subcategory and a transfer go to or from a deposit; an app without a word that came after 1.8.3 (`plan`, `expand`, `feedback`, `reminders`, `accounts (rename, in_total)`, `records`) is told the way it is done in the app), `reads:
   loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview` (it runs `get_loans`, `get_deposits`,
   `find_recurring_candidates`, `get_review_queue`, `get_category_audit`, `find_duplicates`, `suggest_budgets`, `get_subscription_audit`, `get_merchants` and `get_cleanup_overview`), `state` (how the app is set up for this person:
-  `plan free|pro; regular accounts N of M free; auto_capture on|off; backups automatic on|off,
+  `plan free|pro; regular accounts N of M free; deposits N of M free, … (the other free places, without Pro, since 1.13); auto_capture on|off; backups automatic on|off,
   icloud on|off, last <date>|none; spending_reminder on|off; budgets N; on_review N`, flags and counts only,
   from `AgentContextSnapshot.AppState`; the prompt's "How the app is set up for this person"
   uses it so help is about them), the facts, the goals
@@ -809,7 +814,7 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 ## 10. Privacy, consent and safety
 
 - **Consent before the cloud** (App Review 5.1.2(i)): a screen at the first cloud question (what
-  is sent, where, that nothing is stored; `assistant.consent.*` in all 11 languages), the toggle in
+  is sent, where, that nothing is stored; `assistant.consent.*` in all 12 languages), the toggle in
   Settings → Assistant: switched on there, the same consent screen asks first
   (`SettingsAssistantSection.cloudToggle`), switched off it turns the cloud off at once. The App Privacy label lists what Ten sends (published 2026-10-18).
 - **Feedback is the person's own message to the owner**: Ten says where it goes when it asks
@@ -919,8 +924,9 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
 - **Workflow** `Assistant server` (`.github/workflows/assistant.yml`): typecheck and unit tests on
   every push to `server/assistant/**`; by hand, `deploy` (uploads the secrets to the Worker),
   `eval` (models, effort, cases; a failed case's calls and blocks are printed in the log, the
-  fixture's data being invented), `eval-valuation` (the same inputs) or `turn-stats` (`days`;
-  §8 "Turn statistics").
+  fixture's data being invented), `eval-valuation` (the same inputs), `turn-stats` (`days`;
+  §8 "Turn statistics"), `app-stats` (`days`, [analytics.md](analytics.md)), `feedback-check` and
+  `telegram-link` (§8 "Feedback").
 - **Turn statistics** are on (`ASSISTANT_TURN_STATS = "on"` in `wrangler.toml`, 2026-11-25).
   Anything new they count needs its line in the policy and, for a new kind of data, the App
   Privacy label first. `CLOUDFLARE_API_TOKEN` needs Account Analytics: Read for `turn-stats`.
@@ -928,7 +934,7 @@ budgets is also a message on Home (below), with the moments off too. Pinned by `
   the phone) needs `pro` granted there (Actions → RevenueCat → `grant`).
 - **Eval** (`server/assistant/eval/`): a synthetic user (`fixture.ts`; never real statements), a
   tool simulator that refuses what the phone refuses (a transfer needs `to_account`, never a loan,
-  a subcategory must be one of the category's), 150 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
+  a subcategory must be one of the category's), about 150 cases in Russian and English (`cases.ts`; records as people write them, `ru-rec-*`: slang
   amounts, several at once, dates in words, a transfer with one account named, money to and from a
   deposit, a subcategory, a loan payment next to an expense, a correction of an unsaved draft; the reply's mood, a `mood` check
   with the moods it may take: `ru-mood-thanks` love, `en-mood-joke` playful, `ru-mood-goal-reached`

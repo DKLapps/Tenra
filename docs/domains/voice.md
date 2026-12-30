@@ -5,7 +5,7 @@ Architecture and gotchas for `VoiceInputView`, `VoiceInputConfirmationView` and
 
 ## Self-Contained VoiceInputView
 
-`VoiceInputView` manages its own `.sheet(item:)` for confirmation. **No callback chains to parent** — data flows directly within the view.
+`VoiceInputView` manages its own `.sheet(item:)` for confirmation. **No callback chains to parent** — data flows directly within the view. The one word to the parent is `onSaved`: called once per save, however many operations it held; without Pro the tab has 10 records a month, and it answers false when none is left ([premium.md](premium.md), Free limits).
 
 ## VoiceInputConfirmationView Has Its Own NavigationStack
 

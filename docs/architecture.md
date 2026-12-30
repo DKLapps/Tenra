@@ -93,7 +93,7 @@ persistBalance(...)
 
 ## Repository Pattern
 
-All persistence goes through `DataRepositoryProtocol`. Specialized repositories under `Services/Repository/`:
+Accounts, transactions, categories and recurring series go through `DataRepositoryProtocol`, with specialized repositories under `Services/Repository/`. Goals, debts, assets and Ten's threads and facts have stores of their own outside this facade (`GoalRepository`, `DebtRepository`, `AssetRepository`, `AgentThreadStore`, `AgentFactStore`; the order of their writes: [concurrency.md](concurrency.md)). The facade:
 
 - **`CoreDataRepository`** — facade, delegates to specialized repositories
 - **`TransactionRepository`** — transaction persistence operations
@@ -145,6 +145,7 @@ Saves with the same operation name run one at a time; none is dropped.
 - **Restore**: the backup's `.sqlite` (plus its `-wal` when non-empty; never the `-shm`) is copied into `RestoreWork-<uuid>/staged` beside the store and must be a non-empty Core Data store that the current model opens directly or by lightweight migration, pass `quick_check`, and open and count every entity (which migrates an older backup in the copy). Only then is the live store removed from the coordinator, its files moved to `RestoreWork-<uuid>/previous`, the staged ones moved in and the store re-added. Any failure moves the previous files back and reopens them (`restoreFailed`: the data is unchanged). The work folder is deleted, except when that rollback fails too: then it may hold the only copy of the previous store (logged as critical with its path).
 - **Where they live**: iCloud Drive (`CloudBackupService.isICloudEnabled`) or the app's Documents. A new install turns iCloud on when onboarding ends (`CloudSyncViewModel.adoptICloudForNewInstall`, owner's decision 2026-10-22); an older install with iCloud off is asked once on Home (`ICloudBackupAskCard`, `shouldAskForICloud`, key `backups.iCloud.decided`).
 - **Restore on a new phone**: the welcome screen lists the backups iCloud Drive holds whatever the preference (`listICloudBackups`, a few polls while iCloud fetches the folder) and offers "Restore from a backup" (`OnboardingRestoreSheet`). `restoreFromOnboarding` turns iCloud on, swaps the store, reloads, and sets the base currency to the restored accounts' (`dominantCurrency`): settings live in UserDefaults, outside the backup.
+- **Beside the store** a backup keeps `ten.json` (`extraFiles`): Ten's looks, wardrobe and streak, which live in UserDefaults too; the caller applies it on restore ([domains/assistant.md](domains/assistant.md) §9).
 - **Retention**: `BackupMetadata.isAutomatic`; the 5 newest manual and the 4 newest automatic backups are kept (`maxManualBackups` / `maxAutomaticBackups`), and each kind only evicts its own. Backups without the field count as manual, so the weekly automatic backup never deletes one the user made. `settings.cloud.autoBackup.footer` states the 4. An automatic backup's row carries an "Auto" `Badge` (`settings.cloud.autoBackup.badge`). Tests: `CloudBackupServiceTests`, `PersistentStoreFilesTests`, `BackupRetentionTests`.
 
 ## State Reactivity

@@ -27,7 +27,7 @@ Entry points: `add(_:)`, `addBatch(_:)`, `update(_:allowSeriesDetach:)`, `delete
 
 ### `addBatch` fallback pattern
 
-`TransactionStore.addBatch()` validates ALL transactions; one failure rejects the entire batch. `CSVImportCoordinator` retries individual `add()` calls after batch rejection.
+`TransactionStore.addBatch()` validates ALL transactions; one failure rejects the entire batch. The retry one by one: [csv.md](csv.md) §Batch Failure Recovery.
 
 ### Bulk edits and deletes (`.bulkUpdated` / `.bulkDeleted`)
 

@@ -1,12 +1,10 @@
 # Design system: Tenra on DesignKit
 
 Tokens and shared components live in the **DesignKit** package
-([github.com/DKLapps/DesignKit](https://github.com/DKLapps/DesignKit)), shared with Dalada.
+([github.com/DKLapps/DesignKit](https://github.com/DKLapps/DesignKit)), shared with Dalada and Platina.
 This file covers what is Tenra's own: how the app wires DesignKit, which views stay in Tenra and
 why, how its screens are built, and its rules for amounts, dates, categories and motion. For a
 token, a modifier or a component, read DesignKit's docs (§1).
-
-*Checked against the code on 2026-10-15, DesignKit 4.12.0 (design-system audit of everything since 1.5).*
 
 ## Contents
 
@@ -29,7 +27,7 @@ token, a modifier or a component, read DesignKit's docs (§1).
 | Springs, transitions, effects, Reduce Motion, `AmbientMotionGate` | [motion.md](https://github.com/DKLapps/DesignKit/blob/main/docs/motion.md) |
 | Charts, gauges, progress | [charts.md](https://github.com/DKLapps/DesignKit/blob/main/docs/charts.md) |
 | Package and SwiftUI layout traps | [gotchas.md](https://github.com/DKLapps/DesignKit/blob/main/docs/gotchas.md) (Tenra's own: [gotchas.md](gotchas.md)) |
-| Names that changed in 2.0 and were removed in 3.0 | [migration-2.0.md](https://github.com/DKLapps/DesignKit/blob/main/docs/migration-2.0.md), [migration-3.0.md](https://github.com/DKLapps/DesignKit/blob/main/docs/migration-3.0.md) |
+| What a major version renamed or removed | `docs/migration-<X>.0.md` in DesignKit, the latest [migration-9.0.md](https://github.com/DKLapps/DesignKit/blob/main/docs/migration-9.0.md) |
 | Localization keys the components read from Tenra's strings | [localization-keys.md](https://github.com/DKLapps/DesignKit/blob/main/docs/localization-keys.md) |
 
 **What a component looks like:** the **DesignKit Gallery** app in TestFlight. Every public
@@ -46,7 +44,7 @@ is its release notes and the Gallery's Updates screen). A visual change is liste
 device.
 
 **A shared component or token changes by DesignKit PR**, never by a copy in Tenra. DesignKit's CI
-builds Tenra and Dalada against the change. Develop with Xcode's local package override: drag a
+builds Tenra, Dalada and Platina against the change. Develop with Xcode's local package override: drag a
 DesignKit checkout into the project.
 
 **No raw design values** (`scripts/designkit_lint.sh`, CI `design-lint`): colours, fonts,
@@ -56,7 +54,7 @@ not a design value. The baseline is `scripts/design-lint-baseline.json`; after c
 it: `scripts/designkit_lint.sh tokens --update-baseline`. The script runs DesignKit's own checks at the
 pinned version, swipe actions and the system `Form` included.
 
-**Rows of a glass section** (`scripts/designkit_lint.sh`, CI `design-lint`): a
+**Rows of a section** (`scripts/designkit_lint.sh`, CI `design-lint`): a
 `FormSection` or `CardList(layout: .section)` puts its rows back to back, so each row pads itself
 vertically, else its text lies on the dividers (DesignKit's rows do, 12 pt above and below:
 `UniversalRow` `.standard` and `.info`, `TransactionRow`, `ScheduleRow`, `ItemRow`; a custom row takes
@@ -81,6 +79,8 @@ exception carries `// section-rows-lint:ignore <reason>`.
   | `DesignKitFonts.registerIfNeeded()` | Inter from DesignKit's bundle; Tenra has no font files or `UIAppFonts` |
   | `DesignKitLogoLoader.loader` | `LogoService.logoImage(brandName:)`: brand logos in `Icon(source: .brandService)`, `.heroAccentGlow`, `DominantColorExtractor` |
   | `DesignKitCurrencyConverter.convert` / `.convertSync` | `CurrencyConverter` (async, and instant from cached rates while the user types) |
+  | `DesignKitIconPhotos.save` / `.isPhoto` | `UserLogoStore`: the icon picker's Photo tab ([domains/logos.md](domains/logos.md)) |
+  | `DesignKitTheme.creature` | Ten's look (`TenWardrobeStore.storedLook()`, a drop by default) |
   | `DesignKitLogoCatalog.sections` / `.search` / `.domainSuffixes` | `ServiceLogoRegistry` for the icon picker's brands tab; typed names try `.com` and `.kz` |
 
   `DesignKitTheme.accent` keeps DesignKit's default, system indigo (= Tenra's `AccentColor`):
@@ -95,13 +95,13 @@ exception carries `// section-rows-lint:ignore <reason>`.
   the year in review keeps glass cards on its auroras (`.surfaceStyle(.glass)`). The category circles (`CategoryGridView`, `CategoryChip`)
   stay glass too; hero icons and the action circles under a hero are glass in DesignKit itself.
 
-  `DesignKitTheme.symbols = .phosphor` (DesignKit 8.29.0, the owner's decision of 2026-12-09):
+  `DesignKitTheme.symbols = .phosphor` (the owner's decision of 2026-12-09):
   every symbol DesignKit draws by name (`Icon`, its components, `Image(symbol:)`,
   `Label(_:symbol:)`, `symbol:` on `Button`, `Menu`, `Toggle`, `Tab`) is Phosphor's pair for it,
   or Apple's symbol where Phosphor has none. Names stay Apple's in code and data (CoreData,
   CSV, `IconSource.sfSymbol`). The Phosphor catalog is the `DesignKitPhosphor` product, linked
   in the Tenra target and in TenraWidgets; the widget extension sets the same in
-  `TenraWidgetsBundle.init()`. `IconPicker` offers only the symbols with a pair (8.32.0); a
+  `TenraWidgetsBundle.init()`. `IconPicker` offers only the symbols with a pair; a
   category icon picked earlier without one still draws as Apple's.
 - **Tenra's colours of money**, `Color.income`, `.incomeText` and `.transfer` (DesignKit 8.21.0
   deprecated `AppColors.income`, `incomeText`, `expense` and `transfer`, which were Tenra's; the
@@ -154,17 +154,17 @@ a preview is not a drift.
 
 | Folder | Adapters (→ DesignKit component) | Screen parts |
 |---|---|---|
-| `Cards` | `AccountCard` → `BalanceCard`, `AccountWalletCard` → `WalletCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard` (8.2.0), `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `UpcomingPaymentsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
+| `Cards` | `AccountCard` → `BalanceCard`, `AccountWalletCard` → `WalletCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard`, `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `UpcomingPaymentsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
 | `Charts` | `PeriodChartAdapters` (`PeriodDataPoint: ChartPoint`, `PeriodChartSeries` → `ChartSeries`) | |
 | `EntityDetail` | | `EntityDetailScaffold` |
 | `Feedback` | `AnimatedTranscriptionText` → `StreamingText`, `InsightTrendBadge` → `TrendBadge`, `LoanTypeBadge` / `LoanMonthStatusBadge` → `Badge`, `StatusIndicatorBadge` (status mapping) | `ExportActivityView` |
-| `Forms` | `EditableHeroSection` → `EditableHero`, `MoneyEntrySheet` → `AmountEntrySheet` (4.14.0; AppSettings' currencies and the quick-access sheet) | `BudgetSettingsSection`, the loan and deposit sheets |
+| `Forms` | `EditableHeroSection` → `EditableHero`, `MoneyEntrySheet` → `AmountEntrySheet` (AppSettings' currencies and the quick-access sheet) | `BudgetSettingsSection`, the loan and deposit sheets |
 | `Headers` | | `InsightsSectionView` |
 | `History` | | `GroupedTransactionList` |
 | `Icons` | `IconPickerView` → `IconPicker` | |
-| `Input` | `AccountRadioButton` → `SelectableBalanceCard`, `AmountInputView` → `CurrencyAmountInput`, `CurrencySelectorView` → `CurrencyPickerMenu`, `SubscriptionCalendarView` → `MonthCalendar`, `SubcategorySearchView` → `SearchablePicker` (8.9.0) | the filter sheets, the selectors, carousels and grids that load data, `HomeBackgroundPicker`, the import sheets |
+| `Input` | `AccountRadioButton` → `SelectableBalanceCard`, `AmountInputView` → `CurrencyAmountInput`, `CurrencySelectorView` → `CurrencyPickerMenu`, `SubscriptionCalendarView` → `MonthCalendar`, `SubcategorySearchView` → `SearchablePicker` | the filter sheets, the selectors, carousels and grids that load data, `HomeBackgroundPicker`, the import sheets |
 | `LinkPayments` | | `LinkPaymentsView` |
-| `Rows` | `AccountRow` / `CategoryRow` / `CategoryBreakdownRow` → `AmountRow`, `AmortizationScheduleRow` → `ScheduleRow`, `BudgetProgressRow` → `LimitProgressCard`, `HistoryEntryRow` → `AmountRow`, `MenuOptions.swift` (the menu options of `RecurringFrequency`, `RecurringOption`, `LoanType`, `ReminderOption` for `UniversalRow(accessory: .menu)`; `MenuPickerRow` domain inits before DesignKit 7.0.0) | `PeriodBreakdownRow`, `MerchantChoiceRow` (a merchant to pick: its logo, name and payments, `SelectionIndicator`; "Combine points" and the form's merchant picker), `TransactionMerchantRow` (the transaction forms' "Merchant", [domains/intents.md](domains/intents.md) §6) |
+| `Rows` | `AccountRow` / `CategoryRow` / `CategoryBreakdownRow` → `AmountRow`, `AmortizationScheduleRow` → `ScheduleRow`, `BudgetProgressRow` → `LimitProgressCard`, `HistoryEntryRow` → `AmountRow`, `MenuOptions.swift` (the menu options of `RecurringFrequency`, `RecurringOption`, `LoanType`, `ReminderOption` for `UniversalRow(accessory: .menu)`) | `PeriodBreakdownRow`, `MerchantChoiceRow` (a merchant to pick: its logo, name and payments, `SelectionIndicator`; "Combine points" and the form's merchant picker), `TransactionMerchantRow` (the transaction forms' "Merchant", [domains/intents.md](domains/intents.md) §6) |
 
 Each file's header comment names what it adapts. Tenra keeps its screens over its own models by
 choice: filter sheets, home sections, transaction lists, entity detail screens, the lock screen,
@@ -201,9 +201,9 @@ what is still unused and where it could go):
   the add form (an income or expense dated today or earlier, `TransactionAddCoordinator.balanceAfter`).
 - `SpentBudgetText`: the category screen's budget row.
 - `.sparkleBurst`: money put towards a goal (`GoalDetailView`); reaching it celebrates instead.
-- `SearchablePicker` (8.9.0): the subcategory picker of the transaction forms
+- `SearchablePicker`: the subcategory picker of the transaction forms
   (`SubcategorySearchView`, from the add and edit forms, an account's top-up, a loan payment, the
-  voice confirmation and a merchant's category): the person's subcategories in a glass card, the
+  voice confirmation and a merchant's category): the person's subcategories in a card, the
   system search narrowing them, "Create “…”" first for a name none has (`picker.create`, and
   `picker.noResults` when nothing matches). Several are picked for a transaction, each one
   picked is linked to the transaction's category; from a category's subcategories
@@ -211,13 +211,13 @@ what is still unused and where it could go):
   closes. Unlinking is that screen's long press. The category itself stays the form's chip row
   (a category is made with its icon and colour in `CategoryEditView`, not from a typed name), and
   link payments pick transactions, which need their amounts and days (`LinkPaymentsView`).
-- `ConversationDivider` (8.9.0): the day lines in Ten's chat (`AssistantChatView`). A thread
+- `ConversationDivider`: the day lines in Ten's chat (`AssistantChatView`). A thread
   that is not all from today (one kept from another day and picked up again) has a line over
   the first question or attachment of each day: "Yesterday", "3 November"
   (`AssistantViewModel.dayStarts`, the day through `DesignKitDateFormat.day`). Every message of a
   kept thread keeps when it was added (`AgentConversation.dates`, docs/domains/assistant.md §7);
   a thread kept before that has no lines until its next question, which starts a day.
-- `AccessibilityAnnouncer` (8.9.0): an outcome nothing on screen says is spoken to VoiceOver.
+- `AccessibilityAnnouncer`: an outcome nothing on screen says is spoken to VoiceOver.
   "Saved" (`common.saved`) when a form closes on save: the add form, a transaction's edit, an
   account's top-up or transfer; "Import complete, N operations" when a statement's review closes
   on import (`ImportTransactionPreviewView.importedAnnouncement`). Backups, restores and
@@ -230,7 +230,7 @@ what is still unused and where it could go):
   screen's 12 months with its budget line, and "By day" (`SpendingByDaySection`):
   `CalendarHeatmap`, a weekday `BarChart(selection:)`, `MiniBars` on its feed card
   (docs/domains/charts.md).
-- `OptionCardPicker` (a carousel of large previews since DesignKit 6.0.0): Home's background
+- `OptionCardPicker` (a carousel of large previews): Home's background
   (`HomeBackgroundPicker`), the option's settings under the carousel; a photo is applied once one
   is picked.
 - Through DesignKit's own components, not called directly: `ChartSelectionBanner` and
@@ -238,7 +238,7 @@ what is still unused and where it could go):
   `AmountComparisonBar` (in `CashFlowCard`), `OnboardingStepIndicator` (in
   `OnboardingPageContainer`).
 
-Every `NavigationStack` carries `.softScrollEdges()` (DesignKit 5.4.0), a sheet's and a
+Every `NavigationStack` carries `.softScrollEdges()`, a sheet's and a
 full-screen cover's too, since a stack in a sheet does not take it from the screen under it: built
 with Xcode 27 the edge under the navigation bar and the tab bar as it comes on iOS 27 is hard, an
 almost opaque plate with a line (its gotchas.md). On iOS 26 and in an Xcode 26 build it names
@@ -246,9 +246,9 @@ nothing (the cloud builds use Xcode 27 since 2026-10-21). DesignKit's sheets (`E
 `IconPicker`, …) carry their own. A new `NavigationStack` gets it too.
 
 A bar over scrolling content (`safeAreaBar`) names its edge style on the scroll view: built with
-Xcode 27 the style as it comes is hard, a plate with a line (DesignKit 5.1.0, its gotchas.md).
-`.scrollEdgeEffectStyle(.soft, for: edge)` everywhere, except the hard top over Ten's chat thread
-(the owner's choice, named on its scroll view, so the stack's soft edge does not reach it);
+Xcode 27 the style as it comes is hard, a plate with a line (DesignKit's gotchas.md).
+`.scrollEdgeEffectStyle(.soft, for: edge)` everywhere, Ten's chat thread
+included (no line under the bar, the owner's call of 2026-12-11);
 DesignKit's own bars (`.dateButtonsSafeArea`, `IconPicker`, `.heroScrollEdge()`) name theirs.
 A segmented control that switches the whole screen is such a bar under the navigation bar
 (Categories' Expenses / Income): the bar's blur goes on under it and it stays while the list
@@ -293,7 +293,7 @@ EditSheetContainer(title:, hasChanges:, wrapInForm: false, onSave:, onCancel:)  
 └── ScrollView
     └── VStack(spacing: AppSpacing.xl)
         ├── EditableHeroSection(…)           icon (opens the picker), name, optional amount
-        ├── FormSection(header:) {           a glass card of rows; DesignKit 8.0.0 draws the
+        ├── FormSection(header:) {           a card of rows; DesignKit draws the
         │   UniversalRow(accessory: .menu / .date / .toggle / .stepper / .textField / …)
         │   }                                dividers under the rows' text (no Divider())
         └── FormSection(…) { … }
@@ -319,7 +319,7 @@ their colour in a row that scrolls sideways, as the subcategory chips under them
 chosen one scrolled into view when the form opens or picks another, never the chip just tapped:
 centring it moved the row under the finger). Rules in §5. Money towards a goal or back
 on a debt (only a note and a date) is `MoneyEntrySheet`, an adapter over DesignKit's
-`AmountEntrySheet` (4.14.0), the same layout ready-made.
+`AmountEntrySheet`, the same layout ready-made.
 
 ### Entity detail
 
@@ -340,7 +340,7 @@ ScrollView
 
 - A hero with a progress passes a word as `ProgressConfig.label` ("Paid off", "Saved",
   "Returned"): `HeroSection` draws "label · NN%" itself.
-- **One rhythm for every list of rows (DesignKit 8.6.0, the owner's call after the row audit of
+- **One rhythm for every list of rows (the owner's call after the row audit of
   2026-11-03):** each row pads itself 12 pt above and below (`.standard` and `.info` alike,
   `TransactionRow`, `ScheduleRow`, `ItemRow`, a custom row's `.padding(.vertical, AppSpacing.md)`),
   a divider under each row's text (`RowDivider`), a section's header 12 pt above its card. A list
@@ -387,7 +387,7 @@ One name per action across the app (the action audit of 2026-11-08: "Измен�
 
 ### Lists
 
-Every list of things the person keeps is DesignKit's `CardList` with `.cardListToolbar` (8.0.0):
+Every list of things the person keeps is DesignKit's `CardList` with `.cardListToolbar`:
 one set of actions on all of them, and no swipes (the design lint fails on `.swipeActions`). A tap opens an item, a long press shows Edit and Delete (with
 a confirmation), the toolbar selects several to delete ("Delete N" under the list), reorders by
 dragging and adds; no swipe actions.
@@ -396,7 +396,7 @@ dragging and adds; no swipe actions.
   the list below while selecting or reordering ([domains/accounts.md](domains/accounts.md)).
 - **A card per item** (`AccountsManagementView`, `DepositsListView`, `CategoriesManagementView`):
   `CardList(.cards)` of `AccountRow` / `CategoryRow` (DesignKit's `AmountRow` in the list style)
-  padded in a glass card each; `CardListSkeleton` while the balances load. The order is
+  padded in a card each; `CardListSkeleton` while the balances load. The order is
   `Account.order` (accounts and deposits apart) and `CustomCategory.order`.
 - **Ready-made cards** (`LoansListView`, `GoalsListView`, `DebtsListView`,
   `SubscriptionsListView`): `CardList(.stack)` of `LoanCard` / `GoalCard` / `DebtCard` /
@@ -418,19 +418,19 @@ dragging and adds; no swipe actions.
   `PayoffProgressCardSkeleton`s until their store loads, replaced through `.skeletonReveal` (§7).
 - **Assets** (`AssetsListView`): a hero on `.heroBackground` with the total, its gain and its
   worth over time (`HeroSparkline`), the screen's title inline, `.heroScrollEdge()` on the scroll
-  view; under it `CardList(.stack)` sections of `AssetCard` (DesignKit's `HoldingCard`, 8.2.0)
+  view; under it `CardList(.stack)` sections of `AssetCard` (DesignKit's `HoldingCard`)
   rising over the colour's end (`.padding(.top, -AppSpacing.xxl)`). Order: `Asset.order` within
   a section, the sold ones by sale day. Three `HoldingCardSkeleton`s until the store loads.
 - **Subcategories** (`SubcategoriesManagementView`): `CardList(.section)`, every subcategory a
-  row of one glass card (`SubcategoryManagementRow`, `ItemRow(style: .large, titleFont:
+  row of one card (`SubcategoryManagementRow`, `ItemRow(style: .large, titleFont:
   AppTypography.h4)` with its usage in a `MetaLine`, which pads itself in the section since
   DesignKit 8.1.0), in the chosen sort (name, last used, usage) from the
   sort menu; no dragging (`canReorder: false`). A tap edits the name.
 
 ### History
 
-`HistoryTransactionsList` (DesignKit 8.0.0): a `ScrollView` of a `LazyVStack` of day cards, each
-one glass card with the day and its total (`SectionHeader(day) { day total }`) on top and its
+`HistoryTransactionsList`: a `ScrollView` of a `LazyVStack` of day cards, each
+one card with the day and its total (`SectionHeader(day) { day total }`) on top and its
 `TransactionCard(…).equatable()` rows under it, a `RowDivider` under each row's text (past the
 44 pt icon). The card is padded at the sides; 12 pt above the day, then the rows' own 12 pt
 (`TransactionRow`, DesignKit 8.6.0) under it and at the bottom. Entity detail screens and link payments show their days the same way
@@ -444,11 +444,11 @@ infinite-scroll trigger (`LoadMoreFooter`), so a long history renders a bounded 
 ### Settings
 
 A page of Home's stack (the gear pushes `HomeDestination.settings`; not a sheet), titled inline:
-`SettingsProHero` on top, full width, then a `ScrollView` of glass sections
-(`FormSection(header:)`, bold in sentence case since DesignKit 8.0.0, which removed `.compact`;
+`SettingsProHero` on top, full width, then a `ScrollView` of sections
+(`FormSection(header:)`, bold in sentence case;
 with a `footer:` of plain `Text` when it has one) with `UniversalRow(config: .settings)` rows:
 `accessory: .navigation {}`, `.action {}` (with `role: .destructive` for a destructive one),
-`.toggle($value)` or `.picker`, `.menu` (DesignKit 7.0.0: one row with an accessory instead of
+`.toggle($value)` or `.picker`, `.menu` (one row with an accessory instead of
 the twelve rows before). The list insets the rows, so `.settings` has no horizontal padding of
 its own. A form card's rows keep the default `config: .standard`: 12 pt above and below
 (DesignKit 8.6.0; 16 in 8.0.0), and the `FormSection` card pads them at the sides, its header
@@ -480,7 +480,7 @@ and redeem (free users), About.
   replaces a picture (docs/domains/intents.md §6.1).
 - **A choice from a list**: the voice language is `UniversalRow(config: .settings, accessory:
   .picker(…))` (the chosen value in `bodySmall` secondary, pushing a `List` of checkmark rows
-  with system search when long; `NavigationPickerRow(style: .list)` before DesignKit 7.0.0); the base currency is a `NavigationLink` with
+  with system search when long); the base currency is a `NavigationLink` with
   the same row, pushing `CurrencyPickerView`.
 - **Formats** (`FormatsSettingsView`, docs/archive/plans/plan-formats.md §3.2): a preview `FormSection` (a
   day by `DateFormatters.day`, three `TransactionRow`s in the onboarding's categories, the week
@@ -500,15 +500,15 @@ and redeem (free users), About.
   value links registered outside the rebuilt part, so the open pages stay. On Settings itself
   the Pro hero (renewal date) and Backups (size, `NumberDisplay.fileSize`) rebuild on the
   version.
-- **Assistant** (`SettingsAssistantSection`): the cloud and "Ten chats" toggles and "What Ten
-  knows about me" (`AssistantMemoryView`: a glass `FormSection` of `ItemRow(style: .large)`
+- **Assistant** (`SettingsAssistantSection`): "Ask Ten about the app", the toggles "Answers from the cloud", "Ten chats" and "Ten's moments", and "What Ten
+  knows about me" (`AssistantMemoryView`: a `FormSection` of `ItemRow(style: .large)`
   without a chevron, since a row opens an editor sheet, and a long press edits or forgets;
   `ItemRowSkeleton(style: .large)` rows while loading; rows and skeletons pad themselves in the
-  section since DesignKit 8.1.0).
+  section).
 
 - **Backups** (`BackupRowView`): `ItemRow(style: .large)` with the date, the "Auto" badge, a
-  `MetaLine` of counts and size, and the restore arrow as its accessory, in a glass
-  `FormSection` where it pads itself (DesignKit 8.1.0); a tap restores, a long press shows Restore and
+  `MetaLine` of counts and size, and the restore arrow as its accessory, in a
+  `FormSection` where it pads itself; a tap restores, a long press shows Restore and
   Delete.
 - **Quick-access currencies** (`QuickAccessCurrencyPickerView`): DesignKit's `CurrencyRow`, the
   row `CurrencyList` draws; an account's currency with `isLocked: true` (grey check), the others
@@ -517,10 +517,12 @@ and redeem (free users), About.
 ### Tabs
 
 - **Home** (`ContentView`): `ScrollView` → `VStack(spacing: AppSpacing.lg)`: `AccountsCarousel`
-  (`AccountCard` = `BalanceCard(isLive: true)`) or `EmptyCard`; `TransactionsSummaryCard` in a
-  `NavigationLink` to History (`.buttonStyle(.bounce)`); "Ten writes"
+  (`AccountCard` = `BalanceCard(isLive: true)`) or `EmptyCard`; "Ten writes"
   (`AssistantNoticesSection`: the newest unread notice under a `SectionHeader`, fading in and out
-  with the animation outside its conditional); the category grid
+  with the animation outside its conditional); `TransactionsSummaryCard` in a
+  `NavigationLink` to History (`.buttonStyle(.bounce)`); then, each only when it applies,
+  `IncomeRepairCard` and the setup cards (`BillingIssueCard`, `TrialOfferCard`,
+  `SpendingReminderOfferCard`, `ICloudBackupAskCard`, `AutoCaptureSetupCard`); the category grid
   (`TransactionCategoryPickerView`). Background by the user's choice: none, the spending gradient
   (`CategoryGradientBackground`, still) or a wallpaper.
 - **Finances** (`FinancesView`): `ScrollView` of `FinanceCard` summaries (accounts, deposits,
@@ -540,7 +542,7 @@ and redeem (free users), About.
 ### Search
 
 System search only (CLAUDE.md): `.searchable` places the field (History: the bottom bar,
-`DefaultToolbarItem(kind: .search)`, `.searchToolbarBehavior(.minimize)`), and DesignKit's `.dsSearchSuggestions` (3.5.0) puts the
+`DefaultToolbarItem(kind: .search)`, `.searchToolbarBehavior(.minimize)`), and DesignKit's `.dsSearchSuggestions` puts the
 recent queries and suggestions in the system's own suggestion list. Each screen keeps its
 `RecentSearches` with `@AppStorage` under its own key:
 
@@ -626,7 +628,7 @@ symbol's place and cents. Each item follows the region until it is chosen. Free.
   symbol's place, cents) and the `DesignKitDateFormat.day` hook (`MonthCalendar`,
   `DateRangePickerSheet`). `configure()` calls it at launch, `formatsDidChange` on each change.
   DesignKit's own default is "." and " " in every language. It sets `separatorsOverrideLocale`,
-  so amounts group by 3 from 1 000 on whatever the device's locale (DesignKit 8.8.1: es_ES and
+  so amounts group by 3 from 1 000 on whatever the device's locale (es_ES and
   it_IT would leave "1234,56" ungrouped, en_IN would group by lakh unasked), as `NumberDisplay`
   does. A symbol before the number touches it when it is a sign ("₸1 234", "$1,234") and keeps a
   no-break space when it has a letter ("R$ 1.234,56", "CHF 1’234.50"); the widget's
@@ -777,11 +779,11 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
 
 | Where | Effect | Rule |
 |---|---|---|
-| Home background | `AuroraBackground` by spending (`CategoryGradientBackground`) | **still**: a moving background under Liquid Glass redraws every glass card each frame |
+| Home background | `AuroraBackground` by spending (`CategoryGradientBackground`) | **still**: a moving background under the frosted cards redraws each of them every frame |
 | Accounts carousel | `BalanceCard(isLive: true)` | rolls up once per card identity; flashes the direction of a change |
-| Financial health hero | `ScoreGaugeCard(decodesScore: true, style: .hero, showsMaximum: true)` (DesignKit 4.2.0: edge to edge, a gauge wider than the screen, on a gradient of the grade colour; the weighting card rises over its end), with a trend in points against the score at the end of last month (4.3.0, `FinancialHealthScore.previousScore`) | not on the feed's `HealthScoreCardView`: a lazy feed would replay it on scroll |
-| Savings rate detail | `SavingsRateHeroCard` over `ScoreGaugeCard(value:unit: "%", style: .hero)` (4.3.0): the rate on 0–40% with the 10% and 20% marks, its band, the saved amount; in place of the header and the hero gauge, the formula card rises over its end; `entranceDelay` waits for the zoom into the detail | the insight's feed card keeps its mini gauge |
-| Insight details | DesignKit 4.5.0: the header (`HeroSection` with its trend) and the hero visual on `.heroBackground(insight.severity.color)` (only with a hero visual and never on a screen with an `OrbChart`, the owner's rules of 2026-10: a header alone, as cash flow, income growth, the daily average, wealth change and the budget lists have, stays on the page, as do the category and account orbs; `InsightDetailView.showsHeroColour`), edge to edge from the screen's top edge (`.heroScrollEdge()` on the scroll view; 4.5.1); in dark mode a deep gradient with the pieces in white, in light mode a pale tint with black text (4.5.1); the chart and detail cards rise over the gradient's end. A long amount shrinks inside the gauge's arc (4.5.1). Large expense: `LargeTransactionHeroCard` over `ScoreGaugeCard(amount:…norm:)`, the expense against the usual one ("13,9× the usual"). Budget headroom: `BudgetHeadroomHeroCard`, what is left of the budgets ("left of 380 000 ₸") | the colour is the insight's tone; the paged category breakdown keeps its own layout |
+| Financial health hero | `ScoreGaugeCard(decodesScore: true, style: .hero, showsMaximum: true)` (edge to edge, a gauge wider than the screen, on a gradient of the grade colour; the weighting card rises over its end), with a trend in points against the score at the end of last month (`FinancialHealthScore.previousScore`) | not on the feed's `HealthScoreCardView`: a lazy feed would replay it on scroll |
+| Savings rate detail | `SavingsRateHeroCard` over `ScoreGaugeCard(value:unit: "%", style: .hero)`: the rate on 0–40% with the 10% and 20% marks, its band, the saved amount; in place of the header and the hero gauge, the formula card rises over its end; `entranceDelay` waits for the zoom into the detail | the insight's feed card keeps its mini gauge |
+| Insight details | the header (`HeroSection` with its trend) and the hero visual on `.heroBackground(insight.severity.color)` (only with a hero visual and never on a screen with an `OrbChart`, the owner's rules of 2026-10: a header alone, as cash flow, income growth, the daily average, wealth change and the budget lists have, stays on the page, as do the category and account orbs; `InsightDetailView.showsHeroColour`), edge to edge from the screen's top edge (`.heroScrollEdge()` on the scroll view); in dark mode a deep gradient with the pieces in white, in light mode a pale tint with black text; the chart and detail cards rise over the gradient's end. A long amount shrinks inside the gauge's arc. Large expense: `LargeTransactionHeroCard` over `ScoreGaugeCard(amount:…norm:)`, the expense against the usual one ("13,9× the usual"). Budget headroom: `BudgetHeadroomHeroCard`, what is left of the budgets ("left of 380 000 ₸") | the colour is the insight's tone; the paged category breakdown keeps its own layout |
 | Entity detail | `.scrollHero()` on the hero (from `EntityDetailScaffold`), `.heroAccentGlow` on the screen | every detail screen but an account's, whose card has the logo's colour itself; the glow's colour comes from the hero icon |
 | Voice screen | `EdgeGlow`, `VoiceWave(style: .orb)` stop button, `.thinkingShimmer`, `StreamingText`, `.cascadeIn`, `.borderBeam` on the live card, a one-time `.spotlight` | [domains/voice.md](domains/voice.md) |
 | Loan detail | `.celebration` on the false → true edge of `isPaidOffLoan`, with the banner and the haptic | the moment only, never the state |
@@ -792,8 +794,8 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
 | Settings, Tenra Pro | `.shine` once each time the purchase row appears; `.holographic()` on the Active / Founder badge | foil only on the badge, so the row's taps stay the row's |
 | Toasts (`MessageBanner` over a screen), selection checkmarks in edit mode | `.transition(.popIn)` | edge-attached bars keep `.move(edge: .bottom)` |
 | A list replacing its skeleton (accounts, deposits, link payments, goals, debts, what Ten knows) | content `.transition(.skeletonReveal)`, skeleton `.transition(.opacity)`, `.animation(AppAnimation.smooth, value: <is loading>)` on the container | the Insights feed shows its skeleton until it is computed once (`InsightsViewModel.hasComputed`) and comes in through `.skeletonReveal`; later recomputes keep it, each section fading with `ContentRevealModifier` |
-| Finances cards | `PackedCircleIcons(style: .shelf)` (DesignKit 4.4.0): app icons in a row in a pocket, a light running across them; `FinanceCard` centres them in the card (4.5.0); 36 pt tiles in every card, the largest that fit and a "+N" for the rest, the row at the card's trailing edge (4.5.1) | no `.orbit` |
-| Assistant | `ParticleCreature` (a drop of glass since DesignKit 9.18.0, `DesignKitTheme.creature`; what follows about particles and light describes the sphere before it, the moods, words and gestures are the same): interactive hero on the assistant's home (`AssistantView`), `.compact` at 52 pt in a 64 pt glass circle with a glass status capsule in the middle of a chat's navigation bar (`AssistantChatView`, a page pushed per chat: back and Ten only, no tab bar), hanging a little below the bar in a `safeAreaBar(edge: .top)`, over the system's soft scroll edge effect (`.scrollEdgeEffectStyle(.soft, for: .top)` on the thread: no line under the bar, the owner's call 2026-12-11); the chat is pushed, not presented with `.fullScreenCover` from a scroll view, where the system draws no edge effect; `.compact` on the "Ten writes" cards (`AssistantNoticeCard` over DesignKit's `NoticeCard`, 4.14.0), which live on Home (`AssistantNoticesSection`), not in the chat; the action tab is `CreatureTabLabel` (4.8.0, the still `CreatureGlyph`) and the assistant's home is that tab's page, its latest chats `ItemRow`s with a delete context menu, the field `MessageComposer(leading:onVoice:)` (almost opaque while focused, 4.9.0) with a paperclip `MessageComposerAccessory` and the microphone; questions in `MessageBubble`, a day line (`ConversationDivider`) over the first question of each day once a thread is not all from today, reply text in grey `MessageBubble(markdown:)` bubbles, the cards under them (streamed as it is written), the turn's steps in a live `ActionLog`, recent chats as `ItemRow`s in a card, presets in `SuggestionChips(layout: .wrap)` on the home, a reply's follow-ups as one edge-to-edge `.scroll` row pinned over a chat's field (`AssistantComposerBar`), reply blocks with `.cascadeIn`, a chart block's categories as `CategoryBreakdownRow`s (a `MiniDonut` above when asked) and its periods as DesignKit's `BarChart` (`LineChart` when asked), three dots (`TypingIndicator`) until the first step; the voice sheet reuses the voice screen's `EdgeGlow`, stop orb (`VoiceStopOrb` over DesignKit's `VoiceOrbButton`, 4.14.0) and `StreamingText`; attachment, confirm and list cards are `AssistantCard` (the look of DesignKit's `FormSection(style: .glass)`, which 8.0.0 folded into the one section with dividers: a `cardStyle()` card that pads and spaces its pieces, under an optional `SectionHeader`) with `UniversalRow(accessory: .info / .amount)`, `InlineStatusText` and a full-width `DSButton`; "Ask Ten" on other screens shows `CreatureGlyph.templateImage(size:)` | the mascot's mood follows the screen (thinking while it works, the reply's mood after, confused or sad on a failure); one still frame under Reduce Motion; since 4.7.0 it has no glass: the particles, a thin lit rim and a soft halo, drawn in coloured ink on a light page and glowing on a dark one, over a soft blurred shadow; since 4.9.1 a soft core of the mood's colours fills the sphere (its body on a light page, a fainter glow on a dark one), breathing with it and flaring at a tap; since 4.10.0 it speaks in words of light and gestures (`AssistantChatter` over `speech:` and `.creatureGesture`): a glad greeting with a wave once a day on the home (a whisper late at night), a hint pointing down at the presets while there are no chats, a nod for a reply, a hop and a cheer for a celebrated one, a flinch or a shrug for a failure, a line now and then for a tap and dizzy after three; Settings → Assistant → "Ten chats" turns the lines off and keeps the gestures; since 4.11.0 a life of its own (`.creatureAmbience`): on the home it looks round, stretches, rocks and bounces now and then, dozes off after 45 s alone (a tap wakes it) and, while "Ten chats" is on, daydreams of money things in pictures of light; in a chat it fidgets between replies, and every other thought while it works is a picture (a chart, a magnifier, a card); since 4.12.0 it wears an accessory of light (`accessory:` from `AssistantWardrobe`): a party hat from New Year's Eve to 2 January, a taqiya for Nauryz (21 to 23 March), a crown on a day it celebrated a reply, otherwise what the person chose in Ten's wardrobe, opened from a hanger at the top right of the assistant's home (`AssistantWardrobeView`: Ten trying on the accessory in the middle of DesignKit's `PickerCarousel` (4.14.0) under it, its name and, when locked, what opens it in the accent, wrapping in full; then the cards of one size, a still Ten in each with room for a two-line name and a lock when closed; scrolling puts an open accessory on at once and only tries a locked one on); glasses, headphones and the beanie are open from the start, sunglasses open for 7 days in a row with a record and the sleep mask for 30 (`TenRecordStreak`: a day the person added a record of their own, imports and a series' own payments not counted, one missed day a week allowed; state in `TenWardrobeStore`), the party hat for a first goal, the crown for a goal reached, the taqiya on Nauryz; the rest show dim with a lock and what opens them, and what opened stays open. Its daydreams on the home come from the person's data (`AssistantDaydreams`): the next payment within 3 days (its icon or a card), the goal closest to done (its icon, a trophy for one reached this week), rising spending (from the Insights' spike and trend cards), a debt due within a week, then a coffee, a star and a plane; pictures only, never an amount or a name. Since DesignKit 4.13.0 Ten is in the empty lists too (`MascotEmptyState` over `EmptyState(…) { artwork }`): goals, debts, subscriptions, deposits, loans, accounts, an empty history and "What Ten knows about me"; it says a line (`assistant.empty.*`) and points down at the button that adds the first one, or waves where there is none; "Ten chats" off keeps the gesture; errors, empty searches and empty details keep their icons, and so does every list where the assistant is not available. Since DesignKit 5.3.0 (`AssistantMetrics.mood`): a reply's mood is one of render_reply's nine, proud, surprised, love, a wink for playful and a shake for empty besides happy, worried and celebrating; a reply with a money card shows its currency's sign in a coin (`.glyph`, one-character signs only); after 3 tools it looks determined; at rest late at night, sleepy; while a statement is read it fills with light (`.working(progress:)`); its reactions play their haptics, with a word for a proud, a kind or a worrying reply (emotion `.sad`); the home's Ten follows the phone's tilt; the voice sheet's title is a small Ten listening to the voice level; a "Ten writes" card's mascot is `NoticeCardMetrics.leadingSize` (48 pt) and perks up once at a new message; a question sent enters with `.messageBubble(.outgoing)` (the history the chat opened with does not move); its notifications carry its still picture (insights.md, Signal notifications) |
+| Finances cards | `PackedCircleIcons(style: .shelf)`: app icons in a row in a pocket, a light running across them; `FinanceCard` centres them in the card; 36 pt tiles in every card, the largest that fit and a "+N" for the rest, the row at the card's trailing edge | no `.orbit` |
+| Assistant | `ParticleCreature` in the look the person chose (`DesignKitTheme.creature`, `.creatureBody`): 220 pt and interactive on the assistant's home, `.compact` 52 pt in a 64 pt glass circle with a status capsule in a chat's navigation bar, still glyphs in the tab (`CreatureTabLabel`), the toolbar and the menus (`CreatureGlyph.templateImage(size:)`); `VoiceConversation` while the person speaks; `TenWorkingView` on long work; `MascotEmptyState` in the empty lists; `MomentOverlay` for Ten's moments; `NoticeCard` on Home ("Ten writes"). In a chat: `MessageBubble`, `ActionLog`, `TypingIndicator`, `ConversationDivider`, `AssistantCard`, `MessageComposer`, `SuggestionChips` over the field | mood, words, gestures, the wardrobe and the looks: [domains/assistant.md](domains/assistant.md) §9; one still frame under Reduce Motion |
 
 ---
 
@@ -804,7 +806,7 @@ Where each DesignKit effect is used in Tenra, so a new screen reuses the pattern
    neutral name, skeleton, Gallery page, snapshot test), then a thin adapter here if it takes a
    Tenra model.
 3. Build the screen from the closest pattern in §4; amounts per §5.
-   Every symbol is DesignKit's `Icon` (7.0.0): under 44 pt a glyph without a plate
+   Every symbol is DesignKit's `Icon`: under 44 pt a glyph without a plate
    (`Icon("checkmark", size: AppIconSize.md)`, at the text style's size: caption → `xs`,
    bodySmall → `sm`, body → `md`; `scalesWithText: false` in a control of a fixed size), from
    44 pt a tile on its plate (`HeroSymbol` for a screen's big symbol). A toolbar's, menu's,

@@ -41,6 +41,8 @@ Pinned by `LoanScheduleReplayTests`.
 
 A loan is **closed** when `LoanInfo.isPaidOff` — i.e. `remainingPrincipal <= LoanInfo.paidOffThreshold` (0.01). There is **no persisted closed flag**: the status is derived so it can never drift from the balance when a payment is edited, unlinked, or the amount is corrected. Threshold rather than `<= 0` because annuity rounding and FX leave sub-cent residue on the final payment, which would pin a loan "active" at a displayed debt of 0.00 forever.
 
+One loan still being paid is free (`FreeLimit.loans` over `activeLoans`): a paid off one gives its place back ([premium.md](premium.md), Free limits).
+
 Convenience accessors on `Account`: `isPaidOffLoan`, `isActiveLoan` (both `false` for non-loan accounts).
 
 ⚠️ **Every loan aggregate must read `LoansViewModel.activeLoans`, not `loans`.** A closed loan contributes 0 debt but keeps a non-zero `monthlyPayment` forever — summing `loans` inflates "Monthly" and the active count. Current call sites: `LoansListView.loansSummary`, `LoansListView.currentMonthStatuses`, `LoansListView.activeLoans` (Pay All), `LoansCardView`. `LoansCardView` deliberately keys its empty state on `loans.isEmpty` (any loans at all) so a user whose loans are all paid off still sees the card.
@@ -92,7 +94,7 @@ A loan's state lives in `LoanInfo` (remaining principal, interest paid, payments
 
 ## Deleting a Loan — two intents
 
-⚠️ **`deleteTransactions(forAccountId:)` matches BOTH `accountId` and `targetAccountId`**, so it also deletes the bank-side payments that funded the loan. Loan payments are real expenses on real accounts, so `LoanDetailView` asks (`confirmationDialog`) with two paths:
+⚠️ **`deleteTransactions(forAccountId:)` matches BOTH `accountId` and `targetAccountId`**, so it also deletes the bank-side payments that funded the loan. Loan payments are real expenses on real accounts, so `LoanDetailView` asks (an `.alert`) with two paths:
 
 | Action | Behavior |
 |---|---|
@@ -120,9 +122,11 @@ This mirrors `.expense` semantics: the user-facing "from" is the bank where mone
 Loan accounts are containers for debt obligations and **must not** appear in user-facing account selectors for `.income`/`.expense`/`.internalTransfer` flows.
 
 ✅ Pickers MUST source from `accountsViewModel.regularAccounts` (excludes loans + deposits) when:
-- Adding a new income/expense/transfer (`TransactionAddModal`, `TransactionAddCoordinator.rankedAccounts`)
+- Adding a new income/expense (`TransactionAddModal`, `TransactionAddCoordinator.rankedAccounts`)
 - Voice input quick-save and confirmation (`VoiceInputView`, `VoiceInputConfirmationView`)
 - Loan payment "from" picker (`LoanPaymentView.availableAccounts`)
+
+A transfer or a top-up (`AccountActionViewModel.transferableAccounts`) offers deposits too, never a loan ([accounts.md](accounts.md)).
 
 ✅ When editing an existing transaction, use `accountsViewModel.accountsForTransactionEdit(tx:)` — this includes the linked loan/deposit when the tx is a system type and otherwise returns regulars only.
 
