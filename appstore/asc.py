@@ -10,12 +10,13 @@
                                                     docs/release-notes.md, select build N (no submit)
     python3 appstore/asc.py keywords [--locale ru,en-US]
                                                     the app's keywords (custom pages link to them)
-    python3 appstore/asc.py metadata [--version 1.7]
+    python3 appstore/asc.py metadata [--version 1.7] [--descriptions]
                                                     per locale: name, subtitle, promotional text,
                                                     description and keyword lengths, and the primary
                                                     language (what a storefront without its own
                                                     language falls back to); keywords themselves only
-                                                    outside Actions
+                                                    outside Actions; --descriptions prints the
+                                                    descriptions whole
     python3 appstore/asc.py push-metadata [--apply] the texts in appstore/metadata.json: name and
                                                     subtitle (a version in preparation), promotional
                                                     text, keywords, description; creates a missing
@@ -1896,7 +1897,7 @@ def store_version(app: str, version: str | None) -> dict:
     return found[0]
 
 
-def metadata(app: str, version: str | None) -> None:
+def metadata(app: str, version: str | None, descriptions: bool = False) -> None:
     """The texts each localization shows, read only. Kazakhstan, Belarus, Uzbekistan and most
     storefronts index only English (U.K.) (Apple's "App Store localizations" table): without an
     en-GB localization they fall back to the primary language printed here. The keyword field is
@@ -1926,6 +1927,9 @@ def metadata(app: str, version: str | None) -> None:
                      "(hidden in Actions)" if in_actions else words])
     table(f"Version {record['attributes'].get('versionString')}",
           ["Locale", "Promotional text", "Chars", "Description chars", "Keyword chars", "Keywords"], rows)
+    if descriptions:
+        for item in sorted(localizations, key=lambda i: i["attributes"]["locale"]):
+            print(f"=== {item['attributes']['locale']}\n{item['attributes'].get('description') or ''}\n")
 
 
 METADATA = Path(__file__).resolve().parent / "metadata.json"
@@ -2461,7 +2465,7 @@ def main(argv: list[str]) -> None:
         for locale in option("--locale", "en-US").split(","):
             keywords(app, locale)
     elif command == "metadata":
-        metadata(app, option("--version"))
+        metadata(app, option("--version"), "--descriptions" in args)
     elif command == "push-metadata":
         push_metadata(app, "--apply" in args)
     elif command == "custom-pages":
