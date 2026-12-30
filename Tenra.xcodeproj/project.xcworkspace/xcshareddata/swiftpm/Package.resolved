@@ -6,8 +6,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/DKLapps/DesignKit",
       "state" : {
-        "revision" : "878ace0661933144f66e42e3803ae9ab54f30e5c",
-        "version" : "9.32.0"
+        "revision" : "533f1d5330b39e8a7db9e4a148b7730dbfa954e4"
       }
     },
     {
