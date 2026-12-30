@@ -36,7 +36,7 @@ struct SettingsAppearanceView: View {
                     String(localized: "settings.background"),
                     icon: "photo.on.rectangle",
                     value: backgroundName,
-                    accessory: .navigation { background }
+                    accessory: .navigation { homeBackground }
                 )
             }
 
@@ -61,7 +61,7 @@ struct SettingsAppearanceView: View {
         }
     }
 
-    private var background: some View {
+    private var homeBackground: some View {
         SettingsHomeBackgroundView(
             currentMode: settingsViewModel.settings.homeBackgroundMode,
             wallpaperImage: settingsViewModel.currentWallpaper,
