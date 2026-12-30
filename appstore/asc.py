@@ -2136,7 +2136,8 @@ def push_metadata(app: str, apply: bool) -> None:
 def store_pages(app: str, version: str | None) -> None:
     """What the store shows, read only: per localization of the version (the latest one on the
     App Store by default), each screenshot set and how many of its screenshots are files in
-    screenshots/final/<locale>/ now (en-GB: kk/, `screenshot_source`); the product page tests
+    screenshots/final/<locale>/ now (en-GB: kk/, `screenshot_source`); the header and search art
+    and whether it is the file in screenshots/art/<locale>/; the product page tests
     with their state; the languages of each custom page's versions."""
     record = store_version(app, version)
     name = record["attributes"].get("versionString")
@@ -2156,6 +2157,19 @@ def store_pages(app: str, version: str | None) -> None:
                          f"{current}/{len(shots)}" if ours else "no folder"])
     table(f"Screenshots of {name} (current = a file in screenshots/final/<locale>/, en-GB: kk/)",
           ["Locale", "Set", "Shots", "Current"], rows)
+
+    rows = []
+    for item in sorted(localizations, key=lambda i: i["attributes"]["locale"]):
+        locale = item["attributes"]["locale"]
+        shown = dict(placed_art("appStoreVersionLocalization", item["id"]))
+        for placement_type, stem in CREATIVES.items():
+            path = next((p for p in (ART / f / f"{stem}.png" for f in (locale, screenshot_source(locale))) if p.exists()), None)
+            image = shown.get(placement_type)
+            state = image["attributes"].get("state") if image else "-"
+            current = bool(image and path and image["attributes"].get("referenceName") == art_reference(path))
+            rows.append([locale, stem, state, "yes" if current else "no"])
+    table(f"Header and search art of {name} (current = the file in screenshots/art/<locale>/)",
+          ["Locale", "Art", "State", "Current"], rows)
 
     tests, _ = get_all(f"/v1/apps/{app}/appStoreVersionExperimentsV2", {"limit": 20})
     table("Product page tests", ["Name", "State", "Traffic", "Started", "Ends"],
@@ -2188,7 +2202,7 @@ def library_image(library: str, existing: dict[str, dict], path: Path) -> str:
     already there. The library has no checksum for creative assets, so the reference name carries
     one: tenra-<md5>-<file name>."""
     data = path.read_bytes()
-    reference = f"tenra-{hashlib.md5(data).hexdigest()[:16]}-{path.parent.name}-{path.name}"
+    reference = art_reference(path)
     if reference in existing:
         return existing[reference]["id"]
     image = send("POST", "/v1/appAssetLibraryImages", {"data": {
@@ -2246,6 +2260,24 @@ def place(owner: str, owner_id: str, placement_type: str, image_id: str) -> str:
     return "placed"
 
 
+def placed_art(owner: str, owner_id: str) -> list[tuple[str, dict]]:
+    """(placement type, image) of what a version or custom page localization shows. The library's
+    list leaves out images App Review has not taken yet (2026-12-30): these are found only here."""
+    placements, included = get_all(f"/v1/{owner}s/{owner_id}/placements", {"include": "image", "limit": 50})
+    images = {item["id"]: item for item in included if item["type"] == "appAssetLibraryImages"}
+    found = []
+    for placement in placements:
+        shown = ((placement.get("relationships") or {}).get("image") or {}).get("data") or {}
+        if shown.get("id") in images:
+            found.append((placement["attributes"].get("placementType"), images[shown["id"]]))
+    return found
+
+
+def art_reference(path: Path) -> str:
+    """The library name of a file of screenshots/art: tenra-<md5>-<locale>-<file name>."""
+    return f"tenra-{hashlib.md5(path.read_bytes()).hexdigest()[:16]}-{path.parent.name}-{path.name}"
+
+
 def push_creatives(app: str, version: str | None, locales: list[str] | None, pages: bool, submit: bool) -> None:
     """The header and search art from screenshots/art/<locale>/ on every localization of the
     version (the latest one on the App Store by default: the art can change without a new
@@ -2281,6 +2313,8 @@ def push_creatives(app: str, version: str | None, locales: list[str] | None, pag
         locale = item["attributes"]["locale"]
         if locales and locale not in locales:
             continue
+        for _, image in placed_art("appStoreVersionLocalization", item["id"]):
+            existing.setdefault(image["attributes"].get("referenceName"), image)
         for placement_type, stem in CREATIVES.items():
             path = art(locale, stem)
             if not path:
@@ -2318,6 +2352,8 @@ def push_creatives(app: str, version: str | None, locales: list[str] | None, pag
                 locale = item["attributes"]["locale"]
                 if locales and locale not in locales:
                     continue
+                for _, image in placed_art("appCustomProductPageLocalization", item["id"]):
+                    existing.setdefault(image["attributes"].get("referenceName"), image)
                 for placement_type, stem in (("PRODUCT_PAGE_HEADER_ASSET", "header"),
                                              ("APP_STORE_SEARCH_RESULTS_ASSET", "search-" + page_slug(page["name"]))):
                     path = art(locale, stem)
