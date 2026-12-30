@@ -98,6 +98,7 @@ struct InsightDeepDiveView: View {
                 VStack(spacing: AppSpacing.lg) {
                     headerSection(total: 0, periodLabel: nil)
                 }
+                .padding(.vertical, AppSpacing.md)
             }
         } else {
             // The pager owns the screen; each page scrolls on its own, hero and orb
@@ -146,6 +147,9 @@ struct InsightDeepDiveView: View {
                     comparisonSection(page.period)
                 }
             }
+            // As the breakdown's pages: the name stays clear of the bar's soft edge at rest, the
+            // comparison card of the tab bar at the end.
+            .padding(.vertical, AppSpacing.md)
         }
     }
 
