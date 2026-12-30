@@ -3,8 +3,8 @@
 //  Tenra
 //
 //  How to set up the Shortcuts Wallet automation with "Log an Apple Pay payment"
-//  (LogWalletPaymentIntent, docs/domains/intents.md §6), step by step. Settings → Siri &
-//  Shortcuts. One step per page, swiped or moved on with Next: the picture of the Shortcuts
+//  (LogWalletPaymentIntent, docs/domains/intents.md §6), step by step. Settings › Automatic
+//  recording. One step per page, swiped or moved on with Next: the picture of the Shortcuts
 //  screen the step is on (WalletSetupIllustration, or a screenshot `wallet-setup-<id>` from the
 //  asset catalog when there is one), "Step N of M", a title and what to do. Shortcuts opens from
 //  the toolbar on every page and from the button of the last one.

@@ -7,7 +7,7 @@
 //  is independent per tab (standard iOS tab bar pattern).
 //
 //  A tab's root content inside its stack carries `.id(formatSettings.version)`: a new date or
-//  amount format (Settings › Formats) rebuilds the root, whose amounts read DesignKit's
+//  amount format (Settings › Dates and amounts) rebuilds the root, whose amounts read DesignKit's
 //  configuration, which SwiftUI does not observe. Never the stack itself, and with the
 //  stack's destinations registered outside the rebuilt part and value links only inside it,
 //  so the pages open over a root stay (Home: ContentView, Analytics: InsightsView, Finances:

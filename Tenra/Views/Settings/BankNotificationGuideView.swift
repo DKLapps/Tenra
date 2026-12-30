@@ -5,7 +5,7 @@
 //  How to set up the iOS 27 notification automation with "Log a bank notification"
 //  (LogBankNotificationIntent, docs/domains/intents.md §7), step by step, and "Check a
 //  notification": paste one of the bank's notifications and see what Tenra would record from it
-//  (BankNotificationParser, on the phone, nothing saved). Settings → Siri & Shortcuts on iOS 27,
+//  (BankNotificationParser, on the phone, nothing saved). Settings › Automatic recording on iOS 27,
 //  and the onboarding's auto-capture step.
 //
 //  Shortcuts' labels are named in Russian only where the owner's screenshot confirmed them

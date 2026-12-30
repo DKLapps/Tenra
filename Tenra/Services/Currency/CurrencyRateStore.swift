@@ -186,7 +186,7 @@ nonisolated final class CurrencyRateStore: @unchecked Sendable {
         UserDefaults.standard.set(data, forKey: Self.userDefaultsKey)
     }
 
-    /// Wipes both in-memory and on-disk caches. Used by Settings → Reset.
+    /// Wipes both in-memory and on-disk caches. Used by Settings › Data and backups › Delete all data.
     func clearAll() {
         lock.lock()
         _cachedRates = [:]

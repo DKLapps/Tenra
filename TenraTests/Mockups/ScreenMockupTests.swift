@@ -31,6 +31,7 @@ struct ScreenMockupTests {
     // picture to share (docs/archive/plans/plan-release-1.9.md §3); Ten's trial offer on Home
     // (docs/plan-sales.md §5 D5); Home, Settings and an account's screen on glass and on the grey
     // fill (`surfaces`); Home and the add form for someone without a record (`firstEntry`);
+    // Settings and its sections (`settingsSections`);
     // Analytics (docs/archive/plans/2026-12-30-analytics-screen.md). A new screen in review gets a `@Test` here
     // that calls `render(_:height:_:)`.
 
@@ -1043,8 +1044,6 @@ struct ScreenMockupTests {
                         accountsViewModel: coordinator.accountsViewModel,
                         categoriesViewModel: coordinator.categoriesViewModel,
                         transactionStore: coordinator.transactionStore,
-                        depositsViewModel: coordinator.depositsViewModel,
-                        loansViewModel: coordinator.loansViewModel,
                         cloudSyncViewModel: coordinator.cloudSyncViewModel
                     )
                 }
@@ -1322,6 +1321,112 @@ struct ScreenMockupTests {
                 }
                 .mockupEnvironment(coordinator)
             }
+        }
+    }
+
+    /// Settings and its eight sections with payments to check, remembered merchants and a backup,
+    /// on the usual iPhone; the main page on the smallest one and at a large text size too; and
+    /// Tenra Pro's card in each of its states.
+    @Test func settingsSections() async throws {
+        let coordinator = try await demoCoordinator()
+        let currency = coordinator.settingsViewModel.settings.baseCurrency
+        let (captures, cards, merchants) = (WalletCaptureStore.shared, CardAccountMemory.shared, MerchantCategoryMemory.shared)
+        defer { captures.reset(); cards.reset(); merchants.reset() }
+        for (index, name) in ["Starbucks", "Magnum", "Yandex Go"].enumerated() {
+            captures.record(
+                transactionId: "s\(index)",
+                payment: WalletPayment(
+                    id: "mockup-\(index)", amount: 2_500, currencyCode: currency, merchant: name,
+                    card: "Kaspi Gold", accountId: nil, date: Date()
+                ),
+                guesses: index < 2 ? [.category] : []
+            )
+            merchants.remember(categoryId: "surface-\(index)", forMerchant: name)
+        }
+        if let account = coordinator.transactionStore.accounts.first {
+            cards.remember(accountId: account.id, forCard: "Kaspi Gold")
+        }
+        func backups() {
+            coordinator.cloudSyncViewModel.backups = [BackupMetadata(
+                id: "mockup", date: Date(), transactionCount: 1_240, accountCount: 3, categoryCount: 18,
+                modelVersion: "v9", fileSize: 4_300_000, appVersion: "1.13"
+            )]
+            coordinator.cloudSyncViewModel.storageUsed = 4_300_000
+        }
+        func page<Page: View>(
+            _ name: String, width: CGFloat = 402, height: CGFloat = 874,
+            @ViewBuilder _ content: @escaping () -> Page
+        ) async throws {
+            backups()
+            try await render("settings-\(name)", width: width, height: height, homeIndicator: height > 700) {
+                PushedMockup(content: content)
+                    .mockupEnvironment(coordinator)
+                    .environment(coordinator.formatSettings)
+            }
+        }
+        func main() -> SettingsView {
+            SettingsView(
+                settingsViewModel: coordinator.settingsViewModel,
+                transactionsViewModel: coordinator.transactionsViewModel,
+                accountsViewModel: coordinator.accountsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                transactionStore: coordinator.transactionStore,
+                cloudSyncViewModel: coordinator.cloudSyncViewModel,
+                showsTen: true
+            )
+        }
+        try await page("main") { main() }
+        try await page("main-375", width: 375, height: 667) { main() }
+        try await page("main-large", height: 1500) { main().dynamicTypeSize(.accessibility2) }
+        try await page("appearance") {
+            SettingsAppearanceView(
+                settingsViewModel: coordinator.settingsViewModel,
+                transactionsViewModel: coordinator.transactionsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                transactionStore: coordinator.transactionStore
+            )
+        }
+        try await page("notifications", width: 375) { SettingsNotificationsView() }
+        try await page("autocapture", width: 375) {
+            SettingsAutoCaptureView(
+                transactionsViewModel: coordinator.transactionsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                accountsViewModel: coordinator.accountsViewModel,
+                transactionStore: coordinator.transactionStore
+            )
+        }
+        try await page("assistant", width: 375) { SettingsAssistantView(showsTen: true) }
+        try await page("privacy") { SettingsPrivacyView(showsTen: true) }
+        try await page("data", width: 375) {
+            SettingsDataView(
+                settingsViewModel: coordinator.settingsViewModel,
+                transactionsViewModel: coordinator.transactionsViewModel,
+                accountsViewModel: coordinator.accountsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                cloudSyncViewModel: coordinator.cloudSyncViewModel
+            )
+        }
+        try await page("help") { SettingsHelpView(showsTen: true) }
+        try await page("about") { SettingsAboutView() }
+
+        func status(_ plan: ProStatus.Plan, billingIssue: Bool = false) -> ProStatus {
+            ProStatus(
+                plan: plan, expirationDate: plan == .lifetime ? nil : Self.day(2027, 8, 12),
+                willRenew: !billingIssue, managementURL: nil, billingIssue: billingIssue
+            )
+        }
+        try await render("settings-pro-card", width: 375, height: 620) {
+            VStack(spacing: AppSpacing.lg) {
+                SettingsProCard(shown: .free)
+                SettingsProCard(shown: .subscriber(status(.annual)))
+                SettingsProCard(shown: .subscriber(status(.annual, billingIssue: true)))
+                SettingsProCard(shown: .subscriber(status(.lifetime)))
+                SettingsProCard(shown: .founder)
+            }
+            .screenPadding()
+            .frame(maxHeight: .infinity)
+            .background(AppColors.Background.page)
+            .mockupEnvironment(coordinator)
         }
     }
 

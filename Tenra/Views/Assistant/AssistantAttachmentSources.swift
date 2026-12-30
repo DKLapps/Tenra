@@ -9,7 +9,7 @@
 //    ReceiptInterpreter;
 //  - a PDF statement: DocumentImportService, then StatementReviewPreparer;
 //  - a CSV file: the CSV import flow as it is (preview, column mapping, result), with no card;
-//    Tenra Pro, as Settings → Import CSV is.
+//    Tenra Pro, as Settings › Data and backups › Import a statement is.
 //  A file opened in Tenra from another app (AppCoordinator.pendingAttachment) is read the same
 //  way; onboarding's "Read a bank statement" (pendingStatementPick) opens the file picker. Statements hold names, account numbers and balances: the copy read here is deleted once
 //  read.

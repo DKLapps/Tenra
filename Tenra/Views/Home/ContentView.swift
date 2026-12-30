@@ -138,7 +138,7 @@ struct ContentView: View {
                 .surfaceStyle(viewModel.appSettings.homeBackgroundMode == .none
                     ? surfaceStyle
                     : (surfaceStyle == .glass ? .glass : .frosted))
-            // A new date or amount format (Settings › Formats) rebuilds the root, not the
+            // A new date or amount format (Settings › Dates and amounts) rebuilds the root, not the
             // stack: the pages open over it (Settings, Formats) stay.
             .id(coordinator.formatSettings.version)
             .navigationBarTitleDisplayMode(.inline)
@@ -517,8 +517,6 @@ struct ContentView: View {
             accountsViewModel: accountsViewModel,
             categoriesViewModel: categoriesViewModel,
             transactionStore: transactionStore,
-            depositsViewModel: coordinator.depositsViewModel,
-            loansViewModel: coordinator.loansViewModel,
             cloudSyncViewModel: coordinator.cloudSyncViewModel
         )
     }

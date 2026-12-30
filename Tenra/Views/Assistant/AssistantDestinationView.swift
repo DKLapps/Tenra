@@ -226,8 +226,6 @@ struct AssistantDestinationView: View {
                 accountsViewModel: coordinator.accountsViewModel,
                 categoriesViewModel: coordinator.categoriesViewModel,
                 transactionStore: store,
-                depositsViewModel: coordinator.depositsViewModel,
-                loansViewModel: coordinator.loansViewModel,
                 cloudSyncViewModel: coordinator.cloudSyncViewModel
             )
         case .backups:

@@ -108,7 +108,7 @@ final class PremiumManager {
     /// placement from them (`paywallOffer(for:)`). RevenueCat's own cache refreshes them.
     @ObservationIgnored private var offerings: Offerings?
 
-    /// RevenueCat anonymous app user ID. Shown in Settings → About as "Support ID"
+    /// RevenueCat anonymous app user ID. Shown in Settings › Help as "Support ID"
     /// so users can share it for purchase-issue support and promotional entitlement
     /// grants (RevenueCat dashboard → Customers → find by this ID).
     var appUserID: String? {
@@ -463,7 +463,7 @@ final class PremiumManager {
         apply(info)
     }
 
-    /// After the App Store's offer-code sheet closes (Settings → Tenra Pro → "Redeem code",
+    /// After the App Store's offer-code sheet closes (Settings › Help › "Redeem code",
     /// StoreKit's `offerCodeRedemption`). A redeemed code is a StoreKit transaction that
     /// RevenueCat's own listener picks up too; syncing now makes Pro unlock without waiting
     /// for it. A sheet closed without a code syncs nothing new.

@@ -45,7 +45,7 @@ enum AssistantTopic: Equatable, Sendable {
     case allowance
     /// A ready question the person tapped (under the chart on Analytics): asked at once.
     case question(String)
-    /// Help with Tenra itself (Settings › Assistant, "Ask Ten about the app").
+    /// Help with Tenra itself (Settings › Help, "Ask Ten about the app").
     case app
 
     /// Ready-made questions about it, in the app's language.

@@ -357,6 +357,7 @@ struct AssetToolsTests {
         // carries the same line.
         #expect(text.contains("\ninline: cat, sub, acc, merchant, date, amt, delta, open\n"))
         #expect(text.contains("\nblocks: breakdown, compare, callout, metric_series, timeline, goals, heatmap\n"))
+        #expect(text.contains("\nsettings: sections\n"))
         #expect(AssistantStep(tool: "estimate_asset_value") == .valuing)
     }
 

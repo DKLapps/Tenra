@@ -2,7 +2,7 @@
 //  FormatsUITests.swift
 //  TenraUITests
 //
-//  Settings › Formats (docs/plan-formats.md §7, check 1): a format chosen on the open page
+//  Settings › Appearance and formats › Dates and amounts (docs/plan-formats.md §7, check 1): a format chosen on the open page
 //  keeps the page (the stack is not reset to its root), Home writes the new format once the
 //  person goes back, without a relaunch, and a page left open in another tab (Analytics'
 //  health score) is still open. Then "Use the region's format" brings the region's back.
@@ -52,16 +52,18 @@ final class FormatsUITests: XCTestCase {
         XCTAssertTrue(healthBar.waitForExistence(timeout: 10), "The health score page did not open")
         snap("analytics-health-before")
 
-        // Home → the gear → Formats → Separators → 1,234.56
+        // Home → the gear → Appearance and formats → Dates and amounts → Separators → 1,234.56
         tab("Home").tap()
         XCTAssertTrue(waitUntilHittable(settingsButton), "Not on Home")
         settingsButton.tap()
+        let appearanceRow = app.descendants(matching: .any)["settings.appearance"].firstMatch
+        XCTAssertTrue(appearanceRow.waitForExistence(timeout: 15), "No Appearance row in Settings")
+        appearanceRow.tap()
         let formatsRow = app.descendants(matching: .any)["settings.formats"].firstMatch
-        XCTAssertTrue(formatsRow.waitForExistence(timeout: 15), "No Formats row in Settings")
-        scrollIntoView(formatsRow)
+        XCTAssertTrue(formatsRow.waitForExistence(timeout: 10), "No formats row in Appearance and formats")
         formatsRow.tap()
 
-        let formatsBar = app.navigationBars["Formats"]
+        let formatsBar = app.navigationBars["Dates and amounts"]
         XCTAssertTrue(formatsBar.waitForExistence(timeout: 10), "The Formats page did not open")
         let separatorsRow = app.descendants(matching: .any)["formats.separators"].firstMatch
         XCTAssertTrue(separatorsRow.waitForExistence(timeout: 5), "No Separators row")
@@ -86,8 +88,9 @@ final class FormatsUITests: XCTestCase {
         XCTAssertTrue(formatsBar.exists, "The new format reset the stack: Formats was closed")
         XCTAssertTrue(separatorsRow.label.contains("1,234.56"), "Separators does not show the choice: \(separatorsRow.label)")
 
-        // Back twice: Settings, then Home, in the new format.
+        // Back: the section, Settings, then Home, in the new format.
         goBack(until: formatsRow)
+        goBack(until: appearanceRow)
         goBack(until: settingsButton)
         let grouped = app.descendants(matching: .any).matching(commaGrouped).firstMatch
         let homeChanged = grouped.waitForExistence(timeout: 10)
@@ -108,8 +111,9 @@ final class FormatsUITests: XCTestCase {
         tab("Home").tap()
         XCTAssertTrue(waitUntilHittable(settingsButton), "Not on Home")
         settingsButton.tap()
-        XCTAssertTrue(formatsRow.waitForExistence(timeout: 15), "No Formats row in Settings")
-        scrollIntoView(formatsRow)
+        XCTAssertTrue(appearanceRow.waitForExistence(timeout: 15), "No Appearance row in Settings")
+        appearanceRow.tap()
+        XCTAssertTrue(formatsRow.waitForExistence(timeout: 10), "No formats row in Appearance and formats")
         formatsRow.tap()
         XCTAssertTrue(formatsBar.waitForExistence(timeout: 10), "The Formats page did not open again")
         let reset = app.buttons["Use the region's format"].firstMatch

@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  Owns the app's on-device diagnostics: the MetricKit collector (payloads saved in
-//  Application Support/Diagnostics) and the launch health check. Settings → Diagnostics reads
+//  Application Support/Diagnostics) and the launch health check. Settings › Help › Diagnostics reads
 //  both and shares them. There is no backend; nothing leaves the device unless the user
 //  shares it.
 //
@@ -70,7 +70,7 @@ final class DiagnosticsCenter {
     }
 
     /// Checks the database, the saved settings and the offerings, logs each result
-    /// (failures as errors) and publishes the report for Settings → Diagnostics.
+    /// (failures as errors) and publishes the report for Settings › Help › Diagnostics.
     func runHealthCheck() async {
         guard !isChecking else { return }
         isChecking = true

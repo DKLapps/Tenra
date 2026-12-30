@@ -331,6 +331,11 @@ final class SettingsViewModel {
 
         do {
             try await resetCoordinator.resetAllData()
+            // The two settings that say something about the person's money.
+            if settings.payday != nil { await updatePayday(nil) }
+            if settings.spendingGoal != nil { await updateSpendingGoal(nil) }
+            // The widgets show today's figures and the categories until they are redrawn.
+            if let coordinator { await WidgetSnapshotBuilder.refresh(coordinator: coordinator) }
             coordinator?.resetOnboarding()
 
             // Add haptic feedback for successful reset

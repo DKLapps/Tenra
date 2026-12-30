@@ -169,8 +169,8 @@ final class ScreenshotCaptureTests: XCTestCase {
 
     // MARK: - Auto-capture
 
-    /// 20-21 in Settings → Wallet, a page of Home's stack: the Apple Pay payments the Wallet
-    /// automation recorded with a guess (To review), then a merchant's own screen (Merchants →
+    /// 20-21 in Settings → Automatic recording, pages of Home's stack: the Apple Pay payments the
+    /// Wallet automation recorded with a guess (Check payments), then a merchant's own screen (Merchants →
     /// Starbucks, ScreenshotDemoSeeder). Starts anywhere, ends on Home's root.
     private func captureAutoCapture() {
         guard showHome() else {
@@ -178,16 +178,24 @@ final class ScreenshotCaptureTests: XCTestCase {
             return
         }
         let settingsButton = app.descendants(matching: .any)["home.settingsButton"].firstMatch
+        let autoCapture = app.descendants(matching: .any)["settings.autocapture"].firstMatch
         let toReview = app.descendants(matching: .any)["settings.wallet.toReview"].firstMatch
         let merchants = app.descendants(matching: .any)["settings.wallet.merchants"].firstMatch
 
         // ── 20. To review: payments that recorded themselves, with logos ─────
         // A cold first locale can drop a tap that lands before Home responds: tap again.
-        for _ in 0..<3 where !toReview.exists && settingsButton.isHittable {
+        for _ in 0..<3 where !autoCapture.exists && settingsButton.isHittable {
             settingsButton.tap()
-            _ = toReview.waitForExistence(timeout: 15)
+            _ = autoCapture.waitForExistence(timeout: 15)
         }
-        guard toReview.exists else {
+        guard autoCapture.exists else {
+            debugSnapshot("settings-main")
+            closeSettings(showing: autoCapture)
+            return
+        }
+        scrollIntoView(autoCapture)
+        if autoCapture.isHittable { autoCapture.tap() }
+        guard toReview.waitForExistence(timeout: 10) else {
             debugSnapshot("settings")
             closeSettings(showing: toReview)
             return

@@ -140,6 +140,9 @@ final class WalletCaptureStore {
         var pending = 0
         var lastCaptureAt: Date?
         var firstCaptureAt: Date?
+
+        /// A payment recorded itself in the last 30 days.
+        var isWorking: Bool { applePayLast30Days + notificationsLast30Days > 0 }
     }
 
     static let shared = WalletCaptureStore()
@@ -447,7 +450,7 @@ final class WalletCaptureStore {
         ].joined(separator: "|")
     }
 
-    /// Wipe everything. Exposed for tests.
+    /// Wipe everything: "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         captures = [:]
         pending = []

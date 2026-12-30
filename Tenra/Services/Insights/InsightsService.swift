@@ -849,7 +849,7 @@ nonisolated final class InsightsService {
         /// (MerchantGroupStore), for the top merchant.
         var merchantBrands: MerchantBrands = .none
         /// The pass's calendar, taken once when the snapshot is made: every week the pass builds
-        /// starts on its first weekday, even if Settings › Formats changes it mid-pass.
+        /// starts on its first weekday, even if Settings › Dates and amounts changes it mid-pass.
         var calendar: Calendar = AppCalendar.current
     }
 

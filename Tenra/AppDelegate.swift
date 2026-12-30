@@ -30,7 +30,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         PremiumManager.shared.configure()
 
         // MetricKit: keep the crash / hang / disk-write diagnostics iOS delivers, for
-        // Settings → Diagnostics. One cheap call; the payloads arrive later, off the main thread.
+        // Settings › Help › Diagnostics. One cheap call; the payloads arrive later, off the main thread.
         DiagnosticsCenter.shared.startCollectingPayloads()
 
         // Set notification delegate

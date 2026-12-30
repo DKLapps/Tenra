@@ -49,7 +49,7 @@ enum DesignKitBridge {
     }
 
     /// DesignKit's amount configuration for `formats`, the rest of `base` kept: what `apply`
-    /// installs, and the samples of Settings › Formats (an option before it is chosen).
+    /// installs, and the samples of Settings › Dates and amounts (an option before it is chosen).
     static func amountConfiguration(
         _ formats: ResolvedFormats,
         base: AmountDisplayConfiguration = .shared

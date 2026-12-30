@@ -240,7 +240,7 @@ final class MerchantGroupStore {
         persist()
     }
 
-    /// Wipe everything. Exposed for tests.
+    /// Wipe everything: "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         groups = []
         links = [:]

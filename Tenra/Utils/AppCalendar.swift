@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  The calendar for week and month boundaries: the system's, with the first weekday the person
-//  chose in Settings → Formats (or the region's).
+//  chose in Settings › Dates and amounts (or the region's).
 //
 
 import Foundation

@@ -2,7 +2,7 @@
 //  MerchantCategoriesView.swift
 //  Tenra
 //
-//  Settings → Wallet → Merchants: the merchants the Wallet
+//  Settings › Automatic recording › Merchant categories: the merchants the Wallet
 //  automation remembered, each with its category and subcategory. Points the person combined
 //  into one brand (MerchantGroupStore) show as one row, the brand, which opens its points
 //  (MerchantBrandView). Tap a merchant to open its screen (MerchantDetailView), whose Edit
@@ -23,7 +23,7 @@ struct MerchantCategoriesView: View {
     @State private var groups = MerchantGroupStore.shared
     @State private var opened: Destination?
     @State private var searchText = ""
-    /// Settings → Wallet → "Merchant logos" (on by default), as on the merchant's transaction rows.
+    /// Settings › Appearance and formats › "Merchant logos" (on by default), as on the merchant's transaction rows.
     @AppStorage(MerchantLogoStore.enabledKey) private var showsMerchantLogos = true
 
     enum Destination: Hashable {

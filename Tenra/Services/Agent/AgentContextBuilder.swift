@@ -130,7 +130,7 @@ nonisolated enum AgentContextBuilder {
         let debts = snapshot.debts.map { "\($0.id) \"\(clean($0.person))\" (\($0.direction), \($0.currency))" }.joined(separator: "; ")
         let assets = snapshot.assets.map { "\($0.id) \"\(clean($0.name))\" (\($0.kind), \($0.currency))" }.joined(separator: "; ")
 
-        // The person's date format (Settings › Formats) shown on a fixed sample, and the day
+        // The person's date format (Settings › Dates and amounts) shown on a fixed sample, and the day
         // their week starts on, so Ten writes dates and weeks the way the app shows them.
         let formats = FormatSettings.snapshot
         var sampleCalendar = Calendar(identifier: .gregorian)
@@ -164,6 +164,9 @@ nonisolated enum AgentContextBuilder {
             // The reply blocks this version draws beyond the first ones (AgentBlock); an older
             // version reads them as unsupported, so the prompt uses them only with this line.
             "blocks: breakdown, compare, callout, metric_series, timeline, goals, heatmap",
+            // Settings is split into sections: the guide names the way through them, and an older
+            // version's way without this line.
+            "settings: sections",
         ]
         if let state = snapshot.state {
             let regular = snapshot.accounts.filter { $0.kind == "regular" }.count

@@ -37,8 +37,8 @@ enum SpendingReminder {
     }
 
     private static let lastReactionKey = "spendingReminder.lastReaction"
-    private static let hookCategoryKey = "spendingReminder.hookCategory"
-    private static let hookDayKey = "spendingReminder.hookDay"
+    nonisolated static let hookCategoryKey = "spendingReminder.hookCategory"
+    nonisolated static let hookDayKey = "spendingReminder.hookDay"
     /// The RevenueCat attribute last written, so it is written only when it changes.
     private static let attributeKey = "spendingReminder.attribute"
 

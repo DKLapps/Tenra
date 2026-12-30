@@ -11,7 +11,8 @@ import Foundation
 /// Protocol for coordinating data reset and recalculation operations
 /// Centralizes dangerous operations that affect multiple ViewModels
 protocol DataResetCoordinatorProtocol {
-    /// Reset all application data (transactions, accounts, categories, etc.)
+    /// Reset all application data: the records and what was remembered about them
+    /// (RememberedDataEraser). The backups, the settings, Ten's wardrobe and Pro stay.
     /// - Throws: DataResetError if reset fails
     func resetAllData() async throws
 

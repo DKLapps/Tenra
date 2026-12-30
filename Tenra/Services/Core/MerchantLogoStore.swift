@@ -206,7 +206,7 @@ final class MerchantLogoStore {
         persist()
     }
 
-    /// Wipe everything. Exposed for tests.
+    /// Wipe everything: "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         entries = [:]
         names = [:]

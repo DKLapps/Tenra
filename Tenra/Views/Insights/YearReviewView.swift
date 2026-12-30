@@ -102,7 +102,7 @@ struct YearReviewView: View {
     @State private var confetti = 0
     /// The share picture's amounts (plan §3: off by default, the person's figures stay theirs).
     @AppStorage(YearReviewShareCard.amountsKey) private var shareAmounts = false
-    /// Settings → "Merchant logos", as on the merchants' own screens.
+    /// Settings › Appearance and formats › "Merchant logos", as on the merchants' own screens.
     @AppStorage(MerchantLogoStore.enabledKey) private var showsMerchantLogos = true
 
     /// `initialPage`: the page it opens on (the mockups show each one).

@@ -28,7 +28,7 @@ final class FormatSettings {
         !FormatPreferences.isEquivalent(resolved, FormatPreferences.region(for: locale()))
     }
 
-    /// The phone's region (and the app's language) the defaults come from: Settings › Formats
+    /// The phone's region (and the app's language) the defaults come from: Settings › Dates and amounts
     /// resolves its samples and names the region with it.
     var regionLocale: Locale { locale() }
 

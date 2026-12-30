@@ -5,7 +5,7 @@
 //  A small self-check run once per launch, after the first frame: the database opened and
 //  reads, the saved settings decode, and the App Store has something to sell. Each of these
 //  once failed silently (the paywall had nothing to sell for three months), so a failure is
-//  logged with os.Logger and listed in Settings → Diagnostics, where the owner sees it
+//  logged with os.Logger and listed in Settings › Help › Diagnostics, where the owner sees it
 //  without a backend.
 //
 //  Pure aggregation: DiagnosticsCenter runs the probes and hands their raw outcomes here.
@@ -166,7 +166,7 @@ nonisolated enum LaunchHealthCheck {
 
     // MARK: - Shared summary
 
-    /// The plain-text file shared from Settings → Diagnostics with the payloads: versions,
+    /// The plain-text file shared from Settings › Help › Diagnostics with the payloads: versions,
     /// the launch check and the list of saved reports. English: it is read by the developer.
     /// Contains no user data.
     static func summaryText(

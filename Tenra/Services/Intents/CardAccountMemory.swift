@@ -90,7 +90,7 @@ final class CardAccountMemory {
         persist()
     }
 
-    /// Wipe everything. Exposed for tests.
+    /// Wipe everything: "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         entries = [:]
         defaults.removeObject(forKey: Self.storageKey)

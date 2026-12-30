@@ -82,7 +82,7 @@ final class VoiceLearningStore: @unchecked Sendable {
         return ranked.first?.key
     }
 
-    /// Wipe everything — exposed for tests and Settings-level "forget me".
+    /// Wipe everything: Settings › Assistant Ten, "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         cache = PreferenceBlob()
         defaults.removeObject(forKey: Self.storageKey)

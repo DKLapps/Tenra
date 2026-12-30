@@ -2,7 +2,7 @@
 //  SpendingReminderSettingsView.swift
 //  Tenra
 //
-//  Settings → Spending reminder (docs/plan-spending-reminder.md §3.6): Ten's evening reminder on
+//  Settings › Notifications › Spending reminder (docs/plan-spending-reminder.md §3.6): Ten's evening reminder on
 //  days nothing was recorded, its switch and its time. Turning it on asks for notification
 //  permission when needed; a denied permission shows the "open iOS Settings" row, as the
 //  insight signals' page does.

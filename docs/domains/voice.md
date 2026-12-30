@@ -32,7 +32,7 @@ around the same layout (`Icon`, `FormattedAmountText`); for other read-only rows
 ## Recognition language
 
 `VoiceInputService` recognizes the language from [`VoiceRecognitionLanguage`](../../Tenra/Services/Voice/VoiceRecognitionLanguage.swift):
-the choice in Settings → General → Voice language (`voice.recognitionLanguage` in UserDefaults,
+the choice in Settings › Assistant Ten › Dictation language (`voice.recognitionLanguage` in UserDefaults,
 empty = as in the app), else the app's language (`Bundle.main.preferredLocalizations`) with its
 own region, the device's region or its usual one, whichever `SFSpeechRecognizer` supports, else
 `ru-RU` (what it always used before). The choice is for people who read one language and speak

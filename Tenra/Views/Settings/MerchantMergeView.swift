@@ -7,7 +7,7 @@
 //  ("ZARA MEGA", "ZARA DOSTYK PLAZA"). The ones picked stay on top, then those that start with
 //  the same words, then the rest; the system search finds a merchant by the bank's text, by the
 //  name the person gave it, by its brand's name and by its payments' categories and
-//  subcategories. Rows as in Settings → Wallet → Merchants
+//  subcategories. Rows as in Settings › Automatic recording › Merchant categories
 //  (`MerchantChoiceRow`: the name and a line under it, DesignKit's `SelectionIndicator`). The
 //  history is swept once, off the main actor (red flag #9).
 //

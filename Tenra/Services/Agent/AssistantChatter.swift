@@ -17,7 +17,7 @@
 import SwiftUI
 
 enum AssistantChatter {
-    /// "Ten chats" (Settings → Assistant), on by default.
+    /// "Ten chats" (Settings › Assistant Ten), on by default.
     static let enabledKey = "assistant.chatter"
     /// The day Ten last greeted, `yyyy-MM-dd`.
     static let greetedDayKey = "assistant.greetedDay"
