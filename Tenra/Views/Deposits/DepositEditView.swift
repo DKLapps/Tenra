@@ -30,7 +30,7 @@ struct DepositEditView: View {
     @State private var dayCount: DepositDayCount = .defaultForNewDeposits
     /// A deposit to take money from any time: "For today" counts it (DepositInfo.countsForToday).
     @State private var countsForToday: Bool = false
-    /// What the form opened with: closing it with something changed asks first.
+    /// What the form opened with: with something changed a swipe does not close it.
     @State private var baseline = FormBaseline<[AnyHashable]>()
 
     /// True when converting a regular account → deposit (account exists but has no depositInfo)

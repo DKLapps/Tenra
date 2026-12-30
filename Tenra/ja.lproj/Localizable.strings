@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "重要";
 "insights.projectedBalance" = "残高の見込み";
 "insights.in30Days" = "30日後";
-"insights.recurringAndExpenses" = "定期＋平均支出";
+"insights.recurringAndExpenses" = "定期＋ふだんの1か月";
 "insights.currentBalance" = "現在の残高";
 "insights.cashFlowTrend" = "キャッシュフローの推移";
 "insights.breakdown" = "内訳";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "計算方法";
 "insights.formula.projectedBalance.row.currentBalance" = "現在の残高";
 "insights.formula.projectedBalance.row.recurringNet" = "期間内の定期の純収支";
-"insights.formula.projectedBalance.row.avgExpenses" = "期間内の平均の定期外支出";
+"insights.formula.projectedBalance.row.everydayNet" = "その他の収入 − その他の支出（平均）";
 "insights.formula.projectedBalance.row.horizon" = "対象期間";
 "insights.formula.projectedBalance.row.projected" = "残高の見込み";
-"insights.formula.projectedBalance.explainer" = "現在の残高 ＋（定期の純収支 − 平均の定期外支出）を選択した期間に合わせて拡大したものです。直近3つのバケットが今後を代表すると仮定した、単純な線形の見込みです。正確な予測ではなく、早めの警告としてお使いください。";
+"insights.formula.projectedBalance.explainer" = "現在の残高に、定期の収入から定期の支払いを引いた額と、その他の収入からその他の支出を引いた額を加えたものです。その他の分は直近の満3か月の平均を、選択した期間に合わせて計算しています。同じような月が続くと仮定しているため、正確な予測ではなく、早めの警告としてお使いください。";
 "insights.formula.projectedBalance.rec.growing" = "見込みは上向きです。現在のパターンなら期間を通じて残高が増えていきます。";
 "insights.formula.projectedBalance.rec.dropping" = "見込みでは期間中に%@減少します。どのカテゴリが支出を押し上げたかを特定しましょう。そこが対策の効果が積み重なる場所です。";
 "insights.wealth.growth.compare" = "%@ 対 %@";
@@ -2761,9 +2761,3 @@
 "avatar.status.online" = "オンライン";
 "avatar.status.busy" = "おやすみモード";
 "avatar.status.offline" = "オフライン";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "保存せずに閉じますか？";
-"unsavedChanges.message" = "変更内容は失われます。";
-"unsavedChanges.close" = "閉じる";
-"unsavedChanges.stay" = "編集を続ける";

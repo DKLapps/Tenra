@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Important";
 "insights.projectedBalance" = "Solde prévisionnel";
 "insights.in30Days" = "dans 30 jours";
-"insights.recurringAndExpenses" = "Récurrent + dépenses moyennes";
+"insights.recurringAndExpenses" = "Récurrent + un mois ordinaire";
 "insights.currentBalance" = "Solde actuel";
 "insights.cashFlowTrend" = "Tendance du flux net";
 "insights.breakdown" = "Répartition";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "Mode de calcul";
 "insights.formula.projectedBalance.row.currentBalance" = "Solde actuel";
 "insights.formula.projectedBalance.row.recurringNet" = "Récurrent net sur la période";
-"insights.formula.projectedBalance.row.avgExpenses" = "Dépenses non récurrentes moy. sur la période";
+"insights.formula.projectedBalance.row.everydayNet" = "Autres revenus moins autres dépenses, moyenne";
 "insights.formula.projectedBalance.row.horizon" = "Horizon";
 "insights.formula.projectedBalance.row.projected" = "Solde prévisionnel";
-"insights.formula.projectedBalance.explainer" = "Solde actuel + (récurrent net − dépenses non récurrentes moyennes) rapporté à la période sélectionnée. Projection linéaire naïve : elle suppose que les 3 dernières périodes reflètent ce qui vient. Utilisez-la comme alerte précoce, pas comme une prévision précise.";
+"insights.formula.projectedBalance.explainer" = "Solde actuel, plus les revenus récurrents moins les paiements récurrents, plus les autres revenus moins les autres dépenses. Cette autre part est la moyenne des 3 derniers mois complets, rapportée à la période sélectionnée. Le calcul suppose que ces mois se répètent : une alerte précoce, pas une prévision précise.";
 "insights.formula.projectedBalance.rec.growing" = "La projection est orientée à la hausse : le rythme actuel fait croître le solde sur la période.";
 "insights.formula.projectedBalance.rec.dropping" = "La projection baisse de %@ sur la période. Identifiez les catégories qui ont fait grimper les dépenses. C'est là que l'action porte le plus.";
 "insights.wealth.growth.compare" = "%@ vs %@";
@@ -2761,9 +2761,3 @@
 "avatar.status.online" = "En ligne";
 "avatar.status.busy" = "Ne pas déranger";
 "avatar.status.offline" = "Hors ligne";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "Fermer sans enregistrer ?";
-"unsavedChanges.message" = "Vos modifications seront perdues.";
-"unsavedChanges.close" = "Fermer";
-"unsavedChanges.stay" = "Continuer";

@@ -306,8 +306,10 @@ Tenra의 새로운 기능:
   cards in their logos' colours with the total above it; an account's screen starts with its card
   and has three actions (record, transfer, top up) and its income and expenses side by side; a
   transfer keeps the look of 1.12, the same as a top-up's (the owner, 2026-12-28), with a button that
-  swaps the two accounts and, on the cards, what each will have after it; the currency stands beside
-  the amount, so the date buttons no longer cover the description ([domains/accounts.md](domains/accounts.md)). The
+  swaps the two accounts and, on the cards, what each will have after it. Since 2026-12-29 the
+  transfer / top-up switch is in the navigation bar, the swap button is in the middle and the amount
+  stays in the middle of the screen with its currency after it, also in a new entry and in one being
+  edited; a new entry shows on the account's card what will be left ([domains/accounts.md](domains/accounts.md)). The
   transfer screen is the same one an account's card on Home opens; Home itself is as it was.
 
 - **Four looks for Ten, each a character** (the owner, 2026-12-25,
@@ -321,8 +323,8 @@ Tenra의 새로운 기능:
 - **The piggy bank is alive** (it opens with a first budget): it lives beside Ten, can be petted, and catches a
   coin when a goal has grown since Ten's home was last open.
 - **Forms do not close by a missed swipe** (the owner's choice, 2026-12-29, after the App Store review of
-  19 Dec; DesignKit's `.confirmsUnsavedChanges`): with something typed, the swipe, ✕ and Back ask "Close
-  without saving?"; the add form, the transfer, the background's slider and the charts go back from the
+  19 Dec; DesignKit's `.holdsUnsavedChanges`): with something typed a sheet stays under a swipe down, and
+  ✕ and Back close at once, with no question (his word of 2026-12-30); the add form, the transfer, the background's slider and the charts go back from the
   screen's edge only and no longer zoom out of a card
   ([design-system.md](design-system.md) §4 Closing a form).
 - **Nothing in the database changes since 1.12** (the schema is v19 in both); the wardrobe and the looks
@@ -345,8 +347,8 @@ Tenra의 새로운 기능:
    swipe to other accounts, type an amount, swap the accounts, one in another currency; save and check both
    balances against what the cards promised.
 5. **Forms and misses**: type an amount in a new expense and swipe sideways beside the account cards, then
-   from the left edge: only the edge asks "Close without saving?". The same with a sheet pulled down (edit an
-   operation, a new account). With nothing typed everything closes at once. Move the background's slider and
+   from the left edge: only the edge goes back, at once and with no question. Pull down a sheet with something changed (edit an
+   operation, a new account): it stays, and ✕ closes it at once. Move the background's slider and
    a chart with quick, careless swipes.
    **Free limits, without Pro**: add a first deposit, then "+" again: the paywall; close it with ✕, and no form opens. The row under the list says how many are free.
 6. **Budget pace, upcoming payments, talking to Ten**: the three points below.
@@ -393,6 +395,9 @@ The rest:
 - **Wallet merchants**: Settings › Wallet › Merchants: points you combined (Zara) show as one row with
   «Точек: N»; it opens «Все точки» and each point; a point opens the brand's screen with its chip
   picked. The search finds a merchant by name, by a point's name and by category.
+- **Category screens under the bars**: Analytics › the top expense category, then a category in it: scroll,
+  the rows go softly under the top bar and the tab bar, with no straight cut; the last row scrolls clear
+  of the tab bar; swipe and tap the arrows between months.
 - **Merchant period**: the picker under the hero switches the amount, visits and average check;
   the choice stays for the next merchant. Light and dark, a large text size, English and Russian.
 
@@ -402,6 +407,9 @@ The rest:
 - **Income saved as expenses** (data from 1.12 with a repeating salary): Home shows the card; the
   list has every record ticked and what the accounts gain; untick one, press «Исправить»: the
   rest become income, the balance grows by that sum, the card stays for the one left.
+- **Forecasts in Analytics**: with a salary recorded by hand and rent as a repeating payment,
+  «Прогноз баланса» is close to what a usual month leaves, its rows add up, and no red card comes for
+  someone who saves; a rent budget paid in full on the 1st is not in «Прогноз перерасхода».
 - **Resume a subscription** paused for a while: no payments appear for the days of the pause.
 - **Sharing the year in review** (build 116, the app not in English): the last page ›
   «Поделиться»: the sheet's title is «Картинка для сторис» and its button «Поделиться», not

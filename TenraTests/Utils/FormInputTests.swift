@@ -2,7 +2,7 @@
 //  FormInputTests.swift
 //  TenraTests
 //
-//  What the forms take for a typed amount before they ask "Close without saving?".
+//  What the forms take for a typed amount before they hold against a missed swipe.
 //
 
 import Testing

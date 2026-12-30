@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Importante";
 "insights.projectedBalance" = "Saldo projetado";
 "insights.in30Days" = "em 30 dias";
-"insights.recurringAndExpenses" = "Recorrentes + despesas médias";
+"insights.recurringAndExpenses" = "Recorrentes + um mês comum";
 "insights.currentBalance" = "Saldo atual";
 "insights.cashFlowTrend" = "Tendência do fluxo de caixa";
 "insights.breakdown" = "Detalhamento";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "Como é calculado";
 "insights.formula.projectedBalance.row.currentBalance" = "Saldo atual";
 "insights.formula.projectedBalance.row.recurringNet" = "Líquido recorrente do período";
-"insights.formula.projectedBalance.row.avgExpenses" = "Despesas médias não recorrentes do período";
+"insights.formula.projectedBalance.row.everydayNet" = "Outras receitas menos outras despesas, média";
 "insights.formula.projectedBalance.row.horizon" = "Horizonte";
 "insights.formula.projectedBalance.row.projected" = "Saldo projetado";
-"insights.formula.projectedBalance.explainer" = "Saldo atual + (líquido recorrente − despesas médias não recorrentes) escalado para o período selecionado. Projeção linear simples: assume que os últimos 3 períodos representam o que vem pela frente. Use como alerta antecipado, não como previsão exata.";
+"insights.formula.projectedBalance.explainer" = "Saldo atual, mais receitas recorrentes menos pagamentos recorrentes, mais outras receitas menos outras despesas. Essa outra parte é a média dos últimos 3 meses completos, ajustada ao período selecionado. O cálculo supõe que esses meses se repitam: use como alerta antecipado, não como previsão exata.";
 "insights.formula.projectedBalance.rec.growing" = "A projeção aponta para cima: o padrão atual aumenta o saldo ao longo do período.";
 "insights.formula.projectedBalance.rec.dropping" = "A projeção cai %@ ao longo do período. Identifique quais categorias puxaram as despesas para cima: é nelas que agir rende mais.";
 "insights.wealth.growth.compare" = "%@ vs %@";
@@ -2761,9 +2761,3 @@
 "avatar.status.online" = "Online";
 "avatar.status.busy" = "Não perturbe";
 "avatar.status.offline" = "Offline";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "Fechar sem salvar?";
-"unsavedChanges.message" = "As alterações serão perdidas.";
-"unsavedChanges.close" = "Fechar";
-"unsavedChanges.stay" = "Continuar editando";

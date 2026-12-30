@@ -706,7 +706,7 @@
 "insights.filter.urgent" = "Önemli";
 "insights.projectedBalance" = "Öngörülen bakiye";
 "insights.in30Days" = "30 gün içinde";
-"insights.recurringAndExpenses" = "Tekrarlayanlar + ortalama giderler";
+"insights.recurringAndExpenses" = "Tekrarlayanlar + olağan bir ay";
 "insights.currentBalance" = "Mevcut bakiye";
 "insights.cashFlowTrend" = "Nakit akışı eğilimi";
 "insights.breakdown" = "Dağılım";
@@ -791,10 +791,10 @@
 "insights.formula.projectedBalance.formulaHeader" = "Nasıl hesaplanır";
 "insights.formula.projectedBalance.row.currentBalance" = "Mevcut bakiye";
 "insights.formula.projectedBalance.row.recurringNet" = "Dönemin tekrarlayan net tutarı";
-"insights.formula.projectedBalance.row.avgExpenses" = "Dönemin ortalama tekrarlayan olmayan gideri";
+"insights.formula.projectedBalance.row.everydayNet" = "Diğer gelirler eksi diğer giderler, ortalama";
 "insights.formula.projectedBalance.row.horizon" = "Zaman ufku";
 "insights.formula.projectedBalance.row.projected" = "Öngörülen bakiye";
-"insights.formula.projectedBalance.explainer" = "Mevcut bakiye + (tekrarlayan net − ortalama tekrarlayan olmayan giderler), seçilen döneme ölçeklenir. Basit doğrusal projeksiyon: son 3 dilimin geleceği temsil ettiğini varsayar. Kesin bir tahmin olarak değil, erken uyarı için kullan.";
+"insights.formula.projectedBalance.explainer" = "Mevcut bakiye, artı tekrarlayan gelirler eksi tekrarlayan ödemeler, artı diğer gelirler eksi diğer giderler. Diğer kısım son 3 tam ayın ortalamasıdır ve seçilen döneme ölçeklenir. Bu ayların tekrarlanacağını varsayar: kesin bir tahmin olarak değil, erken uyarı için kullan.";
 "insights.formula.projectedBalance.rec.growing" = "Projeksiyon yukarı yönlü. Mevcut düzen dönem boyunca bakiyeye ekleme yapıyor.";
 "insights.formula.projectedBalance.rec.dropping" = "Projeksiyon dönem boyunca %@ düşüyor. Giderleri hangi kategorilerin yukarı ittiğini bul. Müdahalenin en çok işe yaradığı yer orası.";
 "insights.wealth.growth.compare" = "%@ – %@";
@@ -2761,9 +2761,3 @@
 "avatar.status.online" = "Çevrimiçi";
 "avatar.status.busy" = "Rahatsız etmeyin";
 "avatar.status.offline" = "Çevrimdışı";
-
-/* Closing a form with something typed (DesignKit's .confirmsUnsavedChanges) */
-"unsavedChanges.title" = "Kaydetmeden kapatılsın mı?";
-"unsavedChanges.message" = "Değişiklikler kaybolacak.";
-"unsavedChanges.close" = "Kapat";
-"unsavedChanges.stay" = "Düzenlemeye devam et";

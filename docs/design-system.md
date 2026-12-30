@@ -197,8 +197,8 @@ what is still unused and where it could go):
   (`WelcomeHeroMetrics`), a fresh hero per slide (`.id` + `.blurReplace`), Ten
   (`ParticleCreature`) as the hero of its slide where the assistant runs. Slides: auto-capture,
   Ten, everything in one place, privacy.
-- `LiveAmountText` in `InfoRowLayout`: the add form's "Balance after" for an income or expense
-  dated today or earlier (`TransactionAddModal.balanceAfter`).
+- `SelectableBalanceCard(newAmount:)`: what the account will hold, on its card in a transfer, a top-up and
+  the add form (an income or expense dated today or earlier, `TransactionAddCoordinator.balanceAfter`).
 - `SpentBudgetText`: the category screen's budget row.
 - `.sparkleBurst`: money put towards a goal (`GoalDetailView`); reaching it celebrates instead.
 - `SearchablePicker` (8.9.0): the subcategory picker of the transaction forms
@@ -251,8 +251,9 @@ Xcode 27 the style as it comes is hard, a plate with a line (DesignKit 5.1.0, it
 (the owner's choice, named on its scroll view, so the stack's soft edge does not reach it);
 DesignKit's own bars (`.dateButtonsSafeArea`, `IconPicker`, `.heroScrollEdge()`) name theirs.
 A segmented control that switches the whole screen is such a bar under the navigation bar
-(Categories' Expenses / Income, an account's Transfer / Top-up), not a toolbar item: the bar's
-blur goes on under it and it stays while the list scrolls; a picker that is a form's field (a
+(Categories' Expenses / Income): the bar's blur goes on under it and it stays while the list
+scrolls. An account's Transfer / Top-up stands in the navigation bar itself, in the title's place
+(the owner's choice, 2026-12-29): that form needs the height for its keypad. A picker that is a form's field (a
 debt's direction, a voice entry's type, a loan repayment's strategy, the loans filter) stays in
 the content.
 
@@ -262,15 +263,16 @@ The owner's rule of 2026-12-29 (after the App Store review of 19 Dec 2026 on for
 the finger): **no screen with something typed closes by a missed swipe.**
 
 - **Nothing typed**: the screen closes by any gesture, at once.
-- **Something typed or picked**: the swipe down, ✕, the back button and the swipe from the edge ask
-  "Close without saving?" (Close, Keep editing). A sheet over `EditSheetContainer` passes
-  `hasChanges:`; a form with a bar of its own has DesignKit's `.confirmsUnsavedChanges(_:request:)`,
-  its ✕ sets `request`. `MoneyEntrySheet` has it inside. A `dismiss()` after a save never asks.
+- **Something typed or picked**: a sheet stays under a swipe down, and a pushed form goes back by a
+  swipe from its edge, not from its middle. ✕ and the back button close at once, with **no question**
+  (the owner's word of 2026-12-30: that the screen does not go by a swipe is enough). A sheet over
+  `EditSheetContainer` passes `hasChanges:`; a form with a bar of its own has DesignKit's
+  `.holdsUnsavedChanges(_:)`. `MoneyEntrySheet` has it inside.
 - **What counts as a change** is compared with what the form opened with (`FormBaseline`, or the
   coordinator's `hasUnsavedInput` / `hasUnsavedChanges`, which have tests). What Tenra fills in by
   itself is none: a suggested account, its currency, a kind's icon. On a new record the account
   cards are none either: they pick by scrolling. The day is none where the date buttons save it.
-  Amounts are compared as numbers (`FormInput.amount`). A filter or a period sheet does not ask.
+  Amounts are compared as numbers (`FormInput.amount`). A filter or a period sheet holds nothing.
 - **Something dragged sideways** (the background's slider, account and category cards, a chart, a
   pager) on a pushed screen: `.backSwipeFromEdge()`, so going back works from the edge and by the
   button only. iOS 26 goes back by a swipe from anywhere otherwise.
@@ -279,7 +281,7 @@ the finger): **no screen with something typed closes by a missed swipe.**
   deposit, a subscription.
 - **Every sheet has a ✕** (or its own close button); a form shown both ways takes `isSheet:`
   (`AccountActionView`, `LinkPaymentsView`).
-- Ten's chat keeps the typed question instead of asking (`AssistantViewModel.draft`).
+- Ten's chat keeps the typed question (`AssistantViewModel.draft`).
 
 ### Entity edit sheet (hero form)
 
@@ -698,6 +700,9 @@ over `CalculatorInputModel` (its `ExpressionEvaluator`: `+ − × ÷` on `Decima
 result). Used in `TransactionAddModal`, `TransactionEditView`, `AccountActionView`,
 `LoanPaymentView`, `LoanEarlyRepaymentView`.
 
+- `currencyPlacement: .trailing` in a transfer, a top-up, a new entry and an entry being edited (the
+  owner's choice, 2026-12-29): the digits in the middle of the screen, the currency after them, a long
+  amount smaller. The other forms (voice, debts, loan payments) keep the currency under the amount.
 - The host owns `@State CalculatorInputModel`, puts `CalculatorKeypad` in
   `.safeAreaInset(edge: .bottom)` and mirrors `calc.amountText` into its form's amount with
   `.onChange` (validation, save and conversion keep reading that binding).

@@ -98,6 +98,7 @@ struct InsightDeepDiveView: View {
                 VStack(spacing: AppSpacing.lg) {
                     headerSection(total: 0, periodLabel: nil)
                 }
+                .padding(.vertical, AppSpacing.md)
             }
         } else {
             // The pager owns the screen; each page scrolls on its own, hero and orb
@@ -112,7 +113,7 @@ struct InsightDeepDiveView: View {
             .tabViewStyle(.page(indexDisplayMode: .never))
             // The pages scroll under the bars with their soft edge: inside the safe area the
             // pager cuts them off in a straight line (docs/domains/charts.md, Horizontal paging).
-            .ignoresSafeArea(.container, edges: !ScrollEdgeProbe.old ? .vertical : [])
+            .ignoresSafeArea(.container, edges: .vertical)
         }
     }
 
@@ -146,6 +147,8 @@ struct InsightDeepDiveView: View {
                     comparisonSection(page.period)
                 }
             }
+            // As the breakdown's pages: the name stays clear of the bar's soft edge at rest, the
+            // comparison card of the tab bar at the end.
             .padding(.vertical, AppSpacing.md)
         }
     }
