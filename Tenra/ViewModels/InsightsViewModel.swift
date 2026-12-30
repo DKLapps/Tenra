@@ -45,6 +45,9 @@ final class InsightsViewModel {
     }
     @ObservationIgnored private var precomputedTotals: [InsightGranularity: PeriodTotals] = [:]
 
+    /// How the running period of each granularity goes (none for `.allTime`).
+    @ObservationIgnored private var precomputedOverviews: [InsightGranularity: PeriodOverview] = [:]
+
     /// Background recompute task handle — cancelled and replaced on each data change.
     /// Non-nil means a full recompute is in flight (every granularity will be populated).
     @ObservationIgnored private var recomputeTask: Task<Void, Never>?
@@ -78,7 +81,6 @@ final class InsightsViewModel {
     /// content replaces it (`.skeletonReveal`); later recomputes keep the content on screen.
     private(set) var hasComputed = false
     private(set) var errorMessage: String?
-    var selectedFilter: InsightFilter = .all
     private(set) var periodDataPoints: [PeriodDataPoint] = []
     private(set) var totalIncome: Double = 0
     private(set) var totalExpenses: Double = 0
@@ -109,17 +111,17 @@ final class InsightsViewModel {
     /// The person's merchant brands and linked operations (MerchantGroupStore), read on the
     /// main actor when a pass starts. Set by AppCoordinator, which recomputes when they change.
     @ObservationIgnored var merchantBrands: () -> MerchantBrands = { .none }
+    /// How the running period goes, day by day: the chart at the top of the screen; nil for all time.
+    private(set) var overview: PeriodOverview?
+    /// The month's insights, whatever period is shown: what needs attention, the reserve and the
+    /// list of figures do not follow the period. The shown period's until the month's are computed.
+    private(set) var steadyInsights: [Insight] = []
+    /// The months, whatever period is shown: all time's bars.
+    private(set) var monthPoints: [PeriodDataPoint] = []
+    /// Days since the first record, today counted: the screen's first days (InsightsView).
+    private(set) var recordedDays = 0
     /// Financial Health Score (computed once per recompute cycle, using .month granularity data)
     private(set) var healthScore: FinancialHealthScore? = nil
-
-    /// Running-wealth series for the balance stat card's sparkline: the current
-    /// `availableBalance` walked backwards through each period's net flow. Uses the same
-    /// helper as the wealth insight, so the card and that insight plot one line.
-    /// O(M) over the period points (M ≤ ~24), recomputed on read — no cache to invalidate.
-    var balanceTrendPoints: [PeriodDataPoint] {
-        guard periodDataPoints.count >= 2 else { return [] }
-        return InsightsService.cumulativeBalancePoints(periodDataPoints, endingBalance: availableBalance)
-    }
 
     // MARK: - Granularity (replaces TimeFilter for Insights)
 
@@ -147,54 +149,6 @@ final class InsightsViewModel {
     private(set) var currentTimeFilter: TimeFilter = TimeFilter(preset: .allTime)
 
     // MARK: - Computed Properties
-
-    var filteredInsights: [Insight] {
-        switch selectedFilter {
-        case .all:
-            return insights
-        case .urgent:
-            // The dedicated filter is uncapped — a filter that silently hides
-            // signals reads as a bug (the feed strip stays top-5).
-            return allUrgentInsights
-        case .category(let category):
-            return insights.filter { $0.category == category }
-        }
-    }
-
-    private func sortedBySeverity(_ items: [Insight]) -> [Insight] {
-        items.sorted { $0.severity.sortOrder < $1.severity.sortOrder }
-    }
-
-    /// Every critical/warning insight across ALL categories, severity-sorted.
-    /// Backs the «Важное» filter; the feed strip shows the top-5 slice.
-    var allUrgentInsights: [Insight] {
-        sortedBySeverity(insights.filter { $0.severity == .critical || $0.severity == .warning })
-    }
-
-    /// Cross-section signal strip "Важное сейчас" (audit 2026-07): the top
-    /// critical/warning insights from ALL categories. Without it a critical
-    /// budget signal sat below neutral spending stats — severity sorting only
-    /// worked within sections.
-    var urgentInsights: [Insight] {
-        Array(allUrgentInsights.prefix(5))
-    }
-
-    /// Insights promoted to the urgent strip are excluded from their category
-    /// sections — each card appears once, and duplicating them would lengthen the feed.
-    private var urgentIds: Set<String> { Set(urgentInsights.map(\.id)) }
-
-    private func sectionInsights(_ category: InsightCategory) -> [Insight] {
-        sortedBySeverity(insights.filter { $0.category == category && !urgentIds.contains($0.id) })
-    }
-
-    var spendingInsights: [Insight]     { sectionInsights(.spending) }
-    var incomeInsights: [Insight]       { sectionInsights(.income) }
-    var budgetInsights: [Insight]       { sectionInsights(.budget) }
-    var recurringInsights: [Insight]    { sectionInsights(.recurring) }
-    var cashFlowInsights: [Insight]     { sectionInsights(.cashFlow) }
-    var wealthInsights: [Insight]       { sectionInsights(.wealth) }
-    var savingsInsights: [Insight]      { sectionInsights(.savings) }
-    var forecastingInsights: [Insight]  { sectionInsights(.forecasting) }
 
     var baseCurrency: String {
         transactionStore.baseCurrency
@@ -261,6 +215,7 @@ final class InsightsViewModel {
         precomputedInsights = [:]
         precomputedPeriodPoints = [:]
         precomputedTotals = [:]
+        precomputedOverviews = [:]
         isStale = true
         recomputeTask?.cancel()
         debounceTask?.cancel()
@@ -285,6 +240,7 @@ final class InsightsViewModel {
         precomputedInsights = [:]
         precomputedPeriodPoints = [:]
         precomputedTotals = [:]
+        precomputedOverviews = [:]
         recomputeTask?.cancel()
         debounceTask?.cancel()
         isStale = false
@@ -332,10 +288,6 @@ final class InsightsViewModel {
         guard let after = signalRewriteAfterGeneration, generation > after else { return false }
         signalRewriteAfterGeneration = nil
         return true
-    }
-
-    func selectFilter(_ filter: InsightFilter) {
-        selectedFilter = filter
     }
 
     // MARK: - Category Deep Dive
@@ -527,6 +479,30 @@ final class InsightsViewModel {
             var newInsights = [InsightGranularity: [Insight]]()
             var newPoints   = [InsightGranularity: [PeriodDataPoint]]()
             var newTotals   = [InsightGranularity: PeriodTotals]()
+            var newOverviews = [InsightGranularity: PeriodOverview]()
+            let rates = RateSnapshot()
+            // One figure for the month's end, for every place that names it (MonthProjection).
+            let projection = InsightsService.monthProjection(
+                transactions: allTransactions,
+                recurringSeries: recurringSnapshot,
+                categories: categoriesSnapshot,
+                accounts: accountsSnapshot.filter { !snapshot.loansPaidElsewhere.contains($0.id) },
+                baseCurrency: currency,
+                rates: rates,
+                spentSoFar: preAggregated.lastMonthlyTotals(1).first?.totalExpenses ?? 0
+            )
+            let overview: (InsightGranularity) -> PeriodOverview? = { granularity in
+                PeriodOverview.build(
+                    granularity: granularity,
+                    transactions: allTransactions,
+                    firstRecord: preAggregated.firstDate,
+                    baseCurrency: currency,
+                    rates: rates,
+                    projection: projection,
+                    brands: snapshot.merchantBrands
+                )
+            }
+            let recorded = PeriodOverview.recordedDays(firstRecord: preAggregated.firstDate, now: Date())
 
             // ── Priority granularity → early UI update ──────────────
             guard !Task.isCancelled else { return }
@@ -556,6 +532,7 @@ final class InsightsViewModel {
                 let curTotals = Self.bucketTotals(in: pts, forKey: gran.currentPeriodKey)
                 let prevTotals = InsightsService.previousTotalsToDate(gran, transactions: allTransactions, baseCurrency: currency)
                 newInsights[gran] = result.insights
+                newOverviews[gran] = overview(gran)
                 newPoints[gran]   = pts
                 newTotals[gran]   = PeriodTotals(
                     income: income, expenses: expenses, netFlow: income - expenses,
@@ -620,6 +597,7 @@ final class InsightsViewModel {
             let phase1Insights = newInsights
             let phase1Points   = newPoints
             let phase1Totals   = newTotals
+            let phase1Overviews = newOverviews
             await MainActor.run { [weak self] in
                 // Skip if this task was superseded — writing would clobber the newer task's cache.
                 guard let self, self.computeGeneration == myGen else { return }
@@ -629,6 +607,8 @@ final class InsightsViewModel {
                 self.precomputedInsights.merge(phase1Insights) { _, new in new }
                 self.precomputedPeriodPoints.merge(phase1Points) { _, new in new }
                 self.precomputedTotals.merge(phase1Totals) { _, new in new }
+                self.precomputedOverviews.merge(phase1Overviews) { _, new in new }
+                self.recordedDays = recorded
                 self.healthScore = computedHealthScore
                 self.applyPrecomputed(for: self.currentGranularity)
                 Self.logger.debug("🔧 [InsightsVM] Priority gran done — .\(priorityGranularity.rawValue, privacy: .public) shown early (health score included)")
@@ -661,6 +641,7 @@ final class InsightsViewModel {
                 let curTotals = Self.bucketTotals(in: pts, forKey: gran.currentPeriodKey)
                 let prevTotals = InsightsService.previousTotalsToDate(gran, transactions: allTransactions, baseCurrency: currency)
                 newInsights[gran] = result.insights
+                newOverviews[gran] = overview(gran)
                 newPoints[gran]   = pts
                 newTotals[gran]   = PeriodTotals(
                     income: income, expenses: expenses, netFlow: income - expenses,
@@ -685,11 +666,13 @@ final class InsightsViewModel {
             let finalInsights = newInsights
             let finalPoints   = newPoints
             let finalTotals   = newTotals
+            let finalOverviews = newOverviews
             await MainActor.run { [weak self] in
                 guard let self, self.computeGeneration == myGen else { return }
                 self.precomputedInsights.merge(finalInsights) { _, new in new }
                 self.precomputedPeriodPoints.merge(finalPoints) { _, new in new }
                 self.precomputedTotals.merge(finalTotals) { _, new in new }
+                self.precomputedOverviews.merge(finalOverviews) { _, new in new }
                 // (healthScore published in the phase-1 write — needs only .month data)
                 // All granularities are now cached — mark the recompute finished so subsequent
                 // granularity switches read the cache synchronously instead of waiting.
@@ -761,6 +744,14 @@ final class InsightsViewModel {
         }
         withTransaction(SwiftUI.Transaction(animation: nil)) {
             insights         = granInsights
+            // The month's are computed after the shown period's: until then the last ones stay.
+            if let month = precomputedInsights[.month] {
+                steadyInsights = month
+            } else if steadyInsights.isEmpty {
+                steadyInsights = granInsights
+            }
+            overview         = precomputedOverviews[granularity]
+            if let months = precomputedPeriodPoints[.month] { monthPoints = months }
             periodDataPoints = precomputedPeriodPoints[granularity] ?? []
             let totals       = precomputedTotals[granularity]
             totalIncome      = totals?.income   ?? 0

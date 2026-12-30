@@ -237,6 +237,16 @@ final class SettingsViewModel {
         }
     }
 
+    /// The day of the month the person is paid (Analytics, "When is your payday?").
+    func updatePayday(_ day: Int?) async {
+        settings.payday = day
+        do {
+            try await storageService.saveSettings(settings)
+        } catch {
+            await showError(error.localizedDescription)
+        }
+    }
+
     /// Adjust the expense-colour gradient opacity on the home screen.
     /// Clamped to 0.05…1.0 to avoid fully invisible / over-saturated states.
     func updateBackgroundOpacity(_ opacity: Double) async {

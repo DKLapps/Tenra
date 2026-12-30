@@ -284,8 +284,12 @@ nonisolated struct MerchantBrands: Sendable, Equatable {
 
     /// The name of a brand `merchant(of:described:)` returned; nil for a single point.
     func brandName(_ merchant: String) -> String? {
-        guard merchant.hasPrefix(Self.brandPrefix) else { return nil }
-        return names[String(merchant.dropFirst(Self.brandPrefix.count))]
+        Self.brandId(merchant).flatMap { names[$0] }
+    }
+
+    /// The brand's id in a key `merchant(of:described:)` returned; nil for a single point.
+    static func brandId(_ merchant: String) -> String? {
+        merchant.hasPrefix(brandPrefix) ? String(merchant.dropFirst(brandPrefix.count)) : nil
     }
 
     /// Normalized merchants are letters and spaces: a brand's key never collides with one.

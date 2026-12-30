@@ -590,11 +590,12 @@ the app's): system fonts, the accent from its own asset catalog, its own `Locali
   are pinned by `WidgetSnapshotTests`. A snapshot from another day shows 0 spent; the timeline
   redraws after midnight.
 - **For today** (`TodayWidget`): small, medium (with the four categories), Lock Screen
-  rectangular, inline and circular. "Hide amounts" shows dots. Analytics shows the same figure under
-  the period's stat cards as an insight like the others (`DailyAllowanceLink`, recomputed by
-  `.task(id:)` on the history, accounts, series, categories, rates, base currency and the day):
-  an `Insight` of type `.dailyAllowance` built on the main actor (the off-main generator has no
-  forecast), the feed's `InsightsCardView`, and `InsightDetailView` through InsightsView's
+  rectangular, inline and circular. "Hide amounts" shows dots. Analytics shows the same figure as
+  "Until payday" (`UntilPaydayCard`, recomputed by `.task(id:)` on the history, accounts, series,
+  categories, rates, base currency, the named payday and the day), with the usual day beside it and
+  whether it lasts. It opens an `Insight` of type `.dailyAllowance` built on the main actor (the
+  off-main generator has no
+  forecast), and `InsightDetailView` through InsightsView's
   destination, with `.dailyAllowance(DailyAllowanceDetail)` as its detail: "How it's calculated"
   (`InsightFormulaCard`: the balance of the accounts that count, the payments set aside, what is
   free, the days, and the explanation), a warning naming a currency with no rate yet, whose
@@ -603,6 +604,9 @@ the app's): system fonts, the accent from its own asset catalog, its own `Locali
   History); "Ask Ten" offers the `.allowance` topic. Whole units on the card: the allowance rounds
   down, what is set aside rounds up (`DailyAllowance.value`); the breakdown is exact, so its rows
   add up.
+  - **Until when** (`DailyAllowance.horizon`): the next occurrence of an active income series within
+    45 days, else the payday the person named (`AppSettings.payday`, a day of the month; a shorter
+    month's last day), else the month's end.
   - **Which money** (`Account.countsForToday`, the same set Ten's `forecast_balance` starts
     from): regular accounts counted in the balance, and a deposit only when its form's switch
     "Count in For today" is on (`DepositInfo.countsForToday`, off by default: a deposit is

@@ -2,11 +2,13 @@
 //  InsightsView.swift
 //  Tenra
 //
-//  Phase 23: Insights Performance & UI fixes
-//  - P7: InsightsSummaryHeader now receives PeriodDataPoint directly (no per-render conversion)
-//  - Loading / empty state kept; sections unchanged
-//  Phase 27: Granularity picker moved to toolbar (top-left Menu)
-//  Value-based NavigationLink(value:) over navigationDestination(for: Insight.self)
+//  Analytics, around three questions (docs/domains/insights.md §The screen): how the period goes
+//  (PeriodOverviewSection), whether the money lasts until payday (UntilPaydayCard) and what is worth
+//  a look (AttentionSection); then where the money went, the reserve and the rest of the figures.
+//  The first week of recording has a page of its own (FirstDaysSection).
+//
+//  The period menu is in the toolbar. Every card opens its page by value (InsightsPage, Insight):
+//  the stack's destinations are registered outside the part a format change rebuilds.
 //
 
 import SwiftUI
@@ -20,8 +22,11 @@ struct InsightsView: View {
     /// from it stays open (TabViews).
     var formatsVersion = 0
 
-    // MARK: - State
+    @Environment(AppCoordinator.self) private var coordinator
 
+    private var isFirstWeek: Bool {
+        insightsViewModel.recordedDays < FirstDaysSection.weekDays
+    }
 
     // MARK: - Body
 
@@ -32,21 +37,20 @@ struct InsightsView: View {
                     emptyState
                         .transition(.skeletonReveal)
                 } else if !insightsViewModel.hasComputed {
-                    // Until the feed is computed once: its own shapes.
-                    insightsSkeleton
+                    // Until the screen is computed once: its own shapes.
+                    skeleton
                         .transition(.opacity)
                 } else {
-                    // The first computed feed comes into focus where its skeleton was; later
-                    // recomputes keep it, each section fading with ContentRevealModifier.
-                    VStack(spacing: AppSpacing.xl) {
-                        insightsSummaryHeaderSection
-                        insightsFilterSection
-                        insightsSectionsSection
+                    // The first computed screen comes into focus where its skeleton was; later
+                    // recomputes keep it, the parts that follow the period fading.
+                    VStack(spacing: AppSpacing.xxl) {
+                        if isFirstWeek { firstWeek } else { sections }
                     }
                     .transition(.skeletonReveal)
                 }
             }
             .padding(.vertical, AppSpacing.md)
+            .readableWidth()
             // Only the first load's switch from the skeleton animates here; each section's
             // ContentRevealModifier owns its own opacity on later loads.
             .animation(AppAnimation.smooth, value: insightsViewModel.hasComputed)
@@ -54,6 +58,7 @@ struct InsightsView: View {
         // A new format rebuilds the feed only: the destinations below and the pages they
         // opened stay. Every card opens its page by value for that (InsightsPage).
         .id(formatsVersion)
+        // The chart is dragged sideways and nothing is pushed under it: the tab's root.
         .navigationTitle(String(localized: "insights.title"))
         .navigationBarTitleDisplayMode(.large)
         // A plain push, no zoom out of the card: a zoom closes by a swipe from anywhere, and a
@@ -68,22 +73,8 @@ struct InsightsView: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                Menu {
-                    Picker("", selection: $insightsViewModel.currentGranularity) {
-                        ForEach(InsightGranularity.allCases) { g in
-                            Label(g.displayName, symbol: g.icon)
-                                .tag(g)
-                        }
-                    }
-                    .pickerStyle(.inline)
-                } label: {
-                    HStack(spacing: AppSpacing.xs) {
-                        Image(symbol: insightsViewModel.currentGranularity.icon)
-                        Text(insightsViewModel.currentGranularity.displayName)
-                    }
-                }
-                .accessibilityLabel(String(localized: "accessibility.insights.granularityPicker"))
-                .accessibilityHint(String(localized: "accessibility.insights.granularityPickerHint"))
+                // In the first week there is nothing to compare: no periods to choose.
+                if !isFirstWeek || !insightsViewModel.hasComputed { periodMenu }
             }
         }
         .onChange(of: insightsViewModel.currentGranularity) { _, granularity in
@@ -101,115 +92,117 @@ struct InsightsView: View {
         }
     }
 
-    // MARK: - Category Filter Carousel
-
-    private var categoryFilterCarousel: some View {
-        UniversalCarousel(config: .filter) {
-            // "All" filter
-            UniversalFilterButton(
-                title: String(localized: "insights.all"),
-                isSelected: insightsViewModel.selectedFilter == .all,
-                showChevron: false,
-                onTap: {
-                    HapticManager.light()
-                    insightsViewModel.selectFilter(.all)
+    private var periodMenu: some View {
+        Menu {
+            Picker("", selection: $insightsViewModel.currentGranularity) {
+                ForEach(InsightGranularity.allCases) { g in
+                    Label(g.displayName, symbol: g.icon)
+                        .tag(g)
                 }
-            ) {
-                Image(symbol: "square.grid.2x2")
             }
-
-            // «Важное» — the cross-section critical/warning slice + health score.
-            UniversalFilterButton(
-                title: String(localized: "insights.filter.urgent"),
-                isSelected: insightsViewModel.selectedFilter == .urgent,
-                showChevron: false,
-                onTap: {
-                    HapticManager.light()
-                    insightsViewModel.selectFilter(
-                        insightsViewModel.selectedFilter == .urgent ? .all : .urgent
-                    )
-                }
-            ) {
-                Image(symbol: "exclamationmark.circle")
-            }
-
-            // Category filters
-            ForEach(InsightCategory.allCases, id: \.self) { category in
-                UniversalFilterButton(
-                    title: category.displayName,
-                    isSelected: insightsViewModel.selectedFilter == .category(category),
-                    showChevron: false,
-                    onTap: {
-                        HapticManager.light()
-                        insightsViewModel.selectFilter(
-                            insightsViewModel.selectedFilter == .category(category) ? .all : .category(category)
-                        )
-                    }
-                ) {
-                    Image(symbol: category.icon)
-                }
+            .pickerStyle(.inline)
+        } label: {
+            HStack(spacing: AppSpacing.xs) {
+                Image(symbol: insightsViewModel.currentGranularity.icon)
+                Text(insightsViewModel.currentGranularity.displayName)
+                Image(symbol: "chevron.down")
+                    .font(AppTypography.caption)
+                    .foregroundStyle(AppColors.Text.secondary)
             }
         }
+        .accessibilityLabel(String(localized: "accessibility.insights.granularityPicker"))
+        .accessibilityValue(insightsViewModel.currentGranularity.displayName)
     }
 
-    // MARK: - Loading Skeleton
+    // MARK: - Sections
 
-    /// First load: the screen's own shapes (stat cards, filter chips, a section of insight
-    /// cards) instead of a blank page. Later reloads keep the shown content.
-    private var insightsSkeleton: some View {
-        VStack(alignment: .leading, spacing: AppSpacing.xl) {
-            VStack(alignment: .leading, spacing: AppSpacing.md) {
-                SkeletonText(AppTypography.bodyEmphasis, width: 120)
-                LazyVGrid(
-                    columns: [
-                        GridItem(.flexible(), spacing: AppSpacing.md),
-                        GridItem(.flexible(), spacing: AppSpacing.md)
-                    ],
-                    spacing: AppSpacing.md
-                ) {
-                    ForEach(0..<4, id: \.self) { _ in InsightsStatCardSkeleton() }
-                }
-            }
-            .screenPadding()
-
-            HStack(spacing: AppSpacing.sm) {
-                ForEach(0..<4, id: \.self) { _ in
-                    Skeleton(height: 36, width: 88, cornerRadius: AppRadius.xl)
-                }
-            }
-            .shimmer()
-            .screenPadding()
-
-            VStack(alignment: .leading, spacing: AppSpacing.md) {
-                SectionHeaderSkeleton(style: .large)
-                ForEach(0..<3, id: \.self) { _ in MetricCardSkeleton() }
-            }
-            .screenPadding()
-        }
-        .skeletonLoadingLabel()
-    }
-
-    // MARK: - Summary Header Section
-
-    private var insightsSummaryHeaderSection: some View {
-        VStack(alignment: .leading, spacing: AppSpacing.lg) {
+    @ViewBuilder
+    private var sections: some View {
+        let store = coordinator.transactionStore
+        let steady = insightsViewModel.steadyInsights
+        let attention = AttentionItem.items(
+            from: steady, categories: store.categories, series: store.recurringSeries, baseCurrency: insightsViewModel.baseCurrency
+        )
+        VStack(spacing: AppSpacing.lg) {
+            PeriodOverviewSection(
+                overview: insightsViewModel.overview,
+                totals: PeriodOverview.Totals(
+                    income: insightsViewModel.currentBucketIncome, expenses: insightsViewModel.currentBucketExpenses
+                ),
+                months: insightsViewModel.currentGranularity == .allTime ? insightsViewModel.monthPoints : [],
+                currency: insightsViewModel.baseCurrency,
+                onAsk: AssistantAvailability.isAvailable ? { coordinator.ask(about: .question($0)) } : nil
+            )
+            .contentReveal(isReady: !insightsViewModel.isLoading)
+            UntilPaydayCard()
+                .screenPadding()
             // The year in review, from 15 December to 31 January (YearReviewLink). Outside the
             // window not even its empty frame, which would take the stack's spacing.
             if YearReviewWindow.year(on: Date()) != nil {
                 YearReviewLink()
+                    .screenPadding()
             }
-            summaryStatsGrid
-            // How much can go out a day until the next income; a link to how it is reached.
-            DailyAllowanceLink()
-            // Health score card moved into the «Важное сейчас» section (2026-07 UX pass).
         }
-        .screenPadding()
+        AttentionSection(items: attention)
+        WhereMoneyWentSection(
+            insights: insightsViewModel.insights,
+            overview: insightsViewModel.overview,
+            currency: insightsViewModel.baseCurrency
+        )
         .contentReveal(isReady: !insightsViewModel.isLoading)
+        ReserveSection(
+            score: insightsViewModel.healthScore, insights: steady, currency: insightsViewModel.baseCurrency
+        )
+        AllFiguresSection(
+            insights: steady,
+            shown: Set(attention.map(\.insight.id)),
+            balance: insightsViewModel.availableBalance,
+            currency: insightsViewModel.baseCurrency
+        )
     }
 
-    /// Summary detail scoped to one metric. Each stat card gets its own destination so
-    /// the screen answers the question the card asked (the whole grid used to be one
-    /// link to the same generic overview — and one VoiceOver button).
+    @ViewBuilder
+    private var firstWeek: some View {
+        let store = coordinator.transactionStore
+        FirstDaysSection(
+            summary: .make(
+                transactions: CountedMoney(accounts: store.accounts).transactions(store.transactions),
+                categories: store.categories, baseCurrency: insightsViewModel.baseCurrency
+            ),
+            days: max(1, insightsViewModel.recordedDays),
+            currency: insightsViewModel.baseCurrency
+        )
+        UntilPaydayCard(isFirstWeek: true)
+            .screenPadding()
+    }
+
+    // MARK: - Skeleton
+
+    /// First load: the screen's own shapes instead of a blank page. Later reloads keep the shown
+    /// content.
+    private var skeleton: some View {
+        VStack(alignment: .leading, spacing: AppSpacing.xxl) {
+            VStack(alignment: .leading, spacing: AppSpacing.lg) {
+                Skeleton(height: 32, cornerRadius: AppRadius.lg)
+                SkeletonText(AppTypography.h1, width: 200)
+                OverlayLineChartSkeleton()
+                MetricCardSkeleton()
+            }
+            .screenPadding()
+            VStack(alignment: .leading, spacing: AppSpacing.md) {
+                SectionHeaderSkeleton(style: .large)
+                VStack(spacing: AppSpacing.md) {
+                    ForEach(0..<2, id: \.self) { _ in MetricCardSkeleton() }
+                }
+                .screenPadding()
+            }
+        }
+        .skeletonLoadingLabel()
+    }
+
+    // MARK: - Pages
+
+    /// Summary detail scoped to one metric: the amount over the chart opens its periods.
     private func summaryDetail(focus: SummaryDetailFocus) -> InsightsSummaryDetailView {
         InsightsSummaryDetailView(
             totalIncome: insightsViewModel.totalIncome,
@@ -229,99 +222,6 @@ struct InsightsView: View {
         )
     }
 
-    /// Health score as an insight-style card, navigating to the health detail. Not before
-    /// there is income to score: the placeholder would read as "0 / 100, needs attention".
-    @ViewBuilder
-    private var healthScoreCard: some View {
-        if let hs = insightsViewModel.healthScore, hs.isAvailable {
-            NavigationLink(value: InsightsPage.healthScore) {
-                HealthScoreCardView(score: hs)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("insights.healthScore")
-        }
-    }
-
-    /// 2×2 grid of summary stat cards: available balance, expenses, income, net flow.
-    private var summaryStatsGrid: some View {
-        let columns = [
-            GridItem(.flexible(), spacing: AppSpacing.md),
-            GridItem(.flexible(), spacing: AppSpacing.md)
-        ]
-        let currency = insightsViewModel.baseCurrency
-        let netFlow = insightsViewModel.currentBucketNetFlow
-        return VStack(alignment: .leading, spacing: AppSpacing.md) {
-            if !insightsViewModel.currentBucketLabel.isEmpty {
-                Text(insightsViewModel.currentBucketLabel)
-                    .font(AppTypography.bodyEmphasis)
-                    .foregroundStyle(AppColors.Text.primary)
-            }
-            LazyVGrid(columns: columns, spacing: AppSpacing.md) {
-                // Balance is a point-in-time figure, so it drills into the wealth
-                // insight (per-account composition) rather than a period trend.
-                statCardLink(.balance) {
-                    InsightsStatCard(
-                        title: String(localized: "insights.availableBalance"),
-                        amount: insightsViewModel.availableBalance,
-                        currency: currency,
-                        color: insightsViewModel.availableBalance >= 0 ? AppColors.Text.primary : AppColors.Status.negative,
-                        trendPoints: insightsViewModel.balanceTrendPoints,
-                        trendSeries: .wealth
-                    )
-                }
-                statCardLink(.summary(.netFlow)) {
-                    InsightsStatCard(
-                        title: String(localized: "insights.netFlow"),
-                        amount: netFlow,
-                        currency: currency,
-                        color: netFlow >= 0 ? AppColors.Text.primary : AppColors.Status.negative,
-                        previous: insightsViewModel.previousBucketNetFlow,
-                        upIsGood: true,
-                        trendPoints: insightsViewModel.periodDataPoints,
-                        trendSeries: .cashFlow
-                    )
-                }
-                statCardLink(.summary(.expenses)) {
-                    InsightsStatCard(
-                        title: String(localized: "insights.expenses"),
-                        amount: insightsViewModel.currentBucketExpenses,
-                        currency: currency,
-                        color: AppColors.Status.negative,
-                        previous: insightsViewModel.previousBucketExpenses,
-                        upIsGood: false,
-                        trendPoints: insightsViewModel.periodDataPoints,
-                        trendSeries: .spending
-                    )
-                }
-                statCardLink(.summary(.income)) {
-                    InsightsStatCard(
-                        title: String(localized: "insights.income"),
-                        amount: insightsViewModel.currentBucketIncome,
-                        currency: currency,
-                        color: AppColors.Status.positive,
-                        previous: insightsViewModel.previousBucketIncome,
-                        upIsGood: true,
-                        trendPoints: insightsViewModel.periodDataPoints,
-                        trendSeries: .income
-                    )
-                }
-            }
-        }
-    }
-
-    /// One tappable stat card. Each card is its own link so VoiceOver announces four
-    /// buttons instead of reading the whole grid as a single one.
-    private func statCardLink<Label: View>(
-        _ page: InsightsPage,
-        @ViewBuilder label: () -> Label
-    ) -> some View {
-        NavigationLink(value: page) {
-            label().contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
     /// A page a card opens, read from the view model when it shows (live, as the feed).
     @ViewBuilder
     private func insightsPage(_ page: InsightsPage) -> some View {
@@ -334,7 +234,28 @@ struct InsightsView: View {
             summaryDetail(focus: focus)
         case .balance:
             balanceDestination
+        case .category(let key):
+            categoryPage(key)
+        case .merchant(let name):
+            MerchantDetailView(
+                merchant: name,
+                transactionsViewModel: coordinator.transactionsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                accountsViewModel: coordinator.accountsViewModel
+            )
         }
+    }
+
+    /// A category's own page, on the shown period.
+    private func categoryPage(_ key: String) -> some View {
+        let style = AttentionItem.style(ofCategory: key, in: coordinator.transactionStore.categories)
+        return InsightDeepDiveView(
+            categoryName: key,
+            color: style.tint,
+            iconSource: style.icon,
+            currency: insightsViewModel.baseCurrency,
+            viewModel: insightsViewModel
+        )
     }
 
     /// Wealth insight (per-account composition) when it exists — it is computed from the
@@ -351,168 +272,6 @@ struct InsightsView: View {
             )
         } else {
             summaryDetail(focus: .overview)
-        }
-    }
-
-    // MARK: - Filter Section
-
-    private var insightsFilterSection: some View {
-        categoryFilterCarousel
-            .contentReveal(isReady: !insightsViewModel.isLoading, delay: 0.05)
-    }
-
-    // MARK: - Content Sections
-
-    private var insightsSectionsSection: some View {
-        // Note: insightSections is always evaluated (ViewModifier receives content regardless of
-        // isLoading). While loading, filteredInsights is empty, so insightSections resolves to
-        // the "no insights" empty view — this is discarded in favour of the skeleton. Accepted trade-off.
-        insightSections
-            // Force the card subtree to rebuild on granularity change. `Insight.==` is id-only
-            // (detailData holds non-Hashable Colors) and insight ids are STABLE across
-            // granularities — so SwiftUI's ForEach diffing treats a new granularity's cards as
-            // unchanged and skips re-rendering, leaving stale data ("shows wrong granularity").
-            // Keying by granularity gives the cards fresh identity each switch.
-            .id(insightsViewModel.currentGranularity)
-            .contentReveal(isReady: !insightsViewModel.isLoading, delay: 0.1)
-    }
-
-    // MARK: - Insight Sections
-
-    @ViewBuilder
-    private var insightSections: some View {
-        let filtered = insightsViewModel.filteredInsights
-        // The «Важное» filter also carries the health score card, so it isn't
-        // empty just because no critical/warning insights exist right now.
-        let urgentHasHealthCard = insightsViewModel.selectedFilter == .urgent
-            && insightsViewModel.healthScore?.isAvailable == true
-
-        if filtered.isEmpty && !urgentHasHealthCard {
-            EmptyState(
-                icon: "chart.line.uptrend.xyaxis",
-                title: String(localized: "insights.noInsightsForFilter")
-            )
-            .padding(.top, AppSpacing.xxxl)
-
-        } else if insightsViewModel.selectedFilter == .all {
-            // LazyVStack: defers body evaluation of off-screen sections — prevents simultaneous
-            // layout measurement of all 40+ compact Chart views during granularity switch.
-            LazyVStack(alignment: .leading, spacing: AppSpacing.xl) {
-                urgentSection
-
-                InsightsSectionView(
-                    category: .spending,
-                    insights: insightsViewModel.spendingInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .income,
-                    insights: insightsViewModel.incomeInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .budget,
-                    insights: insightsViewModel.budgetInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .recurring,
-                    insights: insightsViewModel.recurringInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .cashFlow,
-                    insights: insightsViewModel.cashFlowInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .wealth,
-                    insights: insightsViewModel.wealthInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .savings,
-                    insights: insightsViewModel.savingsInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-
-                InsightsSectionView(
-                    category: .forecasting,
-                    insights: insightsViewModel.forecastingInsights,
-                    currency: insightsViewModel.baseCurrency,
-                    granularity: insightsViewModel.currentGranularity
-                )
-                .screenPadding()
-            }
-
-        } else {
-            VStack(alignment: .leading, spacing: AppSpacing.md) {
-                // «Важное» filter leads with the health score card (it lives in
-                // the urgent section of the unfiltered feed).
-                if insightsViewModel.selectedFilter == .urgent {
-                    healthScoreCard
-                }
-
-                ForEach(filtered) { insight in
-                    NavigationLink(value: insight) {
-                        InsightsCardView(insight: insight)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("insights.card.\(insight.id)")
-                }
-            }
-            .screenPadding()
-        }
-    }
-
-    // MARK: - Urgent Section
-
-    /// "Важное сейчас" — health score card + cross-section critical/warning
-    /// signals surfaced above the category sections. Promoted insights are
-    /// excluded from their own sections (see InsightsViewModel.urgentInsights),
-    /// so each card appears once.
-    @ViewBuilder
-    private var urgentSection: some View {
-        let urgent = insightsViewModel.urgentInsights
-        if !urgent.isEmpty || insightsViewModel.healthScore?.isAvailable == true {
-            VStack(alignment: .leading, spacing: AppSpacing.md) {
-                SectionHeader(
-                    String(localized: "insights.urgentNow"),
-                    systemImage: "exclamationmark.circle",
-                    style: .large
-                )
-
-                healthScoreCard
-
-                ForEach(urgent) { insight in
-                    NavigationLink(value: insight) {
-                        InsightsCardView(insight: insight)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("insights.card.\(insight.id)")
-                }
-            }
-            .screenPadding()
         }
     }
 
@@ -556,13 +315,17 @@ struct InsightsView: View {
 
 // MARK: - Pages
 
-/// The pages the feed's own cards open (the health score, the stat cards), as values: their
+/// The pages the feed's own cards open (the health score, the figure over the chart, a category), as values: their
 /// destination is registered on the stack outside the feed a format change rebuilds, so an
 /// open one stays. A view link inside the feed closed with it.
 enum InsightsPage: Hashable {
     case healthScore
     case summary(SummaryDetailFocus)
     case balance
+    /// A category, by its key.
+    case category(String)
+    /// A merchant, as an operation names it (a brand by one of its points).
+    case merchant(String)
 }
 
 // MARK: - Previews
@@ -574,7 +337,6 @@ enum InsightsPage: Hashable {
             .navigationTitle(String(localized: "insights.title"))
             .navigationBarTitleDisplayMode(.large)
     }
-    // DailyAllowanceLink reads the coordinator.
     .environment(coordinator)
 }
 

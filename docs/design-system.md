@@ -115,8 +115,7 @@ exception carries `// section-rows-lint:ignore <reason>`.
 - **Adapters over Tenra models**, as extensions: `AppColors.Data.color(for:opacity:customCategories:)`
   and `(store:)` (custom category colours), the `IconSource` brand registry,
   `DonutSlice.from([CategoryBreakdownItem])` and `.from([SubcategoryBreakdownItem], baseColor:)`,
-  `LimitProgress(BudgetProgress)` (a budget as a ring), and `InsightsStatCard where Trend ==
-  InsightsStatTrend` (the stat card's sparkline).
+  and `LimitProgress(BudgetProgress)` (a budget as a ring).
 
 ---
 
@@ -154,12 +153,11 @@ a preview is not a drift.
 
 | Folder | Adapters (→ DesignKit component) | Screen parts |
 |---|---|---|
-| `Cards` | `AccountCard` → `BalanceCard`, `AccountWalletCard` → `WalletCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreCardView` → `ScoreCard`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard`, `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `UpcomingPaymentsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
+| `Cards` | `AccountCard` → `BalanceCard`, `AccountWalletCard` → `WalletCard`, `CategoryChip` → `ProgressRingTile`, `CategoryGradientBackground` → `AuroraBackground`, `HealthScoreHeroCard` → `ScoreGaugeCard`, `HealthScoreWeightingCard` → `WeightBreakdownCard`, `HealthComponentCard` → `TargetProgressCard`, `InsightFormulaCard` → `CalculationCard`, `InsightsCardView` → `MetricCard`, `InsightsTotalsCard` → `TotalsCard`, `LoanCard` / `GoalCard` / `DebtCard` → `PayoffProgressCard`, `AssetCard` → `HoldingCard`, `SavingsRateHeroCard` / `LargeTransactionHeroCard` / `BudgetHeadroomHeroCard` → `ScoreGaugeCard`, `PeriodComparisonCard` → `ComparisonCard`, `SubscriptionCard` → `RecurringPaymentCard`, `TransactionCardView` → `TransactionRow`, `TransactionsSummaryCard` → `CashFlowCard` | `TransactionCard` (tap → edit, context menu), `HistoryTransactionsList`, the Finances cards (`AccountsCardView`, `DepositsCardView`, `AssetsCardView`, `UpcomingPaymentsCardView`, `SubscriptionsCardView`, `LoansCardView`, `GoalsCardView`, `DebtsCardView`, `CategoriesCardView`, `SubcategoriesCardView`) |
 | `Charts` | `PeriodChartAdapters` (`PeriodDataPoint: ChartPoint`, `PeriodChartSeries` → `ChartSeries`) | |
 | `EntityDetail` | | `EntityDetailScaffold` |
 | `Feedback` | `AnimatedTranscriptionText` → `StreamingText`, `InsightTrendBadge` → `TrendBadge`, `LoanTypeBadge` / `LoanMonthStatusBadge` → `Badge`, `StatusIndicatorBadge` (status mapping) | `ExportActivityView` |
 | `Forms` | `EditableHeroSection` → `EditableHero`, `MoneyEntrySheet` → `AmountEntrySheet` (AppSettings' currencies and the quick-access sheet) | `BudgetSettingsSection`, the loan and deposit sheets |
-| `Headers` | | `InsightsSectionView` |
 | `History` | | `GroupedTransactionList` |
 | `Icons` | `IconPickerView` → `IconPicker` | |
 | `Input` | `AccountRadioButton` → `SelectableBalanceCard`, `AmountInputView` → `CurrencyAmountInput`, `CurrencySelectorView` → `CurrencyPickerMenu`, `SubscriptionCalendarView` → `MonthCalendar`, `SubcategorySearchView` → `SearchablePicker` | the filter sheets, the selectors, carousels and grids that load data, `HomeBackgroundPicker`, the import sheets |
@@ -535,8 +533,9 @@ and redeem (free users), About.
   `RedactableAmount` (hidden with the other amounts, a skeleton while loading) and
   `PackedCircleIcons(style: .shelf)` (§7). The Debts card shows two totals (owed to the person,
   owed by them) and its open debts on the shelf, green and red by direction.
-- **Analytics** (`InsightsView`): sections through `InsightsSectionView`
-  (`SectionHeader(title, systemImage:, style: .large)`); detail screens put
+- **Analytics** (`InsightsView`): the period's figure and chart on the page itself, then
+  cards and lists under `SectionHeader(title, style: .large)` ([insights.md](domains/insights.md) §The
+  screen); detail screens put
   `SectionHeader(style: .large)` over their charts.
 - **Filter sheets** (`AccountFilterView`, `CategoryFilterView`, `TimeFilterView`):
   `SectionHeader(title)` (default style) over selectable rows; History opens them at half height,

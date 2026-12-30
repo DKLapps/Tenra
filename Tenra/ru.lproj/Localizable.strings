@@ -634,7 +634,6 @@
 
 // MARK: - Insights (Phase 17)
 "insights.title" = "Аналитика";
-"insights.all" = "Все";
 "insights.spending" = "Расходы";
 "insights.income" = "Доходы";
 "insights.expenses" = "Расходы";
@@ -647,7 +646,6 @@
 "insights.topMonths.worst" = "Топ-10 худших месяцев";
 "insights.emptyState.title" = "Пока нет аналитики";
 "insights.emptyState.description" = "Добавьте операции, чтобы увидеть финансовую аналитику";
-"insights.noInsightsForFilter" = "Нет данных для этой категории";
 "insights.topCategory" = "Топ категория расходов";
 "insights.topMerchant" = "Топ-продавец";
 "insights.spendingSpike" = "Обнаружены необычные траты";
@@ -666,7 +664,7 @@
 "insights.projectedOverspend" = "Прогноз перерасхода";
 "insights.totalRecurring" = "Ежемесячные регулярные расходы";
 "insights.totalRecurring.week" = "Регулярные за неделю";
-"insights.totalRecurring.month" = "Ежемесячные регулярные";
+"insights.totalRecurring.month" = "Регулярные платежи";
 "insights.totalRecurring.quarter" = "Регулярные за квартал";
 "insights.totalRecurring.year" = "Регулярные за год";
 "insights.perMonth" = "в месяц";
@@ -699,8 +697,6 @@
 "insights.byDay.footnote" = "Повседневные траты: без подписок и других регулярных платежей, платежей по кредитам и разовых крупных покупок.";
 "insights.netCashFlow" = "Чистый денежный поток";
 "insights.periodRecords" = "Рекорды";
-"insights.urgentNow" = "Важное сейчас";
-"insights.filter.urgent" = "Важное";
 "insights.projectedBalance" = "Прогноз баланса";
 "insights.in30Days" = "через 30 дней";
 "insights.recurringAndExpenses" = "Регулярные и обычный месяц";
@@ -1253,7 +1249,6 @@
 "accessibility.category.label" = "Категория";
 "accessibility.category.overBudget" = "Бюджет превышен";
 "accessibility.insights.granularityPicker" = "Выбор периода";
-"accessibility.insights.granularityPickerHint" = "Выберите детализацию: месяц, квартал или год";
 "accessibility.transaction.history" = "История операций";
 
 // MARK: - Bulk Selection
@@ -2752,3 +2747,76 @@
 "avatar.status.online" = "В сети";
 "avatar.status.busy" = "Не беспокоить";
 "avatar.status.offline" = "Не в сети";
+
+/* Analytics screen, 2026-12-30 */
+"analytics.side" = "Показать";
+"analytics.side.net" = "Разница";
+"analytics.compare.more" = "на %1$@ больше, чем к %2$@";
+"analytics.compare.less" = "на %1$@ меньше, чем к %2$@";
+"analytics.compare.same" = "Столько же, сколько к %@";
+"analytics.compare.later" = "Сравнение появится в следующем периоде";
+"analytics.reading.day" = "К %@";
+"analytics.reading.projected" = "Прогноз к %@";
+"analytics.reading.before" = "в прошлый раз %@";
+"analytics.chart.label" = "%@ день за днём";
+"analytics.legend.projected" = "%1$@, к концу ≈ %2$@";
+"analytics.thisWeek" = "Эта неделя";
+"analytics.lastWeek" = "Прошлая неделя";
+"analytics.ask.expensesUp" = "Почему я трачу больше?";
+"analytics.ask.expensesDown" = "На чём я трачу меньше?";
+"analytics.ask.save" = "Где сэкономить?";
+"analytics.ask.incomeUp" = "Почему доход вырос?";
+"analytics.ask.incomeDown" = "Почему доход меньше?";
+"analytics.ask.net" = "Сколько можно отложить?";
+"analytics.payday.until" = "До зарплаты %@";
+"analytics.payday.monthEnd" = "До конца месяца";
+"analytics.payday.usual" = "Обычно уходит %@ в день";
+"analytics.payday.short" = "Так не хватит %@";
+"analytics.payday.enough" = "Так останется %@";
+"analytics.payday.short.payments" = "После платежей не хватает %@";
+"analytics.payday.set" = "Указать день зарплаты";
+"analytics.payday.ask" = "Когда приходит зарплата?";
+"analytics.payday.why" = "Покажу, сколько можно тратить в день";
+"analytics.payday.name" = "Указать день";
+"analytics.payday.change" = "Изменить день зарплаты";
+"analytics.payday.remove" = "Убрать день";
+"analytics.payday.footnote" = "Если в месяце нет такого дня, возьмём последний";
+"analytics.attention.title" = "Стоит внимания";
+"analytics.attention.calm" = "Всё спокойно, ничего срочного";
+"analytics.attention.over.title" = "%1$@: лимит превышен на %2$@";
+"analytics.attention.over.text" = "Потрачено %1$@ из %2$@";
+"analytics.attention.risk.title" = "%@: лимита может не хватить";
+"analytics.attention.risk.text" = "Сейчас %1$@ из %2$@, к концу срока выйдет около %3$@";
+"analytics.attention.above.title" = "%1$@: на %2$@ больше";
+"analytics.attention.above.text" = "%1$@ с начала месяца, за те же дни прошлого было %2$@";
+"analytics.attention.rising.text" = "Было %1$@ в месяц, стало %2$@";
+"analytics.attention.price.title" = "%1$@ дороже на %2$@";
+"analytics.attention.price.text" = "Теперь %1$@, за год это плюс %2$@";
+"analytics.attention.check.title" = "%1$@: чек больше на %2$@";
+"analytics.attention.check.text" = "В среднем %1$@, за три месяца до этого было %2$@";
+"analytics.where.title" = "Куда ушли деньги";
+"analytics.where.categories" = "Категории";
+"analytics.where.merchants" = "Магазины";
+"analytics.where.weekdays" = "Дни недели";
+"analytics.where.empty" = "За этот период расходов пока нет";
+"analytics.where.merchantsLater" = "Магазины появятся, когда у записей будет название";
+"analytics.where.weekdaysLater" = "Дни недели появятся через несколько недель записей";
+"analytics.where.allCategories" = "Все категории";
+"analytics.where.allMerchants" = "Все магазины";
+"analytics.where.same" = "как раньше";
+"analytics.reserve.title" = "Запас";
+"analytics.health.title" = "Финансовое здоровье";
+"analytics.health.raise" = "Поднимет балл: %@";
+"analytics.health.savings" = "откладывать %1$@ дохода, сейчас %2$@";
+"analytics.health.budgets" = "уложиться в лимиты, сейчас %1$d из %2$d";
+"analytics.health.recurring" = "регулярные платежи меньше %1$@ дохода, сейчас %2$@";
+"analytics.health.cushion" = "запас на 3 месяца";
+"analytics.health.cashFlow" = "тратить меньше, чем приходит";
+"analytics.cushion.title" = "Подушка";
+"analytics.cushion.value" = "%@ мес.";
+"analytics.cushion.goal" = "цель 3 месяца";
+"analytics.capital.title" = "Капитал";
+"analytics.capital.month" = "%@ за месяц";
+"analytics.figures.title" = "Все показатели";
+"analytics.first.soFar" = "Пока видно";
+"analytics.first.text" = "Прогноз появится через две недели, сравнения после полного месяца";

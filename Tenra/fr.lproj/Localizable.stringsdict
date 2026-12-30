@@ -498,5 +498,53 @@
 			<string>%d mois consécutifs</string>
 		</dict>
 	</dict>
+	<key>analytics.first.days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Le premier jour</string>
+			<key>other</key>
+			<string>Les %d premiers jours</string>
+		</dict>
+	</dict>
+	<key>analytics.first.records</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d entrée</string>
+			<key>other</key>
+			<string>%d entrées</string>
+		</dict>
+	</dict>
+	<key>analytics.first.paceIn</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Les dépenses par jour arrivent demain</string>
+			<key>other</key>
+			<string>Les dépenses par jour arrivent dans %d jours</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

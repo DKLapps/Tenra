@@ -195,7 +195,6 @@ Tenra/
 │   │   ├── Icons/       # Icon display and picking
 │   │   ├── Input/       # Interactive input
 │   │   ├── Charts/      # Data visualization
-│   │   ├── Headers/     # Section headers and hero displays
 │   │   ├── Feedback/    # Banners, badges, status, content reveal
 │   │   └── EntityDetail/, History/, LinkPayments/, Onboarding/
 │   ├── Accounts/        # Account management views
