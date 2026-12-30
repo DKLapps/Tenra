@@ -1,0 +1,307 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Probe.xcodeproj -scheme Probe -destination "platform=iOS Simulator,id=0CB5E252-4DEF-4257-B57F-E18389ADE198" -derivedDataPath /Users/runner/work/_temp/dd -parallel-testing-enabled NO "-only-testing:ProbeUITests/ProbeUITests/testB" "-only-testing:ProbeUITests/ProbeUITests/testF"
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+{ platform:iOS Simulator, arch:x86_64, id:0CB5E252-4DEF-4257-B57F-E18389ADE198, OS:26.4.1, name:iPhone 17e }
+2026-12-30 00:07:31.385623+0000 ProbeUITests-Runner[6376:25472] [Default] Running tests...
+2026-12-30 00:07:31.530735+0000 ProbeUITests-Runner[6376:25799] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-30 00:07:31.574464+0000 ProbeUITests-Runner[6376:25799] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[6376]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b16c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a9f0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-30 00:07:37.551.
+Test Suite 'ProbeUITests.xctest' started at 2026-12-30 00:07:37.552.
+Test Suite 'ProbeUITests' started at 2026-12-30 00:07:37.552.
+Test Case '-[ProbeUITests.ProbeUITests testB]' started.
+    t =     0.00s Start Test at 2026-12-30 00:07:37.554
+    t =     0.96s Set Up
+    t =     0.97s Open com.example.probe.Probe
+    t =     0.97s     Launch com.example.probe.Probe
+2026-12-30 00:07:39.838 xcodebuild[4081:18626] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-30 00:07:39.839 xcodebuild[4081:18626] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     6.39s         Setting up automation session
+    t =     7.16s         Wait for com.example.probe.Probe to idle
+    t =    12.26s Find the NavigationBar (First Match)
+    t =    12.42s Find the NavigationBar (First Match)
+    t =    12.50s Checking existence of `"header2" StaticText`
+    t =    12.76s Find the "header2" StaticText
+    t =    13.40s Press Window (First Match)[0.80, 0.45] for 0.0 seconds, then drag to Window (First Match)[0.15, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    13.40s     Wait for com.example.probe.Probe to idle
+    t =    13.41s     Find the Window (First Match)
+    t =    13.42s     Check for interrupting elements affecting Window
+    t =    13.54s     Synthesize event
+    t =    13.54s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    13.57s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    13.60s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    13.62s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    13.74s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    14.46s     Wait for com.example.probe.Probe to idle
+    t =    15.70s Find the NavigationBar (First Match)
+    t =    15.88s Find the NavigationBar (First Match)
+    t =    15.96s Checking existence of `"header3" StaticText`
+    t =    16.16s Find the "header3" StaticText
+    t =    16.57s Press Window (First Match)[0.80, 0.45] for 0.0 seconds, then drag to Window (First Match)[0.15, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    16.57s     Wait for com.example.probe.Probe to idle
+    t =    16.58s     Find the Window (First Match)
+    t =    16.60s     Check for interrupting elements affecting Window
+    t =    16.70s     Synthesize event
+    t =    16.70s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    16.77s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    16.83s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    16.89s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    16.95s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    17.58s     Wait for com.example.probe.Probe to idle
+    t =    19.47s Find the NavigationBar (First Match)
+    t =    19.59s Find the NavigationBar (First Match)
+    t =    19.66s Checking existence of `"header4" StaticText`
+    t =    19.95s Find the "header4" StaticText
+    t =    20.12s Press Window (First Match)[0.50, 0.75] for 0.0 seconds, then drag to Window (First Match)[0.50, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    20.12s     Wait for com.example.probe.Probe to idle
+    t =    20.12s     Find the Window (First Match)
+    t =    20.15s     Check for interrupting elements affecting Window
+    t =    20.22s     Synthesize event
+    t =    20.22s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    20.25s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    20.27s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    20.30s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    20.32s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    20.92s     Wait for com.example.probe.Probe to idle
+    t =    24.67s Find the NavigationBar (First Match)
+    t =    24.77s Find the NavigationBar (First Match)
+    t =    24.84s Checking existence of `"header4" StaticText`
+    t =    25.13s Find the "header4" StaticText
+    t =    25.65s Press Window (First Match)[0.20, 0.45] for 0.0 seconds, then drag to Window (First Match)[0.85, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    25.65s     Wait for com.example.probe.Probe to idle
+    t =    25.65s     Find the Window (First Match)
+    t =    25.68s     Check for interrupting elements affecting Window
+    t =    25.74s     Synthesize event
+    t =    25.75s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    25.79s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    25.84s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    25.93s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    26.00s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    26.67s     Wait for com.example.probe.Probe to idle
+    t =    28.20s Find the NavigationBar (First Match)
+    t =    28.35s Find the NavigationBar (First Match)
+    t =    28.67s Checking existence of `"header3" StaticText`
+    t =    29.25s Find the "header3" StaticText
+    t =    29.96s Swipe down Target Application 'com.example.probe.Probe'
+    t =    29.96s     Wait for com.example.probe.Probe to idle
+    t =    29.97s     Find the Target Application 'com.example.probe.Probe'
+    t =    30.05s     Check for interrupting elements affecting "Probe" Application
+    t =    30.17s     Synthesize event
+    t =    30.64s     Wait for com.example.probe.Probe to idle
+    t =    31.16s Swipe down Target Application 'com.example.probe.Probe'
+    t =    31.16s     Wait for com.example.probe.Probe to idle
+    t =    32.13s     Find the Target Application 'com.example.probe.Probe'
+    t =    32.27s     Check for interrupting elements affecting "Probe" Application
+    t =    32.38s     Synthesize event
+    t =    32.82s     Wait for com.example.probe.Probe to idle
+    t =    34.30s Find the NavigationBar (First Match)
+    t =    34.43s Find the NavigationBar (First Match)
+    t =    34.53s Checking existence of `"header3" StaticText`
+    t =    34.81s Find the "header3" StaticText
+    t =    35.51s Tap "hidebar" Button
+    t =    35.51s     Wait for com.example.probe.Probe to idle
+    t =    35.53s     Find the "hidebar" Button
+    t =    35.79s     Check for interrupting elements affecting "hidebar" Button
+    t =    35.88s     Synthesize event
+    t =    36.21s     Wait for com.example.probe.Probe to idle
+    t =    37.93s Find the NavigationBar (First Match)
+    t =    38.55s Find the NavigationBar (First Match)
+    t =    38.61s Checking existence of `"header3" StaticText`
+    t =    38.80s Find the "header3" StaticText
+    t =    39.16s Tap "hidebar" Button
+    t =    39.16s     Wait for com.example.probe.Probe to idle
+    t =    39.16s     Find the "hidebar" Button
+    t =    39.25s     Check for interrupting elements affecting "hidebar" Button
+    t =    39.34s     Synthesize event
+    t =    39.68s     Wait for com.example.probe.Probe to idle
+    t =    41.40s Find the NavigationBar (First Match)
+    t =    41.45s Find the NavigationBar (First Match)
+    t =    41.49s Checking existence of `"header3" StaticText`
+    t =    41.69s Find the "header3" StaticText
+    t =    41.85s Get all elements bound by index for: Elements matching predicate '"deeper" IN identifiers'
+    t =    53.98s Find the "deeper" Button
+    t =    54.06s Tap "deeper" Button
+    t =    54.06s     Wait for com.example.probe.Probe to idle
+    t =    54.06s     Find the "deeper" Button
+    t =    54.12s     Check for interrupting elements affecting "deeper" Button
+    t =    55.81s     Synthesize event
+    t =    58.25s     Wait for com.example.probe.Probe to idle
+    t =    70.89s Find the NavigationBar (First Match)
+    t =    71.00s Tap Button (Element at index 0)
+    t =    71.00s     Wait for com.example.probe.Probe to idle
+    t =    71.01s     Find the Button (Element at index 0)
+    t =    71.07s     Check for interrupting elements affecting "BackButton" Button
+    t =    71.14s     Synthesize event
+    t =    71.46s     Wait for com.example.probe.Probe to idle
+    t =    73.35s Find the NavigationBar (First Match)
+    t =    73.42s Find the NavigationBar (First Match)
+    t =    73.45s Checking existence of `"header3" StaticText`
+    t =    73.60s Find the "header3" StaticText
+    t =    73.84s Pressing Home button
+    t =    76.47s Open com.example.probe.Probe
+    t =    76.48s     Activate com.example.probe.Probe
+    t =    76.90s         Wait for com.example.probe.Probe to idle
+    t =    78.96s Find the NavigationBar (First Match)
+    t =    79.21s Find the NavigationBar (First Match)
+    t =    79.63s Checking existence of `"header3" StaticText`
+    t =    80.23s Find the "header3" StaticText
+    t =    81.16s Tear Down
+Test Case '-[ProbeUITests.ProbeUITests testB]' passed (81.552 seconds).
+Test Case '-[ProbeUITests.ProbeUITests testF]' started.
+    t =     0.00s Start Test at 2026-12-30 00:08:59.109
+    t =     0.08s Set Up
+    t =     0.08s Open com.example.probe.Probe
+    t =     0.08s     Launch com.example.probe.Probe
+    t =     0.08s         Terminate com.example.probe.Probe:6515
+2026-12-30 00:09:01.228 xcodebuild[4081:18626] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-30 00:09:01.229 xcodebuild[4081:18626] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    20.85s         Setting up automation session
+    t =    30.72s         Wait for com.example.probe.Probe to idle
+    t =    35.49s Find the NavigationBar (First Match)
+    t =    37.03s Find the NavigationBar (First Match)
+    t =    39.32s Checking existence of `"header2" StaticText`
+    t =    43.21s Find the "header2" StaticText
+    t =    43.76s Press Window (First Match)[0.80, 0.45] for 0.0 seconds, then drag to Window (First Match)[0.15, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    43.76s     Wait for com.example.probe.Probe to idle
+    t =    43.77s     Find the Window (First Match)
+    t =    43.81s     Check for interrupting elements affecting Window
+    t =    44.01s     Synthesize event
+    t =    44.01s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    44.09s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    44.15s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    44.24s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    44.27s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    44.90s     Wait for com.example.probe.Probe to idle
+    t =    45.91s Find the NavigationBar (First Match)
+    t =    45.95s Find the NavigationBar (First Match)
+    t =    45.99s Checking existence of `"header2" StaticText`
+    t =    46.19s Find the "header2" StaticText
+    t =    46.47s Press Window (First Match)[0.80, 0.45] for 0.0 seconds, then drag to Window (First Match)[0.15, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    46.47s     Wait for com.example.probe.Probe to idle
+    t =    46.47s     Find the Window (First Match)
+    t =    46.54s     Check for interrupting elements affecting Window
+    t =    46.68s     Synthesize event
+    t =    46.68s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    46.76s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    46.81s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    46.84s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    46.86s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    47.47s     Wait for com.example.probe.Probe to idle
+    t =    48.47s Find the NavigationBar (First Match)
+    t =    48.58s Find the NavigationBar (First Match)
+    t =    48.65s Checking existence of `"header2" StaticText`
+    t =    49.05s Find the "header2" StaticText
+    t =    49.26s Press Window (First Match)[0.50, 0.75] for 0.0 seconds, then drag to Window (First Match)[0.50, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    49.26s     Wait for com.example.probe.Probe to idle
+    t =    49.27s     Find the Window (First Match)
+    t =    49.29s     Check for interrupting elements affecting Window
+    t =    49.40s     Synthesize event
+    t =    49.40s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    49.44s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    49.47s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    49.50s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    49.53s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    50.19s     Wait for com.example.probe.Probe to idle
+    t =    52.96s Find the NavigationBar (First Match)
+    t =    53.03s Find the NavigationBar (First Match)
+    t =    53.07s Checking existence of `"header2" StaticText`
+    t =    53.15s Find the "header2" StaticText
+    t =    53.44s Press Window (First Match)[0.20, 0.45] for 0.0 seconds, then drag to Window (First Match)[0.85, 0.45] with velocity of 900.00 pixels per second, and then hold for 0.1 seconds 
+    t =    53.44s     Wait for com.example.probe.Probe to idle
+    t =    53.44s     Find the Window (First Match)
+    t =    53.47s     Check for interrupting elements affecting Window
+    t =    53.60s     Synthesize event
+    t =    53.60s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    53.64s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    53.69s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    53.75s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    53.78s         Find the Window at {{0.0, 0.0}, {390.0, 844.0}}
+    t =    54.41s     Wait for com.example.probe.Probe to idle
+    t =    55.42s Find the NavigationBar (First Match)
+    t =    55.50s Find the NavigationBar (First Match)
+    t =    55.54s Checking existence of `"header2" StaticText`
+    t =    55.62s Find the "header2" StaticText
+    t =    55.85s Swipe down Target Application 'com.example.probe.Probe'
+    t =    55.85s     Wait for com.example.probe.Probe to idle
+    t =    55.85s     Find the Target Application 'com.example.probe.Probe'
+    t =    55.91s     Check for interrupting elements affecting "Probe" Application
+    t =    55.97s     Synthesize event
+    t =    56.41s     Wait for com.example.probe.Probe to idle
+    t =    58.50s Swipe down Target Application 'com.example.probe.Probe'
+    t =    58.50s     Wait for com.example.probe.Probe to idle
+    t =    58.51s     Find the Target Application 'com.example.probe.Probe'
+    t =    58.67s     Check for interrupting elements affecting "Probe" Application
+    t =    58.87s     Synthesize event
+    t =    59.34s     Wait for com.example.probe.Probe to idle
+    t =    61.19s Find the NavigationBar (First Match)
+    t =    61.30s Find the NavigationBar (First Match)
+    t =    61.39s Checking existence of `"header2" StaticText`
+    t =    61.51s Find the "header2" StaticText
+    t =    61.63s Tap "hidebar" Button
+    t =    61.63s     Wait for com.example.probe.Probe to idle
+    t =    61.64s     Find the "hidebar" Button
+    t =    61.71s     Check for interrupting elements affecting "hidebar" Button
+    t =    61.85s     Synthesize event
+    t =    62.85s     Wait for com.example.probe.Probe to idle
+    t =    64.56s Find the NavigationBar (First Match)
+    t =    64.64s Find the NavigationBar (First Match)
+    t =    64.66s Checking existence of `"header2" StaticText`
+    t =    64.73s Find the "header2" StaticText
+    t =    64.93s Tap "hidebar" Button
+    t =    64.93s     Wait for com.example.probe.Probe to idle
+    t =    64.93s     Find the "hidebar" Button
+    t =    65.00s     Check for interrupting elements affecting "hidebar" Button
+    t =    65.12s     Synthesize event
+    t =    65.44s     Wait for com.example.probe.Probe to idle
+    t =    67.17s Find the NavigationBar (First Match)
+    t =    67.28s Find the NavigationBar (First Match)
+    t =    67.32s Checking existence of `"header2" StaticText`
+    t =    67.44s Find the "header2" StaticText
+    t =    67.61s Get all elements bound by index for: Elements matching predicate '"deeper" IN identifiers'
+    t =    70.31s Find the "deeper" Button
+    t =    70.41s Tap "deeper" Button
+    t =    70.41s     Wait for com.example.probe.Probe to idle
+    t =    70.41s     Find the "deeper" Button
+    t =    70.49s     Check for interrupting elements affecting "deeper" Button
+    t =    70.57s     Synthesize event
+    t =    70.88s     Wait for com.example.probe.Probe to idle
+    t =    74.27s Find the NavigationBar (First Match)
+    t =    74.34s Tap Button (Element at index 0)
+    t =    74.34s     Wait for com.example.probe.Probe to idle
+    t =    74.35s     Find the Button (Element at index 0)
+    t =    74.40s     Check for interrupting elements affecting "BackButton" Button
+    t =    74.46s     Synthesize event
+    t =    74.81s     Wait for com.example.probe.Probe to idle
+    t =    76.69s Find the NavigationBar (First Match)
+    t =    76.78s Find the NavigationBar (First Match)
+    t =    76.83s Checking existence of `"header2" StaticText`
+    t =    76.97s Find the "header2" StaticText
+    t =    77.07s Pressing Home button
+    t =    84.55s Open com.example.probe.Probe
+    t =    84.56s     Activate com.example.probe.Probe
+    t =    90.28s         Wait for com.example.probe.Probe to idle
+    t =    92.31s Find the NavigationBar (First Match)
+    t =    93.29s Find the NavigationBar (First Match)
+    t =    93.78s Checking existence of `"header2" StaticText`
+    t =    94.34s Find the "header2" StaticText
+    t =    95.74s Tear Down
+Test Case '-[ProbeUITests.ProbeUITests testF]' passed (96.102 seconds).
+Test Suite 'ProbeUITests' passed at 2026-12-30 00:10:35.211.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 177.654 (177.659) seconds
+Test Suite 'ProbeUITests.xctest' passed at 2026-12-30 00:10:35.213.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 177.654 (177.661) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 00:10:35.213.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 177.654 (177.662) seconds
+2026-12-30 00:10:36.470 xcodebuild[4081:18626] [MT] IDETestOperationsObserverDebug: 212.381 elapsed -- Testing started completed.
+2026-12-30 00:10:36.470 xcodebuild[4081:18626] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 00:10:36.471 xcodebuild[4081:18626] [MT] IDETestOperationsObserverDebug: 212.381 sec, +212.381 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/dd/Logs/Test/Test-Probe-2026.12.30_00-06-54-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
