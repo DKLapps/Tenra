@@ -427,17 +427,6 @@ struct UsageEventsTests {
         #expect(UsageHint(.addFormSave) == .addFormSave)
     }
 
-    @Test("Analytics counts the section, the kind of card and the period; each kind has a name of its own")
-    func analyticsCountersWire() {
-        #expect(UsageCounter.feature(.analytics).wire.value == "analytics")
-        #expect(UsageCounter.insightCard(.projectedBalance).wire.name == "insight_card")
-        #expect(UsageCounter.insightCard(.projectedBalance).wire.value == "balance_forecast")
-        #expect(UsageCounter.insightPage(.healthScore).wire.value == "health_score")
-        #expect(UsageCounter.insightPage(.summary(.income)).wire.value == "summary")
-        #expect(UsageCounter.insightPeriod(.allTime).wire.name == "insight_period")
-        #expect(UsageCounter.insightPeriod(.allTime).wire.value == "all_time")
-    }
-
     @Test("A link or a file says what opened the app")
     func openViaURL() {
         #expect(UsageOpenVia.url(URL(string: "\(AppCoordinator.urlScheme)://add?category=Food")!) == .linkAdd)

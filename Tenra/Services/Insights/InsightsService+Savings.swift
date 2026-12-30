@@ -62,21 +62,22 @@ extension InsightsService {
         }
 
         let recommendation: String
-        var recommendationAmounts: [String] = []
         if rate >= 20 {
             recommendation = String(localized: "insights.formula.savingsRate.rec.good")
         } else if rate >= 10 {
             let target = allIncome * 0.20
             let gap = target - savedAmount
-            let amount = Formatting.formatCurrencySmart(max(0, gap), currency: baseCurrency)
-            recommendation = String(format: String(localized: "insights.formula.savingsRate.rec.fair"), amount)
-            recommendationAmounts = [amount]
+            recommendation = String(
+                format: String(localized: "insights.formula.savingsRate.rec.fair"),
+                Formatting.formatCurrencySmart(max(0, gap), currency: baseCurrency)
+            )
         } else {
             let target = allIncome * 0.10
             let gap = target - savedAmount
-            let amount = Formatting.formatCurrencySmart(max(0, gap), currency: baseCurrency)
-            recommendation = String(format: String(localized: "insights.formula.savingsRate.rec.low"), amount)
-            recommendationAmounts = [amount]
+            recommendation = String(
+                format: String(localized: "insights.formula.savingsRate.rec.low"),
+                Formatting.formatCurrencySmart(max(0, gap), currency: baseCurrency)
+            )
         }
 
         let model = InsightFormulaModel(
@@ -101,8 +102,7 @@ extension InsightsService {
             ],
             explainerKey: "insights.formula.savingsRate.explainer",
             recommendation: recommendation,
-            baseCurrency: baseCurrency,
-            recommendationAmounts: recommendationAmounts
+            baseCurrency: baseCurrency
         )
 
         Self.logger.debug("💰 [Insights] SavingsRate — \(String(format: "%.1f%%", rate), privacy: .public), severity=\(String(describing: severity), privacy: .public), bucket=\(bucketLabel, privacy: .public)")
@@ -135,11 +135,13 @@ extension InsightsService {
         let totalBalance = accounts.filter { !$0.isLoan && $0.includeInBalance }.reduce(0.0) { $0 + Self.baseBalance(of: $1, balanceFor: balanceFor, baseCurrency: baseCurrency) }
         guard totalBalance > 0 else { return nil }
 
-        // Full months only: the month under way made the cushion grow on the 1st and shrink by the
-        // 30th, and a newcomer's first purchase read as "120 months". No full month, no card.
-        let aggregates = Self.fullMonthTotals(
-            3, transactions: transactions, preAggregated: preAggregated, baseCurrency: baseCurrency
-        )
+        // Use preAggregated O(M) lookup when available; fall back to O(N) scan
+        let aggregates: [InMemoryMonthlyTotal]
+        if let preAggregated {
+            aggregates = preAggregated.lastMonthlyTotals(3)
+        } else {
+            aggregates = Self.computeLastMonthlyTotals(3, from: transactions, baseCurrency: baseCurrency)
+        }
         guard !aggregates.isEmpty else { return nil }
 
         let avgMonthlyExpenses = aggregates.reduce(0.0) { $0 + $1.totalExpenses } / Double(aggregates.count)
@@ -163,7 +165,6 @@ extension InsightsService {
         }()
 
         let recommendation: String
-        var recommendationAmounts: [String] = []
         if let runway, runway < 1 {
             recommendation = String(localized: "insights.formula.balanceRunway.rec.critical")
         } else if monthsCovered >= 3 {
@@ -171,9 +172,10 @@ extension InsightsService {
         } else {
             let targetBalance = avgMonthlyExpenses * 3
             let gap = targetBalance - totalBalance
-            let amount = Formatting.formatCurrencySmart(max(0, gap), currency: baseCurrency)
-            recommendation = String(format: String(localized: "insights.formula.emergencyFund.rec.gap"), amount)
-            recommendationAmounts = [amount]
+            recommendation = String(
+                format: String(localized: "insights.formula.emergencyFund.rec.gap"),
+                Formatting.formatCurrencySmart(max(0, gap), currency: baseCurrency)
+            )
         }
 
         let model = InsightFormulaModel(
@@ -199,8 +201,7 @@ extension InsightsService {
             }(),
             explainerKey: "insights.formula.emergencyFund.explainer",
             recommendation: recommendation,
-            baseCurrency: baseCurrency,
-            recommendationAmounts: recommendationAmounts
+            baseCurrency: baseCurrency
         )
 
         Self.logger.debug("🛡 [Insights] EmergencyFund — \(NumberDisplay.decimal(monthsCovered, fractionDigits: 1), privacy: .public) months, severity=\(String(describing: severity), privacy: .public)")
@@ -208,7 +209,7 @@ extension InsightsService {
             id: "emergency_fund",
             type: .emergencyFund,
             title: String(localized: "insights.emergencyFund"),
-            subtitle: String(format: NSLocalizedString("insights.monthsCovered", comment: "Count with plural forms in Localizable.stringsdict"), monthsInt),
+            subtitle: String(format: String(localized: "insights.monthsCovered"), monthsInt),
             metric: InsightMetric(
                 value: monthsCovered,
                 formattedValue: NumberDisplay.decimal(monthsCovered, fractionDigits: 1),

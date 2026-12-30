@@ -23,7 +23,7 @@ struct BudgetProgressRow: View {
             percentage: item.percentage,
             isOverLimit: item.isOverBudget,
             caption: item.daysRemaining > 0
-                ? String(format: NSLocalizedString("insights.daysLeft", comment: "Count with plural forms in Localizable.stringsdict"), item.daysRemaining)
+                ? String(format: String(localized: "insights.daysLeft"), item.daysRemaining)
                 : nil
         )
     }

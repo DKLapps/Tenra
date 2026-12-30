@@ -192,8 +192,7 @@ A bounded `NSFetchRequest` over `TransactionEntity`: `date` between the period s
 chosen in Settings › Formats or the region's, read from the App Group in a cold intent process;
 "this month" from the 1st),
 `type` in the types that `summaryContribution(isFuture: false)` counts as expense (expenses
-and loan payments, so Siri agrees with the home summary), from the accounts in the total balance
-(`CountedMoney`). Independent of `TransactionStore`
+and loan payments, so Siri agrees with the home summary). Independent of `TransactionStore`
 load state by design.
 
 Each row is converted to the base currency with `CurrencyConverter.convertSync` (red flag
@@ -583,7 +582,7 @@ the app's): system fonts, the accent from its own asset catalog, its own `Locali
   the background (TenraApp), only when it changed, then `WidgetCenter.reloadAllTimelines()`.
   Contents: the day, the base currency, "hide amounts", For today (`DailyAllowance`, the same
   number as Analytics and Ten's forecast), the income it runs to, realized expenses today
-  (`summaryContribution`, `CountedMoney`), the four expense categories used most in the last 30 days. The
+  (`summaryContribution`), the four expense categories used most in the last 30 days. The
   extension decodes it with its own copy of the type (`TenraWidgets/WidgetData.swift`); the keys
   are pinned by `WidgetSnapshotTests`. A snapshot from another day shows 0 spent; the timeline
   redraws after midnight.

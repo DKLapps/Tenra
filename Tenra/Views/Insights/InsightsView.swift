@@ -60,11 +60,9 @@ struct InsightsView: View {
         // miss beside the chart closed the screen.
         .navigationDestination(for: Insight.self) { insight in
             insightDetailView(for: insight)
-                .usageOnce(.insightCard(insight.type))
         }
         .navigationDestination(for: InsightsPage.self) { page in
             insightsPage(page)
-                .usageOnce(.insightPage(page))
         }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -86,11 +84,9 @@ struct InsightsView: View {
                 .accessibilityHint(String(localized: "accessibility.insights.granularityPickerHint"))
             }
         }
-        .onChange(of: insightsViewModel.currentGranularity) { _, granularity in
+        .onChange(of: insightsViewModel.currentGranularity) { _, _ in
             HapticManager.light()
-            UsageEvents.shared.count(.insightPeriod(granularity))
         }
-        .usageFeature(.analytics)
         // Lazy compute — onAppear triggers computation only if stale;
         // onDisappear stops background recomputes on transaction changes.
         .task {

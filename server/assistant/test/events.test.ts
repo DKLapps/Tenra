@@ -109,10 +109,6 @@ describe("events batch", () => {
       ["c", "hint", "home_categories:shown"],
       ["c", "hint", "voice_stop:lifted"],
       ["c", "nudge", "first_entry"],
-      ["c", "feature", "analytics"],
-      ["c", "insight_card", "balance_forecast"],
-      ["c", "insight_card", "health_score"],
-      ["c", "insight_period", "all_time"],
     ];
     for (const [kind, name, value] of valid) expect(code({ events: [event({ kind, name, value })] }), `${name}:${value}`).toBe("ok");
   });

@@ -663,11 +663,15 @@
 "insights.budgetOver" = "Bütçe aşımı";
 "insights.budgetHeadroom" = "Bütçe payı";
 "insights.projectedOverspend" = "Öngörülen aşım";
+"insights.categoriesOverBudget" = "%d kategori bütçeyi aştı";
+"insights.categoriesAtRisk" = "%d kategori risk altında";
+"insights.categoriesUnderBudget" = "%d kategori yolunda";
 "insights.totalRecurring" = "Aylık tekrarlayan giderler";
 "insights.totalRecurring.week" = "Haftalık tekrarlayan";
 "insights.totalRecurring.month" = "Aylık tekrarlayan giderler";
 "insights.totalRecurring.quarter" = "Çeyreklik tekrarlayan";
 "insights.totalRecurring.year" = "Yıllık tekrarlayan";
+"insights.activeRecurring" = "%d aktif tekrarlayan";
 "insights.perMonth" = "aylık";
 "insights.perWeek" = "haftalık";
 "insights.perQuarter" = "çeyreklik";
@@ -718,6 +722,7 @@
 "insights.other" = "Diğer";
 "insights.noSubcategory" = "Alt kategori yok";
 "insights.spendingTrend" = "Harcama eğilimi";
+"insights.daysLeft" = "%d gün kaldı";
 
 // Granularity picker
 "insights.granularity.week" = "Haftalara göre";
@@ -730,7 +735,7 @@
 "insights.granularity.quarter.short" = "Çeyrek";
 "insights.granularity.year.short" = "Yıl";
 "insights.granularity.allTime.short" = "Tümü";
-"insights.bucket.week.label" = "Bu hafta";
+"insights.bucket.week.label" = "Son 7 gün";
 "insights.formula.value.months" = "%.1f ay";
 "insights.formula.howCalculated" = "Nasıl hesaplanır";
 "insights.formula.value.days" = "%d gün";
@@ -750,7 +755,7 @@
 "insights.formula.emergencyFund.heroLabel" = "Bakiyenin kaç aylık gideri karşıladığı";
 "insights.formula.emergencyFund.formulaHeader" = "Nasıl hesaplanır";
 "insights.formula.emergencyFund.row.balance" = "Toplam bakiye";
-"insights.formula.emergencyFund.row.avgExpenses" = "Ort. aylık harcama (son 3 tam ay)";
+"insights.formula.emergencyFund.row.avgExpenses" = "Ortalama aylık gider (son 3 ay)";
 "insights.formula.emergencyFund.row.monthsCovered" = "Karşılanan ay sayısı";
 "insights.formula.emergencyFund.explainer" = "Gelir yarın dursa hesapların olağan harcamaları ne kadar süre karşılar. Çoğu planlamacının önerdiği taban 3+ ay; 6 ay ise rahat bir tampondur.";
 "insights.formula.emergencyFund.rec.good" = "3 ay eşiğini geçtin. Fazlayı daha yüksek getirili bir hesaba park etmeyi ya da uzun vadeli hedeflere yönlendirmeyi düşün.";
@@ -759,12 +764,11 @@
 "insights.formula.spendingForecast.heroLabel" = "Bu ay öngörülen toplam harcama";
 "insights.formula.spendingForecast.formulaHeader" = "Nasıl hesaplanır";
 "insights.formula.spendingForecast.row.spentSoFar" = "Bu ay şu ana dek harcanan";
-"insights.formula.spendingForecast.row.avgDaily" = "Günlük olağan harcama";
+"insights.formula.spendingForecast.row.avgDaily" = "Ortalama günlük harcama (son 30 gün)";
 "insights.formula.spendingForecast.row.daysLeft" = "Kalan gün";
 "insights.formula.spendingForecast.row.projectedRest" = "Ayın kalanı için öngörülen";
-"insights.formula.spendingForecast.row.planned" = "Ay sonuna kadarki ödemeler";
 "insights.formula.spendingForecast.row.total" = "Tahmini toplam";
-"insights.formula.spendingForecast.explainer" = "Şimdiye kadar harcanan + günlük olağan harcama × kalan gün + bu ay kalan ödemeler. Tekrarlayan ödemeler kendi gününde bir kez sayılır, tek bir büyük alışveriş kalan günlere yayılmaz.";
+"insights.formula.spendingForecast.explainer" = "Şu ana dek harcanan + (günlük ortalama × kalan gün) + bekleyen tekrarlayanlar. Tekrarlayanlar kalan güne göre oranlanır; böylece bugün ayın 25'iyse ayın 28'indeki bir abonelik iki kez sayılmaz.";
 "insights.formula.spendingForecast.rec.overrun" = "Geliri %@ aşma yolundasın. Keyfi harcamaları gözden geçir ya da isteğe bağlı alışverişleri gelecek aya ertele.";
 "insights.formula.spendingForecast.rec.onTrack" = "Tahmin %@ tutarında bir pay bırakıyor. Plansız alışverişlerden kaçınarak bunu koru ya da hemen birikime aktar.";
 "insights.formula.spendingForecast.rec.noIncome" = "Bu ay henüz gelir kaydedilmedi. Tahmin yalnızca bilgi amaçlıdır.";
@@ -778,7 +782,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "Geçen yıl aynı ay";
 "insights.formula.yearOverYear.row.absDelta" = "Mutlak değişim";
 "insights.formula.yearOverYear.row.delta" = "Yüzde değişim";
-"insights.formula.yearOverYear.explainer" = "Bu ayın şimdiye kadarki harcamasını bir yıl önceki aynı ayın aynı günleriyle karşılaştırır. Gerçek değişimi mevsimden ayırmana yardımcı olur: aralık hep daha pahalıdır, ama bu aralık geçen yılkinden ağır mı?";
+"insights.formula.yearOverYear.explainer" = "Bu ayın toplam giderlerini bir yıl önceki aynı ayla karşılaştırır. Mevsimsel dalgalanmalarla gerçek kaymayı ayırt etmeye yarar. Aralık her zaman daha masraflıdır, ama *bu* Aralık geçen yılkinden daha mı ağır?";
 "insights.formula.yearOverYear.rec.down" = "Harcama yıldan yıla belirgin şekilde düştü. Kasıtlı değilse hangi kategorilerin soğuduğuna bak. Bazen burada atlanan bir tekrarlayan işlem saklanıyor olabilir.";
 "insights.formula.yearOverYear.rec.up" = "Harcama %@ arttı. İki ayın en büyük kategorilerini karşılaştır. Sıçramayı çoğu zaman yeni bir abonelik, fazladan bir kira dönemi ya da tek büyük bir alışveriş açıklar.";
 "insights.formula.yearOverYear.rec.flat" = "Geçen yıla göre değişim düşük. Harcama düzenin istikrarlı. Olası kaymayı yakalamak için aynı metriği gelecek ay da izle.";
@@ -804,7 +808,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "Şimdiki toplam (aylık eşdeğer)";
 "insights.formula.subscriptionGrowth.row.addedCount" = "O zamandan beri eklenen abonelikler";
 "insights.formula.subscriptionGrowth.row.delta" = "Değişim";
-"insights.formula.subscriptionGrowth.explainer" = "Şu anki tekrarlayan ödemelerinin aylık tutarını toplar ve dönemin başındakilerle karşılaştırır, o zamandan beri iptal edilenler de dahil. Gelirler sayılmaz. Dönemin uzunluğu seçtiğin süreye bağlıdır.";
+"insights.formula.subscriptionGrowth.explainer" = "Tüm aktif aboneliklerin aylık eşdeğerini toplar, sonra bunu yalnızca karşılaştırma penceresinin başında var olan aboneliklerden hesaplanan aynı toplamla kıyaslar. Pencere, ayrıntı düzeyi seçicisiyle birlikte ölçeklenir.";
 "insights.formula.subscriptionGrowth.rec.growing" = "Tekrarlayan harcama ayda %@ arttı. Yeni abonelikleri gözden geçir, aktif kullanmadıklarını bul. Tekrarlayan bağlanmalar yıllar içinde birikir.";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "Tekrarlayan harcamayı kırptın. Yeni servisler cezbettikçe bu disiplini koru. Boşalan nakit akışını birikime ya da borca yönlendir.";
 "insights.formula.subscriptionGrowth.rec.stable" = "Tekrarlayan harcama neredeyse sabit kaldı. Portföy istikrarlı; kullanılmayan servisler sessizce kalmasın diye ara sıra gözden geçir.";
@@ -815,6 +819,7 @@
 "insights.formula.categoryTrend.row.month" = "Ay";
 "insights.formula.categoryTrend.row.delta" = "Son ay – önceki ay";
 "insights.formula.categoryTrend.explainer" = "Aylık kategori toplamlarını karşılaştırma penceresi boyunca (ayrıntı düzeyiyle ölçeklenir) tarar ve en uzun süre aralıksız artan kategoriyi öne çıkarırız. Yavaş kaymayı bütçe aşımı olarak görünmeden önce yakalamaya yarar.";
+"insights.formula.categoryTrend.rec" = "%@ üst üste %d aydır yükseliyor. Son işlemleri önceki aylarla karşılaştır. Bu seriyi çoğu zaman tek bir tekrarlayan işlem ya da alışkanlık değişimi açıklar.";
 "insights.granularity.prev.week" = "önceki haftaya göre";
 "insights.granularity.prev.month" = "önceki aya göre";
 "insights.granularity.prev.quarter" = "önceki çeyreğe göre";
@@ -835,10 +840,12 @@
 "insights.savings" = "Birikim";
 "insights.savingsRate" = "Birikim oranı";
 "insights.emergencyFund" = "Güvence fonu";
+"insights.monthsCovered" = "%d ay karşılanıyor";
 "insights.months" = "ay";
 
 // Spending
 "insights.categoryTrend" = "Harcama eğilimi";
+"insights.categoryTrend.risingMonths" = "%d aydır yükseliyor";
 "insights.subscriptionGrowth" = "Abonelik artışı";
 
 // Forecasting
@@ -854,6 +861,7 @@
 "insights.healthGrade.fair" = "Orta";
 "insights.healthGrade.needsAttention" = "Dikkat gerektiriyor";
 "insights.accountDormancy.title" = "Atıl duran para";
+"insights.accountDormancy.subtitle" = "hesap 30+ gündür hareketsiz, mevduatta gelir getirebilirdi";
 
 "notification.weeklyDigest.title" = "Haftalık özet";
 "notification.weeklyDigest.body.withComparison" = "%1$@: harcama %2$@ (önceki haftaya göre %3$@)";
@@ -1197,6 +1205,7 @@
 "error.recurring.seriesNotFound" = "Tekrarlayan seri bulunamadı";
 
 // MARK: - Insights
+"insights.remaining" = "kalan";
 "insights.chart.line" = "Çizgi";
 "insights.chart.bar" = "Çubuk";
 "insights.today" = "Bugün";
@@ -1371,7 +1380,7 @@
 "insights.health.howItWorks" = "Nasıl hesaplanır";
 "insights.health.explainer" = "Finansal sağlığın beş yönünü kapsayan 0-100 arası ağırlıklı bir puan. Daha yüksek puan daha fazla finansal dayanıklılık demek.";
 "insights.health.periodContext.months" = "Son %d aylık etkinliğe dayanır. Üstteki dönem seçici diğer analizleri değiştirir ama bu puanı etkilemez.";
-"insights.health.periodContext.singleMonth" = "Bir aylık etkinliğe dayanır. Üstteki dönem seçici diğer analizleri değiştirir ama bu puanı etkilemez.";
+"insights.health.periodContext.singleMonth" = "Bu ayki etkinliğe dayanır. Üstteki dönem seçici diğer analizleri değiştirir ama bu puanı etkilemez.";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "Bütçe ayarlanmamış, %25'lik ağırlık diğer dört bileşene dağıtılır.";
 
@@ -1381,7 +1390,7 @@
 
 "insights.health.component.budgetAdherence.title" = "Bütçe uyumu";
 "insights.health.component.budgetAdherence.short" = "Bütçeler";
-"insights.health.component.budgetAdherence.explainer" = "Şu anda kategori bütçelerinin kaçının içinde kaldığın.";
+"insights.health.component.budgetAdherence.explainer" = "Bu ay kategori bütçelerinin kaçının içinde kaldığın.";
 
 "insights.health.component.recurringRatio.title" = "Tekrarlayan ödeme oranı";
 "insights.health.component.recurringRatio.short" = "Tekrarlayan";
@@ -1393,7 +1402,7 @@
 
 "insights.health.component.cashFlow.title" = "Nakit akışı";
 "insights.health.component.cashFlow.short" = "Nakit akışı";
-"insights.health.component.cashFlow.explainer" = "Son tam ayda gelirinin giderlerini ne kadar aştığı.";
+"insights.health.component.cashFlow.explainer" = "Son dönemde gelirinin giderlerini ne kadar aştığı.";
 
 "insights.health.currentValue" = "Mevcut değer";
 "insights.health.target" = "Hedef";
@@ -1409,6 +1418,7 @@
 "insights.health.rec.savingsRate.healthy" = "Mükemmel, tempoyu koru. Uzun vadeli dayanıklılık için önerilen seviye %20 ve üzeri.";
 
 "insights.health.rec.budgetAdherence.empty" = "Bütçeler ayarlanmamış. Kategorilerinde bütçe belirle. Bu bileşen o zaman puana dahil olur.";
+"insights.health.rec.budgetAdherence.partial" = "%d kategori bütçeyi aştı. Fazla harcamanın kaynağını bulmak için bu kategorileri aç.";
 "insights.health.rec.budgetAdherence.full" = "Her kategori bütçe içinde, mükemmel.";
 
 "insights.health.rec.recurringRatio.high" = "Abonelikler ve tekrarlayan ödemeler gelirinin %%%.0f kadarını tutuyor. %%50'nin altını hedefle. Gözden geçir ve gerekmeyenleri iptal et.";

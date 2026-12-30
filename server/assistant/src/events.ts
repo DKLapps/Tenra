@@ -47,15 +47,6 @@ const TEN_DRAFT_KINDS = [
 ];
 const TEN_DRAFT_STATUSES = ["prepared", "saved", "undone", "failed", "edited"];
 
-/** The cards of Analytics (UsageInsightCard). */
-const INSIGHT_CARDS = [
-    "top_category", "spending_spike", "spending_change", "average_daily", "income_trend", "income_sources", "budget_over",
-    "budget_under", "overspend_forecast", "category_trend", "subcategories", "recurring_total", "recurring_growth",
-    "cash_flow", "records", "balance_forecast", "account_activity", "money", "money_change", "savings_rate",
-    "emergency_fund", "spending_forecast", "year_over_year", "idle_accounts", "price_increase", "large_expense", "by_day",
-    "top_merchant", "average_check", "for_today", "net_worth", "health_score", "summary", "balance",
-];
-
 /** Milestones (kind "m"): name → its values. "" for one without a value. */
 const MILESTONES: Record<string, readonly string[]> = {
   installed: [""],
@@ -83,7 +74,7 @@ const COUNTERS: Record<string, readonly string[]> = {
   open: ["cold", "warm"],
   entry: [""],
   paywall: PAYWALL_STEPS.flatMap((step) => GATES.flatMap((gate) => PAYWALL_PLANS.map((plan) => `${step}:${gate}:${plan}`))),
-  feature: ["budget", "goal", "debt", "loan", "deposit", "asset", "csv_export", "year_review", "voice", "statement", "analytics"],
+  feature: ["budget", "goal", "debt", "loan", "deposit", "asset", "csv_export", "year_review", "voice", "statement"],
   ten: ["asked", "notice_opened", "notice_hidden"],
   /** How a message to Ten ended (UsageTenTurn). */
   ten_turn: TEN_TURNS,
@@ -107,10 +98,6 @@ const COUNTERS: Record<string, readonly string[]> = {
   hint: ["home_categories", "add_form_save", "voice_stop"].flatMap((hint) => ["shown", "lifted"].map((step) => `${hint}:${step}`)),
   /** The one reminder for someone who recorded nothing yet, scheduled once (FirstEntryNudge). */
   nudge: ["first_entry"],
-  /** A card of Analytics opened, by its kind (UsageInsightCard). */
-  insight_card: INSIGHT_CARDS,
-  /** A period chosen in Analytics. */
-  insight_period: ["week", "month", "quarter", "year", "all_time"],
 };
 
 /** Every name with its values, for the app's tests and the docs. */

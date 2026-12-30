@@ -663,11 +663,15 @@
 "insights.budgetOver" = "Бюджеттен асты";
 "insights.budgetHeadroom" = "Бюджет қоры";
 "insights.projectedOverspend" = "Болжамды артық шығын";
+"insights.categoriesOverBudget" = "%d санат бюджеттен асты";
+"insights.categoriesAtRisk" = "%d санат қауіп аймағында";
+"insights.categoriesUnderBudget" = "%d санат қалыпты";
 "insights.totalRecurring" = "Айлық тұрақты шығыстар";
 "insights.totalRecurring.week" = "Апталық тұрақты төлемдер";
 "insights.totalRecurring.month" = "Айлық тұрақты шығыстар";
 "insights.totalRecurring.quarter" = "Тоқсандық тұрақты төлемдер";
 "insights.totalRecurring.year" = "Жылдық тұрақты төлемдер";
+"insights.activeRecurring" = "%d белсенді тұрақты төлем";
 "insights.perMonth" = "айына";
 "insights.perWeek" = "аптасына";
 "insights.perQuarter" = "тоқсанына";
@@ -718,6 +722,7 @@
 "insights.other" = "Басқа";
 "insights.noSubcategory" = "Ішкі санатсыз";
 "insights.spendingTrend" = "Шығыс үрдісі";
+"insights.daysLeft" = "%d күн қалды";
 
 // Granularity picker
 "insights.granularity.week" = "Апталар бойынша";
@@ -730,7 +735,7 @@
 "insights.granularity.quarter.short" = "Тоқсан";
 "insights.granularity.year.short" = "Жыл";
 "insights.granularity.allTime.short" = "Барлығы";
-"insights.bucket.week.label" = "Осы апта";
+"insights.bucket.week.label" = "Соңғы 7 күн";
 "insights.formula.value.months" = "%.1f ай";
 "insights.formula.howCalculated" = "Қалай есептеледі";
 "insights.formula.value.days" = "%d күн";
@@ -750,7 +755,7 @@
 "insights.formula.emergencyFund.heroLabel" = "Балансыңыз неше айлық шығысты жабады";
 "insights.formula.emergencyFund.formulaHeader" = "Қалай есептеледі";
 "insights.formula.emergencyFund.row.balance" = "Жалпы баланс";
-"insights.formula.emergencyFund.row.avgExpenses" = "Орташа айлық шығыс (3 толық ай)";
+"insights.formula.emergencyFund.row.avgExpenses" = "Орташа айлық шығыс (соңғы 3 ай)";
 "insights.formula.emergencyFund.row.monthsCovered" = "Жабылатын айлар";
 "insights.formula.emergencyFund.explainer" = "Ертең кіріс тоқтаса, шоттарыңыздағы ақша тұрақты шығыстарды қанша уақыт жабатынын көрсетеді. Көптеген қаржы мамандары кемінде 3 айды ұсынады; 6 ай жайлы қор болып саналады.";
 "insights.formula.emergencyFund.rec.good" = "Сіз 3 айлық шектен асып кеттіңіз. Артық қаражатты табысы жоғары шотқа салуды немесе ұзақ мерзімді мақсаттарға бағыттауды қарастырыңыз.";
@@ -759,12 +764,11 @@
 "insights.formula.spendingForecast.heroLabel" = "Осы айдағы болжамды жалпы шығыс";
 "insights.formula.spendingForecast.formulaHeader" = "Қалай есептеледі";
 "insights.formula.spendingForecast.row.spentSoFar" = "Осы айда жұмсалғаны";
-"insights.formula.spendingForecast.row.avgDaily" = "Күнделікті шығыс, күніне";
+"insights.formula.spendingForecast.row.avgDaily" = "Орташа күндік шығыс (соңғы 30 күн)";
 "insights.formula.spendingForecast.row.daysLeft" = "Қалған күндер";
 "insights.formula.spendingForecast.row.projectedRest" = "Айдың қалған бөлігіне болжам";
-"insights.formula.spendingForecast.row.planned" = "Ай соңына дейінгі төлемдер";
 "insights.formula.spendingForecast.row.total" = "Жалпы болжам";
-"insights.formula.spendingForecast.explainer" = "Жұмсалғаны + күнделікті шығыс × қалған күндер + ай соңына дейінгі төлемдер. Тұрақты төлемдер өз күнінде бір рет есептеледі, ал бір ірі сатып алу қалған күндерге бөлінбейді.";
+"insights.formula.spendingForecast.explainer" = "Жұмсалғаны + (орташа күндік шығыс × қалған күндер) + күтілетін тұрақты төлемдер. Тұрақты төлемдер қалған күндерге пропорционал бөлінеді, сондықтан бүгін 25-і болса, 28-індегі жазылым екі рет есептелмейді.";
 "insights.formula.spendingForecast.rec.overrun" = "Шығыс кірістен %@ асып кетуі мүмкін. Ерікті шығыстарды қайта қарап шығыңыз немесе міндетті емес сатып алуларды келесі айға қалдырыңыз.";
 "insights.formula.spendingForecast.rec.onTrack" = "Болжам бойынша %@ қор қалады. Оны сақтау үшін жоспардан тыс сатып алулардан аулақ болыңыз немесе соманы қазір жинаққа аударыңыз.";
 "insights.formula.spendingForecast.rec.noIncome" = "Осы айда әлі кіріс тіркелмеген, сондықтан болжам тек ақпарат үшін.";
@@ -778,7 +782,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "Өткен жылдың сол айы";
 "insights.formula.yearOverYear.row.absDelta" = "Абсолютті өзгеріс";
 "insights.formula.yearOverYear.row.delta" = "Пайыздық өзгеріс";
-"insights.formula.yearOverYear.explainer" = "Осы айдың шығысын бір жыл бұрынғы сол айдың дәл сол күндерімен салыстырады. Нақты өзгерісті маусымнан ажыратуға көмектеседі: желтоқсанда шығыс әрқашан көп, бірақ биылғысы былтырғыдан ауыр ма?";
+"insights.formula.yearOverYear.explainer" = "Ағымдағы айдағы жалпы шығысты бір жыл бұрынғы сол аймен салыстырады. Нақты өзгерісті маусымдық ауытқудан ажыратуға көмектеседі: желтоқсанда шығыс әрқашан көп, бірақ *осы* желтоқсан өткенінен ауыр ма?";
 "insights.formula.yearOverYear.rec.down" = "Шығыс өткен жылмен салыстырғанда айтарлықтай азайды. Егер бұл әдейі болмаса, қай санаттар азайғанын тексеріңіз. Кейде мұнда өткізіп алынған тұрақты төлем жасырынып тұрады.";
 "insights.formula.yearOverYear.rec.up" = "Шығыс %@ өсті. Екі айдың негізгі санаттарын салыстырыңыз: секірісті көбіне бір жаңа жазылым, қосымша жалдау төлемі немесе бір ірі сатып алу түсіндіреді.";
 "insights.formula.yearOverYear.rec.flat" = "Өткен жылмен салыстырғанда өзгеріс шамалы: шығыс үлгіңіз тұрақты. Ауытқуды байқау үшін келесі айда да осы көрсеткішті қадағалаңыз.";
@@ -804,7 +808,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "Қазіргі жиыны (айлық баламасы)";
 "insights.formula.subscriptionGrowth.row.addedCount" = "Содан бері қосылған жазылымдар";
 "insights.formula.subscriptionGrowth.row.delta" = "Өзгеріс";
-"insights.formula.subscriptionGrowth.explainer" = "Қазіргі тұрақты төлемдердің айлық құнын қосып, кезең басында болғандарымен салыстырамыз, содан бері тоқтатылғандары да кіреді. Кіріс есептелмейді. Кезең ұзақтығы таңдалған уақытқа байланысты.";
+"insights.formula.subscriptionGrowth.explainer" = "Барлық белсенді жазылымдардың айлық баламасы қосылып, салыстыру кезеңінің басында болған жазылымдар бойынша ғана есептелген дәл сондай сомамен салыстырылады. Кезең ұзақтығы таңдалған бөлшектікке қарай өзгереді.";
 "insights.formula.subscriptionGrowth.rec.growing" = "Тұрақты шығыстар айына %@ өсті. Жаңа жазылымдардың ішінен белсенді пайдаланбайтындарын тексеріңіз. Тұрақты төлемдер жылдар бойы жинақталады.";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "Тұрақты шығыстарды қысқарттыңыз. Жаңа сервистер қызықтырса да, тәртіпті сақтаңыз. Босаған ақша ағынын жинаққа немесе қарызды өтеуге бағыттаңыз.";
 "insights.formula.subscriptionGrowth.rec.stable" = "Тұрақты шығыстар шамамен өзгеріссіз қалды. Жазылымдар жиынтығы тұрақты; пайдаланылмайтын сервистер байқаусыз қалып қоймауы үшін оларды мезгіл-мезгіл тексеріп отырыңыз.";
@@ -815,6 +819,7 @@
 "insights.formula.categoryTrend.row.month" = "Ай";
 "insights.formula.categoryTrend.row.delta" = "Соңғы ай мен алдыңғы ай";
 "insights.formula.categoryTrend.explainer" = "Салыстыру кезеңіндегі (ұзақтығы бөлшектікке қарай өзгереді) санаттардың айлық жиындарын қарап, қатарынан ең ұзақ өскен санатты көрсетеміз. Баяу ауытқуды бюджеттен асып кетпей тұрып байқауға көмектеседі.";
+"insights.formula.categoryTrend.rec" = "%@ қатарынан %d ай бойы өсіп келеді. Соңғы операцияларды бұрынғы айлармен салыстырыңыз. Әдетте мұны бір тұрақты операция немесе әдеттің өзгеруі түсіндіреді.";
 "insights.granularity.prev.week" = "алдыңғы аптамен салыстырғанда";
 "insights.granularity.prev.month" = "алдыңғы аймен салыстырғанда";
 "insights.granularity.prev.quarter" = "алдыңғы тоқсанмен салыстырғанда";
@@ -835,10 +840,12 @@
 "insights.savings" = "Жинақ";
 "insights.savingsRate" = "Жинақ үлесі";
 "insights.emergencyFund" = "Резервтік қор";
+"insights.monthsCovered" = "%d айға жетеді";
 "insights.months" = "ай";
 
 // Spending
 "insights.categoryTrend" = "Шығыс үрдісі";
+"insights.categoryTrend.risingMonths" = "%d ай бойы өсуде";
 "insights.subscriptionGrowth" = "Жазылымдар өсімі";
 
 // Forecasting
@@ -854,6 +861,7 @@
 "insights.healthGrade.fair" = "Орташа";
 "insights.healthGrade.needsAttention" = "Назар аудару қажет";
 "insights.accountDormancy.title" = "Бос жатқан ақша";
+"insights.accountDormancy.subtitle" = "шот 30+ күн қозғалыссыз, депозитте табыс әкелуі мүмкін";
 
 "notification.weeklyDigest.title" = "Апта қорытындысы";
 "notification.weeklyDigest.body.withComparison" = "%1$@: шығыс %2$@ (өткен аптамен салыстырғанда %3$@)";
@@ -1197,6 +1205,7 @@
 "error.recurring.seriesNotFound" = "Тұрақты төлем табылмады";
 
 // MARK: - Insights
+"insights.remaining" = "қалды";
 "insights.chart.line" = "Сызық";
 "insights.chart.bar" = "Бағандар";
 "insights.today" = "Бүгін";
@@ -1371,7 +1380,7 @@
 "insights.health.howItWorks" = "Қалай есептеледі";
 "insights.health.explainer" = "Қаржылық денсаулықтың бес аспектісі бойынша 0-100 аралығындағы салмақталған балл. Неғұрлым жоғары болса, қаржы соғұрлым тұрақты.";
 "insights.health.periodContext.months" = "Соңғы %d айдағы белсенділік негізінде. Жоғарыдағы нақтылық ауыстырғышы басқа инсайттарды өзгертеді, бірақ бұл балды өзгертпейді.";
-"insights.health.periodContext.singleMonth" = "Бір айдағы белсенділік негізінде. Жоғарыдағы нақтылық ауыстырғышы басқа инсайттарды өзгертеді, бірақ бұл балды өзгертпейді.";
+"insights.health.periodContext.singleMonth" = "Осы айдағы белсенділік негізінде. Жоғарыдағы нақтылық ауыстырғышы басқа инсайттарды өзгертеді, бірақ бұл балды өзгертпейді.";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "Бюджеттер бапталмаған, сондықтан 25% салмақ қалған төрт құрамдасқа қайта бөлінді.";
 
@@ -1381,7 +1390,7 @@
 
 "insights.health.component.budgetAdherence.title" = "Бюджетті сақтау";
 "insights.health.component.budgetAdherence.short" = "Бюджеттер";
-"insights.health.component.budgetAdherence.explainer" = "Санат бюджеттерінің қаншасын қазір сақтап отырсыз.";
+"insights.health.component.budgetAdherence.explainer" = "Осы айда санат бюджеттерінің қаншасын сақтап отырсыз.";
 
 "insights.health.component.recurringRatio.title" = "Тұрақты төлемдер үлесі";
 "insights.health.component.recurringRatio.short" = "Тұрақты";
@@ -1393,7 +1402,7 @@
 
 "insights.health.component.cashFlow.title" = "Ақша ағыны";
 "insights.health.component.cashFlow.short" = "Ағын";
-"insights.health.component.cashFlow.explainer" = "Соңғы толық айда кірісіңіз шығыстан қаншалықты асты.";
+"insights.health.component.cashFlow.explainer" = "Соңғы кезеңде кірісіңіз шығыстан қаншалықты асады.";
 
 "insights.health.currentValue" = "Ағымдағы мән";
 "insights.health.target" = "Мақсат";
@@ -1409,6 +1418,7 @@
 "insights.health.rec.savingsRate.healthy" = "Тамаша, қарқынды сақтаңыз. 20%+ ұзақ мерзімді тұрақтылық үшін ұсынылатын деңгей.";
 
 "insights.health.rec.budgetAdherence.empty" = "Бюджеттер бапталмаған. Оларды санаттарда орнатыңыз. Сонда бұл құрамдас балға есептеледі.";
+"insights.health.rec.budgetAdherence.partial" = "%d санат бюджеттен асып кетті. Артық шығынның көзін табу үшін оларды ашыңыз.";
 "insights.health.rec.budgetAdherence.full" = "Барлық санат бюджет шегінде. Тамаша.";
 
 "insights.health.rec.recurringRatio.high" = "Жазылымдар мен тұрақты төлемдер кірісіңіздің %.0f%% құрайды. 50%%-дан төмен болғаны жөн. Қажет еместерін қарап шығып, олардан бас тартыңыз.";

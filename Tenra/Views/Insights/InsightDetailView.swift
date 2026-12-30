@@ -233,7 +233,7 @@ struct InsightDetailView<CategoryDestination: View>: View {
     private var headerSection: some View {
         HeroSection(
             icon: nil,
-            title: insight.subtitle(amountsHidden: amountsHidden),
+            title: insight.subtitle,
             showsIcon: false,
             primaryAmount: insight.metric.currency != nil ? insight.metric.value : nil,
             primaryCurrency: insight.metric.currency ?? "",
@@ -259,7 +259,7 @@ struct InsightDetailView<CategoryDestination: View>: View {
     /// Comparison period line — only when it adds information over the title.
     private var comparisonSubtitle: String? {
         guard let trend = insight.trend, trend.comparisonPeriod != insight.subtitle else { return nil }
-        return trend.comparisonPeriod(amountsHidden: amountsHidden)
+        return trend.comparisonPeriod
     }
 
     // MARK: - Hero Section (2026-07 visual refresh)

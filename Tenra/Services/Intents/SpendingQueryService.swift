@@ -57,12 +57,7 @@ enum SpendingQueryService {
             spendingTypeRawValues
         )
 
-        // Accounts outside the total balance do not count, as on Home (CountedMoney).
-        let accounts = try context.fetch(AccountEntity.fetchRequest()).map { $0.toAccount() }
-        let excluded = CountedMoney(accounts: accounts).excludedAccountIds
-        let rows = try context.fetch(request).filter { row in
-            row.accountId.map { !excluded.contains($0) } ?? true
-        }
+        let rows = try context.fetch(request)
 
         var sum: Double = 0
         for row in rows {

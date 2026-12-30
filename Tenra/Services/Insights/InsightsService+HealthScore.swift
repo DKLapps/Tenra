@@ -15,10 +15,9 @@ extension InsightsService {
     /// Computes a composite 0-100 financial health score from five weighted components.
     /// Call after `generateAllInsights` once totals and period data points are available.
     /// Receives pre-captured snapshots — safe to call from Task.detached.
-    /// The totals are those of `healthWindow`: full months, so the score does not drop every month
-    /// until payday and jump back after it. `asOf` and `balanceAdjustment` compute the score as it
-    /// stood at an earlier date (`computePreviousHealthScore`): the budget periods and the full
-    /// months end at `asOf`, and the balance is the current one plus the adjustment.
+    /// `asOf` and `balanceAdjustment` compute the score as it stood at an earlier date
+    /// (`computePreviousHealthScore`): the budget month and the last three months end at `asOf`,
+    /// and the balance is the current one plus the adjustment.
     nonisolated func computeHealthScore(
         totalIncome: Double,
         totalExpenses: Double,
@@ -50,8 +49,6 @@ extension InsightsService {
         let savingsRateScore = Int(max(0, min(savingsRate / 20.0 * 100, 100)).rounded())
 
         // --- Component 2: Budget Adherence (weight 0.25) ---
-        // The calendar month for monthly budgets (the owner's decision, 2026-11-10); a weekly or a
-        // yearly one is held against its own period: a week's limit never held a month's spending.
         let monthStart = startOfMonth(calendar, for: now)
         // Use preAggregated O(M) lookup when available; fall back to O(N) scan
         let currentMonthAggregates: [InMemoryCategoryMonthTotal]
@@ -70,14 +67,8 @@ extension InsightsService {
         for agg in currentMonthAggregates {
             expensesByCategoryName[agg.categoryName] = agg.totalExpenses
         }
-        let rates = RateSnapshot()
         let onBudgetCount = categoriesWithBudget.filter { category in
-            let spent = category.budgetPeriod == .monthly
-                ? expensesByCategoryName[category.name] ?? 0
-                : CategoryBudgetService.spent(
-                    for: category, transactions: allTransactions, baseCurrency: baseCurrency,
-                    from: CategoryBudgetService.legacyBudgetPeriodStart(for: category, now: now), through: now, rates: rates
-                )
+            let spent = expensesByCategoryName[category.name] ?? 0
             return spent <= (category.budgetAmount ?? 0)
         }.count
         let totalBudgetCount = categoriesWithBudget.count
@@ -86,10 +77,18 @@ extension InsightsService {
             : -1 // sentinel: exclude from weighted total when no budgets
 
         // --- Component 3: Recurring Ratio (weight 0.20) ---
-        let incomeCategories = Set(categories.filter { $0.type == .income }.map(\.name))
+        // Index categories by name once — replaces `categories.first` per active series.
+        var categoryTypeByName: [String: TransactionType] = [:]
+        categoryTypeByName.reserveCapacity(categories.count)
+        for cat in categories {
+            categoryTypeByName[cat.name] = cat.type
+        }
         let recurringCost = recurringSeries
-            .filter { $0.isActive && Self.isRecurringPayment($0, incomeCategories: incomeCategories) }
-            .reduce(0.0) { $0 + seriesMonthlyEquivalent($1, baseCurrency: baseCurrency, cache: preAggregated?.seriesMonthlyEquivalents) }
+            .filter { $0.isActive }
+            .reduce(0.0) { total, series in
+                let isExpense = categoryTypeByName[series.category] != .income
+                return isExpense ? total + seriesMonthlyEquivalent(series, baseCurrency: baseCurrency, cache: preAggregated?.seriesMonthlyEquivalents) : total
+            }
         // Compare monthly recurring against the AVERAGE monthly income — using
         // cumulative `totalIncome` here would silently divide a per-month signal
         // by an N-month figure and round every score to ~100.
@@ -99,12 +98,15 @@ extension InsightsService {
         // Loans are liabilities — exclude them from the asset side.
         let totalBalance = accounts.filter { !$0.isLoan && $0.includeInBalance }.reduce(0.0) { $0 + Self.baseBalance(of: $1, balanceFor: balanceFor, baseCurrency: baseCurrency) }
             + balanceAdjustment
-        // As `emergency_fund`: full months. Before the first one, the window's own average.
-        let last3Months = Self.fullMonthTotals(
-            3, transactions: allTransactions, preAggregated: preAggregated, baseCurrency: baseCurrency, now: now
-        )
+        // Use preAggregated O(M) lookup when available; fall back to O(N) scan
+        let last3Months: [InMemoryMonthlyTotal]
+        if let preAggregated {
+            last3Months = preAggregated.lastMonthlyTotals(3, anchor: now)
+        } else {
+            last3Months = Self.computeLastMonthlyTotals(3, from: allTransactions, anchor: now, baseCurrency: baseCurrency)
+        }
         let avgMonthlyExpenses = last3Months.isEmpty
-            ? totalExpenses / Double(safeMonths)
+            ? totalExpenses / 12
             : last3Months.reduce(0.0) { $0 + $1.totalExpenses } / Double(last3Months.count)
         let monthsCovered = avgMonthlyExpenses > 0 ? totalBalance / avgMonthlyExpenses : 0
         let emergencyFundScore = Int(max(0, min(monthsCovered / 3.0 * 100, 100)).rounded())
@@ -177,25 +179,11 @@ extension InsightsService {
         )
     }
 
-    // MARK: - Window
-
-    /// The months the score is counted over: those that are over at `asOf` and were recorded from
-    /// their first day. While there is none with income (a newcomer's first weeks), all of them:
-    /// the score is then as rough as the records.
-    nonisolated static func healthWindow(
-        _ monthPoints: [PeriodDataPoint], firstRecord: Date?, asOf now: Date = Date()
-    ) -> [PeriodDataPoint] {
-        let full = monthPoints.filter { point in
-            point.periodEnd <= now && (firstRecord.map { $0 <= point.periodStart } ?? true)
-        }
-        return full.contains { $0.income > 0 } ? full : monthPoints
-    }
-
     // MARK: - Previous Score
 
     /// The score as it stood at the end of last month, for the trend on the health hero: the
-    /// same computation over the months that were full then (`healthWindow`), with the balance less
-    /// this month's net flow. Recurring series and budgets are today's (their history is not kept).
+    /// same computation over the months before the current one, with the balance less this
+    /// month's net flow. Budgets and recurring series are today's (their history is not kept).
     /// Nil when the window does not end with the current month or nothing came in before it.
     nonisolated func computePreviousHealthScore(
         monthPoints: [PeriodDataPoint],
@@ -213,11 +201,7 @@ extension InsightsService {
               calendar.isDate(current.periodStart, equalTo: now, toGranularity: .month),
               let lastMonthEnd = calendar.date(byAdding: .second, value: -1, to: startOfMonth(calendar, for: now))
         else { return nil }
-        let earlier = Self.healthWindow(
-            Array(monthPoints.dropLast()),
-            firstRecord: preAggregated?.firstDate ?? Self.firstRecordDate(in: allTransactions),
-            asOf: lastMonthEnd
-        )
+        let earlier = monthPoints.dropLast()
         var income = 0.0; var expenses = 0.0
         for point in earlier { income += point.income; expenses += point.expenses }
         guard income > 0 else { return nil }

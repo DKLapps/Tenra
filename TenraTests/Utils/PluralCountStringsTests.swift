@@ -39,11 +39,6 @@ struct PluralCountStringsTests {
         #expect(try count("finances.goals.count", 3, in: "ru") == "3 цели")
         #expect(try count("finances.goals.count", 5, in: "ru") == "5 целей")
         #expect(try count("finances.debts.count", 2, in: "ru") == "2 открытых долга")
-        #expect(try count("insights.categoriesUnderBudget", 1, in: "ru") == "1 категория в норме")
-        #expect(try count("insights.activeRecurring", 3, in: "ru") == "3 регулярных платежа")
-        #expect(try count("insights.monthsCovered", 1, in: "ru") == "Хватит на 1 месяц")
-        #expect(try count("insights.daysLeft", 2, in: "ru") == "Осталось 2 дня")
-        #expect(try count("insights.accountDormancy.count", 5, in: "ru").hasPrefix("5 счетов"))
     }
 
     @Test("English picks one and other")
@@ -55,16 +50,6 @@ struct PluralCountStringsTests {
         #expect(try count("assistant.allowance.remaining", 1, in: "en") == "1 free answer left")
         #expect(try count("finances.goals.count", 1, in: "en") == "1 goal")
         #expect(try count("finances.debts.count", 3, in: "en") == "3 open debts")
-    }
-
-    /// The name comes first and the count second; every language has to keep both.
-    @Test("The category trend's advice keeps the name and the count in every language", arguments: [
-        "en", "ru", "uk", "kk", "de", "es", "fr", "it", "ja", "ko", "pt-BR", "tr"
-    ])
-    func categoryTrendAdvice(language: String) throws {
-        let format = NSLocalizedString("insights.formula.categoryTrend.rec", bundle: try bundle(language), comment: "")
-        let text = String(format: format, locale: Locale(identifier: language), "Food", 4)
-        #expect(text.contains("Food") && text.contains("4") && !text.contains("%"))
     }
 
     @Test("Japanese keeps its single form")

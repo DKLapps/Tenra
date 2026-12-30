@@ -188,8 +188,7 @@ final class FinanceToolkit: AgentToolExecuting {
             today: FastDateParser.string(from: moment),
             categoryIdByName: idByName,
             categoryNameById: nameById,
-            accountNameById: Dictionary(store.accounts.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first }),
-            counted: CountedMoney(accounts: store.accounts)
+            accountNameById: Dictionary(store.accounts.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         )
     }
 

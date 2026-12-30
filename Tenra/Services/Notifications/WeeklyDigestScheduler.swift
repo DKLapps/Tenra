@@ -37,10 +37,8 @@ final class WeeklyDigestScheduler {
     /// Builds the digest body from weekly period points. Exposed for tests.
     /// Returns nil when the current week has no realized expenses (an empty
     /// digest is noise, not ritual).
-    /// The percent against the previous week is there only when the week is over by `now`:
-    /// a digest written on Tuesday would compare two days with seven and promise "-80%".
-    nonisolated static func digestBody(weekPoints: [PeriodDataPoint], baseCurrency: String, now: Date = Date()) -> String? {
-        let currentKey = InsightGranularity.week.groupingKey(for: now)
+    nonisolated static func digestBody(weekPoints: [PeriodDataPoint], baseCurrency: String) -> String? {
+        let currentKey = InsightGranularity.week.currentPeriodKey
         guard let current = weekPoints.last(where: { $0.key == currentKey }) ?? weekPoints.last,
               current.expenses > 0 else { return nil }
 
@@ -48,9 +46,7 @@ final class WeeklyDigestScheduler {
         let expensesText = Formatting.formatCurrencySmart(current.expenses, currency: baseCurrency)
 
         // Previous week for the comparison clause.
-        let isWeekOver = current.key != currentKey
-            || InsightGranularity.week.previousPeriodToDate(now: now)?.isWhole == true
-        if isWeekOver, let idx = weekPoints.firstIndex(where: { $0.id == current.id }), idx > 0 {
+        if let idx = weekPoints.firstIndex(where: { $0.id == current.id }), idx > 0 {
             let previous = weekPoints[idx - 1]
             if previous.expenses > 0 {
                 let pct = ((current.expenses - previous.expenses) / previous.expenses) * 100
@@ -87,7 +83,7 @@ final class WeeklyDigestScheduler {
         let auth = await center.notificationSettings().authorizationStatus
         guard auth == .authorized || auth == .provisional else { return }
 
-        guard let body = Self.digestBody(weekPoints: weekPoints, baseCurrency: baseCurrency, now: now) else {
+        guard let body = Self.digestBody(weekPoints: weekPoints, baseCurrency: baseCurrency) else {
             center.removePendingNotificationRequests(withIdentifiers: [Self.notificationId])
             return
         }

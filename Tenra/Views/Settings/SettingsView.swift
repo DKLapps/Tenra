@@ -422,8 +422,7 @@ struct SettingsView: View {
     /// Compute top-expense category weights for the background preview on a
     /// background thread so opening the page stays snappy.
     private func refreshBackgroundPreviewWeights() async {
-        let ledger = transactionsViewModel.allTransactions
-        let counted = CountedMoney(accounts: transactionStore.accounts)
+        let snapshot = transactionsViewModel.allTransactions
         let currency = settingsViewModel.settings.baseCurrency
         // Last 30 days is representative of "current" spend without needing the
         // active TimeFilter — this view lives outside the home timeline scope.
@@ -432,7 +431,7 @@ struct SettingsView: View {
 
         let weights = await Task.detached(priority: .userInitiated) {
             SummaryCalculator.computeTopExpenseWeights(
-                transactions: counted.transactions(ledger),
+                transactions: snapshot,
                 filterStart: start,
                 filterEnd: end,
                 baseCurrency: currency

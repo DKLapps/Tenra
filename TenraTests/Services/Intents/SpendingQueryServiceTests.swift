@@ -185,19 +185,6 @@ struct SpendingQueryServiceTests {
         #expect(total.amount == 1_000)
     }
 
-    @Test("Spending from an account outside the total balance does not count, like on Home")
-    func uncountedAccountExcluded() throws {
-        let context = try makeContext()
-        try seedExpense(in: context, amount: 1_000, currency: "KZT", dateKey: "2026-07-31")
-        let account = Account(id: "a1", name: "Shared", currency: "KZT", includeInBalance: false)
-        _ = AccountEntity.from(account, context: context)
-        try context.save()
-
-        let total = try SpendingQueryService.total(period: .today, baseCurrency: "KZT", context: context, now: now)
-        #expect(total.amount == 0)
-        #expect(total.transactionCount == 0)
-    }
-
     @Test("Fetched types equal the summary rule's spending types, for every type")
     func fetchedTypesFollowSummaryRule() {
         let fetched = Set(SpendingQueryService.spendingTypeRawValues)

@@ -1,5 +1,5 @@
 ---
-status: superseded
+status: active
 decided: 2026-11-10
 by: owner
 ---

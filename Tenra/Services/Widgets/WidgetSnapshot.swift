@@ -113,7 +113,6 @@ enum WidgetSnapshotBuilder {
 
         // Today's spending and the categories used most lately, off the main actor.
         let transactions = store.transactions
-        let counted = CountedMoney(accounts: store.accounts)
         let rates = RateSnapshot()
         let monthAgo = FastDateParser.string(from: Calendar.current.date(byAdding: .day, value: -30, to: now) ?? now)
         let (spent, usage) = await Task.detached(priority: .utility) { () -> (Double, [String: Int]) in
@@ -121,7 +120,7 @@ enum WidgetSnapshotBuilder {
             var usage: [String: Int] = [:]
             for transaction in transactions where transaction.date <= today {
                 guard transaction.type.summaryContribution(isFuture: false) == .expense else { continue }
-                if transaction.date == today, !counted.isExcluded(transaction) {
+                if transaction.date == today {
                     spent += rates.convert(transaction.amount, from: transaction.currency, to: base)
                         ?? (transaction.currency == base ? transaction.amount : 0)
                 }

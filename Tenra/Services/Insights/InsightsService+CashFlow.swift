@@ -22,15 +22,10 @@ extension InsightsService {
         var insights: [Insight] = []
         let currentKey = granularity.currentPeriodKey
         let latest = periodPoints.last(where: { $0.key == currentKey }) ?? periodPoints.last!
+        let avgNetFlow = periodPoints.reduce(0.0) { $0 + $1.netFlow } / Double(periodPoints.count)
 
-        // 1. Net cash flow, against the same days of the previous period: before payday every month
-        // is in the red, and against the average of whole months it always looked like a fall.
-        let before = Self.previousTotalsToDate(granularity, transactions: allTransactions, baseCurrency: baseCurrency)
-        let beforeNet = before.income - before.expenses
-        let hasBefore = before.income > 0 || before.expenses > 0
-        // Out of the ordinary when it is behind the same day by over a tenth of what was spent then.
-        let isBehind = hasBefore && latest.netFlow < beforeNet - before.expenses * 0.1
-        let severity: InsightSeverity = latest.netFlow > 0 ? .positive : (latest.netFlow < 0 && isBehind ? .warning : .neutral)
+        // 1. Net cash flow trend
+        let severity: InsightSeverity = latest.netFlow > 0 ? .positive : (latest.netFlow < 0 ? .critical : .neutral)
         insights.append(Insight(
             id: "net_cashflow",
             type: .netCashFlow,
@@ -42,12 +37,12 @@ extension InsightsService {
                 currency: baseCurrency,
                 unit: nil
             ),
-            trend: hasBefore ? InsightTrend(
-                direction: latest.netFlow > beforeNet ? .up : (latest.netFlow < beforeNet ? .down : .flat),
+            trend: InsightTrend(
+                direction: latest.netFlow > avgNetFlow ? .up : (latest.netFlow < avgNetFlow ? .down : .flat),
                 changePercent: nil,
-                changeAbsolute: latest.netFlow - beforeNet,
-                comparisonPeriod: granularity.comparisonToDateName()
-            ) : nil,
+                changeAbsolute: latest.netFlow - avgNetFlow,
+                comparisonPeriod: String(localized: "insights.vsAverage")
+            ),
             severity: severity,
             category: .cashFlow,
             detailData: .periodTrend(periodPoints)
@@ -127,14 +122,14 @@ extension InsightsService {
             ? .positive
             : (projectedBalance >= 0 ? .neutral : .critical)
         let pbRecommendation: String
-        var recommendationAmounts: [String] = []
         if projectedNetChange >= 0 {
             pbRecommendation = String(localized: "insights.formula.projectedBalance.rec.growing")
         } else {
             let drop = -projectedNetChange
-            let amount = Formatting.formatCurrencySmart(drop, currency: baseCurrency)
-            pbRecommendation = String(format: String(localized: "insights.formula.projectedBalance.rec.dropping"), amount)
-            recommendationAmounts = [amount]
+            pbRecommendation = String(
+                format: String(localized: "insights.formula.projectedBalance.rec.dropping"),
+                Formatting.formatCurrencySmart(drop, currency: baseCurrency)
+            )
         }
 
         let pbModel = InsightFormulaModel(
@@ -154,8 +149,7 @@ extension InsightsService {
             ],
             explainerKey: "insights.formula.projectedBalance.explainer",
             recommendation: pbRecommendation,
-            baseCurrency: baseCurrency,
-            recommendationAmounts: recommendationAmounts
+            baseCurrency: baseCurrency
         )
 
         insights.append(Insight(
@@ -174,9 +168,7 @@ extension InsightsService {
                 changePercent: currentBalance > 0 ? (projectedNetChange / currentBalance) * 100 : nil,
                 changeAbsolute: projectedNetChange,
                 comparisonPeriod: String(localized: "insights.currentBalance") + ": "
-                    + Formatting.formatCurrencySmart(currentBalance, currency: baseCurrency),
-                hiddenComparisonPeriod: String(localized: "insights.currentBalance") + ": "
-                    + Formatting.hiddenAmount(currency: baseCurrency)
+                    + Formatting.formatCurrencySmart(currentBalance, currency: baseCurrency)
             ),
             severity: pbSeverity,
             category: .cashFlow,

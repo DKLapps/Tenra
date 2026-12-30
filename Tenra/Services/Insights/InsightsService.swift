@@ -491,7 +491,7 @@ nonisolated final class InsightsService {
         if let trend = generateCategoryTrend(baseCurrency: baseCurrency, granularity: granularity, transactions: allTransactions, preAggregated: preAggregated) {
             insights.append(trend)
         }
-        if let growth = generateSubscriptionGrowth(baseCurrency: baseCurrency, granularity: granularity, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories, transactions: allTransactions, seriesMonthlyEquivalents: preAggregated?.seriesMonthlyEquivalents) {
+        if let growth = generateSubscriptionGrowth(baseCurrency: baseCurrency, granularity: granularity, recurringSeries: snapshot.recurringSeries, seriesMonthlyEquivalents: preAggregated?.seriesMonthlyEquivalents) {
             insights.append(growth)
         }
 
@@ -725,8 +725,7 @@ nonisolated final class InsightsService {
 
         // Build result array in chronological order
         return orderedKeys.map { key in
-            // "All time" starts with the first record, not in `distantPast`.
-            let periodStart = granularity == .allTime ? windowStart : granularity.periodStart(for: key, calendar: calendar)
+            let periodStart = granularity.periodStart(for: key, calendar: calendar)
             let periodEnd: Date
             switch granularity {
             case .week:    periodEnd = calendar.date(byAdding: .weekOfYear, value: 1, to: periodStart) ?? periodStart
@@ -789,9 +788,7 @@ nonisolated final class InsightsService {
         }
 
         return orderedKeys.map { key in
-            // "All time" starts with the first record: `distantPast` divided its daily average by
-            // two thousand years.
-            let periodStart = granularity == .allTime ? windowStart : granularity.periodStart(for: key, calendar: calendar)
+            let periodStart = granularity.periodStart(for: key, calendar: calendar)
             let periodEnd: Date
             switch granularity {
             case .week:    periodEnd = calendar.date(byAdding: .weekOfYear, value: 1, to: periodStart) ?? periodStart
@@ -839,9 +836,6 @@ nonisolated final class InsightsService {
         let recurringSeries: [RecurringSeries]
         let accounts: [Account]
         let balanceFor: @Sendable (String) -> Double
-        /// Loans paid from an account outside the total balance (CountedMoney): the month's forecast
-        /// does not wait for their payment. `transactions` and `recurringSeries` are already filtered.
-        var loansPaidElsewhere: Set<String> = []
         /// Net worth's parts kept outside the accounts (assets, personal debts), read on the
         /// main actor (`InsightsViewModel.netWorthHoldings`).
         var netWorthHoldings: NetWorthCalculator.Holdings = .empty
@@ -945,35 +939,6 @@ nonisolated final class InsightsService {
         return computeMonthlyTotals(from: transactions, from: startDate, to: endDateExclusive, baseCurrency: baseCurrency)
     }
 
-    /// Totals of the last `count` calendar months that are over and were recorded from their first
-    /// day: the month `now` is in is left out (its salary or rent may still be to come), and so is
-    /// the month of the first record unless that record is on the 1st. What an average of "an
-    /// ordinary month" is taken over, so the figure does not move while a month runs. Empty until
-    /// there is one such month with records.
-    static func fullMonthTotals(
-        _ count: Int,
-        transactions: [Transaction],
-        preAggregated: PreAggregatedData?,
-        baseCurrency: String,
-        now: Date = Date(),
-        calendar: Calendar = .current
-    ) -> [InMemoryMonthlyTotal] {
-        guard let thisMonth = calendar.dateInterval(of: .month, for: now)?.start,
-              let lastMonth = calendar.date(byAdding: .month, value: -1, to: thisMonth),
-              let firstRecord = preAggregated?.firstDate ?? firstRecordDate(in: transactions) else { return [] }
-        let totals = preAggregated?.lastMonthlyTotals(count, anchor: lastMonth)
-            ?? computeLastMonthlyTotals(count, from: transactions, anchor: lastMonth, baseCurrency: baseCurrency)
-        return totals.filter { total in
-            guard let start = calendar.date(from: DateComponents(year: total.year, month: total.month, day: 1)) else { return false }
-            return firstRecord <= start
-        }
-    }
-
-    /// The day of the earliest record. Stored days sort as text, so one date is parsed.
-    static func firstRecordDate(in transactions: [Transaction]) -> Date? {
-        transactions.lazy.map(\.date).filter { !$0.isEmpty }.min().flatMap(FastDateParser.date(from:))
-    }
-
     /// Groups expense transactions by (category, year, month) and returns totals sorted chronologically.
     /// Replaces CategoryAggregateService.fetchRange().
     static func computeCategoryMonthTotals(
@@ -1039,8 +1004,7 @@ nonisolated final class InsightsService {
         /// O(N*M) allTransactions.filter { $0.accountId == id }.count in wealth generator.
         let accountTransactionCounts: [String: Int]
         /// Pre-computed last transaction date per account. O(1) lookup replaces
-        /// O(N) DateFormatter loop in generateAccountDormancy. Money coming in counts too: a
-        /// transfer or a top-up moves the account it goes to (`targetAccountId`).
+        /// O(N) DateFormatter loop in generateAccountDormancy.
         let lastAccountDates: [String: Date]
         /// Total expense per category across ALL transactions. O(1) lookup
         /// for .allTime generator — replaces O(N) Dictionary(grouping:) + map { resolveAmount }.
@@ -1153,10 +1117,11 @@ nonisolated final class InsightsService {
                 // Count transactions per account and track last transaction date (for dormancy detection)
                 if let accountId = tx.accountId, !accountId.isEmpty {
                     accountCounts[accountId, default: 0] += 1
-                    lastAccountDates[accountId] = max(lastAccountDates[accountId] ?? txDate, txDate)
-                }
-                if let targetId = tx.targetAccountId, !targetId.isEmpty {
-                    lastAccountDates[targetId] = max(lastAccountDates[targetId] ?? txDate, txDate)
+                    if let existing = lastAccountDates[accountId] {
+                        if txDate > existing { lastAccountDates[accountId] = txDate }
+                    } else {
+                        lastAccountDates[accountId] = txDate
+                    }
                 }
 
                 let bucket = InsightsService.moneyBucket(tx.type)

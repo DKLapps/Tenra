@@ -305,10 +305,10 @@ def main() -> None:
         ["installed"] + TENURE_COUNTERS,
     )
     table(
-        "Opens, entries, Ten, moments, the rating and Analytics",
+        "Opens, entries, Ten, moments and the rating",
         query(
             f"SELECT blob2 AS counter, blob3 AS value, {count} AS times {counters} "
-            "AND blob2 IN ('open', 'entry', 'ten', 'moment', 'rating', 'insight_period', 'insight_card') GROUP BY counter, value ORDER BY counter, times DESC"
+            "AND blob2 IN ('open', 'entry', 'ten', 'moment', 'rating') GROUP BY counter, value ORDER BY counter, times DESC"
         ),
         ["counter", "value", "times"],
     )

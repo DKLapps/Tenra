@@ -10,16 +10,9 @@ import Foundation
 
 nonisolated enum HealthRecommendationBuilder {
 
-    /// An amount inside the advice, "••••" while the person hides amounts.
-    private static func amount(_ value: Double, _ score: FinancialHealthScore, hidden: Bool) -> String {
-        hidden
-            ? Formatting.hiddenAmount(currency: score.baseCurrency)
-            : Formatting.formatCurrencySmart(value, currency: score.baseCurrency)
-    }
-
     // MARK: - Savings Rate
 
-    static func savingsRateRecommendation(_ score: FinancialHealthScore, amountsHidden: Bool = false) -> String {
+    static func savingsRateRecommendation(_ score: FinancialHealthScore) -> String {
         if score.savingsRatePercent >= 20 {
             return String(localized: "insights.health.rec.savingsRate.healthy")
         }
@@ -36,8 +29,8 @@ nonisolated enum HealthRecommendationBuilder {
         // Close the gap either by cutting expenses by `gap` or by growing
         // income such that 20% of the new income equals the new gap. The
         // income-grow target works out to `gap / (1 − 0.20)`.
-        let cutExpenses = amount(gap / months, score, hidden: amountsHidden)
-        let growIncome  = amount((gap / 0.8) / months, score, hidden: amountsHidden)
+        let cutExpenses = Formatting.formatCurrencySmart(gap / months, currency: score.baseCurrency)
+        let growIncome  = Formatting.formatCurrencySmart((gap / 0.8) / months, currency: score.baseCurrency)
 
         let format = String(localized: "insights.health.rec.savingsRate.below")
         return String(format: format, cutExpenses, growIncome)
@@ -53,7 +46,7 @@ nonisolated enum HealthRecommendationBuilder {
         if over == 0 {
             return String(localized: "insights.health.rec.budgetAdherence.full")
         }
-        let format = NSLocalizedString("insights.health.rec.budgetAdherence.partial", comment: "Count with plural forms in Localizable.stringsdict")
+        let format = String(localized: "insights.health.rec.budgetAdherence.partial")
         return String(format: format, over)
     }
 
@@ -69,7 +62,7 @@ nonisolated enum HealthRecommendationBuilder {
 
     // MARK: - Emergency Fund
 
-    static func emergencyFundRecommendation(_ score: FinancialHealthScore, amountsHidden: Bool = false) -> String {
+    static func emergencyFundRecommendation(_ score: FinancialHealthScore) -> String {
         if score.monthsCovered >= 3 {
             let format = String(localized: "insights.health.rec.emergencyFund.healthy")
             return String(format: format, score.monthsCovered)
@@ -77,7 +70,7 @@ nonisolated enum HealthRecommendationBuilder {
 
         let targetBalance = 3.0 * score.avgMonthlyExpenses
         let gap = max(0, targetBalance - score.totalBalance)
-        let gapFormatted = amount(gap, score, hidden: amountsHidden)
+        let gapFormatted = Formatting.formatCurrencySmart(gap, currency: score.baseCurrency)
 
         if score.avgMonthlyNetFlow > 0 {
             let monthsToTarget = gap / score.avgMonthlyNetFlow

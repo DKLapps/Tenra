@@ -26,7 +26,7 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   `usage.ownEntries`.
 - **Counters**: opens (cold or warm), own records, the paywall's steps by gate and plan, Ten's
   questions and notices, Ten's moments, features used (once a day each: budget, goal, debt,
-  loan, deposit, asset, CSV export, year review, voice, statement, Analytics), and the rating ask
+  loan, deposit, asset, CSV export, year review, voice, statement), and the rating ask
   (`rating`: `asked` when Apple's window is requested, `settings` when «Оценить Tenra» is
   tapped; since 1.11).
 - **Ten's outcomes** (no text, amount or name): `ten_turn` once per question, how it
@@ -45,11 +45,6 @@ server, with no identifier (the founder's decisions of 2026-11-25,
   per showing. `hint` `<hint>:shown|lifted` follows the one-time spotlights (`UsageHint`:
   `home_categories`, `add_form_save`, `voice_stop`; `View.usageHint`). `nudge` `first_entry`:
   the reminder the day after install was scheduled (`FirstEntryNudge`, once).
-- **The Analytics section** (since the version after 1.13): `feature` `analytics` once a day it is
-  opened; `insight_card` when a card opens its page, by the kind of card (`UsageInsightCard`:
-  `balance_forecast`, `for_today`, `health_score`, `summary`, …), never its category, merchant or
-  amount, once per opening (`View.usageOnce`); `insight_period` when a period is chosen (`week`,
-  `month`, `quarter`, `year`, `all_time`).
 - **`active_week`** (since 1.11): sent on the second open of an ISO week, so once a week per
   install that opens the app at least twice that week (`usage.weekOpens` keeps the week and its
   opens). Its count for a week is the number of such installs among those on 1.11 or later with
@@ -142,7 +137,7 @@ imports PostHog ([decision](../decisions/2026-12-10-posthog-product-analytics.md
   `ProductAnalytics.mirror`) under its wire name (`installed`, `onboarding`, `path`,
   `onboarding_done`, `first_screen`, `entries`, `entry`, `paywall`, `paywall_first`,
   `trial_started`, `renewal_off`, `converted`, `returned`, `open`, `active_week`, `feature`, `ten`,
-  `moment`, `rating`, `insight_card`, `insight_period`, …) with `value`, `kind` (milestone or counter), `day_since_install`,
+  `moment`, `rating`, …) with `value`, `kind` (milestone or counter), `day_since_install`,
   `install_week`, `furthest_day0`; `paywall` also splits into `paywall_step`, `paywall_source`,
   `paywall_plan`, and `entry` carries `entry_type` (`expense`, `income` or `other`;
   `UsageEntryType`: a batch with an expense is an expense) and `entry_method` (`form`, `ten`,

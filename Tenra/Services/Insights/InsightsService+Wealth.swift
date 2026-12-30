@@ -58,16 +58,14 @@ extension InsightsService {
         // balance stat card plots the same line from the same helper).
         let cumulativePoints = Self.cumulativeBalancePoints(periodPoints, endingBalance: totalWealth)
 
-        // The change of the money itself since the current period began, the step the chart's last
-        // point makes. Comparing two periods' net flows instead said "+2 760%" of money that grew
-        // by 40%, and an arrow up beside a minus. "All time" has nothing before it.
+        // Period-over-period comparison
         let currentKey = granularity.currentPeriodKey
         let prevKey = granularity.previousPeriodKey
-        let isAllTime = granularity == .allTime
         let currentPeriodNetFlow = periodPoints.first(where: { $0.key == currentKey })?.netFlow ?? 0
-        let wealthAtStart = totalWealth - currentPeriodNetFlow
-        let changePercent: Double? = !isAllTime && wealthAtStart > 0
-            ? currentPeriodNetFlow / wealthAtStart * 100
+        let prevPeriodNetFlow = periodPoints.first(where: { $0.key == prevKey })?.netFlow ?? 0
+
+        let changePercent: Double? = prevPeriodNetFlow != 0
+            ? ((currentPeriodNetFlow - prevPeriodNetFlow) / abs(prevPeriodNetFlow)) * 100
             : nil
         let direction: TrendDirection = currentPeriodNetFlow > 0 ? .up : (currentPeriodNetFlow < 0 ? .down : .flat)
 
@@ -110,7 +108,7 @@ extension InsightsService {
                 currency: baseCurrency,
                 unit: nil
             ),
-            trend: isAllTime ? nil : InsightTrend(
+            trend: InsightTrend(
                 direction: direction,
                 changePercent: changePercent,
                 changeAbsolute: currentPeriodNetFlow,
@@ -124,9 +122,7 @@ extension InsightsService {
 
         // Wealth Growth
         if let pct = changePercent, abs(pct) > 1 {
-            // A fall is no warning by itself: before payday every month is down. The cash flow card
-            // warns when the period runs behind the same days of the previous one.
-            let wealthGrowthSeverity: InsightSeverity = currentPeriodNetFlow > 0 ? .positive : .neutral
+            let wealthGrowthSeverity: InsightSeverity = currentPeriodNetFlow > 0 ? .positive : .warning
             // Build an explicit comparison label "May 2026 vs April 2026" so the
             // text doesn't depend on a granularity-keyed string elsewhere.
             let curLabel = granularity.headingLabel(for: currentKey)
@@ -177,9 +173,12 @@ extension InsightsService {
         } else {
             var computed: [String: Date] = [:]
             for tx in allTransactions {
-                guard let txDate = FastDateParser.date(from: tx.date) else { continue }
-                for id in [tx.accountId, tx.targetAccountId].compactMap({ $0 }) where !id.isEmpty {
-                    computed[id] = max(computed[id] ?? txDate, txDate)
+                guard let accountId = tx.accountId, !accountId.isEmpty,
+                      let txDate = FastDateParser.date(from: tx.date) else { continue }
+                if let existing = computed[accountId] {
+                    if txDate > existing { computed[accountId] = txDate }
+                } else {
+                    computed[accountId] = txDate
                 }
             }
             lastDates = computed
@@ -212,7 +211,7 @@ extension InsightsService {
             id: "accountDormancy",
             type: .accountDormancy,
             title: String(localized: "insights.accountDormancy.title"),
-            subtitle: String(format: NSLocalizedString("insights.accountDormancy.count", comment: "Count with plural forms in Localizable.stringsdict"), dormantAccounts.count),
+            subtitle: "\(dormantAccounts.count) \(String(localized: "insights.accountDormancy.subtitle"))",
             metric: InsightMetric(
                 value: totalIdleBalance,
                 formattedValue: Formatting.formatCurrencySmart(totalIdleBalance, currency: baseCurrency),
