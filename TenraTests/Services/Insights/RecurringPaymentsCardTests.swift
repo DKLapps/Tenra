@@ -33,7 +33,7 @@ struct RecurringPaymentsCardTests {
     private static let music = series("music", 2_500, "Fun", kind: .subscription)
     private static let salary = series("salary", 500_000, "Salary")
 
-    private func card(_ series: [RecurringSeries], _ granularity: InsightGranularity = .month) -> Insight? {
+    private func regular(_ series: [RecurringSeries], _ granularity: InsightGranularity = .month) -> Insight? {
         InsightsService(
             filterService: TransactionFilterService(),
             queryService: TransactionQueryService(),
@@ -45,7 +45,7 @@ struct RecurringPaymentsCardTests {
 
     @Test("A repeating salary is not added to the rent and the subscription")
     func salaryIsNoPayment() throws {
-        let card = try #require(card([Self.salary, Self.rent, Self.music]))
+        let card = try #require(regular([Self.salary, Self.rent, Self.music]))
         #expect(card.metric.value == 152_500)
         guard case .recurringList(let items) = card.detailData else {
             Issue.record("the card lists its payments")
@@ -56,7 +56,7 @@ struct RecurringPaymentsCardTests {
 
     @Test("The year's figure leaves the salary out too")
     func yearly() throws {
-        let card = try #require(card([Self.salary, Self.rent], .year))
+        let card = try #require(regular([Self.salary, Self.rent], .year))
         #expect(card.metric.value == 1_800_000)
     }
 
@@ -64,12 +64,12 @@ struct RecurringPaymentsCardTests {
     func transferAndStopped() throws {
         let saving = Self.series("saving", 50_000, "", to: "deposit")
         let stopped = Self.series("old", 9_000, "Fun", isActive: false)
-        let card = try #require(card([saving, stopped, Self.rent]))
+        let card = try #require(regular([saving, stopped, Self.rent]))
         #expect(card.metric.value == 150_000)
     }
 
     @Test("Only a salary repeats: no card")
     func onlySalary() {
-        #expect(card([Self.salary]) == nil)
+        #expect(regular([Self.salary]) == nil)
     }
 }
