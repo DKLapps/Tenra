@@ -372,7 +372,7 @@ def comments(days: int) -> None:
             if reply.get("username") == me_id.get("username"):
                 continue
             count += 1
-            text = (reply.get("text") or "").replace("\n", " ").replace("|", "/")[:200]
+            text = (reply.get("text") or "").replace("\n", " ").replace("|", "/")
             print(f"| {item.get('permalink', item['id'])} | {reply['id']} | @{reply.get('username')} | "
                   f"{(reply.get('timestamp') or '')[:16]} | {text} |")
     print(f"\n{count} comment(s).")
