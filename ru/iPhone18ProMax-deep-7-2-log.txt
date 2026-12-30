@@ -1,0 +1,12 @@
+deep iPhone18ProMax old=7 top: frame=(0.0, 0.0, 440.0, 956.0) inset=UIEdgeInsets(top: 116.0, left: 0.0, bottom: 83.0, right: 0.0) size=(440.0, 1219.3333333333333) off=(0.0, -116.0)
+   PagingCollectionView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+   HostingScrollView (-440.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+   HostingScrollView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+deep iPhone18ProMax old=7 mid: frame=(0.0, 0.0, 440.0, 956.0) inset=UIEdgeInsets(top: 116.0, left: 0.0, bottom: 83.0, right: 0.0) size=(440.0, 1219.3333333333333) off=(0.0, 190.0)
+   PagingCollectionView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+   HostingScrollView (-440.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+   HostingScrollView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+deep iPhone18ProMax old=7 end: frame=(0.0, 0.0, 440.0, 956.0) inset=UIEdgeInsets(top: 116.0, left: 0.0, bottom: 83.0, right: 0.0) size=(440.0, 1219.3333333333333) off=(0.0, 346.3333333333333)
+   PagingCollectionView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+   HostingScrollView (-440.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+   HostingScrollView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false

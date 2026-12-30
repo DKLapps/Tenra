@@ -1,0 +1,9 @@
+empty iPhone18ProMax old=8 top: frame=(0.0, 0.0, 440.0, 956.0) inset=UIEdgeInsets(top: 116.0, left: 0.0, bottom: 83.0, right: 0.0) size=(440.0, 666.3333333333333) off=(0.0, -116.0)
+   PagingCollectionView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e8b50> hidden=true bottom=<UIScrollEdgeEffectStyle: 0x1191e8b50> hidden=true
+   HostingScrollView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+empty iPhone18ProMax old=8 mid: frame=(0.0, 0.0, 440.0, 956.0) inset=UIEdgeInsets(top: 116.0, left: 0.0, bottom: 83.0, right: 0.0) size=(440.0, 666.3333333333333) off=(0.0, -116.0)
+   PagingCollectionView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e8b50> hidden=true bottom=<UIScrollEdgeEffectStyle: 0x1191e8b50> hidden=true
+   HostingScrollView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
+empty iPhone18ProMax old=8 end: frame=(0.0, 0.0, 440.0, 956.0) inset=UIEdgeInsets(top: 116.0, left: 0.0, bottom: 83.0, right: 0.0) size=(440.0, 666.3333333333333) off=(0.0, -116.0)
+   PagingCollectionView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e8b50> hidden=true bottom=<UIScrollEdgeEffectStyle: 0x1191e8b50> hidden=true
+   HostingScrollView (0.0, 0.0, 440.0, 956.0) top=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false bottom=<UIScrollEdgeEffectStyle: 0x1191e93e0> hidden=false
