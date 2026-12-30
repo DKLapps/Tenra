@@ -84,6 +84,16 @@ Period pagers inside a pushed detail page with `TabView(.page)`, never a custom 
 (`PeriodPaging`, pinned by `PeriodPagingTests`), the chevrons centred on the page's chart
 (`PeriodPagerChartBand`) and the empty page (`PeriodPagerEmptyState`).
 
+Both pagers carry `.ignoresSafeArea(.container, edges: .vertical)`. The pager is a clipping
+collection view: kept inside the safe area, it cuts its pages in a straight line under the
+navigation bar and over the tab bar, no soft edge is drawn and the tab bar does not collapse on a
+scroll. The pages' own scroll views still take the bars' insets, so the first row starts under the
+bar and the last one scrolls clear of the tab bar.
+
+⚠️ Not on a pager with a `safeAreaBar` under it (the Wallet and bank notification guides,
+[backlog](../backlog/2026-12-30-guide-pages-cut-at-the-bars.md)): there iOS moves the pages up by half of
+the bottom inset, and the top of a page stays under the navigation bar (Apple forums, thread 856309).
+
 ## Insight mini-visuals
 
 Feed cards (`InsightsCardView.miniChart`) draw `Insight.cardVisual` (`InsightCardVisual`, set by the
