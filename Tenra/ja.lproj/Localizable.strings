@@ -663,15 +663,11 @@
 "insights.budgetOver" = "予算超過";
 "insights.budgetHeadroom" = "予算の余裕";
 "insights.projectedOverspend" = "超過見込み";
-"insights.categoriesOverBudget" = "%d件のカテゴリが予算超過";
-"insights.categoriesAtRisk" = "%d件のカテゴリが超過の恐れ";
-"insights.categoriesUnderBudget" = "%d件のカテゴリが予算内";
 "insights.totalRecurring" = "毎月の定期コスト";
 "insights.totalRecurring.week" = "週ごとの定期コスト";
 "insights.totalRecurring.month" = "毎月の定期コスト";
 "insights.totalRecurring.quarter" = "四半期ごとの定期コスト";
 "insights.totalRecurring.year" = "毎年の定期コスト";
-"insights.activeRecurring" = "%d件の有効な定期";
 "insights.perMonth" = "月あたり";
 "insights.perWeek" = "週あたり";
 "insights.perQuarter" = "四半期あたり";
@@ -722,7 +718,6 @@
 "insights.other" = "その他";
 "insights.noSubcategory" = "サブカテゴリなし";
 "insights.spendingTrend" = "支出の推移";
-"insights.daysLeft" = "残り%d日";
 
 // Granularity picker
 "insights.granularity.week" = "週ごと";
@@ -735,7 +730,7 @@
 "insights.granularity.quarter.short" = "四半期";
 "insights.granularity.year.short" = "年";
 "insights.granularity.allTime.short" = "全体";
-"insights.bucket.week.label" = "直近7日間";
+"insights.bucket.week.label" = "今週";
 "insights.formula.value.months" = "%.1fヶ月";
 "insights.formula.howCalculated" = "計算方法";
 "insights.formula.value.days" = "%d日";
@@ -755,7 +750,7 @@
 "insights.formula.emergencyFund.heroLabel" = "残高がまかなえる支出の月数";
 "insights.formula.emergencyFund.formulaHeader" = "計算方法";
 "insights.formula.emergencyFund.row.balance" = "残高の合計";
-"insights.formula.emergencyFund.row.avgExpenses" = "平均月間支出（直近3ヶ月）";
+"insights.formula.emergencyFund.row.avgExpenses" = "平均月間支出(直近3ヶ月、今月を除く)";
 "insights.formula.emergencyFund.row.monthsCovered" = "まかなえる月数";
 "insights.formula.emergencyFund.explainer" = "明日から収入が止まった場合に、口座で通常の支出を何ヶ月まかなえるかを示します。多くのプランナーが推奨する最低ラインは3ヶ月以上、6ヶ月あれば安心の備えです。";
 "insights.formula.emergencyFund.rec.good" = "3ヶ月の目安を超えています。余剰分は、より高い利回りの口座に置くか、長期的な目標に振り向けることをご検討ください。";
@@ -764,11 +759,12 @@
 "insights.formula.spendingForecast.heroLabel" = "今月の支出合計の見込み";
 "insights.formula.spendingForecast.formulaHeader" = "計算方法";
 "insights.formula.spendingForecast.row.spentSoFar" = "今月これまでの支出";
-"insights.formula.spendingForecast.row.avgDaily" = "1日あたりの平均支出（直近30日）";
+"insights.formula.spendingForecast.row.avgDaily" = "普段の支出(1日あたり)";
 "insights.formula.spendingForecast.row.daysLeft" = "残り日数";
 "insights.formula.spendingForecast.row.projectedRest" = "月内の残り期間の見込み";
+"insights.formula.spendingForecast.row.planned" = "今月の残りの支払い";
 "insights.formula.spendingForecast.row.total" = "予測合計";
-"insights.formula.spendingForecast.explainer" = "これまでの支出 ＋（1日あたりの平均支出 × 残り日数）＋ 未処理の定期。定期は残り日数で按分されるため、今日が25日で28日のサブスクがある場合でも二重計上されません。";
+"insights.formula.spendingForecast.explainer" = "これまでの支出 + 普段の1日の支出 × 残り日数 + 今月の残りの支払い。定期的な支払いはその日に1回だけ数え、大きな買い物1件を残りの日に割り振ることはありません。";
 "insights.formula.spendingForecast.rec.overrun" = "収入を%@超過する見込みです。自由支出を見直しの段階に前倒しするか、任意の購入を来月まで延期しましょう。";
 "insights.formula.spendingForecast.rec.onTrack" = "予測では%@の余裕が残ります。予定外の購入を避けて確保するか、今すぐ貯蓄に回しましょう。";
 "insights.formula.spendingForecast.rec.noIncome" = "今月はまだ収入が記録されていません。予測は参考情報のみです。";
@@ -782,7 +778,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "昨年の同じ月";
 "insights.formula.yearOverYear.row.absDelta" = "実額の変化";
 "insights.formula.yearOverYear.row.delta" = "変化率";
-"insights.formula.yearOverYear.explainer" = "今月の支出合計を、1年前の同じ月と比較します。季節的な変動と本当の傾向を見分けるのに役立ちます。12月はいつも支出が多いものですが、「今年の」12月は昨年より重いのでしょうか。";
+"insights.formula.yearOverYear.explainer" = "今月これまでの支出を、1年前の同じ月の同じ日数と比べます。本当の変化と季節の影響を見分けるのに役立ちます。12月はいつも出費が増えますが、今年は去年より多いでしょうか。";
 "insights.formula.yearOverYear.rec.down" = "支出が前年同月より大きく減っています。意図しない場合は、どのカテゴリが落ち着いたかを確認してください。記録漏れの定期が隠れていることもあります。";
 "insights.formula.yearOverYear.rec.up" = "支出が%@増えています。両方の月の上位カテゴリを比べてみましょう。新しいサブスク1件、家賃サイクルの追加、または大きな買い物1回が原因のことが多いです。";
 "insights.formula.yearOverYear.rec.flat" = "昨年比の変化はわずかで、支出パターンは安定しています。来月も同じ指標を追って、傾向のずれを見つけましょう。";
@@ -808,7 +804,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "現在の合計（月額換算）";
 "insights.formula.subscriptionGrowth.row.addedCount" = "以降に追加したサブスク";
 "insights.formula.subscriptionGrowth.row.delta" = "変化";
-"insights.formula.subscriptionGrowth.explainer" = "有効なすべてのサブスクの月額換算を合計し、比較期間の開始時点ですでに存在していたサブスクだけで計算した同じ合計と比べます。比較期間は詳細度の選択に応じて変わります。";
+"insights.formula.subscriptionGrowth.explainer" = "現在の定期的な支払いの月額を合計し、比較期間の始めにあったものと比べます。その後に解約したものも含みます。収入は数えません。期間の長さは選んだ表示期間によって変わります。";
 "insights.formula.subscriptionGrowth.rec.growing" = "定期支出が月あたり%@増えました。新しいサブスクの中に、実際には使っていないものがないか見直しましょう。定期の縛りは年単位で積み重なります。";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "定期支出を削減できました。新しいサービスの誘惑があってもこの姿勢を保ちましょう。空いたキャッシュフローは貯蓄や返済に振り向けてください。";
 "insights.formula.subscriptionGrowth.rec.stable" = "定期支出はほぼ横ばいです。構成は安定しています。使っていないサービスがそっと残らないよう、定期的に見直しましょう。";
@@ -819,7 +815,6 @@
 "insights.formula.categoryTrend.row.month" = "月";
 "insights.formula.categoryTrend.row.delta" = "前月比";
 "insights.formula.categoryTrend.explainer" = "比較期間（詳細度に応じて変わります）のカテゴリ別の月間合計を調べ、連続して最も長く増加しているカテゴリを表示します。予算超過として現れる前に、緩やかなずれをつかむのに役立ちます。";
-"insights.formula.categoryTrend.rec" = "%@が%dヶ月連続で増えています。最新の取引を以前の月と比べてみましょう。定期取引1件や習慣の変化が連続の原因であることが多いです。";
 "insights.granularity.prev.week" = "前週比";
 "insights.granularity.prev.month" = "前月比";
 "insights.granularity.prev.quarter" = "前四半期比";
@@ -840,12 +835,10 @@
 "insights.savings" = "貯蓄";
 "insights.savingsRate" = "貯蓄率";
 "insights.emergencyFund" = "生活防衛資金";
-"insights.monthsCovered" = "%dヶ月分をカバー";
 "insights.months" = "ヶ月";
 
 // Spending
 "insights.categoryTrend" = "支出の推移";
-"insights.categoryTrend.risingMonths" = "%dヶ月連続で増加";
 "insights.subscriptionGrowth" = "サブスクの増加";
 
 // Forecasting
@@ -861,7 +854,6 @@
 "insights.healthGrade.fair" = "まずまず";
 "insights.healthGrade.needsAttention" = "要注意";
 "insights.accountDormancy.title" = "眠っているお金";
-"insights.accountDormancy.subtitle" = "口座が30日以上動きなし。預金なら利息を生めます";
 
 "notification.weeklyDigest.title" = "今週のまとめ";
 "notification.weeklyDigest.body.withComparison" = "%1$@：支出 %2$@（前週比 %3$@）";
@@ -1205,7 +1197,6 @@
 "error.recurring.seriesNotFound" = "定期取引が見つかりません";
 
 // MARK: - Insights
-"insights.remaining" = "残り";
 "insights.chart.line" = "折れ線";
 "insights.chart.bar" = "棒";
 "insights.today" = "今日";
@@ -1380,7 +1371,7 @@
 "insights.health.howItWorks" = "算出方法";
 "insights.health.explainer" = "家計の健康に関する5つの観点を0〜100で重みづけしたスコアです。高いほど家計が安定していることを表します。";
 "insights.health.periodContext.months" = "直近%dか月の記録にもとづいています。上部の粒度セレクタは他の分析には影響しますが、このスコアには影響しません。";
-"insights.health.periodContext.singleMonth" = "今月の記録にもとづいています。上部の粒度セレクタは他の分析には影響しますが、このスコアには影響しません。";
+"insights.health.periodContext.singleMonth" = "1か月分の記録にもとづいています。上部の粒度セレクタは他の分析には影響しますが、このスコアには影響しません。";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "予算が未設定のため、25%の重みは他の4つの項目に振り分けられます。";
 
@@ -1390,7 +1381,7 @@
 
 "insights.health.component.budgetAdherence.title" = "予算の達成度";
 "insights.health.component.budgetAdherence.short" = "予算";
-"insights.health.component.budgetAdherence.explainer" = "今月、カテゴリ別の予算をどれだけ守れているかを表します。";
+"insights.health.component.budgetAdherence.explainer" = "カテゴリ別の予算をいまどれだけ守れているかを表します。";
 
 "insights.health.component.recurringRatio.title" = "固定支出の割合";
 "insights.health.component.recurringRatio.short" = "固定";
@@ -1402,7 +1393,7 @@
 
 "insights.health.component.cashFlow.title" = "収支";
 "insights.health.component.cashFlow.short" = "収支";
-"insights.health.component.cashFlow.explainer" = "直近の期間で、収入が支出をどれだけ上回っているかを表します。";
+"insights.health.component.cashFlow.explainer" = "直近の1か月(今月を除く)で、収入が支出をどれだけ上回ったかを表します。";
 
 "insights.health.currentValue" = "現在の値";
 "insights.health.target" = "目標";
@@ -1418,7 +1409,6 @@
 "insights.health.rec.savingsRate.healthy" = "とても良好です。このペースを保ちましょう。長期的な安定には20%以上が目安です。";
 
 "insights.health.rec.budgetAdherence.empty" = "予算が未設定です。各カテゴリに設定すると、この項目もスコアに反映されます。";
-"insights.health.rec.budgetAdherence.partial" = "%d件のカテゴリが予算を超えています。開いて、使いすぎの原因を確認しましょう。";
 "insights.health.rec.budgetAdherence.full" = "すべてのカテゴリが予算内です。とても良好です。";
 
 "insights.health.rec.recurringRatio.high" = "サブスクや定期的な支払いが収入の%.0f%%を占めています。50%%未満を目指し、不要なものは見直して解約しましょう。";

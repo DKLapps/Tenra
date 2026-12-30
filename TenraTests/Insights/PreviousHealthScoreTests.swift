@@ -3,8 +3,8 @@
 //  TenraTests
 //
 //  The health hero's trend compares the score with the one at the end of last month: the
-//  same computation over the months before the current one, with the balance less this
-//  month's net flow.
+//  same computation over the months that were full then, with the balance less this month's
+//  net flow.
 //
 //  @MainActor: InsightsService's collaborators are MainActor types.
 //
@@ -75,8 +75,8 @@ struct PreviousHealthScoreTests {
     /// below zero: "−65 out of 100".
     @Test("Spending above income and a debt on the accounts keep the score within 0 to 100")
     func scoreStaysInRange() {
-        #expect(currentScore(months([(200_000, 300_000)]), balance: 400_000) == 47)
-        #expect(currentScore(months([(50_000, 300_000)]), balance: 400_000) == 47)
+        #expect(currentScore(months([(200_000, 300_000)]), balance: 400_000) == 36)
+        #expect(currentScore(months([(50_000, 300_000)]), balance: 400_000) == 36)
         #expect(currentScore(months([(200_000, 300_000)]), balance: -400_000) == 27)
     }
 
@@ -102,15 +102,17 @@ struct PreviousHealthScoreTests {
         #expect(calm == rough)
     }
 
-    @Test("It is the score of the earlier months, with the balance at their end")
+    /// On the last day of last month that month was still under way, so it was not in the score:
+    /// the difference between the two scores is what that month brought.
+    @Test("It is the score of the months full by then, with the balance at the end of last month")
     func scoreOfEarlierMonths() {
         let calendar = Calendar.current
         let monthStart = calendar.dateInterval(of: .month, for: Date())!.start
         let expected = makeService().computeHealthScore(
-            totalIncome: 1_000_000,
-            totalExpenses: 800_000,
-            latestNetFlow: 50_000,
-            monthsInWindow: 2,
+            totalIncome: 500_000,
+            totalExpenses: 350_000,
+            latestNetFlow: 150_000,
+            monthsInWindow: 1,
             baseCurrency: "KZT",
             balanceFor: { _ in 600_000 },
             allTransactions: [],

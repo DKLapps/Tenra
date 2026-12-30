@@ -422,5 +422,205 @@
 			<string>%lld платежа</string>
 		</dict>
 	</dict>
+	<key>insights.categoriesOverBudget</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d категория с перерасходом</string>
+			<key>few</key>
+			<string>%d категории с перерасходом</string>
+			<key>many</key>
+			<string>%d категорий с перерасходом</string>
+			<key>other</key>
+			<string>%d категорий с перерасходом</string>
+		</dict>
+	</dict>
+	<key>insights.categoriesAtRisk</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d категория под угрозой</string>
+			<key>few</key>
+			<string>%d категории под угрозой</string>
+			<key>many</key>
+			<string>%d категорий под угрозой</string>
+			<key>other</key>
+			<string>%d категорий под угрозой</string>
+		</dict>
+	</dict>
+	<key>insights.categoriesUnderBudget</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d категория в норме</string>
+			<key>few</key>
+			<string>%d категории в норме</string>
+			<key>many</key>
+			<string>%d категорий в норме</string>
+			<key>other</key>
+			<string>%d категорий в норме</string>
+		</dict>
+	</dict>
+	<key>insights.activeRecurring</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@payments@</string>
+		<key>payments</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d регулярный платёж</string>
+			<key>few</key>
+			<string>%d регулярных платежа</string>
+			<key>many</key>
+			<string>%d регулярных платежей</string>
+			<key>other</key>
+			<string>%d регулярных платежей</string>
+		</dict>
+	</dict>
+	<key>insights.daysLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@days@</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Остался %d день</string>
+			<key>few</key>
+			<string>Осталось %d дня</string>
+			<key>many</key>
+			<string>Осталось %d дней</string>
+			<key>other</key>
+			<string>Осталось %d дней</string>
+		</dict>
+	</dict>
+	<key>insights.monthsCovered</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@months@</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Хватит на %d месяц</string>
+			<key>few</key>
+			<string>Хватит на %d месяца</string>
+			<key>many</key>
+			<string>Хватит на %d месяцев</string>
+			<key>other</key>
+			<string>Хватит на %d месяцев</string>
+		</dict>
+	</dict>
+	<key>insights.categoryTrend.risingMonths</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@months@</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>растёт %d месяц подряд</string>
+			<key>few</key>
+			<string>растёт %d месяца подряд</string>
+			<key>many</key>
+			<string>растёт %d месяцев подряд</string>
+			<key>other</key>
+			<string>растёт %d месяцев подряд</string>
+		</dict>
+	</dict>
+	<key>insights.accountDormancy.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@accounts@</string>
+		<key>accounts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d счёт без движения 30+ дней, мог бы приносить доход на депозите</string>
+			<key>few</key>
+			<string>%d счёта без движения 30+ дней, могли бы приносить доход на депозите</string>
+			<key>many</key>
+			<string>%d счетов без движения 30+ дней, могли бы приносить доход на депозите</string>
+			<key>other</key>
+			<string>%d счетов без движения 30+ дней, могли бы приносить доход на депозите</string>
+		</dict>
+	</dict>
+	<key>insights.health.rec.budgetAdherence.partial</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d категория вышла за бюджет. Откройте её, чтобы понять, где перерасход.</string>
+			<key>few</key>
+			<string>%d категории вышли за бюджет. Откройте их, чтобы понять, где перерасход.</string>
+			<key>many</key>
+			<string>%d категорий вышли за бюджет. Откройте их, чтобы понять, где перерасход.</string>
+			<key>other</key>
+			<string>%d категорий вышли за бюджет. Откройте их, чтобы понять, где перерасход.</string>
+		</dict>
+	</dict>
+	<key>insights.formula.categoryTrend.rec</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$@: рост %2$#@months@ подряд. Сравните последние операции с более ранними. Обычно одна новая регулярная подписка или смена привычек объясняет серию.</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d месяц</string>
+			<key>few</key>
+			<string>%d месяца</string>
+			<key>many</key>
+			<string>%d месяцев</string>
+			<key>other</key>
+			<string>%d месяцев</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -663,15 +663,11 @@
 "insights.budgetOver" = "Перевищення бюджету";
 "insights.budgetHeadroom" = "Запас бюджету";
 "insights.projectedOverspend" = "Прогнозоване перевищення";
-"insights.categoriesOverBudget" = "%d категорій із перевищенням бюджету";
-"insights.categoriesAtRisk" = "%d категорій під ризиком";
-"insights.categoriesUnderBudget" = "%d категорій у межах норми";
 "insights.totalRecurring" = "Щомісячні регулярні витрати";
 "insights.totalRecurring.week" = "Щотижневі регулярні";
 "insights.totalRecurring.month" = "Щомісячні регулярні витрати";
 "insights.totalRecurring.quarter" = "Щоквартальні регулярні";
 "insights.totalRecurring.year" = "Щорічні регулярні";
-"insights.activeRecurring" = "%d активних регулярних";
 "insights.perMonth" = "на місяць";
 "insights.perWeek" = "на тиждень";
 "insights.perQuarter" = "на квартал";
@@ -722,7 +718,6 @@
 "insights.other" = "Інше";
 "insights.noSubcategory" = "Без підкатегорії";
 "insights.spendingTrend" = "Динаміка витрат";
-"insights.daysLeft" = "Залишилося %d днів";
 
 // Granularity picker
 "insights.granularity.week" = "За тижнями";
@@ -735,7 +730,7 @@
 "insights.granularity.quarter.short" = "Квартал";
 "insights.granularity.year.short" = "Рік";
 "insights.granularity.allTime.short" = "Усе";
-"insights.bucket.week.label" = "Останні 7 днів";
+"insights.bucket.week.label" = "Цей тиждень";
 "insights.formula.value.months" = "%.1f міс";
 "insights.formula.howCalculated" = "Як розраховується";
 "insights.formula.value.days" = "%d днів";
@@ -755,7 +750,7 @@
 "insights.formula.emergencyFund.heroLabel" = "Скільки місяців витрат покриває ваш баланс";
 "insights.formula.emergencyFund.formulaHeader" = "Як це обчислюється";
 "insights.formula.emergencyFund.row.balance" = "Загальний баланс";
-"insights.formula.emergencyFund.row.avgExpenses" = "Середні витрати за місяць (останні 3 міс)";
+"insights.formula.emergencyFund.row.avgExpenses" = "Середні витрати за місяць (3 повні міс.)";
 "insights.formula.emergencyFund.row.monthsCovered" = "Покрито місяців";
 "insights.formula.emergencyFund.explainer" = "Скільки ваші рахунки покриватимуть звичні витрати, якщо дохід припиниться завтра. 3+ місяці вважаються мінімумом, який радить більшість фінансових планувальників; 6 місяців дають комфортний запас.";
 "insights.formula.emergencyFund.rec.good" = "Ви пройшли поріг у 3 місяці. Подумайте, щоб розмістити надлишок на рахунку з вищою дохідністю або спрямувати його на довгострокові цілі.";
@@ -764,11 +759,12 @@
 "insights.formula.spendingForecast.heroLabel" = "Прогнозовані загальні витрати цього місяця";
 "insights.formula.spendingForecast.formulaHeader" = "Як це обчислюється";
 "insights.formula.spendingForecast.row.spentSoFar" = "Витрачено цього місяця";
-"insights.formula.spendingForecast.row.avgDaily" = "Середні витрати за день (останні 30 днів)";
+"insights.formula.spendingForecast.row.avgDaily" = "Звичні витрати за день";
 "insights.formula.spendingForecast.row.daysLeft" = "Залишилося днів";
 "insights.formula.spendingForecast.row.projectedRest" = "Прогноз на решту місяця";
+"insights.formula.spendingForecast.row.planned" = "Платежі до кінця місяця";
 "insights.formula.spendingForecast.row.total" = "Прогнозований підсумок";
-"insights.formula.spendingForecast.explainer" = "Витрачено на цей момент + (середні витрати за день × дні, що залишилися) + очікувані регулярні. Регулярні розподіляються пропорційно до днів, що залишилися, тож підписка 28-го числа не рахується двічі, якщо сьогодні 25-те.";
+"insights.formula.spendingForecast.explainer" = "Уже витрачено + звичні витрати за день × дні, що залишилися + платежі до кінця місяця. Регулярні платежі враховуються один раз, у свій день, а одна велика покупка не розтягується на решту днів.";
 "insights.formula.spendingForecast.rec.overrun" = "Ви прямуєте до перевищення доходу на %@. Перегляньте необов'язкові витрати або відкладіть додаткові покупки до наступного місяця.";
 "insights.formula.spendingForecast.rec.onTrack" = "Прогноз залишає запас у %@. Закріпіть його, уникаючи незапланованих покупок, або переведіть у заощадження вже зараз.";
 "insights.formula.spendingForecast.rec.noIncome" = "Цього місяця ще не зафіксовано доходу, тож прогноз має лише інформаційний характер.";
@@ -782,7 +778,7 @@
 "insights.formula.yearOverYear.row.lastYear" = "Той самий місяць торік";
 "insights.formula.yearOverYear.row.absDelta" = "Абсолютна зміна";
 "insights.formula.yearOverYear.row.delta" = "Зміна у відсотках";
-"insights.formula.yearOverYear.explainer" = "Порівнює загальні витрати за поточний місяць із тим самим місяцем рік тому. Корисно для виявлення справжніх зрушень, а не сезонних коливань: у грудні витрати завжди більші, але чи цей грудень важчий за минулий?";
+"insights.formula.yearOverYear.explainer" = "Порівнює витрати цього місяця з тими самими днями того самого місяця рік тому. Допомагає відрізнити справжні зміни від сезону: у грудні витрати завжди більші, але чи важчий цей грудень за минулий?";
 "insights.formula.yearOverYear.rec.down" = "Витрати помітно знизилися рік до року. Якщо це ненавмисно, перегляньте, які категорії охололи. Інколи тут ховається пропущений регулярний платіж.";
 "insights.formula.yearOverYear.rec.up" = "Витрати зросли на %@. Порівняйте топ-категорії за обидва місяці: нові підписки, зайвий цикл оренди чи одна велика покупка часто пояснюють стрибок.";
 "insights.formula.yearOverYear.rec.flat" = "Помірна зміна порівняно з торішнім: ваш шаблон витрат стабільний. Відстежуйте цей самий показник наступного місяця, щоб помітити зрушення.";
@@ -808,7 +804,7 @@
 "insights.formula.subscriptionGrowth.row.current" = "Разом зараз (місячний еквівалент)";
 "insights.formula.subscriptionGrowth.row.addedCount" = "Додано підписок за цей час";
 "insights.formula.subscriptionGrowth.row.delta" = "Зміна";
-"insights.formula.subscriptionGrowth.explainer" = "Підсумовує місячний еквівалент кожної активної підписки, а потім порівнює з тим самим підсумком, обчисленим лише за підписками, що вже існували на початку вікна порівняння. Вікно масштабується разом із селектором деталізації.";
+"insights.formula.subscriptionGrowth.explainer" = "Додаємо місячну вартість регулярних платежів, які є зараз, і порівнюємо з тими, що були на початку вікна, разом зі скасованими відтоді. Доходи не враховуються. Тривалість вікна залежить від вибраного періоду.";
 "insights.formula.subscriptionGrowth.rec.growing" = "Регулярні витрати зросли на %@/місяць. Перевірте нові підписки на ті, якими ви активно не користуєтеся: регулярні зобов'язання накопичуються роками.";
 "insights.formula.subscriptionGrowth.rec.shrinking" = "Ви скоротили регулярні витрати. Тримайте дисципліну, коли нові сервіси спокушають. Спрямуйте вивільнений потік на заощадження чи борги.";
 "insights.formula.subscriptionGrowth.rec.stable" = "Регулярні витрати залишилися приблизно на місці. Портфель стабільний; переглядайте його час від часу, щоб невикористані сервіси тихо не залишалися.";
@@ -819,7 +815,6 @@
 "insights.formula.categoryTrend.row.month" = "Місяць";
 "insights.formula.categoryTrend.row.delta" = "Останній проти попереднього місяця";
 "insights.formula.categoryTrend.explainer" = "Ми аналізуємо місячні підсумки за категоріями у вікні порівняння (яке масштабується з деталізацією) і виводимо категорію з найдовшим поспіль щомісячним зростанням. Корисно для виявлення повільного зрушення, перш ніж воно проявиться як перевищення бюджету.";
-"insights.formula.categoryTrend.rec" = "%@ зростає %d місяців поспіль. Порівняйте останні операції з попередніми місяцями: зазвичай серію пояснює одна регулярна операція чи зміна звички.";
 "insights.granularity.prev.week" = "порівняно з попереднім тижнем";
 "insights.granularity.prev.month" = "порівняно з попереднім місяцем";
 "insights.granularity.prev.quarter" = "порівняно з попереднім кварталом";
@@ -840,12 +835,10 @@
 "insights.savings" = "Заощадження";
 "insights.savingsRate" = "Норма заощаджень";
 "insights.emergencyFund" = "Фінансова подушка";
-"insights.monthsCovered" = "Покрито %d місяців";
 "insights.months" = "місяців";
 
 // Spending
 "insights.categoryTrend" = "Динаміка витрат";
-"insights.categoryTrend.risingMonths" = "Зростає %d місяців";
 "insights.subscriptionGrowth" = "Зростання підписок";
 
 // Forecasting
@@ -861,7 +854,6 @@
 "insights.healthGrade.fair" = "Задовільно";
 "insights.healthGrade.needsAttention" = "Потребує уваги";
 "insights.accountDormancy.title" = "Гроші без діла";
-"insights.accountDormancy.subtitle" = "рахунків без руху 30+ днів, які могли б приносити дохід на депозиті";
 
 "notification.weeklyDigest.title" = "Підсумки тижня";
 "notification.weeklyDigest.body.withComparison" = "%1$@: витрати %2$@ (%3$@ до минулого тижня)";
@@ -1205,7 +1197,6 @@
 "error.recurring.seriesNotFound" = "Регулярну серію не знайдено";
 
 // MARK: - Insights
-"insights.remaining" = "залишилось";
 "insights.chart.line" = "Лінія";
 "insights.chart.bar" = "Стовпці";
 "insights.today" = "Сьогодні";
@@ -1380,7 +1371,7 @@
 "insights.health.howItWorks" = "Як це обчислюється";
 "insights.health.explainer" = "Зважений бал від 0 до 100 за п'ятьма аспектами фінансового здоров'я. Вищий бал означає більшу фінансову стійкість.";
 "insights.health.periodContext.months" = "На основі активності за останні %d місяців. Селектор деталізації вгорі змінює інші показники аналітики, але не цей бал.";
-"insights.health.periodContext.singleMonth" = "На основі активності цього місяця. Селектор деталізації вгорі змінює інші показники аналітики, але не цей бал.";
+"insights.health.periodContext.singleMonth" = "На основі активності за один місяць. Селектор деталізації вгорі змінює інші показники аналітики, але не цей бал.";
 "insights.health.weightLabel" = "%d%%";
 "insights.health.weights.redistributed" = "Бюджети не налаштовано, тому вагу 25% перерозподілено між чотирма іншими компонентами.";
 
@@ -1390,7 +1381,7 @@
 
 "insights.health.component.budgetAdherence.title" = "Дотримання бюджету";
 "insights.health.component.budgetAdherence.short" = "Бюджети";
-"insights.health.component.budgetAdherence.explainer" = "Скількох категорійних бюджетів ви дотримуєтесь цього місяця.";
+"insights.health.component.budgetAdherence.explainer" = "Скількох бюджетів категорій ви зараз дотримуєтесь.";
 
 "insights.health.component.recurringRatio.title" = "Частка регулярних платежів";
 "insights.health.component.recurringRatio.short" = "Регулярні";
@@ -1402,7 +1393,7 @@
 
 "insights.health.component.cashFlow.title" = "Грошовий потік";
 "insights.health.component.cashFlow.short" = "Потік";
-"insights.health.component.cashFlow.explainer" = "Наскільки ваш дохід перевищує витрати за останній період.";
+"insights.health.component.cashFlow.explainer" = "Наскільки доходи перевищили витрати за останній повний місяць.";
 
 "insights.health.currentValue" = "Поточне значення";
 "insights.health.target" = "Ціль";
@@ -1418,7 +1409,6 @@
 "insights.health.rec.savingsRate.healthy" = "Чудово, тримайте темп. 20%+ вважається рекомендованим рівнем для довгострокової стійкості.";
 
 "insights.health.rec.budgetAdherence.empty" = "Бюджети не налаштовано. Задайте їх для своїх категорій, тоді цей компонент враховуватиметься в балі.";
-"insights.health.rec.budgetAdherence.partial" = "%d категорій перевищують бюджет. Відкрийте їх, щоб знайти джерело перевитрат.";
 "insights.health.rec.budgetAdherence.full" = "Кожна категорія в межах бюджету, чудово.";
 
 "insights.health.rec.recurringRatio.high" = "Підписки й регулярні платежі становлять %.0f%% вашого доходу. Прагніть до менш ніж 50%%: перегляньте й скасуйте те, що вам не потрібно.";

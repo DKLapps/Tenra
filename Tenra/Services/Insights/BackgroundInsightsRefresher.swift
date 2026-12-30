@@ -110,10 +110,14 @@ final class BackgroundInsightsRefresher {
         async let accountsLoad = repository.loadAccounts()
         async let categoriesLoad = repository.loadCategories()
         async let seriesLoad = repository.loadRecurringSeries()
-        let transactions = await transactionsLoad
+        let ledger = await transactionsLoad
         let accounts = await accountsLoad
         let categories = await categoriesLoad
-        let series = await seriesLoad
+        let allSeries = await seriesLoad
+        // Accounts outside the total balance are outside Analytics (CountedMoney).
+        let counted = CountedMoney(accounts: accounts)
+        let transactions = counted.transactions(ledger)
+        let series = counted.series(allSeries)
 
         guard !transactions.isEmpty, !accounts.isEmpty else { return .empty }
         guard !Task.isCancelled else { return .cancelled }
@@ -127,7 +131,8 @@ final class BackgroundInsightsRefresher {
             categories: categories,
             recurringSeries: series,
             accounts: accounts,
-            balanceFor: { balances[$0] ?? 0 }
+            balanceFor: { balances[$0] ?? 0 },
+            loansPaidElsewhere: counted.loansPaidElsewhere(ledger)
         )
 
         let preAggregated = InsightsService.PreAggregatedData.build(

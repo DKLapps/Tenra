@@ -77,7 +77,7 @@ extension InsightsService {
                     detailData: .periodTrend(periodPoints)
                 ))
             }
-        } else {
+        } else if granularity == nil {
             // Legacy path: calendar-month O(N) scan.
             let calendar = Calendar.current
             let refDate = momReferenceDate(for: timeFilter)

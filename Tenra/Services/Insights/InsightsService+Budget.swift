@@ -103,7 +103,7 @@ extension InsightsService {
                 id: "budget_over",
                 type: .budgetOverspend,
                 title: String(localized: "insights.budgetOver"),
-                subtitle: String(format: String(localized: "insights.categoriesOverBudget"), overBudgetCount),
+                subtitle: String(format: NSLocalizedString("insights.categoriesOverBudget", comment: "Count with plural forms in Localizable.stringsdict"), overBudgetCount),
                 metric: InsightMetric(
                     value: totalOver,
                     formattedValue: Formatting.formatCurrencySmart(totalOver, currency: baseCurrency),
@@ -141,7 +141,7 @@ extension InsightsService {
                 id: "budget_projected_over",
                 type: .projectedOverspend,
                 title: String(localized: "insights.projectedOverspend"),
-                subtitle: String(format: String(localized: "insights.categoriesAtRisk"), projectedOverspendItems.count),
+                subtitle: String(format: NSLocalizedString("insights.categoriesAtRisk", comment: "Count with plural forms in Localizable.stringsdict"), projectedOverspendItems.count),
                 metric: InsightMetric(
                     value: totalProjectedOver,
                     formattedValue: Formatting.formatCurrencySmart(totalProjectedOver, currency: baseCurrency),
@@ -183,7 +183,7 @@ extension InsightsService {
                 id: "budget_under",
                 type: .budgetUnderutilized,
                 title: String(localized: "insights.budgetHeadroom"),
-                subtitle: String(format: String(localized: "insights.categoriesUnderBudget"), underBudgetItems.count),
+                subtitle: String(format: NSLocalizedString("insights.categoriesUnderBudget", comment: "Count with plural forms in Localizable.stringsdict"), underBudgetItems.count),
                 metric: InsightMetric(
                     value: totalHeadroom,
                     formattedValue: Formatting.formatCurrencySmart(totalHeadroom, currency: baseCurrency),

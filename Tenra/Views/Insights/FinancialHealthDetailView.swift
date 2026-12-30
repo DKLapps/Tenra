@@ -10,6 +10,7 @@ import SwiftUI
 
 struct FinancialHealthDetailView: View {
     let score: FinancialHealthScore
+    @Environment(\.amountsHidden) private var amountsHidden
 
     private var isAvailable: Bool {
         score.isAvailable
@@ -75,7 +76,7 @@ struct FinancialHealthDetailView: View {
             currentValueText: NumberDisplay.percent(score.savingsRatePercent, fractionDigits: 1),
             targetTextKey: "insights.health.target.savingsRate",
             progress: min(max(score.savingsRatePercent, 0) / 20.0, 1),
-            recommendation: HealthRecommendationBuilder.savingsRateRecommendation(score),
+            recommendation: HealthRecommendationBuilder.savingsRateRecommendation(score, amountsHidden: amountsHidden),
             isMuted: false
         )
     }
@@ -142,7 +143,7 @@ struct FinancialHealthDetailView: View {
             currentValueText: valueText,
             targetTextKey: "insights.health.target.emergencyFund",
             progress: progress,
-            recommendation: HealthRecommendationBuilder.emergencyFundRecommendation(score),
+            recommendation: HealthRecommendationBuilder.emergencyFundRecommendation(score, amountsHidden: amountsHidden),
             isMuted: false
         )
     }

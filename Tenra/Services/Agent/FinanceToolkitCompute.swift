@@ -25,6 +25,8 @@ nonisolated struct FinanceSnapshot: Sendable {
     let categoryIdByName: [String: String]
     let categoryNameById: [String: String]
     let accountNameById: [String: String]
+    /// Accounts outside the total balance: totals leave them out, as Home does, unless asked for.
+    let counted: CountedMoney
 }
 
 nonisolated enum FinanceToolkitCompute {
@@ -190,7 +192,7 @@ nonisolated enum FinanceToolkitCompute {
         return s.transactions.filter { tx in
             tx.date >= period.from && tx.date <= period.to && tx.date <= s.today
                 && (names?.contains(tx.category) ?? true)
-                && (accounts.map { ids in tx.accountId.map(ids.contains) ?? false } ?? true)
+                && (accounts.map { ids in tx.accountId.map(ids.contains) ?? false } ?? !s.counted.isExcluded(tx))
                 && contributes(tx, kind: kind)
         }
     }
