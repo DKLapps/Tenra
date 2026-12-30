@@ -18,14 +18,21 @@ final class DataResetCoordinator: DataResetCoordinatorProtocol {
     private weak var categoriesViewModel: CategoriesViewModel?
     private weak var transactionStore: TransactionStore?
     private weak var depositsViewModel: DepositsViewModel?
+    private let eraser: RememberedDataEraser
+    private let eraseNotifications: () async -> Void
 
+    /// `eraser` and `eraseNotifications` are the app's own; the tests pass theirs.
     init(
         transactionsViewModel: TransactionsViewModel? = nil,
         accountsViewModel: AccountsViewModel? = nil,
         categoriesViewModel: CategoriesViewModel? = nil,
         transactionStore: TransactionStore? = nil,
-        depositsViewModel: DepositsViewModel? = nil
+        depositsViewModel: DepositsViewModel? = nil,
+        eraser: RememberedDataEraser? = nil,
+        eraseNotifications: @escaping () async -> Void = { await RememberedDataEraser.eraseNotifications() }
     ) {
+        self.eraser = eraser ?? RememberedDataEraser()
+        self.eraseNotifications = eraseNotifications
         self.transactionsViewModel = transactionsViewModel
         self.accountsViewModel = accountsViewModel
         self.categoriesViewModel = categoriesViewModel
@@ -69,6 +76,16 @@ final class DataResetCoordinator: DataResetCoordinatorProtocol {
         } catch {
             throw DataResetError.resetFailed(underlying: error)
         }
+
+        // The repository only logs a store it could not empty: say so rather than "all data has
+        // been reset", and keep what was remembered about the records that are still there.
+        guard transactionStore.transactions.isEmpty, transactionStore.accounts.isEmpty else {
+            throw DataResetError.resetFailed(underlying: CocoaError(.fileWriteUnknown))
+        }
+
+        // What is kept about the person outside the store, and the notifications that name it.
+        eraser.erase()
+        await eraseNotifications()
     }
 
     func recalculateAllBalances() async throws {

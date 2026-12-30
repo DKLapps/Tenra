@@ -380,7 +380,7 @@ struct MainTabView: View {
         // The eye button on Home: every amount below (tabs, pushed screens, sheets) draws
         // "•••• ₸" while it is on. Outermost, so the sheets above get it too.
         .amountsHidden(coordinator.transactionsViewModel.appSettings.hidesAmounts)
-        // The first day of the week (Settings › Formats) for every DatePicker and calendar
+        // The first day of the week (Settings › Dates and amounts) for every DatePicker and calendar
         // below, the sheets above included. Outermost for them.
         .environment(\.calendar, appCalendar)
     }
@@ -456,6 +456,6 @@ struct MainTabView: View {
     MainTabView()
         .environment(TimeFilterManager())
         .environment(coordinator)
-        // Settings › Formats reads it (TenraApp puts it in the environment).
+        // Settings › Dates and amounts reads it (TenraApp puts it in the environment).
         .environment(coordinator.formatSettings)
 }

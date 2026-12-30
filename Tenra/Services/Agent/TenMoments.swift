@@ -11,7 +11,7 @@
 //  Rules (§6.3): one moment at a time; a moment of the person's own action shows after the
 //  action finished (a short pause, the sheet gone); the others (a month inside the budgets, the
 //  first capture, the wardrobe) at most two a day, not before onboarding is done; each event's key once. The
-//  switch "Ten's moments" in Settings › Assistant turns them off; "Ten chats" off drops Ten's
+//  switch "Ten's moments" in Settings › Assistant Ten turns them off; "Ten chats" off drops Ten's
 //  line. Where Ten is not on the device (AssistantAvailability), the screens keep their confetti.
 //
 
@@ -198,7 +198,7 @@ nonisolated enum TenMomentRules {
 final class TenMoments {
     static let shared = TenMoments()
 
-    /// Settings › Assistant › "Ten's moments".
+    /// Settings › Assistant Ten › "Ten's moments".
     static let enabledKey = "assistant.moments"
 
     private let defaults: UserDefaults

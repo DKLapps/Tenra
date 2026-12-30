@@ -3,7 +3,7 @@
 //  Tenra
 //
 //  To review: the Apple Pay payments LogWalletPaymentIntent saved with a guessed
-//  category or account (WalletCaptureStore.toReview). Opened from Settings → Wallet and
+//  category or account (WalletCaptureStore.toReview). Opened from Settings › Automatic recording and
 //  by a tap on a "check a payment" notification.
 //
 //  Tap a payment to fix it in the edit screen: saving there confirms it. "Correct" in its
@@ -19,6 +19,51 @@
 
 import SwiftUI
 
+/// What waits on the person among the payments that recorded themselves: the lists of
+/// WalletReviewView, and their count on its row and on Settings' own.
+struct WalletReviewQueue {
+    /// A payment and the subscription whose planned charge it may be.
+    struct SubscriptionQuestion: Identifiable {
+        let capture: WalletCaptureStore.Capture
+        let transaction: Transaction
+        let series: RecurringSeries
+        var id: String { capture.id }
+    }
+
+    /// The payments with a guess to look at, as they are saved now. One whose transaction was
+    /// deleted is skipped here and dropped from the journal by WalletReviewView.
+    let payments: [Transaction]
+    let subscriptions: [SubscriptionQuestion]
+    /// Transfers merged from two banks' notifications on the amount and the time alone.
+    let transfers: [Transaction]
+
+    init(captures: WalletCaptureStore, store: TransactionStore) {
+        // `transactionById` is @ObservationIgnored: reading the observable array is what
+        // re-renders the list after an edit made from it.
+        _ = store.transactions.count
+        let waiting = captures.toReview
+        payments = waiting
+            .filter { !$0.isReviewed && !$0.guesses.isEmpty && $0.ownTransfer == nil }
+            .compactMap { store.transactionById[$0.id] }
+        subscriptions = waiting.compactMap { capture in
+            guard let seriesId = capture.subscriptionSuggestion,
+                  let series = store.recurringSeries.first(where: { $0.id == seriesId }),
+                  let transaction = store.transactionById[capture.id],
+                  transaction.recurringSeriesId == nil
+            else { return nil }
+            return SubscriptionQuestion(capture: capture, transaction: transaction, series: series)
+        }
+        transfers = waiting
+            .filter { !$0.isReviewed && $0.ownTransfer != nil }
+            .compactMap { store.transactionById[$0.id] }
+    }
+
+    /// The payments that wait, each once: one may have both a guess and a question.
+    var count: Int {
+        Set(payments.map(\.id) + subscriptions.map(\.id) + transfers.map(\.id)).count
+    }
+}
+
 struct WalletReviewView: View {
     let transactionsViewModel: TransactionsViewModel
     let categoriesViewModel: CategoriesViewModel
@@ -28,43 +73,8 @@ struct WalletReviewView: View {
     @State private var captures = WalletCaptureStore.shared
     @State private var errorMessage: String?
 
-    /// The payments to look at, as they are saved now. One whose transaction was deleted is
-    /// skipped here and dropped from the journal by `.task`.
-    private var paymentsToReview: [Transaction] {
-        // `transactionById` is @ObservationIgnored: reading the observable array is what
-        // re-renders the list after an edit made from it.
-        _ = transactionStore.transactions.count
-        return captures.toReview
-            .filter { !$0.isReviewed && !$0.guesses.isEmpty && $0.ownTransfer == nil }
-            .compactMap { transactionStore.transactionById[$0.id] }
-    }
-
-    /// A payment and the subscription whose planned charge it may be.
-    private struct SubscriptionQuestion: Identifiable {
-        let capture: WalletCaptureStore.Capture
-        let transaction: Transaction
-        let series: RecurringSeries
-        var id: String { capture.id }
-    }
-
-    private var subscriptionQuestions: [SubscriptionQuestion] {
-        _ = transactionStore.transactions.count
-        return captures.toReview.compactMap { capture in
-            guard let seriesId = capture.subscriptionSuggestion,
-                  let series = transactionStore.recurringSeries.first(where: { $0.id == seriesId }),
-                  let transaction = transactionStore.transactionById[capture.id],
-                  transaction.recurringSeriesId == nil
-            else { return nil }
-            return SubscriptionQuestion(capture: capture, transaction: transaction, series: series)
-        }
-    }
-
-    /// Transfers merged from two banks' notifications on the amount and the time alone.
-    private var transferQuestions: [Transaction] {
-        _ = transactionStore.transactions.count
-        return captures.toReview
-            .filter { !$0.isReviewed && $0.ownTransfer != nil }
-            .compactMap { transactionStore.transactionById[$0.id] }
+    private var queue: WalletReviewQueue {
+        WalletReviewQueue(captures: captures, store: transactionStore)
     }
 
     /// Before the full load the index holds part of the history only: a payment to review may
@@ -75,9 +85,10 @@ struct WalletReviewView: View {
     }
 
     var body: some View {
-        let transactions = paymentsToReview
-        let subscriptionQuestions = subscriptionQuestions
-        let transferQuestions = transferQuestions
+        let queue = queue
+        let transactions = queue.payments
+        let subscriptionQuestions = queue.subscriptions
+        let transferQuestions = queue.transfers
         let isEmpty = transactions.isEmpty && subscriptionQuestions.isEmpty && transferQuestions.isEmpty
         let isWaiting = isWaitingForHistory
         Group {
@@ -126,7 +137,7 @@ struct WalletReviewView: View {
         }
         .animation(AppAnimation.gentleSpring, value: isEmpty)
         .animation(AppAnimation.gentleSpring, value: isWaiting)
-        .navigationTitle(String(localized: "walletReview.title"))
+        .navigationTitle(String(localized: "settings.autocapture.review"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !isWaiting, !transactions.isEmpty || !transferQuestions.isEmpty {
@@ -145,7 +156,7 @@ struct WalletReviewView: View {
             captures.removeCaptures(notIn: Set(transactionStore.transactionById.keys))
             // A suggestion nobody can answer any more (its subscription deleted, the payment
             // linked elsewhere) would keep the payment counted as waiting.
-            let shown = Set(subscriptionQuestions.map(\.id))
+            let shown = Set(queue.subscriptions.map(\.id))
             for capture in captures.toReview where capture.subscriptionSuggestion != nil && !shown.contains(capture.id) {
                 captures.clearSubscriptionSuggestion(transactionId: capture.id)
             }
@@ -215,7 +226,7 @@ struct WalletReviewView: View {
 
     /// "Looks like Netflix / NETFLIX.COM · 5 200 ₸ · 7 Nov": "Merge" folds the payment into the
     /// planned charge, ✕ says it is not that subscription (never asked again for the merchant).
-    private func subscriptionNotice(for question: SubscriptionQuestion) -> some View {
+    private func subscriptionNotice(for question: WalletReviewQueue.SubscriptionQuestion) -> some View {
         let transaction = question.transaction
         let merchant = question.capture.payment.merchant.isEmpty
             ? transaction.description
@@ -238,7 +249,7 @@ struct WalletReviewView: View {
         .accessibilityIdentifier("walletReview.subscription")
     }
 
-    private func merge(_ question: SubscriptionQuestion) {
+    private func merge(_ question: WalletReviewQueue.SubscriptionQuestion) {
         Task {
             do {
                 try await SubscriptionChargeLinker.link(
@@ -255,7 +266,7 @@ struct WalletReviewView: View {
         }
     }
 
-    private func dismiss(_ question: SubscriptionQuestion) {
+    private func dismiss(_ question: WalletReviewQueue.SubscriptionQuestion) {
         let merchant = question.capture.payment.merchant.isEmpty
             ? question.transaction.description
             : question.capture.payment.merchant

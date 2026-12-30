@@ -5,7 +5,7 @@
 //  "Time for a bank statement" (docs/plan-auto-capture.md §6): transfers, QR and online
 //  payments reach Tenra only with a statement, since Wallet sees taps at a terminal only. Once
 //  a statement was imported, Tenra reminds the person after the chosen interval without another
-//  (every week by default, Settings → Export and import; the owner's decision of 2026-10-20).
+//  (every week by default, Settings › Notifications; the owner's decision of 2026-10-20).
 //  Every statement import moves the reminders; the next few are scheduled ahead, so they come
 //  even when Tenra is not opened. None before the first statement import, so a person who never
 //  imports is not reminded. Sent only when notifications are allowed; this never asks.
@@ -18,7 +18,7 @@ import UserNotifications
 enum StatementImportReminder {
 
     static let identifierPrefix = "importReminder_"
-    /// Days between reminders, 0 = off: `@AppStorage` in the Settings row.
+    /// Days between reminders, 0 = off: `@AppStorage` in Settings › Notifications.
     nonisolated static let intervalKey = "settings.importReminderDays"
     nonisolated static let defaultIntervalDays = 7
     /// The Settings choices: off, every week, every 2 weeks, every month.
@@ -28,10 +28,15 @@ enum StatementImportReminder {
     /// Local hour a reminder comes at.
     nonisolated static let hour = 10
 
-    private static let lastImportKey = "importReminder.lastImport"
+    nonisolated static let lastImportKey = "importReminder.lastImport"
 
     static func intervalDays(defaults: UserDefaults = .standard) -> Int {
         defaults.object(forKey: intervalKey) == nil ? defaultIntervalDays : defaults.integer(forKey: intervalKey)
+    }
+
+    /// A statement was ever imported: the reminders have started.
+    static func hasImported(defaults: UserDefaults = .standard) -> Bool {
+        defaults.object(forKey: lastImportKey) != nil
     }
 
     /// A statement was imported: the reminders start over from today.

@@ -2,258 +2,165 @@
 //  SettingsView.swift
 //  Tenra
 //
-//  Created on 2024
-//  Refactored: 2026-02-04 Phase 2 (CSV Migration)
-//  Refactored: 2026-02-04 Phase 3 (UI Decomposition)
+//  Settings, a page pushed from Home's gear: Tenra Pro's card, then nine rows. The base
+//  currency is changed right from here; the other eight are sections, each a page of its own,
+//  and say on their row what is worth knowing before opening them (payments to check, the last
+//  backup, notifications switched off in iOS). Where a new setting goes: docs/design-system.md
+//  §4 Settings.
 //
 
 import SwiftUI
-import PhotosUI
-import UniformTypeIdentifiers
 
-/// Settings, a page pushed from Home's gear: the Tenra Pro hero (SettingsProHero), then the
-/// sections, each its own component (Props pattern).
 struct SettingsView: View {
-    // MARK: - Dependencies (Observable - no wrappers needed!)
-
-    @Environment(PremiumManager.self) private var premium
-    /// Settings › Formats: the sections that write a date or a number rebuild on its version.
+    /// Settings › Dates and amounts: the rows that write a date rebuild on its version.
     @Environment(FormatSettings.self) private var formats
-    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
 
-    let settingsViewModel: SettingsViewModel
-
-    // Legacy ViewModels (navigation only)
+    @Bindable var settingsViewModel: SettingsViewModel
     let transactionsViewModel: TransactionsViewModel
     let accountsViewModel: AccountsViewModel
     let categoriesViewModel: CategoriesViewModel
     let transactionStore: TransactionStore
-    let depositsViewModel: DepositsViewModel
-    let loansViewModel: LoansViewModel
     let cloudSyncViewModel: CloudSyncViewModel
+    /// The mockups draw Ten's section in the Simulator, which has no Ten.
+    var showsTen = AssistantAvailability.isAvailable
 
-    // MARK: - State
-
-    @State private var showingResetConfirmation = false
-    @State private var showingExportSheet = false
-    @State private var showingImportPicker = false
-    @State private var showingImportPaywall = false
-    @State private var showingVoiceLearningResetConfirmation = false
-    @State private var didCopySupportID = false
-
-    /// Cached expense-category weights for the home background preview.
-    /// Refreshed when this view appears so the gradient preview reflects current data.
-    @State private var backgroundPreviewWeights: [CategoryColorWeight] = []
-
-    // MARK: - Body
+    @State private var captures = WalletCaptureStore.shared
+    @State private var permission = NotificationPermissionManager.shared
 
     var body: some View {
-        Group {
-            if let flowCoordinator = settingsViewModel.importFlowCoordinator {
-                ImportFlowSheetsContainer(
-                    flowCoordinator: flowCoordinator,
-                    onCancel: { settingsViewModel.cancelImportFlow() }
-                ) {
-                    settingsList
-                }
-            } else {
-                settingsList
-            }
-        }
-        .usageFirstScreen(.settings)
-    }
+        SettingsPage(title: String(localized: "settings.title")) {
+            // The renewal date (DateFormatters.day) in the chosen format.
+            SettingsProCard()
+                .id(formats.version)
 
-    // MARK: - Main List
-
-    private var settingsList: some View {
-        ZStack(alignment: .top) {
-            // Tenra Pro first, on its aurora; then from the app as a whole to its features, the
-            // data, what can't be undone and About. DesignKit 8.0.0: glass sections on the page.
-            ScrollView {
-                VStack(spacing: AppSpacing.xl) {
-                    // The renewal date (DateFormatters.day) in the chosen format; not the
-                    // page's content, which holds the link to Formats.
-                    SettingsProHero()
-                        .id(formats.version)
-                    VStack(spacing: AppSpacing.xl) {
-                        generalSection
-                        notificationsSection
-                        SettingsPrivacySection()
-                        SettingsAssistantSection()
-                        SettingsSiriSection()
-                        SettingsWalletSection(
+            FormSection {
+                currencyRow
+                UniversalRow(
+                    String(localized: "settings.appearance.title"),
+                    icon: "paintpalette",
+                    accessory: .navigation {
+                        SettingsAppearanceView(
+                            settingsViewModel: settingsViewModel,
                             transactionsViewModel: transactionsViewModel,
                             categoriesViewModel: categoriesViewModel,
-                            accountsViewModel: accountsViewModel
+                            transactionStore: transactionStore
                         )
-                        // The backups' size in the chosen separators.
-                        cloudSection
-                            .id(formats.version)
-                        exportImportSection
-                        dangerZoneSection
-                        #if DEBUG
-                        experimentsSection
-                        #endif
-                        SettingsPurchaseSection()
-                        aboutSection
                     }
-                    .screenPadding()
-                }
-                .padding(.bottom, AppSpacing.md)
+                )
+                .accessibilityIdentifier("settings.appearance")
+                UniversalRow(
+                    String(localized: "settings.notifications.title"),
+                    icon: "bell",
+                    value: permission.authorizationStatus == .denied
+                        ? String(localized: "settings.notifications.offInIOS")
+                        : nil,
+                    accessory: .navigation { SettingsNotificationsView() }
+                )
             }
-            // Inline: the hero is the top of the page, its aurora under the bar.
-            .navigationTitle(String(localized: "settings.title"))
-            .navigationBarTitleDisplayMode(.inline)
 
-            // Toast messages
-            VStack {
-                if let successMessage = settingsViewModel.successMessage {
-                    MessageBanner.success(successMessage)
-                        .padding(.horizontal, AppSpacing.md)
-                        .padding(.top, AppSpacing.sm)
-                        .transition(.popIn)
-                        .zIndex(1)
-                }
+            FormSection {
+                autoCaptureRow
+                UniversalRow(
+                    SettingsAssistantView.title(showsTen: showsTen),
+                    icon: showsTen ? "sparkles" : "waveform",
+                    accessory: .navigation { SettingsAssistantView(showsTen: showsTen) }
+                )
+            }
 
-                if let errorMessage = settingsViewModel.errorMessage {
-                    MessageBanner.error(errorMessage)
-                        .padding(.horizontal, AppSpacing.md)
-                        .padding(.top, AppSpacing.sm)
-                        .transition(.popIn)
-                        .zIndex(1)
-                }
+            FormSection {
+                UniversalRow(
+                    String(localized: "settings.privacy.header"),
+                    icon: "hand.raised",
+                    accessory: .navigation { SettingsPrivacyView(showsTen: showsTen) }
+                )
+                UniversalRow(
+                    String(localized: "settings.data.title"),
+                    icon: "externaldrive",
+                    value: SettingsDataView.lastBackup(cloudSyncViewModel.backups.first?.date, formats: formats),
+                    accessory: .navigation {
+                        SettingsDataView(
+                            settingsViewModel: settingsViewModel,
+                            transactionsViewModel: transactionsViewModel,
+                            accountsViewModel: accountsViewModel,
+                            categoriesViewModel: categoriesViewModel,
+                            cloudSyncViewModel: cloudSyncViewModel
+                        )
+                    }
+                )
+            }
 
-                Spacer()
+            FormSection {
+                UniversalRow(
+                    String(localized: "settings.help.title"),
+                    icon: "lifepreserver",
+                    accessory: .navigation { SettingsHelpView(showsTen: showsTen) }
+                )
+                UniversalRow(
+                    String(localized: "settings.about"),
+                    icon: "info.circle",
+                    value: SettingsAboutView.version,
+                    accessory: .navigation { SettingsAboutView() }
+                )
             }
+
+            #if DEBUG
+            debugSection
+            #endif
         }
-        .alert(
-            String(localized: "alert.deleteAllData.title"),
-            isPresented: $showingResetConfirmation
-        ) {
-            Button(String(localized: "alert.deleteAllData.confirm"), role: .destructive) {
-                Task {
-                    await settingsViewModel.resetAllData()
-                }
-            }
-            Button(String(localized: "button.cancel"), role: .cancel) {}
-        } message: {
-            Text(String(localized: "alert.deleteAllData.message"))
-        }
-        .alert(
-            String(localized: "alert.resetLearning.title"),
-            isPresented: $showingVoiceLearningResetConfirmation
-        ) {
-            Button(String(localized: "alert.resetLearning.confirm"), role: .destructive) {
-                VoiceLearningStore.shared.reset()
-            }
-            Button(String(localized: "button.cancel"), role: .cancel) {}
-        } message: {
-            Text(String(localized: "alert.resetLearning.message"))
-        }
-        .sheet(isPresented: $showingExportSheet) {
-            ExportActivityView(transactionsViewModel: transactionsViewModel)
-        }
-        .sheet(isPresented: $showingImportPicker) {
-            DocumentPicker(contentTypes: [.commaSeparatedText, .text]) { url in
-                Task {
-                    await settingsViewModel.startImportFlow(from: url)
-                }
-            }
-        }
-        // Here, not on exportImportSection: that view is a multi-row Section, and in
-        // a List a modifier on it is copied onto every row. Two presenters on one
-        // binding opened the paywall and dropped it at once.
-        .paywallSheet(isPresented: $showingImportPaywall, source: .importStatement, onUnlocked: {
-            // After unlocking Pro, continue straight into the import picker.
-            showingImportPicker = true
-        })
+        // Over the section that is open, and over the onboarding after "Delete all data".
+        .messageBanner($settingsViewModel.successMessage, type: .success)
+        .messageBanner($settingsViewModel.errorMessage, type: .error)
+        .usageFirstScreen(.settings)
         .task {
-            // Load wallpaper on view appear
             await settingsViewModel.loadInitialData()
         }
-    }
-
-    // MARK: - Sections (Props-based Components)
-
-    private var generalSection: some View {
-        SettingsGeneralSection(
-            selectedCurrency: settingsViewModel.settings.baseCurrency,
-            onCurrencyChange: { newCurrency in
-                Task { await settingsViewModel.updateBaseCurrency(newCurrency) }
-            }
-        ) {
-            SettingsHomeBackgroundView(
-                currentMode: settingsViewModel.settings.homeBackgroundMode,
-                wallpaperImage: settingsViewModel.currentWallpaper,
-                blurWallpaper: settingsViewModel.settings.blurWallpaper,
-                backgroundOpacity: settingsViewModel.settings.homeBackgroundOpacity,
-                categoryWeights: backgroundPreviewWeights,
-                customCategories: categoriesViewModel.customCategories,
-                onModeSelect: { newMode in
-                    Task { await settingsViewModel.updateBackgroundMode(newMode) }
-                },
-                onPhotoChange: { newItem in
-                    guard let newItem else { return }
-                    guard let data = try? await newItem.loadTransferable(type: Data.self) else { return }
-                    guard let image = UIImage(data: data) else { return }
-                    await settingsViewModel.selectWallpaper(image)
-                    // Automatically switch to wallpaper mode when a photo is picked
-                    await settingsViewModel.updateBackgroundMode(.wallpaper)
-                },
-                onWallpaperRemove: {
-                    await settingsViewModel.removeWallpaper()
-                },
-                onBlurChange: { blur in
-                    Task { await settingsViewModel.updateBlurWallpaper(blur) }
-                },
-                onOpacityChange: { newOpacity in
-                    Task { await settingsViewModel.updateBackgroundOpacity(newOpacity) }
-                }
-            )
-            .task { await refreshBackgroundPreviewWeights() }
+        // Again on the way back from iOS Settings.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            await permission.checkAuthorizationStatus()
         }
     }
 
-    private var exportImportSection: some View {
-        SettingsExportImportSection(
-            onExport: {
-                showingExportSheet = true
-            },
-            onImport: {
-                // The first file is free, then CSV import is Pro: the same rule as the import
-                // tab and Ten's paperclip.
-                if premium.isPro || FreeUsageStore.shared.importsLeft > 0 {
-                    showingImportPicker = true
-                } else {
-                    showingImportPaywall = true
-                }
+    // MARK: - Rows
+
+    private var currencyRow: some View {
+        let currency = settingsViewModel.settings.baseCurrency
+        return UniversalRow(
+            String(localized: "settings.baseCurrency"),
+            icon: "dollarsign.circle",
+            value: "\(Formatting.currencySymbol(for: currency)) \(currency)",
+            accessory: .navigation {
+                CurrencyPickerView(
+                    selectedCurrency: currency,
+                    onSelect: { newCurrency in
+                        Task { await settingsViewModel.updateBaseCurrency(newCurrency) }
+                    }
+                )
             }
         )
     }
 
-    // MARK: - Notifications Section
-
-    private var notificationsSection: some View {
-        FormSection {
-            UniversalRow(
-                String(localized: "settings.insightSignals.title"),
-                icon: "bell.badge",
-                accessory: .navigation {
-                    InsightSignalSettingsView()
-                }
-            )
-            UniversalRow(
-                String(localized: "settings.spendingReminder.title"),
-                icon: "bell",
-                accessory: .navigation {
-                    SpendingReminderSettingsView()
-                }
+    /// The payments to check, or that a payment has recorded itself in the last 30 days.
+    private var autoCaptureRow: some View {
+        SettingsCountRow(
+            title: String(localized: "settings.autocapture.title"),
+            icon: "wave.3.right",
+            count: WalletReviewQueue(captures: captures, store: transactionStore).count,
+            value: captures.activity().isWorking ? String(localized: "settings.autocapture.working") : nil
+        ) {
+            SettingsAutoCaptureView(
+                transactionsViewModel: transactionsViewModel,
+                categoriesViewModel: categoriesViewModel,
+                accountsViewModel: accountsViewModel,
+                transactionStore: transactionStore
             )
         }
+        .accessibilityIdentifier("settings.autocapture")
     }
 
     #if DEBUG
-    private var experimentsSection: some View {
+    private var debugSection: some View {
         FormSection {
             UniversalRow(
                 String(localized: "settings.experiments"),
@@ -277,170 +184,6 @@ struct SettingsView: View {
         }
     }
     #endif
-
-    // MARK: - About Section
-
-    private var aboutSection: some View {
-        FormSection(header: String(localized: "settings.about")) {
-            // The App Store's review page, for anyone who wants to rate Tenra without waiting
-            // for Apple's prompt (docs/backlog/2026-12-07-more-ratings.md).
-            Button {
-                UsageEvents.shared.count(.rating(.settings))
-                openURL(RatingPromptService.writeReviewURL)
-            } label: {
-                UniversalRow(
-                    leadingIcon: .sfSymbol("star", color: AppColors.accent, size: AppIconSize.lg)
-                ) {
-                    Text(String(localized: "settings.rateApp"))
-                        .font(AppTypography.body)
-                        .foregroundStyle(AppColors.Text.primary)
-                } trailing: {
-                    Icon("arrow.up.right", size: AppIconSize.sm)
-                        .foregroundStyle(AppColors.Text.secondary)
-                }
-                // The whole row opens the page, not only its text.
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .rowDividerInset(AppIconSize.lg + AppSpacing.md)
-            if let url = URL(string: "https://dklapps.github.io/Tenra/privacy-policy.html") {
-                Link(destination: url) {
-                    UniversalRow(
-                        leadingIcon: .sfSymbol("hand.raised", color: AppColors.accent, size: AppIconSize.lg)
-                    ) {
-                        Text(String(localized: "settings.privacyPolicy"))
-                            .font(AppTypography.body)
-                            .foregroundStyle(AppColors.Text.primary)
-                    } trailing: {
-                        Icon("arrow.up.right", size: AppIconSize.sm)
-                            .foregroundStyle(AppColors.Text.secondary)
-                    }
-                }
-                // A link's label keeps the row's divider inset to itself: its icon and space.
-                .rowDividerInset(AppIconSize.lg + AppSpacing.md)
-            }
-            if let url = URL(string: "https://dklapps.github.io/Tenra/terms-of-use.html") {
-                Link(destination: url) {
-                    UniversalRow(
-                        leadingIcon: .sfSymbol("doc.text", color: AppColors.accent, size: AppIconSize.lg)
-                    ) {
-                        Text(String(localized: "settings.termsOfUse"))
-                            .font(AppTypography.body)
-                            .foregroundStyle(AppColors.Text.primary)
-                    } trailing: {
-                        Icon("arrow.up.right", size: AppIconSize.sm)
-                            .foregroundStyle(AppColors.Text.secondary)
-                    }
-                }
-                // A link's label keeps the row's divider inset to itself: its icon and space.
-                .rowDividerInset(AppIconSize.lg + AppSpacing.md)
-            }
-            UniversalRow(
-                leadingIcon: .sfSymbol("info.circle", color: AppColors.accent, size: AppIconSize.lg)
-            ) {
-                Text(String(localized: "settings.version"))
-                    .font(AppTypography.body)
-                    .foregroundStyle(AppColors.Text.primary)
-            } trailing: {
-                Text("\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"))")
-                    .font(AppTypography.bodySmall)
-                    .foregroundStyle(AppColors.Text.secondary)
-            }
-            // Support ID = RevenueCat app user ID. Tap to copy — users share it for
-            // purchase-issue support; also lets us grant promotional entitlements
-            // to a specific person from the RevenueCat dashboard.
-            if let supportID = premium.appUserID {
-                Button {
-                    UIPasteboard.general.string = supportID
-                    HapticManager.success()
-                    withAnimation(AppAnimation.contentSpring) { didCopySupportID = true }
-                    Task {
-                        try? await Task.sleep(for: .seconds(2))
-                        withAnimation(AppAnimation.contentSpring) { didCopySupportID = false }
-                    }
-                } label: {
-                    UniversalRow(
-                        leadingIcon: .sfSymbol("person.text.rectangle", color: AppColors.accent, size: AppIconSize.lg)
-                    ) {
-                        Text(String(localized: "settings.supportID"))
-                            .font(AppTypography.body)
-                            .foregroundStyle(AppColors.Text.primary)
-                    } trailing: {
-                        HStack(spacing: AppSpacing.xs) {
-                            Text(didCopySupportID
-                                 ? String(localized: "settings.supportID.copied")
-                                 : String(supportID.suffix(8)))
-                                .font(AppTypography.bodySmall)
-                                .foregroundStyle(AppColors.Text.secondary)
-                            Icon(didCopySupportID ? "checkmark" : "doc.on.doc", size: AppIconSize.sm)
-                                .foregroundStyle(AppColors.Text.secondary)
-                        }
-                    }
-                    // The whole row copies, not only its text.
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .rowDividerInset(AppIconSize.lg + AppSpacing.md)
-            }
-            // Launch health check + MetricKit crash/hang reports, shareable. In release builds
-            // too: that's where silent failures (like a paywall with nothing to sell) happen.
-            UniversalRow(
-                String(localized: "settings.diagnostics"),
-                icon: "stethoscope",
-                accessory: .navigation {
-                    DiagnosticsView()
-                }
-            )
-        }
-    }
-
-    private var cloudSection: some View {
-        SettingsCloudSection(
-            storageUsed: cloudSyncViewModel.storageUsed,
-            backupsDestination: CloudBackupsView(
-                cloudSyncViewModel: cloudSyncViewModel,
-                transactionCount: transactionsViewModel.allTransactions.count,
-                accountCount: accountsViewModel.accounts.count,
-                categoryCount: categoriesViewModel.customCategories.count
-            )
-        )
-    }
-
-    private var dangerZoneSection: some View {
-        SettingsDangerZoneSection(
-            onResetData: {
-                showingResetConfirmation = true
-            },
-            onResetLearning: {
-                showingVoiceLearningResetConfirmation = true
-            }
-        )
-    }
-
-    // MARK: - Background Preview Helpers
-
-    /// Compute top-expense category weights for the background preview on a
-    /// background thread so opening the page stays snappy.
-    private func refreshBackgroundPreviewWeights() async {
-        let ledger = transactionsViewModel.allTransactions
-        let counted = CountedMoney(accounts: transactionStore.accounts)
-        let currency = settingsViewModel.settings.baseCurrency
-        // Last 30 days is representative of "current" spend without needing the
-        // active TimeFilter — this view lives outside the home timeline scope.
-        let end = Date()
-        let start = Calendar.current.date(byAdding: .day, value: -30, to: end) ?? end
-
-        let weights = await Task.detached(priority: .userInitiated) {
-            SummaryCalculator.computeTopExpenseWeights(
-                transactions: counted.transactions(ledger),
-                filterStart: start,
-                filterEnd: end,
-                baseCurrency: currency
-            )
-        }.value
-
-        backgroundPreviewWeights = weights
-    }
 }
 
 // MARK: - Preview
@@ -454,14 +197,12 @@ struct SettingsView: View {
             accountsViewModel: coordinator.accountsViewModel,
             categoriesViewModel: coordinator.categoriesViewModel,
             transactionStore: coordinator.transactionStore,
-            depositsViewModel: coordinator.depositsViewModel,
-            loansViewModel: coordinator.loansViewModel,
             cloudSyncViewModel: coordinator.cloudSyncViewModel
         )
     }
-    // Required: the view reads `@Environment(PremiumManager.self)` for the Pro gate.
-    // A non-optional `@Environment(T.self)` traps when T isn't in the environment.
+    // Required: the sections read these from the environment, and a non-optional
+    // `@Environment(T.self)` traps when T isn't there.
+    .environment(coordinator)
     .environment(PremiumManager.shared)
-    // The Formats page (General) reads `@Environment(FormatSettings.self)`.
     .environment(coordinator.formatSettings)
 }

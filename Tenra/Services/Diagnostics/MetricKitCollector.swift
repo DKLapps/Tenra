@@ -4,7 +4,7 @@
 //
 //  MetricKit subscriber: keeps the diagnostic payloads iOS delivers (crashes, hangs, disk-write
 //  and CPU exceptions, slow launches) in DiagnosticPayloadStore, so they can be read in
-//  Settings → Diagnostics and shared. Without it a crash in the field left no trace the owner
+//  Settings › Help › Diagnostics and shared. Without it a crash in the field left no trace the owner
 //  could see. Metric payloads (daily aggregates) are not kept: only the diagnostics matter here.
 //
 //  MetricKit calls back on a background queue, so the type is nonisolated and only touches the

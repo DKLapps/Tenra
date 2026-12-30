@@ -65,8 +65,52 @@
 
 // MARK: - Settings
 "settings.title" = "Настройки";
-"settings.general" = "Общие настройки";
 "settings.baseCurrency" = "Базовая валюта";
+
+/* Settings: the main page and its sections */
+"settings.appearance.title" = "Вид и форматы";
+"settings.notifications.title" = "Уведомления";
+"settings.notifications.offInIOS" = "Выключены в iOS";
+"settings.autocapture.title" = "Автозапись оплат";
+"settings.autocapture.working" = "Работает";
+"settings.assistant.title" = "Ассистент Тэн";
+"settings.data.title" = "Данные и копии";
+"settings.help.title" = "Помощь";
+"settings.value.on" = "Вкл.";
+"settings.value.off" = "Выкл.";
+"settings.pro.card.subtitle" = "Счета, депозиты и Тэн без лимитов";
+"settings.pro.card.get" = "Оформить";
+"settings.pro.card.manage" = "Управлять";
+"settings.pro.card.billing" = "Оплата не прошла, Pro работает до %@";
+"settings.merchantLogos.hint" = "В операциях вместо иконки категории";
+"settings.notifications.reminders" = "Напоминания";
+"settings.notifications.spending" = "О тратах вечером";
+"settings.notifications.spending.hint" = "Только в дни, когда ничего не записано";
+"settings.notifications.statement" = "О новой выписке";
+"settings.notifications.statement.hint" = "Начнёт напоминать после первого импорта";
+"settings.notifications.signals.hint" = "Перерасход, подорожание подписок, низкий прогноз баланса и итоги недели";
+"settings.notifications.footer" = "Напоминание о списании включается в каждой подписке отдельно.";
+"settings.autocapture.review" = "Проверить оплаты";
+"settings.autocapture.review.hint" = "Tenra угадала категорию или счёт";
+"settings.autocapture.sources" = "Откуда записывать";
+"settings.autocapture.applePay" = "Из Apple Pay";
+"settings.autocapture.bank" = "Из уведомлений банка";
+"settings.autocapture.sources.footer" = "Настраивается один раз в приложении «Команды».";
+"settings.autocapture.memory" = "Что запомнила Tenra";
+"settings.assistant.chatter.hint" = "Приветствия и шутки в чате";
+"settings.assistant.character" = "Характер";
+"settings.assistant.voice" = "Голос";
+"settings.resetLearning.hint" = "Tenra забудет, с какого счёта вы обычно платите за каждую категорию";
+"settings.privacy.cloud" = "Тэн и облако";
+"settings.data.backups.iCloud" = "В iCloud, %@";
+"settings.data.backups.local" = "Только на этом iPhone, %@";
+"settings.data.backups.none" = "Копий пока нет";
+"settings.importData.hint" = "PDF или CSV из банка";
+"settings.resetData.hint" = "Резервные копии останутся";
+"settings.help.support" = "Написать в поддержку";
+"settings.help.purchase" = "Покупка Tenra Pro";
+"settings.help.forSupport" = "Если просит поддержка";
+
 "currency.title" = "Валюта";
 "currency.popular" = "Популярные";
 "currency.all" = "Все валюты";
@@ -75,7 +119,7 @@
 "currency.noResults.description" = "Попробуйте другое название или код.";
 "currency.customize" = "Настроить валюты";
 "currency.customizeAction" = "Настроить...";
-"settings.background" = "Фон";
+"settings.background" = "Фон Главной";
 "settings.merchantLogos" = "Логотипы магазинов";
 "home.hint.categories" = "Нажмите на категорию, чтобы добавить расход";
 "home.firstEntry.title" = "Запишем первую трату?";
@@ -107,7 +151,7 @@
 "incomeRepair.balance" = "Баланс изменится";
 "incomeRepair.balance.note" = "Вдвое больше суммы: расход убирается, а доход прибавляется.";
 "incomeRepair.failed" = "Не удалось исправить записи. Попробуйте ещё раз.";
-"settings.voiceLanguage" = "Язык голоса";
+"settings.voiceLanguage" = "Язык диктовки";
 "settings.voiceLanguage.app" = "Как в приложении";
 "settings.background.none" = "Без фона";
 "settings.background.gradient" = "Цвета расходов";
@@ -120,27 +164,23 @@
 "settings.background.opacityTitle" = "Цвет расходов";
 "settings.subcategories" = "Подкатегории";
 "settings.accounts" = "Счета";
-"settings.exportImport" = "Экспорт и импорт";
-"settings.importReminder" = "Напоминать о выписке";
 "settings.importReminder.off" = "Выкл.";
 "settings.importReminder.week" = "Каждую неделю";
 "settings.importReminder.twoWeeks" = "Раз в 2 недели";
 "settings.importReminder.month" = "Раз в месяц";
-"settings.importReminder.footer" = "После импорта выписки Tenra напомнит загрузить следующую: переводы и оплаты не через Apple Pay попадают в Tenra только с выпиской.";
 "importReminder.notification.title" = "Пора загрузить выписку";
 "importReminder.notification.body" = "Откройте PDF-выписку банка в Tenra, чтобы добавить переводы и оплаты, которые не записал Apple Pay.";
-"settings.exportData" = "Экспорт данных";
-"settings.importData" = "Импорт данных";
-"settings.dangerZone" = "Опасные действия";
-"settings.resetData" = "Полный сброс данных";
-"settings.resetLearning" = "Сбросить обученные предпочтения";
+"settings.exportData" = "Экспорт в CSV";
+"settings.importData" = "Загрузить выписку";
+"settings.resetData" = "Удалить все данные";
+"settings.resetLearning" = "Сбросить счета по категориям";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Удалить все данные?";
-"alert.deleteAllData.message" = "Все операции, счета и категории будут удалены без возможности восстановления.";
+"alert.deleteAllData.message" = "Удалятся счета, операции, категории, бюджеты, подписки, цели, долги, активы, чаты с Тэном и всё, что Tenra запомнила о магазинах и картах. Останутся резервные копии, настройки, гардероб Тэна и Tenra Pro.";
 "alert.deleteAllData.confirm" = "Удалить";
-"alert.resetLearning.title" = "Сбросить голосовые предпочтения?";
-"alert.resetLearning.message" = "Парсер забудет, какой счёт вы обычно выбираете для каждой категории. Это не удалит сами операции.";
+"alert.resetLearning.title" = "Сбросить счета по категориям?";
+"alert.resetLearning.message" = "Голосовой ввод, Siri и Тэн забудут, с какого счёта вы обычно платите за каждую категорию. Операции останутся.";
 "alert.resetLearning.confirm" = "Сбросить";
 "alert.importError.title" = "Ошибка импорта";
 
@@ -1092,7 +1132,6 @@
 "pdf.error.ocr %@" = "Ошибка при распознавании текста: %@";
 
 // MARK: - iCloud Sync
-"settings.cloud" = "Резервные копии";
 "settings.cloud.backups" = "Резервные копии";
 "settings.cloud.createBackup" = "Создать резервную копию";
 "settings.cloud.backupCreated" = "Резервная копия создана";
@@ -1448,22 +1487,18 @@
 // MARK: - Settings Pro Section
 
 "settings.pro.cta.title" = "Оформить Tenra Pro";
-"settings.pro.status.active" = "Активна";
 "settings.pro.plan.monthly" = "Месячная";
 "settings.pro.plan.annual" = "Годовая";
 "settings.pro.plan.lifetime" = "Навсегда";
 "settings.pro.status.renews" = "%1$@ · продлится %2$@";
 "settings.pro.status.expires" = "%1$@ · истекает %2$@";
 "settings.pro.status.billingIssue" = "Оплата не прошла";
-"settings.pro.status.until" = "%1$@ · Pro до %2$@";
 "settings.pro.founder" = "Бесплатно навсегда";
-"settings.pro.founder.subtitle" = "Вы один из первых пользователей: все функции Pro для вас бесплатны навсегда. Спасибо!";
 "settings.pro.manage" = "Управлять подпиской";
 "settings.pro.restore" = "Восстановить покупки";
 "settings.pro.redeemCode" = "Ввести промокод";
 "settings.pro.restore.none" = "Покупки не найдены";
 "settings.pro.restore.failed" = "Не удалось восстановить";
-"pro.page.subtitle" = "Все возможности Tenra без ограничений";
 
 /* MARK: - App Intents / Siri */
 "intent.log.title" = "Записать операцию";
@@ -1552,9 +1587,7 @@
 "intent.checkSpending.answer" = "Вы потратили %@.";
 
 /* MARK: - Settings: Siri & Shortcuts */
-"settings.siri.header" = "Siri и команды";
-"settings.siri.footer" = "Автоматизация в Быстрых командах сама записывает каждую оплату Apple Pay на терминале, не открывая Tenra.";
-"settings.merchants.title" = "Продавцы Wallet";
+"settings.merchants.title" = "Категории продавцов";
 "settings.merchants.footer" = "Оплаты у этих продавцов через автоматизацию Wallet записываются с этой категорией и подкатегорией. Нажмите на продавца, чтобы увидеть его платежи и изменить их, или удерживайте его и выберите «Забыть».";
 "settings.merchants.emptyTitle" = "Пока нет продавцов";
 "settings.merchants.emptyMessage" = "Здесь запоминается категория каждого продавца, у которого вы платите Apple Pay через автоматизацию Wallet, как только вы её выберете, подтвердите или исправите.";
@@ -1621,15 +1654,11 @@
 "transaction.linkSubscription.footer" = "Этот платёж займёт место планового списания подписки за тот период: сумма, дата и счёт будут как в банке. Tenra запомнит продавца, и его следующее списание объединится само.";
 "transaction.linkSubscription.emptyTitle" = "Нет подписок";
 "transaction.linkSubscription.emptyMessage" = "Сначала добавьте подписку, потом привяжите к ней списания.";
-"settings.cards.title" = "Карты Wallet";
+"settings.cards.title" = "Счета карт";
 "settings.cards.footer" = "Оплаты Apple Pay этими картами записываются на указанный счёт. Нажмите на карту, чтобы выбрать другой счёт, или удерживайте её и выберите «Забыть».";
 "settings.cards.emptyTitle" = "Карт пока нет";
 "settings.cards.emptyMessage" = "Когда автоматизация Wallet передаёт карту, Tenra запоминает здесь счёт, который вы для неё выбрали или подтвердили.";
 "settings.cards.accountDeleted" = "Счёт удалён";
-"settings.wallet.header" = "Wallet";
-"settings.wallet.merchants" = "Продавцы";
-"settings.wallet.cards" = "Карты";
-"settings.wallet.footer" = "Оплаты Apple Pay, записанные автоматизацией Wallet: проверьте угаданные, задайте категорию каждому продавцу и счёт каждой карте.";
 
 /* MARK: - Document import */
 "import.source.statement.title" = "Банковская выписка";
@@ -1935,7 +1964,6 @@
 "assistant.fact.remember" = "Тэн запомнит это";
 "assistant.fact.forget" = "Тэн забудет это";
 "assistant.fact.was" = "Было: %@";
-"settings.assistant.header" = "Ассистент";
 "settings.assistant.cloud" = "Ответы из облака";
 "settings.assistant.footer" = "Тэн отвечает с помощью Claude, модели от Anthropic. Если выключить, Тэн снова спросит, прежде чем следующий вопрос уйдёт с телефона.";
 "assistant.memory.title" = "Что Тэн знает обо мне";
@@ -2081,7 +2109,7 @@
 "assistant.chatter.aww" = "Ой, спасибо!";
 "assistant.chatter.sympathy" = "Эх…";
 "assistant.chatter.dizzy" = "Ой, всё кружится!";
-"settings.assistant.chatter" = "Тэн болтает";
+"settings.assistant.chatter" = "Реплики Тэна";
 
 /* Ten's wardrobe (DesignKit 4.12) */
 "assistant.wardrobe.title" = "Гардероб Тэна";
@@ -2524,7 +2552,7 @@
 "settings.spendingReminder.time" = "Время";
 "settings.spendingReminder.footer" = "Тэн напомнит только в дни, когда в Tenra ничего не записано, и будет писать реже, если вы не заглядываете.";
 "insights.topCategory.share" = "%1$@, %2$@ трат";
-"settings.formats" = "Форматы";
+"settings.formats" = "Даты и суммы";
 "formats.preview" = "Так это будет выглядеть";
 "formats.preview.week" = "Неделя";
 "formats.section.dates" = "Даты";

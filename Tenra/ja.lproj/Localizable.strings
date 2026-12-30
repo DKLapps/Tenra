@@ -65,8 +65,52 @@
 
 // MARK: - Settings
 "settings.title" = "設定";
-"settings.general" = "一般設定";
 "settings.baseCurrency" = "基準通貨";
+
+/* Settings: the main page and its sections */
+"settings.appearance.title" = "表示と形式";
+"settings.notifications.title" = "通知";
+"settings.notifications.offInIOS" = "iOSでオフ";
+"settings.autocapture.title" = "支払いの自動記録";
+"settings.autocapture.working" = "動作中";
+"settings.assistant.title" = "アシスタント・テン";
+"settings.data.title" = "データとバックアップ";
+"settings.help.title" = "ヘルプ";
+"settings.value.on" = "オン";
+"settings.value.off" = "オフ";
+"settings.pro.card.subtitle" = "口座も預金もテンも制限なし";
+"settings.pro.card.get" = "Proにする";
+"settings.pro.card.manage" = "管理";
+"settings.pro.card.billing" = "お支払いエラー。Proは%@まで使えます";
+"settings.merchantLogos.hint" = "取引でカテゴリのアイコンの代わりに表示";
+"settings.notifications.reminders" = "リマインダー";
+"settings.notifications.spending" = "夜の支出リマインダー";
+"settings.notifications.spending.hint" = "記録のない日だけ";
+"settings.notifications.statement" = "新しい明細書";
+"settings.notifications.statement.hint" = "最初の読み込みの後に始まります";
+"settings.notifications.signals.hint" = "予算オーバー、サブスクの値上げ、残高の低下予測、週間まとめ";
+"settings.notifications.footer" = "引き落としのリマインダーは各サブスクで設定します。";
+"settings.autocapture.review" = "支払いを確認";
+"settings.autocapture.review.hint" = "Tenraがカテゴリか口座を推測しました";
+"settings.autocapture.sources" = "記録元";
+"settings.autocapture.applePay" = "Apple Payから";
+"settings.autocapture.bank" = "銀行の通知から";
+"settings.autocapture.sources.footer" = "ショートカットアプリで一度だけ設定します。";
+"settings.autocapture.memory" = "Tenraが覚えたこと";
+"settings.assistant.chatter.hint" = "チャットでのあいさつや冗談";
+"settings.assistant.character" = "性格";
+"settings.assistant.voice" = "音声";
+"settings.resetLearning.hint" = "カテゴリごとにいつも使う口座をTenraが忘れます";
+"settings.privacy.cloud" = "テンとクラウド";
+"settings.data.backups.iCloud" = "iCloudに保存、%@";
+"settings.data.backups.local" = "このiPhoneのみ、%@";
+"settings.data.backups.none" = "バックアップはまだありません";
+"settings.importData.hint" = "銀行のPDFまたはCSV";
+"settings.resetData.hint" = "バックアップは残ります";
+"settings.help.support" = "サポートに問い合わせる";
+"settings.help.purchase" = "Tenra Proの購入";
+"settings.help.forSupport" = "サポートから求められたら";
+
 "currency.title" = "通貨";
 "currency.popular" = "よく使う通貨";
 "currency.all" = "すべての通貨";
@@ -75,7 +119,7 @@
 "currency.noResults.description" = "別の名前またはコードでお試しください。";
 "currency.customize" = "通貨をカスタマイズ";
 "currency.customizeAction" = "カスタマイズ…";
-"settings.background" = "背景";
+"settings.background" = "ホームの背景";
 "settings.merchantLogos" = "店舗のロゴ";
 "home.hint.categories" = "カテゴリをタップして支出を追加";
 "home.firstEntry.title" = "最初の支出を記録しましょうか？";
@@ -107,7 +151,7 @@
 "incomeRepair.balance" = "残高が変わります";
 "incomeRepair.balance.note" = "金額の2倍です。支出が取り消され、収入が加わります。";
 "incomeRepair.failed" = "記録を修正できませんでした。もう一度お試しください。";
-"settings.voiceLanguage" = "音声の言語";
+"settings.voiceLanguage" = "音声入力の言語";
 "settings.voiceLanguage.app" = "アプリと同じ";
 "settings.background.none" = "背景なし";
 "settings.background.gradient" = "支出カラー";
@@ -120,27 +164,23 @@
 "settings.background.opacityTitle" = "支出カラー";
 "settings.subcategories" = "サブカテゴリ";
 "settings.accounts" = "口座";
-"settings.exportImport" = "エクスポート・インポート";
-"settings.importReminder" = "明細書のリマインダー";
 "settings.importReminder.off" = "オフ";
 "settings.importReminder.week" = "毎週";
 "settings.importReminder.twoWeeks" = "2週間ごと";
 "settings.importReminder.month" = "毎月";
-"settings.importReminder.footer" = "銀行の明細書を読み込むと、次の明細書をTenraがお知らせします。Apple Pay以外の振込や支払いは明細書からのみ取り込まれます。";
 "importReminder.notification.title" = "明細書を読み込みましょう";
 "importReminder.notification.body" = "銀行のPDF明細書をTenraで開いて、Apple Payで記録されなかった振込や支払いを追加しましょう。";
-"settings.exportData" = "データをエクスポート";
-"settings.importData" = "データをインポート";
-"settings.dangerZone" = "危険な操作";
-"settings.resetData" = "すべてのデータをリセット";
-"settings.resetLearning" = "学習した設定をリセット";
+"settings.exportData" = "CSVに書き出す";
+"settings.importData" = "明細書を読み込む";
+"settings.resetData" = "すべてのデータを削除";
+"settings.resetLearning" = "カテゴリ別の口座をリセット";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "すべてのデータを削除しますか？";
-"alert.deleteAllData.message" = "すべての取引・口座・カテゴリが完全に削除されます。";
+"alert.deleteAllData.message" = "口座、取引、カテゴリ、予算、サブスク、目標、貸し借り、資産、テンとのチャット、店舗とカードについてTenraが覚えたことがすべて削除されます。バックアップ、設定、テンのワードローブ、Tenra Proは残ります。";
 "alert.deleteAllData.confirm" = "削除";
-"alert.resetLearning.title" = "音声入力の設定をリセットしますか？";
-"alert.resetLearning.message" = "各カテゴリでいつも選んでいる口座を、パーサーが忘れます。取引は削除されません。";
+"alert.resetLearning.title" = "カテゴリ別の口座をリセットしますか？";
+"alert.resetLearning.message" = "音声入力、Siri、テンが、カテゴリごとにいつも使う口座を忘れます。取引は残ります。";
 "alert.resetLearning.confirm" = "リセット";
 "alert.importError.title" = "インポートエラー";
 
@@ -1092,7 +1132,6 @@
 "pdf.error.ocr %@" = "テキスト認識エラー：%@";
 
 // MARK: - iCloud Sync
-"settings.cloud" = "バックアップ";
 "settings.cloud.backups" = "バックアップ";
 "settings.cloud.createBackup" = "バックアップを作成";
 "settings.cloud.backupCreated" = "バックアップを作成しました";
@@ -1448,22 +1487,18 @@
 // MARK: - Settings Pro Section
 
 "settings.pro.cta.title" = "Tenra Proを入手";
-"settings.pro.status.active" = "有効";
 "settings.pro.plan.monthly" = "月額プラン";
 "settings.pro.plan.annual" = "年額プラン";
 "settings.pro.plan.lifetime" = "買い切り(無期限)";
 "settings.pro.status.renews" = "%1$@ · %2$@に更新";
 "settings.pro.status.expires" = "%1$@ · %2$@に終了";
 "settings.pro.status.billingIssue" = "お支払いエラー";
-"settings.pro.status.until" = "%1$@・Proは%2$@まで";
 "settings.pro.founder" = "永久無料";
-"settings.pro.founder.subtitle" = "あなたは創設ユーザーです。すべてのPro機能を永久に無料でご利用いただけます。ありがとうございます!";
 "settings.pro.manage" = "サブスクリプションを管理";
 "settings.pro.restore" = "購入を復元";
 "settings.pro.redeemCode" = "コードを使用";
 "settings.pro.restore.none" = "購入が見つかりません";
 "settings.pro.restore.failed" = "復元できませんでした";
-"pro.page.subtitle" = "Tenraのすべてを制限なしで";
 
 /* MARK: - App Intents / Siri */
 "intent.log.title" = "取引を記録";
@@ -1552,9 +1587,7 @@
 "intent.checkSpending.answer" = "%@ 使いました。";
 
 /* MARK: - Settings: Siri & Shortcuts */
-"settings.siri.header" = "Siri とショートカット";
-"settings.siri.footer" = "ショートカットのオートメーションが、端末でのApple Payの支払いをTenraを開かずに自動で記録します。";
-"settings.merchants.title" = "Wallet の店舗";
+"settings.merchants.title" = "店舗のカテゴリ";
 "settings.merchants.footer" = "Wallet のオートメーションでこれらの店舗に支払うと、このカテゴリとサブカテゴリで記録されます。店舗をタップすると支払いを確認して変更でき、長押しして「忘れる」を選ぶと忘れます。";
 "settings.merchants.emptyTitle" = "まだ店舗はありません";
 "settings.merchants.emptyMessage" = "Wallet のオートメーションで Apple Pay を使って支払った店舗のカテゴリは、選ぶ、確認する、または修正すると、ここに記憶されます。";
@@ -1621,15 +1654,11 @@
 "transaction.linkSubscription.footer" = "この支払いは、その期間のサブスクリプションの予定請求に置き換わり、金額・日付・口座は銀行のとおりになります。Tenraは加盟店を覚えるので、次回の請求は自動でまとめられます。";
 "transaction.linkSubscription.emptyTitle" = "サブスクリプションがありません";
 "transaction.linkSubscription.emptyMessage" = "まずサブスクリプションを追加してから、ここで請求を紐づけてください。";
-"settings.cards.title" = "Wallet のカード";
+"settings.cards.title" = "カードの口座";
 "settings.cards.footer" = "これらのカードでの Apple Pay の支払いは、表示された口座に記録されます。別の口座を選ぶにはカードをタップ、忘れるには長押しして「忘れる」を選びます。";
 "settings.cards.emptyTitle" = "まだカードはありません";
 "settings.cards.emptyMessage" = "Wallet のオートメーションがカードを渡すと、そのカードに選んだ、または確認した口座を Tenra がここに記憶します。";
 "settings.cards.accountDeleted" = "削除された口座";
-"settings.wallet.header" = "Wallet";
-"settings.wallet.merchants" = "店舗";
-"settings.wallet.cards" = "カード";
-"settings.wallet.footer" = "WalletオートメーションがApple Payの支払いを記録します。推測された支払いを確認し、店舗ごとにカテゴリ、カードごとに口座を設定してください。";
 
 /* MARK: - Document import */
 "import.source.statement.title" = "銀行明細書";
@@ -1935,7 +1964,6 @@
 "assistant.fact.remember" = "テンがこれを覚えます";
 "assistant.fact.forget" = "テンがこれを忘れます";
 "assistant.fact.was" = "変更前: %@";
-"settings.assistant.header" = "アシスタント";
 "settings.assistant.cloud" = "クラウドで回答";
 "settings.assistant.footer" = "テンは Anthropic のモデル Claude で回答します。オフにすると、次の質問が端末から送られる前に改めて確認します。";
 "assistant.memory.title" = "テンが知っている私のこと";
@@ -2524,7 +2552,7 @@
 "settings.spendingReminder.time" = "時刻";
 "settings.spendingReminder.footer" = "Tenra に記録のない日だけテンがお知らせします。しばらく開かないと、お知らせは少なくなります。";
 "insights.topCategory.share" = "%1$@、支出の%2$@";
-"settings.formats" = "表示形式";
+"settings.formats" = "日付と金額";
 "formats.preview" = "表示例";
 "formats.preview.week" = "週";
 "formats.section.dates" = "日付";

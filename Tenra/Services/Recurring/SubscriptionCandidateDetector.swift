@@ -118,7 +118,7 @@ nonisolated enum SubscriptionCandidateDetector {
 
 /// Merchants the user said are not subscriptions ("Not a subscription" on a candidate).
 enum SubscriptionCandidateDismissals {
-    private static let key = "subscriptionCandidates.dismissed.v1"
+    static let key = "subscriptionCandidates.dismissed.v1"
 
     static func all(defaults: UserDefaults = .standard) -> Set<String> {
         Set(defaults.stringArray(forKey: key) ?? [])

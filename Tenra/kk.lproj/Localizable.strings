@@ -65,8 +65,52 @@
 
 // MARK: - Settings
 "settings.title" = "Баптаулар";
-"settings.general" = "Жалпы баптаулар";
 "settings.baseCurrency" = "Негізгі валюта";
+
+/* Settings: the main page and its sections */
+"settings.appearance.title" = "Көрініс және пішімдер";
+"settings.notifications.title" = "Хабарландырулар";
+"settings.notifications.offInIOS" = "iOS-та өшірулі";
+"settings.autocapture.title" = "Төлемдерді автожазу";
+"settings.autocapture.working" = "Істеп тұр";
+"settings.assistant.title" = "Ассистент Тэн";
+"settings.data.title" = "Деректер мен көшірмелер";
+"settings.help.title" = "Көмек";
+"settings.value.on" = "Қосулы";
+"settings.value.off" = "Өшірулі";
+"settings.pro.card.subtitle" = "Шоттар, депозиттер және Тэн шектеусіз";
+"settings.pro.card.get" = "Pro алу";
+"settings.pro.card.manage" = "Басқару";
+"settings.pro.card.billing" = "Төлем өтпеді, Pro соңғы күні: %@";
+"settings.merchantLogos.hint" = "Операцияларда санат белгішесінің орнына";
+"settings.notifications.reminders" = "Еске салулар";
+"settings.notifications.spending" = "Кешке шығындар туралы";
+"settings.notifications.spending.hint" = "Ештеңе жазылмаған күндері ғана";
+"settings.notifications.statement" = "Жаңа үзінді көшірме туралы";
+"settings.notifications.statement.hint" = "Алғашқы импорттан кейін басталады";
+"settings.notifications.signals.hint" = "Артық шығын, жазылымдардың қымбаттауы, баланстың төмен болжамы және апта қорытындысы";
+"settings.notifications.footer" = "Есептен шығару туралы еске салу әр жазылымда бөлек қосылады.";
+"settings.autocapture.review" = "Төлемдерді тексеру";
+"settings.autocapture.review.hint" = "Tenra санатты немесе шотты өзі болжады";
+"settings.autocapture.sources" = "Қайдан жазу керек";
+"settings.autocapture.applePay" = "Apple Pay-ден";
+"settings.autocapture.bank" = "Банк хабарландыруларынан";
+"settings.autocapture.sources.footer" = "«Жылдам командалар» қолданбасында бір рет бапталады.";
+"settings.autocapture.memory" = "Tenra не есте сақтады";
+"settings.assistant.chatter.hint" = "Чаттағы сәлемдесу мен әзіл";
+"settings.assistant.character" = "Мінезі";
+"settings.assistant.voice" = "Дауыс";
+"settings.resetLearning.hint" = "Tenra әр санатты әдетте қай шоттан төлейтініңізді ұмытады";
+"settings.privacy.cloud" = "Тэн және бұлт";
+"settings.data.backups.iCloud" = "iCloud-та, %@";
+"settings.data.backups.local" = "Тек осы iPhone-да, %@";
+"settings.data.backups.none" = "Көшірмелер әзірге жоқ";
+"settings.importData.hint" = "Банктен алынған PDF немесе CSV";
+"settings.resetData.hint" = "Сақтық көшірмелер қалады";
+"settings.help.support" = "Қолдау қызметіне жазу";
+"settings.help.purchase" = "Tenra Pro сатып алу";
+"settings.help.forSupport" = "Қолдау қызметі сұраса";
+
 "currency.title" = "Валюта";
 "currency.popular" = "Танымал";
 "currency.all" = "Барлық валюталар";
@@ -75,7 +119,7 @@
 "currency.noResults.description" = "Басқа атауды немесе кодты енгізіп көріңіз.";
 "currency.customize" = "Валюталарды баптау";
 "currency.customizeAction" = "Баптау...";
-"settings.background" = "Фон";
+"settings.background" = "Басты бет фоны";
 "settings.merchantLogos" = "Сатушы логотиптері";
 "home.hint.categories" = "Шығыс қосу үшін санатты басыңыз";
 "home.firstEntry.title" = "Алғашқы шығысты жазайық па?";
@@ -107,7 +151,7 @@
 "incomeRepair.balance" = "Баланс өзгереді";
 "incomeRepair.balance.note" = "Соманың екі еселенгені: шығыс алынып тасталады, кіріс қосылады.";
 "incomeRepair.failed" = "Жазбаларды түзету мүмкін болмады. Қайталап көріңіз.";
-"settings.voiceLanguage" = "Дауыс тілі";
+"settings.voiceLanguage" = "Диктант тілі";
 "settings.voiceLanguage.app" = "Қолданбадағыдай";
 "settings.background.none" = "Фонсыз";
 "settings.background.gradient" = "Шығыс түстері";
@@ -120,27 +164,23 @@
 "settings.background.opacityTitle" = "Шығыс түсі";
 "settings.subcategories" = "Ішкі санаттар";
 "settings.accounts" = "Шоттар";
-"settings.exportImport" = "Экспорт және импорт";
-"settings.importReminder" = "Үзінді көшірме туралы еске салу";
 "settings.importReminder.off" = "Өшірулі";
 "settings.importReminder.week" = "Апта сайын";
 "settings.importReminder.twoWeeks" = "2 апта сайын";
 "settings.importReminder.month" = "Ай сайын";
-"settings.importReminder.footer" = "Үзінді көшірмені импорттағаннан кейін Tenra келесісін жүктеуді еске салады: Apple Pay-ден тыс аударымдар мен төлемдер тек үзінді көшірме арқылы түседі.";
 "importReminder.notification.title" = "Үзінді көшірмені жүктейтін уақыт келді";
 "importReminder.notification.body" = "Apple Pay жазбаған аударымдар мен төлемдерді қосу үшін банктің PDF үзінді көшірмесін Tenra-да ашыңыз.";
-"settings.exportData" = "Деректерді экспорттау";
-"settings.importData" = "Деректерді импорттау";
-"settings.dangerZone" = "Қауіпті әрекеттер";
-"settings.resetData" = "Деректерді толық тазалау";
-"settings.resetLearning" = "Үйренген қалауларды тазалау";
+"settings.exportData" = "CSV-ге экспорттау";
+"settings.importData" = "Үзінді көшірмені жүктеу";
+"settings.resetData" = "Барлық деректерді жою";
+"settings.resetLearning" = "Санаттар бойынша шоттарды тазалау";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Барлық деректер жойылсын ба?";
-"alert.deleteAllData.message" = "Барлық операциялар, шоттар мен санаттар біржола жойылады.";
+"alert.deleteAllData.message" = "Шоттар, операциялар, санаттар, бюджеттер, жазылымдар, мақсаттар, қарыздар, активтер, Тэнмен чаттар және Tenra дүкендер мен карталар туралы есте сақтағанның бәрі жойылады. Сақтық көшірмелер, баптаулар, Тэннің гардеробы және Tenra Pro қалады.";
 "alert.deleteAllData.confirm" = "Жою";
-"alert.resetLearning.title" = "Дауыс қалаулары тазалансын ба?";
-"alert.resetLearning.message" = "Талдаушы әр санат үшін әдетте қай шотты таңдайтыныңызды ұмытады. Операцияларыңыз жойылмайды.";
+"alert.resetLearning.title" = "Санаттар бойынша шоттар тазалансын ба?";
+"alert.resetLearning.message" = "Дауыспен енгізу, Siri және Тэн әр санатты әдетте қай шоттан төлейтініңізді ұмытады. Операциялар қалады.";
 "alert.resetLearning.confirm" = "Тазалау";
 "alert.importError.title" = "Импорт қатесі";
 
@@ -1092,7 +1132,6 @@
 "pdf.error.ocr %@" = "Мәтінді тану қатесі: %@";
 
 // MARK: - iCloud Sync
-"settings.cloud" = "Сақтық көшірмелер";
 "settings.cloud.backups" = "Сақтық көшірмелер";
 "settings.cloud.createBackup" = "Сақтық көшірме жасау";
 "settings.cloud.backupCreated" = "Сақтық көшірме жасалды";
@@ -1448,22 +1487,18 @@
 // MARK: - Settings Pro Section
 
 "settings.pro.cta.title" = "Tenra Pro алу";
-"settings.pro.status.active" = "Белсенді";
 "settings.pro.plan.monthly" = "Айлық";
 "settings.pro.plan.annual" = "Жылдық";
 "settings.pro.plan.lifetime" = "Өмір бойғы қолжетімділік";
 "settings.pro.status.renews" = "%1$@ · Ұзарту күні: %2$@";
 "settings.pro.status.expires" = "%1$@ · Аяқталу күні: %2$@";
 "settings.pro.status.billingIssue" = "Төлем өтпеді";
-"settings.pro.status.until" = "%1$@ · Pro соңғы күні: %2$@";
 "settings.pro.founder" = "Мәңгі тегін";
-"settings.pro.founder.subtitle" = "Сіз алғашқы пайдаланушылардың бірісіз. Барлық Pro мүмкіндіктері сіз үшін мәңгі тегін. Рақмет!";
 "settings.pro.manage" = "Жазылымды басқару";
 "settings.pro.restore" = "Сатып алуларды қалпына келтіру";
 "settings.pro.redeemCode" = "Промокодты енгізу";
 "settings.pro.restore.none" = "Сатып алулар табылмады";
 "settings.pro.restore.failed" = "Қалпына келтіру мүмкін болмады";
-"pro.page.subtitle" = "Tenra-ның барлық мүмкіндіктері шектеусіз";
 
 /* MARK: - App Intents / Siri */
 "intent.log.title" = "Операцияны жазу";
@@ -1552,9 +1587,7 @@
 "intent.checkSpending.answer" = "Сіз %@ жұмсадыңыз.";
 
 /* MARK: - Settings: Siri & Shortcuts */
-"settings.siri.header" = "Siri және командалар";
-"settings.siri.footer" = "«Жылдам командалардағы» автоматтандыру терминалдағы әр Apple Pay төлемін Tenra-ны ашпай-ақ өздігінен сақтайды.";
-"settings.merchants.title" = "Wallet сатушылары";
+"settings.merchants.title" = "Сатушылардың санаттары";
 "settings.merchants.footer" = "Wallet автоматтандыруы арқылы осы сатушыларға жасалған төлемдер осы санатпен және ішкі санатпен жазылады. Сатушының төлемдерін көріп, өзгерту үшін оны басыңыз немесе басып тұрып, «Ұмыту» тармағын таңдаңыз.";
 "settings.merchants.emptyTitle" = "Әзірге сатушылар жоқ";
 "settings.merchants.emptyMessage" = "Wallet автоматтандыруы арқылы Apple Pay-мен төлеген әр сатушының санаты сіз оны таңдағаннан, растағаннан немесе түзеткеннен кейін осында есте сақталады.";
@@ -1621,15 +1654,11 @@
 "transaction.linkSubscription.footer" = "Бұл төлем сол кезеңдегі жазылымның жоспарлы төлемінің орнын алады: сомасы, күні мен шоты банктегідей болады. Tenra сатушыны есте сақтайды, оның келесі төлемі өзі біріктіріледі.";
 "transaction.linkSubscription.emptyTitle" = "Жазылымдар жоқ";
 "transaction.linkSubscription.emptyMessage" = "Алдымен жазылым қосыңыз, содан кейін оған төлемдерді байланыстырыңыз.";
-"settings.cards.title" = "Wallet карталары";
+"settings.cards.title" = "Карталардың шоттары";
 "settings.cards.footer" = "Осы карталармен жасалған Apple Pay төлемдері көрсетілген шотқа жазылады. Басқа шотты таңдау үшін картаны басыңыз немесе басып тұрып, «Ұмыту» тармағын таңдаңыз.";
 "settings.cards.emptyTitle" = "Әзірге карталар жоқ";
 "settings.cards.emptyMessage" = "Wallet автоматтандыруы картаны бергенде, Tenra сіз оған таңдаған немесе растаған шотты осында есте сақтайды.";
 "settings.cards.accountDeleted" = "Шот жойылды";
-"settings.wallet.header" = "Wallet";
-"settings.wallet.merchants" = "Сатушылар";
-"settings.wallet.cards" = "Карталар";
-"settings.wallet.footer" = "Wallet автоматтандыруы сақтаған Apple Pay төлемдері: болжанғандарын тексеріңіз, әр сатушыға санат, әр картаға шот белгілеңіз.";
 
 /* MARK: - Document import */
 "import.source.statement.title" = "Банк үзінді көшірмесі";
@@ -1935,7 +1964,6 @@
 "assistant.fact.remember" = "Тэн мұны есте сақтайды";
 "assistant.fact.forget" = "Тэн мұны ұмытады";
 "assistant.fact.was" = "Бұрын: %@";
-"settings.assistant.header" = "Ассистент";
 "settings.assistant.cloud" = "Бұлттан жауаптар";
 "settings.assistant.footer" = "Тэн Anthropic компаниясының Claude моделі арқылы жауап береді. Өшірілсе, келесі сұрағыңыз телефоннан жіберілмес бұрын Тэн қайта рұқсат сұрайды.";
 "assistant.memory.title" = "Тэн мен туралы не біледі";
@@ -2081,7 +2109,7 @@
 "assistant.chatter.aww" = "Ой, рақмет!";
 "assistant.chatter.sympathy" = "Әттең…";
 "assistant.chatter.dizzy" = "Ой, басым айналып кетті!";
-"settings.assistant.chatter" = "Тэн сөйлейді";
+"settings.assistant.chatter" = "Тэннің сөздері";
 
 /* Ten's wardrobe (DesignKit 4.12) */
 "assistant.wardrobe.title" = "Тэннің гардеробы";
@@ -2524,7 +2552,7 @@
 "settings.spendingReminder.time" = "Уақыт";
 "settings.spendingReminder.footer" = "Тэн Tenra-да ештеңе жазылмаған күндері ғана еске салады, ал сіз кірмесеңіз, сиректеу жазады.";
 "insights.topCategory.share" = "%1$@, шығындардың %2$@";
-"settings.formats" = "Пішімдер";
+"settings.formats" = "Күндер мен сомалар";
 "formats.preview" = "Осылай көрінеді";
 "formats.preview.week" = "Апта";
 "formats.section.dates" = "Күндер";

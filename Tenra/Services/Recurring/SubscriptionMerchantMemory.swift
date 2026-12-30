@@ -87,7 +87,7 @@ final class SubscriptionMerchantMemory {
         persist()
     }
 
-    /// Wipe everything. Exposed for tests.
+    /// Wipe everything: "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         snapshot = Snapshot(seriesByMerchant: [:], seriesSetByMerchant: [:], dismissed: [:])
         defaults.removeObject(forKey: Self.storageKey)

@@ -58,7 +58,7 @@ struct TransactionCard: View, Equatable {
 
     @Environment(TransactionStore.self) private var transactionStore
 
-    /// Settings → "Merchant logos" (on by default).
+    /// Settings › Appearance and formats › "Merchant logos" (on by default).
     @AppStorage(MerchantLogoStore.enabledKey) private var showsMerchantLogos = true
 
     init(

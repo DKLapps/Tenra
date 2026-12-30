@@ -78,7 +78,7 @@ struct InsightSignalSettingsView: View {
     }
 
     /// "Weekly summary (Mon, 9:00)": the digest comes on the first day of the week
-    /// (Settings › Formats), so the label names that day.
+    /// (Settings › Dates and amounts), so the label names that day.
     nonisolated static func digestLabel(calendar: Calendar) -> String {
         let symbols = calendar.shortStandaloneWeekdaySymbols
         let index = calendar.firstWeekday - 1

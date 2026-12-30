@@ -43,7 +43,7 @@ enum AssistantTopic: Equatable, Sendable {
     case asset(name: String)
     /// "For today" (its insight screen, InsightDetailView).
     case allowance
-    /// Help with Tenra itself (Settings › Assistant, "Ask Ten about the app").
+    /// Help with Tenra itself (Settings › Help, "Ask Ten about the app").
     case app
 
     /// Ready-made questions about it, in the app's language.

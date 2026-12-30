@@ -22,7 +22,7 @@
 //  The natural ceiling is the number of distinct merchants the user pays with
 //  Apple Pay, which stays small.
 //
-//  Settings → Wallet → Merchants (`MerchantCategoriesView`) lists
+//  Settings › Automatic recording › Merchant categories (`MerchantCategoriesView`) lists
 //  the remembered merchants: the user reassigns a category and subcategory or
 //  forgets a merchant there. `@Observable`, so that list follows every change.
 //
@@ -155,7 +155,7 @@ final class MerchantCategoryMemory {
         remember(categoryId: categoryId, subcategoryIds: subcategoryIds, forMerchant: merchant)
     }
 
-    /// Wipe everything. Exposed for tests.
+    /// Wipe everything: "Delete all data" (RememberedDataEraser) and the tests.
     func reset() {
         entries = [:]
         defaults.removeObject(forKey: Self.storageKey)

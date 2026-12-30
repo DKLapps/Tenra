@@ -4,7 +4,7 @@
 //
 //  Keeps the latest MetricKit diagnostic payloads (crashes, hangs, disk-write and CPU
 //  exceptions, slow launches) on disk, in Application Support/Diagnostics, so the owner can
-//  read them from Settings → Diagnostics and a user can share them. There is no backend:
+//  read them from Settings › Help › Diagnostics and a user can share them. There is no backend:
 //  nothing leaves the device unless the user shares it.
 //
 //  Each payload is saved as MetricKit's own JSON (`jsonRepresentation()`), next to an index
@@ -15,7 +15,7 @@
 
 import Foundation
 
-/// One saved payload, as listed in Settings → Diagnostics.
+/// One saved payload, as listed in Settings › Help › Diagnostics.
 nonisolated struct DiagnosticPayloadSummary: Codable, Equatable, Sendable, Identifiable {
     var id: String { fileName }
 

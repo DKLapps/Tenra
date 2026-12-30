@@ -311,6 +311,8 @@ final class SettingsViewModel {
 
         do {
             try await resetCoordinator.resetAllData()
+            // The widgets show today's figures and the categories until they are redrawn.
+            if let coordinator { await WidgetSnapshotBuilder.refresh(coordinator: coordinator) }
             coordinator?.resetOnboarding()
 
             // Add haptic feedback for successful reset

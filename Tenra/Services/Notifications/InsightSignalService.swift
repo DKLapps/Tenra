@@ -110,7 +110,7 @@ final class InsightSignalService {
     /// Random spacing between pushes selected in the same run.
     nonisolated static let minRunSpacing: TimeInterval = 2 * 3600
     nonisolated static let maxRunSpacing: TimeInterval = 4 * 3600
-    private static let historyKey = "insightSignals.history"
+    nonisolated static let historyKey = "insightSignals.history"
     /// Notification identifier prefix — AppDelegate routes taps on it to the Analytics tab.
     nonisolated static let notificationIdPrefix = "insightSignal_"
 

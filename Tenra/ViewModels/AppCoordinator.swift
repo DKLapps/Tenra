@@ -38,7 +38,7 @@ class AppCoordinator {
     @ObservationIgnored let insightsViewModel: InsightsViewModel
     @ObservationIgnored let cloudSyncViewModel: CloudSyncViewModel
 
-    /// How dates and amounts are written (Settings › Formats), on the App Group's defaults:
+    /// How dates and amounts are written (Settings › Dates and amounts), on the App Group's defaults:
     /// the same choices `FormatSettings.snapshot` reads before this exists, and the widget.
     /// A change goes through `formatsDidChange`; the tab roots rebuild on its `version`.
     @ObservationIgnored let formatSettings: FormatSettings
@@ -904,7 +904,7 @@ class AppCoordinator {
             self?.assistantModel?.forgot(texts)
         }
 
-        // Settings › Formats, or the phone's region: everything that writes dates and amounts.
+        // Settings › Dates and amounts, or the phone's region: everything that writes dates and amounts.
         formatSettings.onChange = { [weak self] formats in self?.formatsDidChange(formats) }
 
         // No initial sync here — TransactionStore is empty at this point. The first
@@ -1175,7 +1175,7 @@ class AppCoordinator {
 
     // MARK: - Private Methods
 
-    /// The date and amount formats changed (Settings › Formats, or the phone's region). The
+    /// The date and amount formats changed (Settings › Dates and amounts, or the phone's region). The
     /// snapshot (`FormatSettings.snapshot`, `AppCalendar`) is already the new one; this carries
     /// it everywhere text is written ahead of time. The screens rebuild on
     /// `formatSettings.version` (the tab roots, MainTabView's calendar), the time filter in

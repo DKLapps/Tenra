@@ -65,8 +65,52 @@
 
 // MARK: - Settings
 "settings.title" = "Ayarlar";
-"settings.general" = "Genel ayarlar";
 "settings.baseCurrency" = "Baz para birimi";
+
+/* Settings: the main page and its sections */
+"settings.appearance.title" = "Görünüm ve biçimler";
+"settings.notifications.title" = "Bildirimler";
+"settings.notifications.offInIOS" = "iOS'ta kapalı";
+"settings.autocapture.title" = "Otomatik kayıt";
+"settings.autocapture.working" = "Çalışıyor";
+"settings.assistant.title" = "Asistan Ten";
+"settings.data.title" = "Veriler ve yedekler";
+"settings.help.title" = "Yardım";
+"settings.value.on" = "Açık";
+"settings.value.off" = "Kapalı";
+"settings.pro.card.subtitle" = "Hesaplar, mevduatlar ve Ten sınırsız";
+"settings.pro.card.get" = "Pro'ya geç";
+"settings.pro.card.manage" = "Yönet";
+"settings.pro.card.billing" = "Ödeme alınamadı, Pro bitişi: %@";
+"settings.merchantLogos.hint" = "İşlemlerde kategori simgesi yerine";
+"settings.notifications.reminders" = "Hatırlatıcılar";
+"settings.notifications.spending" = "Akşam harcama hatırlatması";
+"settings.notifications.spending.hint" = "Yalnızca kayıt olmayan günlerde";
+"settings.notifications.statement" = "Yeni hesap özeti";
+"settings.notifications.statement.hint" = "İlk içe aktarımdan sonra başlar";
+"settings.notifications.signals.hint" = "Bütçe aşımı, abonelik zamları, düşük bakiye tahmini ve haftalık özet";
+"settings.notifications.footer" = "Ödeme hatırlatıcısı her aboneliğin içinde ayarlanır.";
+"settings.autocapture.review" = "Ödemeleri kontrol et";
+"settings.autocapture.review.hint" = "Tenra kategoriyi veya hesabı tahmin etti";
+"settings.autocapture.sources" = "Kaynaklar";
+"settings.autocapture.applePay" = "Apple Pay'den";
+"settings.autocapture.bank" = "Banka bildirimlerinden";
+"settings.autocapture.sources.footer" = "Kestirmeler uygulamasında bir kez kurulur.";
+"settings.autocapture.memory" = "Tenra'nın hatırladıkları";
+"settings.assistant.chatter.hint" = "Sohbette selamlar ve şakalar";
+"settings.assistant.character" = "Karakter";
+"settings.assistant.voice" = "Ses";
+"settings.resetLearning.hint" = "Tenra her kategoriyi genellikle hangi hesaptan ödediğini unutur";
+"settings.privacy.cloud" = "Ten ve bulut";
+"settings.data.backups.iCloud" = "iCloud'da, %@";
+"settings.data.backups.local" = "Yalnızca bu iPhone'da, %@";
+"settings.data.backups.none" = "Henüz yedek yok";
+"settings.importData.hint" = "Bankandan PDF veya CSV";
+"settings.resetData.hint" = "Yedekler kalır";
+"settings.help.support" = "Desteğe yaz";
+"settings.help.purchase" = "Tenra Pro satın alımı";
+"settings.help.forSupport" = "Destek isterse";
+
 "currency.title" = "Para Birimi";
 "currency.popular" = "Popüler";
 "currency.all" = "Tüm para birimleri";
@@ -75,7 +119,7 @@
 "currency.noResults.description" = "Farklı bir ad ya da kod dene.";
 "currency.customize" = "Para birimlerini özelleştir";
 "currency.customizeAction" = "Özelleştir...";
-"settings.background" = "Arka Plan";
+"settings.background" = "Ana Sayfa arka planı";
 "settings.merchantLogos" = "İşyeri logoları";
 "home.hint.categories" = "Harcama eklemek için bir kategoriye dokunun";
 "home.firstEntry.title" = "İlk harcamanı kaydedelim mi?";
@@ -107,7 +151,7 @@
 "incomeRepair.balance" = "Bakiye değişecek";
 "incomeRepair.balance.note" = "Tutarın iki katı: gider geri alınır, gelir eklenir.";
 "incomeRepair.failed" = "Kayıtlar düzeltilemedi. Yeniden deneyin.";
-"settings.voiceLanguage" = "Ses Dili";
+"settings.voiceLanguage" = "Dikte dili";
 "settings.voiceLanguage.app" = "Uygulamadaki gibi";
 "settings.background.none" = "Arka plan yok";
 "settings.background.gradient" = "Gider renkleri";
@@ -120,27 +164,23 @@
 "settings.background.opacityTitle" = "Gider rengi";
 "settings.subcategories" = "Alt Kategoriler";
 "settings.accounts" = "Hesaplar";
-"settings.exportImport" = "Dışa ve içe aktarma";
-"settings.importReminder" = "Hesap özeti hatırlatıcısı";
 "settings.importReminder.off" = "Kapalı";
 "settings.importReminder.week" = "Her hafta";
 "settings.importReminder.twoWeeks" = "2 haftada bir";
 "settings.importReminder.month" = "Her ay";
-"settings.importReminder.footer" = "Bir hesap özetini içe aktardıktan sonra Tenra bir sonrakini hatırlatır: Apple Pay dışındaki havaleler ve ödemeler yalnızca hesap özetiyle gelir.";
 "importReminder.notification.title" = "Hesap özeti zamanı";
 "importReminder.notification.body" = "Apple Pay'in kaydetmediği havale ve ödemeleri eklemek için bankanın PDF hesap özetini Tenra'da aç.";
-"settings.exportData" = "Verileri dışa aktar";
-"settings.importData" = "Verileri içe aktar";
-"settings.dangerZone" = "Tehlikeli bölge";
-"settings.resetData" = "Tüm verileri sıfırla";
-"settings.resetLearning" = "Öğrenilen tercihleri sıfırla";
+"settings.exportData" = "CSV'ye aktar";
+"settings.importData" = "Hesap özeti içe aktar";
+"settings.resetData" = "Tüm verileri sil";
+"settings.resetLearning" = "Kategori hesaplarını sıfırla";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Tüm veriler silinsin mi?";
-"alert.deleteAllData.message" = "Tüm işlemler, hesaplar ve kategoriler kalıcı olarak silinecek.";
+"alert.deleteAllData.message" = "Hesaplar, işlemler, kategoriler, bütçeler, abonelikler, hedefler, borçlar, varlıklar, Ten ile sohbetler ve Tenra'nın işyerleri ile kartlar hakkında hatırladığı her şey silinir. Yedekler, ayarlar, Ten'in gardırobu ve Tenra Pro kalır.";
 "alert.deleteAllData.confirm" = "Sil";
-"alert.resetLearning.title" = "Sesli giriş tercihleri sıfırlansın mı?";
-"alert.resetLearning.message" = "Ayrıştırıcı, her kategori için genellikle hangi hesabı seçtiğini unutacak. İşlemlerin silinmeyecek.";
+"alert.resetLearning.title" = "Kategori hesapları sıfırlansın mı?";
+"alert.resetLearning.message" = "Sesli giriş, Siri ve Ten her kategoriyi genellikle hangi hesaptan ödediğini unutur. İşlemlerin kalır.";
 "alert.resetLearning.confirm" = "Sıfırla";
 "alert.importError.title" = "İçe aktarma hatası";
 
@@ -1092,7 +1132,6 @@
 "pdf.error.ocr %@" = "Metin tanıma hatası: %@";
 
 // MARK: - iCloud Sync
-"settings.cloud" = "Yedekler";
 "settings.cloud.backups" = "Yedekler";
 "settings.cloud.createBackup" = "Yedek oluştur";
 "settings.cloud.backupCreated" = "Yedek başarıyla oluşturuldu";
@@ -1448,22 +1487,18 @@
 // MARK: - Settings Pro Section
 
 "settings.pro.cta.title" = "Tenra Pro'ya geç";
-"settings.pro.status.active" = "Etkin";
 "settings.pro.plan.monthly" = "Aylık";
 "settings.pro.plan.annual" = "Yıllık";
 "settings.pro.plan.lifetime" = "Ömür boyu erişim";
 "settings.pro.status.renews" = "%1$@ · %2$@ tarihinde yenilenir";
 "settings.pro.status.expires" = "%1$@ · %2$@ tarihinde sona erer";
 "settings.pro.status.billingIssue" = "Ödeme alınamadı";
-"settings.pro.status.until" = "%1$@ · Pro bitişi: %2$@";
 "settings.pro.founder" = "Sonsuza dek ücretsiz";
-"settings.pro.founder.subtitle" = "Kurucu kullanıcısınız. Tüm Pro özellikleri sizin için sonsuza dek ücretsiz. Teşekkürler!";
 "settings.pro.manage" = "Aboneliği yönet";
 "settings.pro.restore" = "Satın alımları geri yükle";
 "settings.pro.redeemCode" = "Kod kullan";
 "settings.pro.restore.none" = "Satın alım bulunamadı";
 "settings.pro.restore.failed" = "Geri yüklenemedi";
-"pro.page.subtitle" = "Tenra'nın tüm özellikleri, sınırsız";
 
 /* MARK: - App Intents / Siri */
 "intent.log.title" = "İşlem kaydet";
@@ -1552,9 +1587,7 @@
 "intent.checkSpending.answer" = "%@ harcadınız.";
 
 /* MARK: - Settings: Siri & Shortcuts */
-"settings.siri.header" = "Siri ve kısayollar";
-"settings.siri.footer" = "Bir Kestirmeler otomasyonu, terminaldeki her Apple Pay ödemesini Tenra'yı açmadan kendiliğinden kaydeder.";
-"settings.merchants.title" = "Wallet işyerleri";
+"settings.merchants.title" = "İşyeri kategorileri";
 "settings.merchants.footer" = "Bu işyerlerinde Wallet otomasyonuyla yapılan ödemeler bu kategori ve alt kategoriyle kaydedilir. Ödemelerini görmek ve değiştirmek için bir işyerine dokun, unutmak için basılı tutup Unut'u seç.";
 "settings.merchants.emptyTitle" = "Henüz işyeri yok";
 "settings.merchants.emptyMessage" = "Wallet otomasyonuyla Apple Pay ile ödeme yaptığın her işyerinin kategorisi, onu seçtiğin, onayladığın veya düzelttiğin anda burada hatırlanır.";
@@ -1621,15 +1654,11 @@
 "transaction.linkSubscription.footer" = "Bu ödeme, aboneliğin o dönemdeki planlı ödemesinin yerini alır; tutar, tarih ve hesap bankadaki gibi olur. Tenra satıcıyı hatırlar, sonraki ödemesi kendiliğinden birleşir.";
 "transaction.linkSubscription.emptyTitle" = "Abonelik yok";
 "transaction.linkSubscription.emptyMessage" = "Önce bir abonelik ekle, sonra ödemelerini buradan bağla.";
-"settings.cards.title" = "Wallet kartları";
+"settings.cards.title" = "Kart hesapları";
 "settings.cards.footer" = "Bu kartlarla yapılan Apple Pay ödemeleri gösterilen hesaba kaydedilir. Başka bir hesap seçmek için bir karta dokun, unutmak için basılı tutup Unut'u seç.";
 "settings.cards.emptyTitle" = "Henüz kart yok";
 "settings.cards.emptyMessage" = "Wallet otomasyonu kartı aktardığında Tenra, onun için seçtiğin veya onayladığın hesabı burada hatırlar.";
 "settings.cards.accountDeleted" = "Hesap silindi";
-"settings.wallet.header" = "Wallet";
-"settings.wallet.merchants" = "İşyerleri";
-"settings.wallet.cards" = "Kartlar";
-"settings.wallet.footer" = "Wallet otomasyonunun kaydettiği Apple Pay ödemeleri: tahmin edilenleri kontrol et, her işyerine bir kategori ve her karta bir hesap ata.";
 
 /* MARK: - Document import */
 "import.source.statement.title" = "Banka ekstresi";
@@ -1935,7 +1964,6 @@
 "assistant.fact.remember" = "Ten bunu hatırlayacak";
 "assistant.fact.forget" = "Ten bunu unutacak";
 "assistant.fact.was" = "Önceki: %@";
-"settings.assistant.header" = "Asistan";
 "settings.assistant.cloud" = "Buluttan cevaplar";
 "settings.assistant.footer" = "Ten, Anthropic’in modeli Claude ile cevap verir. Kapatırsan Ten, sonraki sorun telefondan çıkmadan önce yeniden sorar.";
 "assistant.memory.title" = "Ten benim hakkımda ne biliyor";
@@ -2081,7 +2109,7 @@
 "assistant.chatter.aww" = "Aa, teşekkürler!";
 "assistant.chatter.sympathy" = "Eyvah…";
 "assistant.chatter.dizzy" = "Ay, başım dönüyor!";
-"settings.assistant.chatter" = "Ten konuşkan";
+"settings.assistant.chatter" = "Ten'in sohbeti";
 
 /* Ten's wardrobe (DesignKit 4.12) */
 "assistant.wardrobe.title" = "Ten'in gardırobu";
@@ -2524,7 +2552,7 @@
 "settings.spendingReminder.time" = "Saat";
 "settings.spendingReminder.footer" = "Ten yalnızca Tenra'ya hiçbir şey yazılmayan günlerde hatırlatır; uğramazsan daha seyrek yazar.";
 "insights.topCategory.share" = "%1$@, harcamalardaki payı %2$@";
-"settings.formats" = "Biçimler";
+"settings.formats" = "Tarihler ve tutarlar";
 "formats.preview" = "Böyle görünecek";
 "formats.preview.week" = "Hafta";
 "formats.section.dates" = "Tarihler";

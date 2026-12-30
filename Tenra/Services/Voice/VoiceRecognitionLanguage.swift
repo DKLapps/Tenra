@@ -2,8 +2,8 @@
 //  VoiceRecognitionLanguage.swift
 //  Tenra
 //
-//  Which language voice input recognizes (docs/domains/voice.md): the choice in Settings →
-//  General → Voice language, else the language Tenra shows, so people speak the language they
+//  Which language voice input recognizes (docs/domains/voice.md): the choice in Settings ›
+//  Assistant Ten › Dictation language, else the language Tenra shows, so people speak the language they
 //  read. The choice exists for those who read one language and speak another (an English
 //  iPhone, Russian speech).
 //

@@ -1,0 +1,105 @@
+//
+//  SettingsRows.swift
+//  Tenra
+//
+//  Two rows of Settings that DesignKit's `UniversalRow(accessory:)` has no accessory for: one
+//  that opens a page of the site or the App Store, and one that opens a section and shows a
+//  count that needs attention. And how a settings page lays its sections out.
+//
+
+import SwiftUI
+
+/// A row that leaves the app for a web page: an arrow in place of the chevron.
+struct SettingsLinkRow: View {
+    let title: String
+    let icon: String
+    let url: URL
+    var onOpen: () -> Void = {}
+
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button {
+            onOpen()
+            openURL(url)
+        } label: {
+            UniversalRow(
+                leadingIcon: .sfSymbol(icon, color: AppColors.accent, size: AppIconSize.lg),
+                title: title
+            ) {
+                Icon("arrow.up.right", size: AppIconSize.sm)
+                    .foregroundStyle(AppColors.Text.secondary)
+            }
+            // The whole row opens the page, not only its text.
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityRemoveTraits(.isButton)
+        .accessibilityAddTraits(.isLink)
+        .rowDividerInset(AppIconSize.lg + AppSpacing.md)
+    }
+}
+
+/// A row that opens a page, with a badge while `count` is above zero and `value` otherwise. One
+/// link in both states: a row that changed its shape when the count reached zero would close the
+/// page under the person who has just dealt with the last item.
+struct SettingsCountRow<Destination: View>: View {
+    let title: String
+    let icon: String
+    var hint: String?
+    let count: Int
+    var value: String?
+    @ViewBuilder let destination: () -> Destination
+
+    var body: some View {
+        NavigationLink {
+            destination()
+        } label: {
+            UniversalRow(
+                leadingIcon: .sfSymbol(icon, color: AppColors.accent, size: AppIconSize.lg),
+                hint: hint,
+                title: title
+            ) {
+                HStack(spacing: AppSpacing.sm) {
+                    if count > 0 {
+                        Badge("\(count)")
+                    } else if let value {
+                        Text(value)
+                            .font(AppTypography.body)
+                            .foregroundStyle(AppColors.Text.secondary)
+                            .lineLimit(1)
+                    }
+                    DisclosureChevron()
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .rowDividerInset(AppIconSize.lg + AppSpacing.md)
+    }
+}
+
+/// A settings page: its sections in a column, its title inline.
+struct SettingsPage<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: AppSpacing.xl) {
+                content
+            }
+            .screenPadding()
+            .padding(.vertical, AppSpacing.md)
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+extension String {
+    /// What a settings row says about a switch behind it.
+    static func settingsState(_ isOn: Bool) -> String {
+        isOn ? String(localized: "settings.value.on") : String(localized: "settings.value.off")
+    }
+}

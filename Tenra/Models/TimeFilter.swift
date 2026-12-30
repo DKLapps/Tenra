@@ -59,7 +59,7 @@ enum TimeFilterPreset: String, CaseIterable, Codable {
             return (start, end)
             
         case .thisWeek:
-            // The week starts on the calendar's first weekday (Settings → Formats, else the region's).
+            // The week starts on the calendar's first weekday (Settings › Dates and amounts, else the region's).
             if let week = calendar.dateInterval(of: .weekOfYear, for: now) {
                 return (week.start, week.end)
             }
