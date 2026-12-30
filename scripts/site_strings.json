@@ -16,7 +16,7 @@
       "u_months": "месяцах",
       "u_years": "годах",
       "cta_button": "Скачать в App Store",
-      "cta_note": "iPhone, iOS 26 и новее. Данные хранятся на устройстве, вход в банк не нужен.",
+      "cta_note": "iPhone, iOS 26 и новее. Записи хранятся на устройстве, вход в банк не нужен.",
       "other_title": "Другие калькуляторы",
       "disclaimer": "Расчёт приблизительный: банк считает проценты по дням и может округлять иначе. Точные условия смотрите в договоре."
     },
@@ -26,7 +26,7 @@
       "card_title": "Tenra",
       "card_text": "Учёт денег на iPhone",
       "h1": "Tenra: все ваши деньги в одном приложении",
-      "lead": "Приватный учёт финансов на iPhone. Данные хранятся на устройстве, логин от банка не нужен.",
+      "lead": "Приватный учёт финансов на iPhone. Записи хранятся на устройстве, логин от банка не нужен.",
       "other_title": "Калькуляторы",
       "article": [
         ["h2", "Что умеет Tenra"],
@@ -39,7 +39,7 @@
           "Читает выписки банка в PDF и чеки с фотографии."
         ]],
         ["h2", "Приватность"],
-        ["p", "Tenra не просит логин и пароль от банка и не видит ваши счета. Все записи лежат на телефоне, резервная копия хранится в вашем iCloud."]
+        ["p", "Tenra не просит логин и пароль от банка и не видит ваши счета. Все записи лежат на телефоне, резервная копия хранится в вашем iCloud. Ответы Тэна из облака включаются только с вашего согласия, а анонимную статистику можно выключить в настройках."]
       ]
     },
     "deposit-calculator": {
@@ -134,7 +134,7 @@
       "u_months": "ай",
       "u_years": "жыл",
       "cta_button": "App Store-дан жүктеу",
-      "cta_note": "iPhone, iOS 26 және одан жаңа. Деректер құрылғыда сақталады, банкке кіру қажет емес.",
+      "cta_note": "iPhone, iOS 26 және одан жаңа. Жазбалар құрылғыда сақталады, банкке кіру қажет емес.",
       "other_title": "Басқа калькуляторлар",
       "disclaimer": "Есеп шамамен алынған: банк сыйақыны күн сайын есептейді және басқаша дөңгелектеуі мүмкін. Нақты шарттарды шарттан қараңыз."
     },
@@ -144,7 +144,7 @@
       "card_title": "Tenra",
       "card_text": "iPhone-да ақша есебі",
       "h1": "Tenra: барлық ақшаңыз бір қолданбада",
-      "lead": "iPhone-да қаржыны құпия есепке алу. Деректер құрылғыда сақталады, банк логині қажет емес.",
+      "lead": "iPhone-да қаржыны құпия есепке алу. Жазбалар құрылғыда сақталады, банк логині қажет емес.",
       "other_title": "Калькуляторлар",
       "article": [
         ["h2", "Tenra не істей алады"],
@@ -157,7 +157,7 @@
           "Банк үзінді көшірмесін PDF түрінде және чекті фотодан оқиды."
         ]],
         ["h2", "Құпиялылық"],
-        ["p", "Tenra банк логині мен құпиясөзін сұрамайды және шоттарыңызды көрмейді. Барлық жазба телефонда, сақтық көшірме өз iCloud-ыңызда сақталады."]
+        ["p", "Tenra банк логині мен құпиясөзін сұрамайды және шоттарыңызды көрмейді. Барлық жазба телефонда, сақтық көшірме өз iCloud-ыңызда сақталады. Тэннің бұлттан жауаптары тек келісіміңізбен қосылады, ал анонимді статистиканы баптаулардан өшіруге болады."]
       ]
     },
     "deposit-calculator": {
@@ -252,7 +252,7 @@
       "u_months": "months",
       "u_years": "years",
       "cta_button": "Download on the App Store",
-      "cta_note": "iPhone, iOS 26 or later. Your data stays on the device, no bank login.",
+      "cta_note": "iPhone, iOS 26 or later. Your records are kept on the device, no bank login.",
       "other_title": "Other calculators",
       "disclaimer": "An estimate: banks count interest by the day and may round differently. Check your agreement for the exact terms."
     },
@@ -262,7 +262,7 @@
       "card_title": "Tenra",
       "card_text": "Money tracking on iPhone",
       "h1": "Tenra: all your money in one app",
-      "lead": "Private finance tracking on iPhone. Your data stays on the device, and Tenra never asks for a bank login.",
+      "lead": "Private finance tracking on iPhone. Your records are kept on the device, and Tenra never asks for a bank login.",
       "other_title": "Calculators",
       "article": [
         ["h2", "What Tenra does"],
@@ -275,7 +275,7 @@
           "Reads bank statements in PDF and receipts from a photo."
         ]],
         ["h2", "Privacy"],
-        ["p", "Tenra never asks for your bank login and never sees your accounts. Every record is kept on your phone, and the backup goes to your own iCloud."]
+        ["p", "Tenra never asks for your bank login and never sees your accounts. Every record is kept on your phone, and the backup goes to your own iCloud. Ten's answers from the cloud start only after you agree, and the anonymous usage statistics can be turned off in Settings."]
       ]
     },
     "deposit-calculator": {
