@@ -1,11 +1,10 @@
 ---
-status: blocked
+status: done
 type: growth
 priority: 1
 size: m
 created: 2026-12-07
-updated: 2026-12-23
-needs-owner: "after 2026-12-28, the number of ratings in KZ (App Store Connect → Ratings and Reviews): a cloud session cannot read star-only ratings"
+updated: 2026-12-30
 branch: claude/wizardly-bardeen-bri3lu
 pr: 173
 ---
@@ -28,11 +27,9 @@ Done when:
   `app-stats`;
 - shipped in 1.11 and the ratings count is in `docs/promotion-plan.md` §6 two weeks later.
 
-Status 2026-12-23: everything but the count is done. PR 173 is in the store since 1.11 (sent
-2026-12-12, in the store by 2026-12-14). `app-stats` shows the window asked for 35 times and the
-Settings row tapped once by 2026-12-20. One written review came, four stars, KZ, 2026-12-19. Left: the
-number of ratings two weeks after the release (from 2026-12-28) into
-[promotion-plan.md](../promotion-plan.md) §6, against 5 before it.
+Result: PR 173 is in the store since 1.11. 8 ratings in KZ, 4.75 on average, on 2026-12-28, against 5
+before the release ([promotion-plan.md](../../promotion-plan.md) §6). `app-stats` by 2026-12-20: the window
+asked for 35 times, the Settings row tapped once.
 
 Notes:
 - Why so few now: `RatingPromptService` asks only after 5 own entries and a return, which 16% of

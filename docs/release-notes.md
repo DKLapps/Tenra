@@ -3,8 +3,8 @@
 1.12 is in the store (build 106; its notes: [archive/release-notes-1.12.md](archive/release-notes-1.12.md)).
 **The next version is 1.13**, not submitted. On 2026-12-25 the owner chose to put everything that was
 kept for a later version into it ("Давай все выкатим в 1.13"), so build 116 (24.12, `a56500a`) is
-superseded: the build that goes is the one named in «Before 1.13 goes». Builds 108 to 116:
-[promotion-plan.md](promotion-plan.md) §1.
+superseded: the build that goes is the one named in «Before 1.13 goes». Its earlier
+builds: [the archive](archive/promotion-plan-2026-10-to-12.md), «Релизы».
 
 The steps of a release, the same for every version: [release.md](release.md). Here is only what is
 particular to 1.13: What's New in 14 blocks, what the version brings, its phone checks and what is
@@ -276,7 +276,7 @@ Tenra의 새로운 기능:
 - **A brand's logo on every point** (2026-12-20): a combined point without a logo of its own
   (a legal name like «riteyl grupp kazahs» in Zara) shows the brand's logo ([domains/logos.md](domains/logos.md)).
 - **Link payments**: the empty state is no longer squeezed to its icon's width (PR 226).
-- DesignKit 9.9.1.
+- DesignKit 9.32.0.
 - **Fixes of the December audit**: a series in an income category generates income (records made
   before change only from the list Home offers, `IncomeRepairView`); "Never" in the edit screen and Resume neither add nor drop
   occurrences ([domains/recurring.md](domains/recurring.md)); a category's yearly total, the
@@ -305,13 +305,12 @@ Tenra의 새로운 기능:
 - **First-day analytics** ([domains/analytics.md](domains/analytics.md)): `open_via`,
   `entry_form`, `hint`, `nudge`, and `entry_method` on `entry`. The Worker with the new
   values is deployed (2026-12-22).
-- **Ten's refusal where the cloud does not answer** (the owner, 2026-12-24; after build 116, so
-  only in a later build): the repeated answer in Russia and Belarus says how to record an expense
+- **Ten's refusal where the cloud does not answer** (the owner, 2026-12-24): the repeated answer in Russia and Belarus says how to record an expense
   and has a button to the add form ([domains/assistant.md](domains/assistant.md) §10). Two
   countries only, so not in What's New.
 
 - **Budget pace, upcoming payments, talking to Ten** (the owner's approval of the mockups,
-  2026-12-24; after build 116): a category with a budget shows its current period
+  2026-12-24): a category with a budget shows its current period
   (`SpendPaceChart`); Finances and "For today" open "Upcoming payments"
   ([domains/recurring.md](domains/recurring.md)); while the chat's microphone listens, Ten is in
   the middle of the screen with the words under him. Home is as it was.
@@ -329,8 +328,8 @@ Tenra의 새로운 기능:
 - **Right figures in Analytics** (the owner, 2026-12-30, [domains/insights.md](domains/insights.md)):
   a period under way is compared with the same days of the one before, an ordinary month is an
   average of full months, the month's forecast counts each regular payment once, and an account
-  outside the total balance counts neither on Home nor in Analytics. The Worker with its new
-  counters goes out before the build ([domains/analytics.md](domains/analytics.md)).
+  outside the total balance counts neither on Home nor in Analytics. The Worker takes its
+  new counts since 2026-12-30 ([domains/analytics.md](domains/analytics.md)).
 
 - **Four looks for Ten, each a character** (the owner, 2026-12-25,
   [decisions/2026-12-25-ten-looks-have-characters.md](decisions/2026-12-25-ten-looks-have-characters.md)): the
@@ -393,7 +392,7 @@ The rest:
   the orb stops, then «Спросить Тэна» sends and «Сказать заново» listens again; closing the sheet
   turns the microphone off (no orange dot).
 
-- **Ten, a drop** (new in this build, light and dark): Home's button, the chat's header, the voice screen
+- **Ten, a drop** (new in 1.13, light and dark): Home's button, the chat's header, the voice screen
   and the wardrobe. Drag a finger over Ten, tap, pull and let go: the glass bends, the face
   follows, the phone answers with a tap. Tilt the phone: the light inside shifts. In the wardrobe
   put on each thing that is open: it sits on the head or over the eyes, and stays there while
@@ -439,38 +438,58 @@ The rest:
 
 The steps are in [release.md](release.md); for this version:
 
-- **Server** (step 2): deployed on 2026-12-24 from `9e11f9e` (Actions run 51626147227), the last change of
-  `server/assistant` in `main`: it takes the `moment: wardrobe` count. Nothing after it adds a value;
-  nothing is waiting to be deployed.
-- **Build** (step 3): 123 from `19d945d` (2026-12-30, DesignKit 9.32.0), the last one for 1.13: the free limits
-  (PR 294), the amount in the middle of the forms and the new transfer form (PR 297), the two forecasts in
-  Analytics (PR 299), forms that close with no question (PR 302), the category screens' soft edge (PR 298
-  and 303). It has the fix of the crash on 1 and 2 February with a budget that resets on the 30th or 31st
-  (PR 282; 1.12 has that crash too, so 1.13 has to be out before the end of January). Earlier builds do not
-  go. The owner checked 123 on the iPhone on 2026-12-30 and chose to fix the card "Regular payments" in
-  Analytics first, so one more build follows. **To do before the submission:** select that build
-  (`prepare-version` with its number); What's New, the App Review notes and the descriptions are in App Store
-  Connect since 2026-12-30, with the free limits. Nothing is submitted.
+- **Order** (the owner, 2026-12-29): every task meant for 1.13 is finished first, then the owner checks the final
+  build, then says yes to sending it. Nothing is submitted.
+- **Server** (step 2): deployed on 2026-12-30 from `49176c5` (Actions run 52701301051): it takes the counts of
+  PR 308 (`insight_card`, `insight_period`, `feature: analytics`). Nothing in `server/assistant` on `main` is newer.
+  A later stage of Analytics that adds a value needs a deploy of its own **before** its TestFlight build: the
+  Worker refuses a whole batch with one value it does not know. Write the date and the commit here.
+- **Build** (step 3): 123 from `19d945d` (2026-12-30) is the last one in TestFlight; it does not go. After it 1.13
+  also takes the card "Regular payments" (PR 301) and the right figures (PR 308), both in `main`, the rest of the
+  Analytics plan ([plan](plans/2026-12-30-analytics-screen.md); the owner, 2026-12-30) and Ten's first-entry card
+  with "Save". On 18 January the owner decides what to leave out if something is not ready. 1.13 has to be out
+  before the end of January: 1.12 crashes on 1 and 2 February with a budget that resets on the 30th or 31st
+  (fixed by PR 282).
+- **To do with the final build, before the submission**: `prepare-version` with its number; What's New and the App
+  Review notes with what came after 123, then `review-notes --apply`; the store pictures of Analytics again if its
+  screen changes.
 - **Release date** (step 9): set to manual (`release-date --manual`) since 2026-12-30, so that 1.13 cannot go out
   before the nomination starts on 5 January. The owner names the day: `release-date --on` before the submission,
   or the release button in App Store Connect after the approval.
-- **Phone checks** (step 4): done by the owner on 123 (2026-12-30); on the next build only the card
-  "Regular payments".
-- **Texts** (step 5): What's New is above, the App Review notes below. The descriptions in eleven
-  languages said that deposits and loans need Tenra Pro: `appstore/metadata.json` has the new words
-  (`push-metadata --apply`).
-- **Store pictures** (step 6): taken again on 2026-12-25 in all 14 sets, with Ten as the drop, the grey
-  cards, the accounts as cards; the header and the search art too (`screenshots/art/`). They go on the
-  version with `push-version-screenshots`, on the custom pages with `push-custom-pages` and
-  `push-creatives --version 1.13 --pages`, before the submission.
+- **Phone checks** (step 4): done by the owner on 123 (2026-12-30). On the final build: Analytics from top to
+  bottom, the first-entry card and "Save" on a fresh install, and an update over 1.12.
+- **Texts** (step 5): What's New is above, the App Review notes below; both and the descriptions with the free
+  limits are in App Store Connect since 2026-12-30. `appstore/metadata.json` is ahead of it: it drops the one-time
+  purchase from six descriptions, says in ru, en-GB and uk where the records are kept, and gives the privacy
+  policy its address on `dklapps.github.io` in every locale (the store links the old host, which answers 404 and
+  redirects by a script). `push-metadata`, read the table with the support and marketing addresses, then
+  `push-metadata --apply`.
+- **Store pictures** (step 6): the screenshots of 2026-12-25 are on the version in all 14 sets (10 of 10) and on the
+  custom pages in preparation. Whether the header and the search art (`push-creatives --version 1.13 --pages`) are
+  on the version is not confirmed: check before the submission.
 - **The owner's yes** (step 8) for the version and the build that carries all of it.
 - **Timing**: the featuring nomination names 1.13 and the window 05.01-26.01.2027
   ([plan-growth.md](plan-growth.md) §3). If the version comes out before 5 January, the nomination's start
   and its words "planned for January 2027" have to change; a new sending to Apple waits for the
   owner's own yes. The nomination Apple has still says that deposits, loans, debts and assets are Pro; the
   words with the free limits are in `appstore/nomination.json` and go with the same yes.
-- **On the release day**: Ten's guide on what is free
-  ([backlog](backlog/2026-12-29-ten-guide-free-limits.md)), then step 10.
+- **On the release day**, besides step 10 (until then 1.12 is in the store, and these words are wrong for it):
+  - Ten's guide on what is free ([backlog](backlog/2026-12-29-ten-guide-free-limits.md));
+  - `docs/public/support.html`, a question after "How do I cancel Tenra Pro?":
+    - EN **What is free and what does Tenra Pro add?** Every section is open. For free you can keep 3 accounts,
+      1 deposit, 1 loan, 1 asset and 3 open personal debts, record 10 entries a month by voice, import 1 file and
+      ask Ten 10 questions a month (30 in the first week). Tenra Pro lifts these limits and adds price estimates of
+      a home or a car from listings.
+    - RU **Что бесплатно и что даёт Tenra Pro?** Открыты все разделы. Бесплатно: 3 счёта, 1 депозит, 1 кредит,
+      1 актив, 3 открытых личных долга, 10 записей голосом в месяц, 1 файл выписки и 10 вопросов Тэну в месяц
+      (30 в первую неделю). Tenra Pro снимает лимиты и добавляет оценку квартиры или машины по объявлениям.
+  - the same page, the answer on deleting the app: EN "only the counts of what you used for free stay (Ten's
+    answers, voice records, imported files)", RU «остаются только счётчики бесплатного: ответы Тэна, записи голосом,
+    импортированные файлы»;
+  - [threads.md](threads.md) «Правда о приложении»: «с 1.13 открыты все разделы: бесплатно 3 счёта, по одному
+    депозиту, кредиту и активу, 3 долга, 10 записей голосом в месяц, 1 файл; Tenra Pro снимает лимиты
+    ([domains/premium.md](domains/premium.md), Free limits)», and the queued posts and replies of
+    `social/threads.json` stop saying that deposits, loans, debts, assets, voice and statements are only in Pro.
 
 **App Review notes**, in English, set from this block by `asc.py review-notes --version 1.13 --apply`:
 
@@ -493,5 +512,5 @@ The assistant answers through Claude by Anthropic only after the person turns cl
 
 Tenra Pro features can be tried with a sandbox purchase on the paywall: Settings, the "Get Tenra Pro" button at the top. Every section is open without it, with free limits: 3 accounts, 1 deposit, 1 loan, 3 open personal debts, 1 asset, 10 voice records a month, 1 imported file, and questions to Ten (30 in the first week, then 10 a month). Tenra Pro lifts them; adding one more past a limit opens the paywall. Goals have no limit. Only the estimate of an asset's price from listings needs Tenra Pro from the start.
 
-Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id, there also with how many accounts, deposits, loans, debts and assets are kept (0 to 4 or "5+"). No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
+Anonymous usage statistics: the app counts how far people get (onboarding steps, the first visit of each screen, the number of own records in ranges, the add form opened and saved, what opened the app, the paywall shown, a trial started, the days a person comes back, how Ten's answers end, which kinds of cards are opened in Analytics and the period chosen there) and sends the counts to Tenra's own server with no identifier, and the same events, error reports and crash reports to PostHog under a random install id, there also with how many accounts, deposits, loans, debts and assets are kept (0 to 4 or "5+"). No name, email, amounts, texts, names of categories or merchants, and no session replay. RevenueCat's anonymous app user id is joined to that random id so trials and renewals can be counted. It is on by default; Settings > Privacy > "Anonymous usage statistics" turns all of it off, and the privacy policy describes it. Nothing is used for tracking.
 ```

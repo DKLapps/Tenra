@@ -70,7 +70,8 @@ with `CurrencyConverter.convertSync`, the amount itself as the cold-cache fallba
   latest point, else the purchase, else when it was added) more than six months ago for real
   estate and transport, twelve for the rest. Its card shows an "Out of date" badge (the list moves
   its day at midnight), its screen a banner that opens "Update value" (or the estimate from
-  listings, once available), and Ten writes once a half-year (below).
+  listings, once available), and Ten writes once a half-year (below; for now sooner,
+  [backlog](../backlog/2026-12-30-ten-messages-repeat-after-90-days.md)).
 - **Gain**: value − purchase price, and as a percent of it; none without a purchase price (an
   inheritance, a gift). For a sold asset it is the result of the sale.
 - **Growth a year**: `(value / price)^(1 / years) − 1`, only once a year has passed since the
@@ -178,7 +179,7 @@ its value now as a valuation of today; `draft_asset_valuation` a value, or an ar
 per unit from listings, multiplied on the phone. Both are `source: .assistant`, saved and undone
 through `AssetStore` on the confirm card. `estimate_asset_value` (the same `AssetEstimateRequest` as the screen's sheet) values a held asset by comparable
 listings found by a web search on Ten's server (`POST /v1/valuation`, [assistant.md](assistant.md)
-§8; off until the version that ships it): it sends the characteristics saved in the form with
+§8; Tenra Pro only, 10 a month): it sends the characteristics saved in the form with
 what the user said in the chat over them, and `get_assets` lists them (`characteristics`) with
 what an estimate still needs (`missing_for_estimate`), so Ten asks only for that (a flat's city
 and area, a car's make, model and year) or estimates right away; it shows the median and range

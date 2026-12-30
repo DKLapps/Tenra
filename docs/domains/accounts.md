@@ -102,6 +102,8 @@ The transfer and top-up screen (`availableSourceAccounts` / `availableTargetAcco
 
 `AccountsManagementView` shows a `CardStack` of `AccountWalletCard`s while browsing: a tap opens the account, a long press shows Edit and Delete. Selecting and reordering (the toolbar) switch to `CardList`, where every row is whole. The total above the stack is `AccountsTotal.sum`, the Finances card's own arithmetic: without the accounts left out of the balance, and then its label says so. The colour of a card is its logo's (`DominantColorExtractor`, through DesignKit's `WalletCard`).
 
+Three regular accounts are free (`FreeLimit.accounts`, deposits and loans not counted); past them "+" opens the paywall ([premium.md](premium.md), Free limits). `includeInBalance == false` takes an account out of the total, and its income and expenses out of Home and Analytics ([insights.md](insights.md)).
+
 ## Caveats
 
 - `accountAggregatesByAccountId` is `@ObservationIgnored`; see View-layer subscriptions for what makes a body re-read it.

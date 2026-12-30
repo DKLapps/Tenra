@@ -97,18 +97,20 @@ never make a network call: they pass `ConversionPolicy.cachedOnly` and treat
 the exchange rate once on a cache miss and otherwise queues the payment (§6, owner's decision
 2026-10-19).
 
-### 2.3 Pro gate
+### 2.3 What is free
 
-Logging a single operation via Siri is free for everyone; the in-app Voice tab stays
-Pro-gated. Only the first operation of a phrase is saved. When `parseMulti` returns more
+Logging a single operation via Siri is free for everyone and spends no free voice record; the
+in-app Voice tab is free for 10 records a month, then Tenra Pro ([premium.md](premium.md), Free
+limits). Only the first operation of a phrase is saved. When `parseMulti` returns more
 than one and the user is not Pro, the dialog says what was saved and how many operations were
 left out, and that logging several at once is part of Tenra Pro
-(`intent.log.savedWithProHint`).
+(`intent.log.savedWithProHint`; true for Siri alone since 1.13,
+[backlog](../backlog/2026-12-30-siri-several-operations-hint.md)).
 
 ### 2.4 Discoverability
 
-- Settings → **Siri & Shortcuts** (`SettingsSiriSection`): one row, the step-by-step guide to
-  the Wallet automation (§6.1). Right under it, Settings → **Wallet** (`SettingsWalletSection`):
+- Settings → **Siri & Shortcuts** (`SettingsSiriSection`): the step-by-step guide to
+  the Wallet automation (§6.1) and, on iOS 27, a second row, the bank notifications' (§7.4). Right under it, Settings → **Wallet** (`SettingsWalletSection`):
   To review, the merchants and cards lists (§6) and the merchant logos switch. No example
   phrases and no `ShortcutsLink` (owner's decision, 2026-10-21): the system surfaces the App
   Shortcuts itself (`TenraShortcuts`).
@@ -236,7 +238,7 @@ The project default isolation is `MainActor`, so intents and services are MainAc
   Phrase authoring is not translation: each locale needs phrasings people would actually say.
 - **Intent titles, parameter prompts, dialogs, snippet copy** use `LocalizedStringResource`
   from `Localizable.strings`.
-- All 11 in-app locales, positional specifiers where a translation reorders arguments, no em
+- All 12 in-app locales, positional specifiers where a translation reorders arguments, no em
   dashes (CLAUDE.md red flags #13, #14). Check parity of `AppShortcuts.strings` the same way as
   `Localizable.strings`.
 
@@ -428,7 +430,7 @@ labels, the guide names only those the owner's screenshot confirmed in Russian (
 input variable **Транзакция** (passed whole to the amount, as Shortcuts reads it as a number), its
 **Продавец**, the trigger's **Любая категория** / **Любой продавец** and the action's **Показать
 при запуске**; the pictures add **Задать переменную** (`walletSetup.mock.*`). The others are
-described, and in the 9 other locales Apple's labels are best guesses.
+described, and in the other locales Apple's labels are best guesses.
 
 Pinned by `WalletPaymentResolverTests`, `WalletCaptureStoreTests`, `CardAccountMemoryTests`.
 

@@ -55,10 +55,11 @@ in [asc.md](asc.md). Which version is where: [promotion-plan.md](promotion-plan.
      Start from the previous version's ([archive/](archive/), `release-notes-<version>.md`).
 6. **What has to match the version** (only what changed):
    - screenshots and custom pages when the screens on them look different ([asc.md](asc.md)
-     «Скриншоты, специальные страницы и тест страницы»), Promotional Text and keywords through `push-metadata`;
+     «Скриншоты, специальные страницы и тест страницы»), Promotional Text, keywords, descriptions and the policy's address through `push-metadata`;
    - the site's support page and privacy policy (`docs/public/`, all languages) and
      `Tenra/PrivacyInfo.xcprivacy` when the app sends or keeps something new; the same change goes
-     into the App Privacy form in App Store Connect, by hand, by the owner (the API does not write it);
+     into the App Privacy form in App Store Connect, by hand, by the owner (the API does not write it).
+     Changed the privacy policy or the terms: move their "Last updated" date in the same commit;
    - the paywall, in all eighteen copies, when what Pro includes changes ([promotion-plan.md](promotion-plan.md) §2).
 7. **`prepare-version`**: Actions → **App Store Connect** → `prepare-version` with `version` and `build`.
    It creates the version (released by itself after approval), pastes What's New and selects the
@@ -70,6 +71,9 @@ in [asc.md](asc.md). Which version is where: [promotion-plan.md](promotion-plan.
    stops if the version carries another build. It sends the version, the custom pages in
    preparation and the retention message as one submission. App Review has taken from a few hours to
    three days; `status` and `review-submissions` show the state.
+   With a manual release (`release-date --manual`) an approved version waits for a hand: the owner names
+   the day, then the release button in App Store Connect or `release-date --on`. Watch that it does not
+   stay approved and unreleased.
 10. **After the release** (the state is `READY_FOR_DISTRIBUTION`):
     - move `release-notes.md` to `archive/release-notes-<version>.md` and start it for the next version;
       its row in promotion-plan.md §1 says "in the store" with the build and the date; plans and backlog

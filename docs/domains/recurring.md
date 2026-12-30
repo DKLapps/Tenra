@@ -77,9 +77,12 @@ yet. Pinned by `IncomeRepairTests`.
 2. `Services/Recurring/RecurringValidationService.swift` (`case .daily, .weekly, .monthly, …`)
 3. `Services/Recurring/RecurringTransactionGenerator.swift` (max iterations)
 4. `Services/Recurring/RecurringDateMath.swift` (occurrence dates for the generator and the reminders)
-5. `Services/Insights/InsightsService.swift` (2 switches)
+5. `Services/Insights/InsightsService.swift` (1 switch)
 6. `Services/Insights/InsightsService+Recurring.swift` (2 switches)
 7. `Services/Recurring/SubscriptionChargeMatcher.swift` (`realChargeWindowDays`)
+8. `Services/Agent/FinanceToolkit.swift` (`monthlyFactor`) and `FinanceToolkit+Accounts.swift` (`subscriptionAudit`)
+
+Not flagged by the compiler: the rhythms listed in `FinanceToolkitCompute+Recurring.swift` and `draft_recurring`'s `frequency` in `server/assistant/src/tools.ts`.
 
 Other `case .monthly` hits (`CategoryBudgetService`, `InsightsService+Budget`, …) switch over a budget period, not a frequency.
 
@@ -204,12 +207,7 @@ dragging in `SubscriptionsListView` (`TransactionStore.reorderSubscriptions` →
 
 ## TransactionStore Interaction
 
-⚠️ **`TransactionStore.update()` blocks removing a LIVE `recurringSeriesId`**: throws `cannotRemoveRecurring`. Scope of the guard:
-- it fires only when the old series still exists in `recurringStore.seriesById`. A **dangling** link (series deleted while its transactions survived) can be cleared; otherwise such a transaction could never be saved again (e.g. an auto-posted deposit-interest accrual, whose edit screen hides the recurring control and always saves `nil`).
-- pass `update(tx, allowSeriesDetach: true)` for a deliberate unlink of a single transaction (the edit screen's explicit "Never"). Never pass it just to silence the error.
-- ⚠️ A caller that rebuilds a `Transaction` MUST carry `recurringSeriesId` over. `TransactionEditCoordinator` only nils it when `transaction.type.allowsRecurring` **and** the user picked "Never"; for types whose recurring control is hidden it copies the existing link through. Pinned by `TransactionSeriesDetachTests`.
-
-To unlink in bulk, apply one `.bulkUpdated` event, as `unlinkAllTransactions(fromSeriesId:)` in `TransactionStore+Recurring.swift` does (it bypasses `update()`'s guard).
+`TransactionStore.update()` refuses to remove a live `recurringSeriesId`; when it may be cleared, `allowSeriesDetach` and unlinking in bulk: [transactions.md](transactions.md) §Update Restrictions.
 
 ## Link-Payments UI and Matchers
 

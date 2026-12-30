@@ -16,7 +16,7 @@
 | Пробные, подписки, MRR, выручка из графиков RevenueCat (для §6 [promotion-plan.md](promotion-plan.md)) | из любой облачной сессии: `.github/workflows/revenuecat.yml`, действие `metrics` с полем `seal_to` (зашифрованный запуск, ниже), `appstore/rc_metrics.py`, секрет `REVENUECAT_METRICS_KEY` (секретный ключ API v2 только на чтение Charts & Metrics; создаёт основатель: RevenueCat → проект → API keys → New secret key, V2, Charts & Metrics: Read only, остальное No access). `args`: `--days 14`, `--resolution week`, `--charts trials_new,mrr`, `--segment country`. Иначе: локальная сессия Claude Code с плагином RevenueCat (MCP), проект `proj3c40e272`; из облака: окружение «Tenra» (с 10.11.2026), в нём ключ API v2 для `mcp.revenuecat.ai` подставляет прокси, вызовы JSON-RPC через `curl` (`initialize`, взять заголовок `Mcp-Session-Id`, дальше `tools/call`; пейволлы: `get-paywall`, `render-paywall-screenshot`, `edit-paywall-ai`, `publish-paywall`). В окружении Default ключа нет | Claude вызывает `get-chart-data` сам; установки берутся из ASC, New Customers и Active Users до 23.10 раздуты прогонами симулятора в CI |
 | Исходные скриншоты стора на симуляторе без Mac | GitHub Actions, `.github/workflows/screenshots.yml` (macOS) | Actions → Screenshots: языки, `frames` = `all`, `cpp`, `ten`, `autocapture` или `home`; `art` рисует Тэна для шапки |
 | Продажи и выручка по дням | облачная сессия Claude: `asc.yml` с командой `sales` и полем `seal_to` (зашифрованный запуск, ниже) или `appstore/asc.py`, если ключ есть в переменных окружения | Claude запускает сам |
-| Apple Ads: кампании и группы, отчёт по ним, поисковые запросы, ключи, минус-слова; добавить минус-слова и ключи | GitHub Actions, `.github/workflows/ads.yml` (`appstore/ads.py`); с деньгами: тот же workflow с полем `seal_to` (зашифрованный запуск, ниже) | Actions → Apple Ads (выбрать команду); пишет только с `--apply` в `args`. Ждёт API-пользователя и секретов ([Apple Ads API](#apple-ads-api)) |
+| Apple Ads: кампании и группы, отчёт по ним, поисковые запросы, ключи, минус-слова; добавить минус-слова и ключи | GitHub Actions, `.github/workflows/ads.yml` (`appstore/ads.py`); с деньгами: тот же workflow с полем `seal_to` (зашифрованный запуск, ниже) | Actions → Apple Ads (выбрать команду); пишет только с `--apply` в `args`. Доступ настроен ([Apple Ads API](#apple-ads-api)); с 18.12.2026 все кампании на паузе |
 
 Репозиторий Tenra публичный, поэтому логи Actions видны всем. Продажи и выручку `asc.py` в Actions
 не показывает, траты, ставки и бюджеты Apple Ads `ads.py` тоже. Облачная сессия Claude видит их
@@ -163,7 +163,13 @@ python3 appstore/asc.py push-metadata [--apply]  # тексты из appstore/me
                                                 # недостающую локаль создаёт по copyFrom (описание, ссылки,
                                                 # What's New; кадры и картинки берёт по screenshotsFrom,
                                                 # если он есть); пустую локаль версии, которую ASC
-                                                # заводит вместе с языком, дополняет так же.
+                                                # заводит вместе с языком, дополняет так же;
+                                                # адрес политики (privacyPolicyUrl, один на все
+                                                # языки, пока версия готовится); печатает адреса
+                                                # поддержки и маркетинга версии и переводит их со
+                                                # старого хоста dkicekeeper.github.io на
+                                                # dklapps.github.io. Тесты без сети:
+                                                # python3 -I appstore/test_asc.py.
                                                 # Без --apply только показывает изменения
 python3 appstore/asc.py custom-pages            # специальные страницы и состояние их версий
 python3 appstore/asc.py push-custom-pages [--submit]
@@ -500,7 +506,7 @@ python3 -I appstore/test_ads.py                 # тесты без сети: п
 (в таблице `hidden`). Токен, client secret и ключ не печатаются нигде. Деньги Claude смотрит
 зашифрованным запуском (`seal_to`, выше) или из облачной сессии с ключами в окружении.
 
-**Каждую субботу** (§7 [promotion-plan.md](promotion-plan.md)): `search-terms --campaign
+**Каждую субботу, пока реклама идёт** (с 18.12.2026 она на паузе; §7 [promotion-plan.md](promotion-plan.md)): `search-terms --campaign
 KZ-Discovery`; удачные запросы `add-keywords --campaign KZ-Category --adgroup Общие --add "…"
 --apply` (и минус-словом в Discovery), мусор `negatives --campaign KZ-Discovery --add "…"
 --apply`; `keywords` по кампаниям (100+ тапов без установок: на паузу); `report` для CPI и

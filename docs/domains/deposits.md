@@ -117,6 +117,8 @@ Auto-posted interest ids are `di_` + a deterministic hash of deposit id, month, 
 ## Creating and converting
 
 - `DepositEditView` handles new, edit and convert (`isConverting`).
+- One deposit is free; every way to add one, both converts of an account included, asks
+  `FreeLimit.deposits` first ([premium.md](premium.md), Free limits).
 - ⚠️ A new or converted deposit gets `lastInterestCalculationDate` / `lastInterestPostingMonth` from
   `DepositEditView.computeInitialDates(postingDay:)`: the latest posting date on or before today, so the
   first period starts there. An edit keeps the stored values.
