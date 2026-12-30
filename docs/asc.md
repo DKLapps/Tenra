@@ -152,13 +152,14 @@ python3 appstore/asc.py prepare-version --version 1.5 --build 6 [--wait 30]
                                                 # Версия уже в черновике отправки (prepare-review):
                                                 # только меняет сборку, тексты не трогает
 python3 appstore/asc.py keywords --locale ru,en-US   # слова из поля Keywords: к ним привязываются спец. страницы
-python3 appstore/asc.py metadata [--version 1.7]
-                                                # по локалям: название, подзаголовок, Promotional Text,
+python3 appstore/asc.py metadata [--version 1.7] [--descriptions]
+                                                # описания целиком (--descriptions); по локалям: название, подзаголовок, Promotional Text,
                                                 # длины описания и ключей, основной язык; сами ключи
                                                 # только вне Actions (лог публичный)
 python3 appstore/asc.py push-metadata [--apply]  # тексты из appstore/metadata.json: название и подзаголовок
                                                 # (пока версия готовится), Promotional Text, ключи целиком
-                                                # или keywordsAdd/keywordsRemove к тому, что есть, описание;
+                                                # или keywordsAdd/keywordsRemove к тому, что есть, описание
+                                                # целиком или descriptionReplace (пары «было, стало»);
                                                 # недостающую локаль создаёт по copyFrom (описание, ссылки,
                                                 # What's New; кадры и картинки берёт по screenshotsFrom,
                                                 # если он есть); пустую локаль версии, которую ASC

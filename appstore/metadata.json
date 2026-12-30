@@ -1,10 +1,9 @@
 {
-  "comment": "Store texts per locale for `asc.py push-metadata` (docs/asc.md): name and subtitle (30 characters, app info, only while a version is in preparation), promotionalText (170, any time), keywords (100, the whole field) or keywordsAdd / keywordsRemove (words changed in the field as it is), description. copyFrom fills what a new localization needs (description, support and marketing URLs, What's New, privacy policy URL) from another locale and takes its screenshots and iOS 27 art, unless screenshotsFrom names the folder of screenshots/final and screenshots/art to take them from (asc.py screenshot_source). en-GB: texts from ru, frames and art from kk, the Kazakh set composed only for it (App Store Connect has no Kazakh; decision D9, docs/archive/plans/plan-ads-readiness.md A6 item 0). No em dashes. Status: 1.7's texts in the store since 2026-10-24; the promotional texts are 1.8's (2026-11-03), applied to version 1.8 once it is created (push-metadata --apply), not to the live 1.7.",
-  "version": "1.8",
+  "comment": "Store texts per locale for `asc.py push-metadata` (docs/asc.md): name and subtitle (30 characters, app info, only while a version is in preparation), promotionalText (170, any time), keywords (100, the whole field) or keywordsAdd / keywordsRemove (words changed in the field as it is), description (whole) or descriptionReplace ([now, new] pairs: a part of the description as it is). copyFrom fills what a new localization needs (description, support and marketing URLs, What's New, privacy policy URL) from another locale and takes its screenshots and iOS 27 art, unless screenshotsFrom names the folder of screenshots/final and screenshots/art to take them from (asc.py screenshot_source). en-GB: texts from ru, frames and art from kk, the Kazakh set composed only for it (App Store Connect has no Kazakh; decision D9, docs/archive/plans/plan-ads-readiness.md A6 item 0). No em dashes. Status: 1.13, the free limits in the descriptions (2026-12-30); the store shows no promotional text.",
+  "version": "1.13",
   "locales": {
     "en-US": {
       "subtitle": "Expenses that log themselves",
-      "promotionalText": "New in 1.8: your flat, house or car in Tenra, with its value, growth, rent and upkeep. Net worth adds up all you have. With Pro, Ten estimates it from listings.",
       "keywordsAdd": [
         "money",
         "manager",
@@ -13,7 +12,6 @@
     },
     "ru": {
       "subtitle": "Расходы записываются сами",
-      "promotionalText": "Новое в 1.8: квартира, дом или машина в Tenra, с их стоимостью, ростом, арендой и содержанием. Чистый капитал складывает всё ваше. С Pro Тэн оценит их по объявлениям.",
       "keywordsRemove": [
         "семейный"
       ],
@@ -25,98 +23,169 @@
     },
     "uk": {
       "subtitle": "Витрати записуються самі",
-      "promotionalText": "Нове в 1.8: квартира, будинок чи авто в Tenra, з їхньою вартістю, ростом, орендою та утриманням. Чистий капітал складає все ваше. З Pro Тен оцінить їх за оголошеннями.",
       "keywordsAdd": [
         "фінанси",
         "підписки",
         "контроль"
+      ],
+      "descriptionReplace": [
+        [
+          "Безкоштовно: щоденний облік витрат і до 3 рахунків. Pro відкриває безліміт рахунків, голосове введення, імпорт PDF/CSV, депозити та кредити.",
+          "Безкоштовно: щоденний облік витрат і бюджети, а також 3 рахунки, 1 депозит, 1 кредит, 1 актив, 3 особисті борги, 10 голосових записів на місяць і 1 імпорт. Tenra Pro знімає ці ліміти."
+        ]
       ]
     },
     "de-DE": {
       "subtitle": "Ausgaben erfassen sich selbst",
-      "promotionalText": "Neu in 1.8: Wohnung, Haus oder Auto in Tenra, mit Wert, Zuwachs, Miete und Unterhalt. Das Nettovermögen zählt alles zusammen. Mit Pro schätzt Ten den Wert aus Inseraten.",
       "keywordsAdd": [
         "abos",
         "finanzplaner"
+      ],
+      "descriptionReplace": [
+        [
+          "Kostenlos enthalten: tägliche Ausgabenerfassung mit bis zu 3 Konten und allen Budgets. Tenra Pro erweitert die App um unbegrenzte Konten, Spracheingabe, PDF/CSV-Import, Festgeld und Kredite.",
+          "Kostenlos enthalten: tägliche Ausgabenerfassung und alle Budgets, dazu 3 Konten, 1 Sparkonto, 1 Kredit, 1 Vermögenswert, 3 private Schulden, 10 Spracheingaben im Monat und 1 Import. Tenra Pro hebt diese Limits auf."
+        ]
       ]
     },
     "es-ES": {
       "subtitle": "Gastos que se anotan solos",
-      "promotionalText": "Novedad en 1.8: tu piso, casa o coche en Tenra, con su valor, revalorización, alquiler y gastos. El patrimonio neto lo suma todo. Con Pro, Ten lo valora con anuncios.",
       "keywordsAdd": [
         "finanzas",
         "suscripciones"
+      ],
+      "descriptionReplace": [
+        [
+          "El registro diario y hasta 3 cuentas son gratis para siempre. Tenra Pro desbloquea cuentas ilimitadas, entrada por voz, importación de PDF/CSV, depósitos y préstamos.",
+          "Gratis: el registro diario y los presupuestos, además de 3 cuentas, 1 depósito, 1 préstamo, 1 activo, 3 deudas personales, 10 entradas por voz al mes y 1 importación. Tenra Pro quita estos límites."
+        ]
       ]
     },
     "es-MX": {
       "subtitle": "Gastos que se anotan solos",
-      "promotionalText": "Novedad en 1.8: tu departamento, casa o auto en Tenra, con su valor, plusvalía, renta y gastos. El patrimonio neto lo suma todo. Con Pro, Ten lo valúa con anuncios.",
       "keywordsAdd": [
         "finanzas",
         "suscripciones"
+      ],
+      "descriptionReplace": [
+        [
+          "El registro diario y hasta 3 cuentas son gratis para siempre. Tenra Pro desbloquea cuentas ilimitadas, entrada por voz, importación de PDF/CSV, depósitos y préstamos.",
+          "Gratis: el registro diario y los presupuestos, además de 3 cuentas, 1 depósito, 1 préstamo, 1 activo, 3 deudas personales, 10 entradas por voz al mes y 1 importación. Tenra Pro quita estos límites."
+        ]
       ]
     },
     "fr-FR": {
       "subtitle": "Les dépenses se notent seules",
-      "promotionalText": "Nouveau en 1.8 : votre logement ou votre voiture dans Tenra, avec sa valeur, sa hausse, le loyer et l'entretien. Le patrimoine net fait le total. Avec Pro, Ten l'estime.",
       "keywordsAdd": [
         "gestion",
         "argent",
         "abonnements"
+      ],
+      "descriptionReplace": [
+        [
+          "et datée. (Tenra Pro)",
+          "et datée. (10 par mois gratuites, sans limite avec Tenra Pro)"
+        ],
+        [
+          "un mappage par catégorie. (Tenra Pro)",
+          "un mappage par catégorie. (Le premier import est gratuit, sans limite avec Tenra Pro)"
+        ],
+        [
+          "La version gratuite couvre le suivi quotidien avec 3 comptes. Tenra Pro débloque les comptes illimités, la saisie vocale, l'import PDF/CSV, les dépôts et les crédits.",
+          "La version gratuite couvre le suivi quotidien et les budgets, avec 3 comptes, 1 compte épargne, 1 crédit, 1 actif, 3 dettes personnelles, 10 saisies vocales par mois et 1 import. Tenra Pro lève ces limites."
+        ]
       ]
     },
     "fr-CA": {
       "subtitle": "Les dépenses se notent seules",
-      "promotionalText": "Nouveau en 1.8 : votre condo, maison ou auto dans Tenra, avec sa valeur, sa hausse, le loyer et l'entretien. Le patrimoine net additionne tout. Avec Pro, Ten l'évalue.",
       "keywordsAdd": [
         "gestion",
         "argent",
         "abonnements"
+      ],
+      "descriptionReplace": [
+        [
+          "et datée. (Tenra Pro)",
+          "et datée. (10 par mois gratuites, sans limite avec Tenra Pro)"
+        ],
+        [
+          "un mappage par catégorie. (Tenra Pro)",
+          "un mappage par catégorie. (Le premier import est gratuit, sans limite avec Tenra Pro)"
+        ],
+        [
+          "La version gratuite couvre le suivi quotidien avec 3 comptes. Tenra Pro débloque les comptes illimités, la saisie vocale, l'import PDF/CSV, les dépôts et les crédits.",
+          "La version gratuite couvre le suivi quotidien et les budgets, avec 3 comptes, 1 compte épargne, 1 crédit, 1 actif, 3 dettes personnelles, 10 saisies vocales par mois et 1 import. Tenra Pro lève ces limites."
+        ]
       ]
     },
     "it": {
       "subtitle": "Spese registrate da sole",
-      "promotionalText": "Novità in 1.8: casa o auto in Tenra, con valore, rivalutazione, affitto e spese. Il patrimonio netto somma tutto ciò che hai. Con Pro, Ten lo stima dagli annunci.",
       "keywordsAdd": [
         "soldi",
         "abbonamenti",
         "risparmi"
+      ],
+      "descriptionReplace": [
+        [
+          "La registrazione quotidiana delle spese e 3 conti sono gratis per sempre. Tenra Pro sblocca conti illimitati, inserimento vocale, importazione PDF/CSV, depositi e prestiti.",
+          "Gratis: la registrazione quotidiana delle spese e i budget, più 3 conti, 1 deposito, 1 prestito, 1 bene, 3 debiti personali, 10 inserimenti vocali al mese e 1 importazione. Tenra Pro toglie questi limiti."
+        ]
       ]
     },
     "pt-BR": {
       "subtitle": "Gastos registrados sozinhos",
-      "promotionalText": "Novo no 1.8: seu apartamento, casa ou carro no Tenra, com valor, valorização, aluguel e manutenção. O patrimônio líquido soma tudo. Com Pro, o Ten avalia por anúncios.",
       "keywordsAdd": [
         "orçamento",
         "finanças",
         "pessoais"
+      ],
+      "descriptionReplace": [
+        [
+          "O Tenra é grátis para o dia a dia: registro de gastos ilimitado e até 3 contas. O Tenra Pro libera contas ilimitadas, entrada por voz, importação de PDF/CSV, poupança com rendimento e empréstimos, com 14 dias de teste grátis no plano anual.",
+          "O Tenra é grátis para o dia a dia: registro de gastos e orçamentos sem limite, mais 3 contas, 1 depósito, 1 empréstimo, 1 bem, 3 dívidas pessoais, 10 registros por voz por mês e 1 importação. O Tenra Pro tira esses limites, com 14 dias de teste grátis no plano anual."
+        ]
       ]
     },
     "tr": {
       "subtitle": "Harcamalar kendini kaydeder",
-      "promotionalText": "1.8'de yeni: dairen, evin ya da araban Tenra'da; değeri, değer artışı, kirası ve bakımıyla. Net varlık sahip olduğun her şeyi toplar. Pro ile Ten ilanlardan değerler.",
       "keywordsAdd": [
         "para",
         "yönetimi",
         "dolar",
         "euro"
+      ],
+      "descriptionReplace": [
+        [
+          "Günlük takip ve 3 hesap tamamen ücretsiz. Pro ile: sınırsız hesap, sesle giriş, PDF/CSV içe aktarma, mevduat ve kredi takibi.",
+          "Ücretsiz: günlük takip ve bütçeler, ayrıca 3 hesap, 1 mevduat, 1 kredi, 1 varlık, 3 kişisel borç, ayda 10 sesli kayıt ve 1 içe aktarma. Tenra Pro bu sınırları kaldırır."
+        ]
       ]
     },
     "ja": {
       "subtitle": "支出が自動で記録される家計簿",
-      "promotionalText": "1.8 の新機能: マンション、家、車を Tenra に追加して、価値、値上がり、家賃、維持費を確認。純資産ですべてを合計します。Pro ではテンが掲載から評価します。",
       "keywordsAdd": [
         "サブスク",
         "節約"
+      ],
+      "descriptionReplace": [
+        [
+          "毎日の記録と3つまでの口座は、無料でずっとお使いいただけます。\nTenra Proにアップグレードすると、口座数無制限・音声入力・PDF/CSVインポート・定期預金・ローン管理がご利用いただけます。",
+          "毎日の記録と予算は無料です。口座3つ、預金・ローン・資産は1つずつ、貸し借り3件、音声入力は月10回、明細のインポートは1回まで無料でお使いいただけます。\nTenra Proにアップグレードすると、これらの上限がなくなります。"
+        ]
       ]
     },
     "ko": {
       "subtitle": "지출이 저절로 기록되는 가계부",
-      "promotionalText": "1.8의 새로운 기능: 아파트, 집, 자동차를 Tenra에 넣고 가치, 상승, 임대 수입, 유지비를 확인하세요. 순자산이 모두 더해요. Pro에서는 텐이 매물로 평가해요.",
       "keywordsAdd": [
         "구독",
         "저축",
         "소비"
+      ],
+      "descriptionReplace": [
+        [
+          "무료로 시작하세요. 일상 기록과 계좌 3개까지 무료예요.\nTenra Pro로 업그레이드하면 무제한 계좌, 음성 입력, PDF/CSV 가져오기, 예금·대출 관리를 쓸 수 있어요.",
+          "무료로 시작하세요. 일상 기록과 예산은 무료이고, 계좌 3개, 예금·대출·자산 각 1개, 개인 간 빌린 돈 3건, 음성 입력 월 10회, 가져오기 1회까지 무료예요.\nTenra Pro로 업그레이드하면 이 한도가 없어져요."
+        ]
       ]
     },
     "en-GB": {
@@ -124,8 +193,7 @@
       "screenshotsFrom": "kk",
       "name": "Tenra: Учёт расходов и бюджет",
       "subtitle": "Траты записываются сами",
-      "keywords": "финансы,деньги,доходы,кошелек,трекер,выписка,подписки,долги,копилка,кредит,ии,помощник,қаржы,шығын",
-      "promotionalText": "Новое в 1.8: квартира, дом или машина в Tenra, с их стоимостью, ростом, арендой и содержанием. Чистый капитал складывает всё ваше. С Pro Тэн оценит их по объявлениям."
+      "keywords": "финансы,деньги,доходы,кошелек,трекер,выписка,подписки,долги,копилка,кредит,ии,помощник,қаржы,шығын"
     }
   }
 }
