@@ -68,19 +68,22 @@ final class OnboardingFlowShotsTests: XCTestCase {
         // Its first category opens the add form, which saves with "Save".
         let card = app.descendants(matching: .any)["home.firstEntryCard"].firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 10), "Ten's first-entry card did not show")
-        card.buttons.element(boundBy: 0).tap()
+        // By its name: the card's ✕ is a button of it too.
+        card.buttons[Bundle.localized("onboarding.preset.groceries", language: language)].firstMatch.tap()
+        sleep(2)
+        snap("06-add-form")
         let save = app.buttons[Bundle.localized("button.save", language: language)].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 15), "The add form has no Save button")
         for digit in ["4", "5", "0"] { app.buttons[digit].firstMatch.tap() }
         sleep(1)
-        snap("06-add-form")
+        snap("07-amount")
         save.tap()
 
         // The expense is there: the card is gone.
         XCTAssertTrue(historyLink.waitForExistence(timeout: 20), "Home did not come back")
         sleep(3)
         XCTAssertFalse(card.exists, "Ten's first-entry card is still there after a record")
-        snap("07-home-after")
+        snap("08-home-after")
     }
 
     private func snap(_ name: String) {
@@ -97,8 +100,10 @@ private extension Bundle {
     /// The app's string for `key` in `language`, read from the app bundle's .lproj (the UI test
     /// runner does not hold the app's strings).
     static func localized(_ key: String, language: String) -> String {
-        let fallbacks = ["ru": ["onboarding.cta.start": "Начать", "onboarding.cta.next": "Далее", "button.save": "Сохранить"],
-                         "en": ["onboarding.cta.start": "Get started", "onboarding.cta.next": "Next", "button.save": "Save"]]
+        let fallbacks = ["ru": ["onboarding.cta.start": "Начать", "onboarding.cta.next": "Далее", "button.save": "Сохранить",
+                                "onboarding.preset.groceries": "Продукты"],
+                         "en": ["onboarding.cta.start": "Get started", "onboarding.cta.next": "Next", "button.save": "Save",
+                                "onboarding.preset.groceries": "Groceries"]]
         return fallbacks[language]?[key] ?? key
     }
 }

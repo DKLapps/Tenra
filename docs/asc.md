@@ -530,7 +530,7 @@ gh api -X POST repos/DKLapps/Tenra/actions/workflows/mockups.yml/dispatches \
 Онбординг целиком, на настоящем приложении: Actions → **Onboarding shots** (`onboarding-shots.yml`,
 тоже только вручную, так же через `dispatches`). Ставит приложение начисто на симулятор, проходит приветствие, валюту, счёт, категории и
 Главную с карточкой Тэна, записывает по ней первую трату (без RevenueCat) и кладёт PNG в артефакт `onboarding-shots` и в ветку
-`onboarding-shots/<ветка>` (`<язык>/01-welcome.png` … `07-home-after.png`). Вне workflow тест пропускается:
+`onboarding-shots/<ветка>` (`<язык>/01-welcome.png` … `08-home-after.png`). Вне workflow тест пропускается:
 он включается переменной `SHOT_DIR`.
 
 ## Если что-то пошло не так
