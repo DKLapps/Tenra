@@ -1,9 +1,9 @@
 {
   "comment": "The Tenra account on Threads (scripts/threads.py, .github/workflows/threads.yml, docs/threads.md). posts: published in order, the next approved one once a day. replies: answers to other people's questions asking for an expense tracker, published as soon as they are approved; replyToId is the Threads id of the post answered (only comments under Tenra's posts have one the API takes), replyTo its URL; byHand: true for a reply to someone else's post, which the founder posts from the app. approved: true only after the founder said so. notBefore: YYYY-MM-DD (Almaty), optional. image: a path in this public repository, optional. video: an .mp4 in docs/public/media/threads/, made by scripts/threads_video.py, optional; an image or a video, never both. Voice: Tenra's team, «депозит» not «вклад» (Kazakhstan), Russian (English in the Build in Public community), вы, plain and adult, says who it is, claims true (what is in Tenra Pro said so), no emoji, no em dashes, 500 characters at most.",
   "profile": {
-    "name": "Tenra",
-    "bio": "Учёт расходов и доходов без входа в банк. Автозапись Apple Pay и уведомлений от банков, цели, депозиты и кредиты с графиком.",
-    "avatar": "social/tenra-avatar.png"
+    "name": "Тэн из Tenra",
+    "bio": "Я Тэн, помощник из приложения Tenra. Считаю траты, депозиты и кредиты, без входа в банк.",
+    "avatar": "social/ten-avatar.png"
   },
   "posts": [
     {

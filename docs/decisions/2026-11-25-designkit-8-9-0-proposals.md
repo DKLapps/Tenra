@@ -11,9 +11,10 @@ took, [design-system.md](../design-system.md) §4): `InfoTip`, since every figur
 for explains itself on the screen (Financial Health's weighting card and each part's
 explanation, "How it's calculated" on the forecast and "For today", By day's footnote) and every
 figure on Analytics is a link to that screen, where an ⓘ would be a button inside a button;
-`MessageBubble(markdown:)` for Ten's replies, which stay on the page between their cards (their
-Markdown is read by DesignKit's `ArticleBody.Block.parse`), and `time:` / `status:`, as nothing
-is delivered to a person and the day lines say when; a `ConversationDivider` for "Ten changed
+`time:` / `status:` of `MessageBubble`, as nothing is delivered to a person and the day lines say when; a `ConversationDivider` for "Ten changed
 the budget", as the draft card itself says Saved, with Undo; `SearchablePicker` for a
 transaction's category (the form's chip row; a category needs its icon and colour) and for
 link payments (transactions, with their amounts and days).
+
+Ten's replies are in `MessageBubble(markdown:)` since 2026-12-11 (the owner's yes to D1 of
+[the agent plan](../plans/2026-12-10-ten-full-agent.md) §7).
