@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "Appearance and formats";
 "settings.notifications.title" = "Notifications";
-"settings.notifications.offInIOS" = "Off in iOS";
+"settings.notifications.off" = "Off";
 "settings.autocapture.title" = "Automatic recording";
 "settings.autocapture.working" = "Working";
 "settings.assistant.title" = "Assistant Ten";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "Only on days with nothing recorded";
 "settings.notifications.statement" = "New bank statement";
 "settings.notifications.statement.hint" = "Starts after your first import";
+"settings.notifications.statement.counted" = "Counted from your last import";
 "settings.notifications.signals.hint" = "Overspending, pricier subscriptions, a low balance forecast and the weekly summary";
 "settings.notifications.footer" = "The reminder of a charge is set in each subscription.";
 "settings.autocapture.review" = "Check payments";
@@ -120,6 +121,8 @@
 "currency.customize" = "Customize currencies";
 "currency.customizeAction" = "Customize...";
 "settings.background" = "Home background";
+"settings.background.value.colors" = "Colors";
+"settings.background.value.none" = "None";
 "settings.merchantLogos" = "Merchant logos";
 "home.hint.categories" = "Tap a category to add an expense";
 "home.firstEntry.title" = "Shall we log your first expense?";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "Twice the amount: the expense is taken back and the income is added.";
 "incomeRepair.failed" = "Couldn't fix the records. Try again.";
 "settings.voiceLanguage" = "Dictation language";
+"settings.voiceLanguage.auto" = "Auto";
 "settings.voiceLanguage.app" = "As in the app";
 "settings.background.none" = "No background";
 "settings.background.gradient" = "Expense colors";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "Expense colour";
 "settings.subcategories" = "Subcategories";
 "settings.accounts" = "Accounts";
-"settings.importReminder.off" = "Off";
-"settings.importReminder.week" = "Every week";
-"settings.importReminder.twoWeeks" = "Every 2 weeks";
-"settings.importReminder.month" = "Every month";
 "importReminder.notification.title" = "Time for a bank statement";
 "importReminder.notification.body" = "Open your bank's PDF statement in Tenra to add the transfers and payments Apple Pay did not record.";
 "settings.exportData" = "Export to CSV";
 "settings.importData" = "Import a statement";
 "settings.resetData" = "Delete all data";
-"settings.resetLearning" = "Reset accounts by category";
+"settings.resetLearning" = "Forget usual accounts";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Delete all data?";
 "alert.deleteAllData.message" = "This deletes your accounts, transactions, categories, budgets, subscriptions, goals, debts, assets, chats with Ten, and what Tenra remembers about merchants and cards. Your backups, app settings, Ten's wardrobe and Tenra Pro stay.";
 "alert.deleteAllData.confirm" = "Delete";
-"alert.resetLearning.title" = "Reset accounts by category?";
+"alert.resetLearning.title" = "Forget usual accounts?";
 "alert.resetLearning.message" = "Voice, Siri and Ten will forget which account you usually pay for each category from. Your transactions stay.";
-"alert.resetLearning.confirm" = "Reset";
+"alert.resetLearning.confirm" = "Forget";
 "alert.importError.title" = "Import error";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "Ten will forget this";
 "assistant.fact.was" = "Was: %@";
 "settings.assistant.cloud" = "Answers from the cloud";
-"settings.assistant.footer" = "Ten answers with Claude, a model by Anthropic. Turned off, Ten asks again before your next question leaves the phone.";
+"settings.assistant.footer" = "Ten answers with Claude, a model by Anthropic. While this is off, Ten asks before a question leaves the phone.";
 "assistant.memory.title" = "What Ten knows about me";
 "assistant.memory.emptyTitle" = "Ten knows nothing about you yet";
 "assistant.memory.emptyMessage" = "Tell Ten about your money in the chat, for example when your salary comes or what you are saving for. Ten offers to remember it, and you decide.";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "Try it on";
 "moment.dismiss" = "Great";
 "settings.assistant.moments" = "Ten's moments";
-"settings.assistant.moments.hint" = "Ten celebrates with you: a goal reached, a debt settled, a month inside the budgets.";
+"settings.assistant.moments.hint" = "Ten celebrates with you: a goal reached, a debt settled, a month inside the budgets";
 "yearReview.share.amounts" = "Amounts on the picture";
 "yearReview.share.amountsFooter" = "Off: only shares and counts. On: what you spent and kept, and each category's amount.";
 "yearReview.share.message" = "My %@ in Tenra";

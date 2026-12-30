@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "화면 및 형식";
 "settings.notifications.title" = "알림";
-"settings.notifications.offInIOS" = "iOS에서 꺼짐";
+"settings.notifications.off" = "꺼짐";
 "settings.autocapture.title" = "결제 자동 기록";
 "settings.autocapture.working" = "작동 중";
 "settings.assistant.title" = "어시스턴트 텐";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "기록이 없는 날에만";
 "settings.notifications.statement" = "새 은행 명세서";
 "settings.notifications.statement.hint" = "첫 가져오기 후에 시작돼요";
+"settings.notifications.statement.counted" = "마지막 가져오기부터 계산해요";
 "settings.notifications.signals.hint" = "예산 초과, 구독료 인상, 잔액 부족 예측, 주간 요약";
 "settings.notifications.footer" = "결제일 알림은 각 구독에서 설정해요.";
 "settings.autocapture.review" = "결제 확인";
@@ -120,6 +121,8 @@
 "currency.customize" = "통화 사용자 지정";
 "currency.customizeAction" = "사용자 지정...";
 "settings.background" = "홈 배경";
+"settings.background.value.colors" = "색상";
+"settings.background.value.none" = "없음";
 "settings.merchantLogos" = "가맹점 로고";
 "home.hint.categories" = "카테고리를 탭해 지출을 추가하세요";
 "home.firstEntry.title" = "첫 지출을 기록해 볼까요?";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "금액의 두 배입니다. 지출이 취소되고 수입이 더해집니다.";
 "incomeRepair.failed" = "기록을 수정하지 못했습니다. 다시 시도해 주세요.";
 "settings.voiceLanguage" = "받아쓰기 언어";
+"settings.voiceLanguage.auto" = "자동";
 "settings.voiceLanguage.app" = "앱과 동일";
 "settings.background.none" = "배경 없음";
 "settings.background.gradient" = "지출 색상";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "지출 색상";
 "settings.subcategories" = "하위 카테고리";
 "settings.accounts" = "계좌";
-"settings.importReminder.off" = "끔";
-"settings.importReminder.week" = "매주";
-"settings.importReminder.twoWeeks" = "2주마다";
-"settings.importReminder.month" = "매월";
 "importReminder.notification.title" = "명세서를 가져올 시간이에요";
 "importReminder.notification.body" = "은행의 PDF 명세서를 Tenra에서 열어 Apple Pay가 기록하지 않은 이체와 결제를 추가하세요.";
 "settings.exportData" = "CSV로 내보내기";
 "settings.importData" = "명세서 가져오기";
 "settings.resetData" = "모든 데이터 삭제";
-"settings.resetLearning" = "카테고리별 계좌 초기화";
+"settings.resetLearning" = "자주 쓰는 계좌 잊기";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "모든 데이터를 삭제할까요?";
 "alert.deleteAllData.message" = "계좌, 거래, 카테고리, 예산, 구독, 목표, 빌린 돈, 자산, 텐과의 채팅, 가맹점과 카드에 대해 Tenra가 기억한 내용이 모두 삭제돼요. 백업, 설정, 텐의 옷장, Tenra Pro는 남아요.";
 "alert.deleteAllData.confirm" = "삭제";
-"alert.resetLearning.title" = "카테고리별 계좌를 초기화할까요?";
+"alert.resetLearning.title" = "자주 쓰는 계좌 잊기?";
 "alert.resetLearning.message" = "음성 입력, Siri, 텐이 카테고리마다 주로 쓰는 계좌를 잊어요. 거래는 그대로 남아요.";
-"alert.resetLearning.confirm" = "초기화";
+"alert.resetLearning.confirm" = "잊기";
 "alert.importError.title" = "가져오기 오류";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "텐이 이걸 잊어요";
 "assistant.fact.was" = "이전: %@";
 "settings.assistant.cloud" = "클라우드 답변";
-"settings.assistant.footer" = "텐은 Anthropic의 모델 Claude로 답해요. 끄면 다음 질문이 휴대폰을 떠나기 전에 다시 물어봐요.";
+"settings.assistant.footer" = "텐은 Anthropic의 모델 Claude로 답해요. 꺼져 있으면 질문이 휴대폰을 떠나기 전에 먼저 물어봐요.";
 "assistant.memory.title" = "텐이 아는 나의 정보";
 "assistant.memory.emptyTitle" = "텐은 아직 당신을 잘 몰라요";
 "assistant.memory.emptyMessage" = "채팅에서 텐에게 돈 이야기를 들려주세요. 예를 들어 월급날이나 무엇을 위해 저축하는지요. 텐이 기억해 둘지 물어보고, 결정은 당신이 해요.";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "입어 보기";
 "moment.dismiss" = "좋아요";
 "settings.assistant.moments" = "텐의 순간";
-"settings.assistant.moments.hint" = "텐이 함께 기뻐해요: 목표 달성, 빚 정산, 예산 안에서 한 달.";
+"settings.assistant.moments.hint" = "텐이 함께 기뻐해요: 목표 달성, 빚 정산, 예산 안에서 한 달";
 "yearReview.share.amounts" = "이미지에 금액 표시";
 "yearReview.share.amountsFooter" = "끔: 비율과 숫자만. 켬: 쓴 돈과 남은 돈, 카테고리별 금액.";
 "yearReview.share.message" = "Tenra와 함께한 나의 %@년";

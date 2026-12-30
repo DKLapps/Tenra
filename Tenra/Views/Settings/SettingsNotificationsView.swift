@@ -45,7 +45,9 @@ struct SettingsNotificationsView: View {
                 UniversalRow(
                     String(localized: "settings.notifications.statement"),
                     icon: "doc.text",
-                    hint: hasImported ? nil : String(localized: "settings.notifications.statement.hint"),
+                    hint: hasImported
+                        ? String(localized: "settings.notifications.statement.counted")
+                        : String(localized: "settings.notifications.statement.hint"),
                     accessory: .picker($statementDays, options: Self.statementOptions)
                 )
             }
@@ -83,14 +85,19 @@ struct SettingsNotificationsView: View {
     }
 
     private static var statementOptions: [(label: String, value: Int)] {
-        StatementImportReminder.intervalChoices.map { days -> (label: String, value: Int) in
-            switch days {
-            case 0: return (String(localized: "settings.importReminder.off"), days)
-            case 7: return (String(localized: "settings.importReminder.week"), days)
-            case 14: return (String(localized: "settings.importReminder.twoWeeks"), days)
-            default: return (String(localized: "settings.importReminder.month"), days)
-            }
-        }
+        StatementImportReminder.intervalChoices.map { (label: $0 == 0 ? String.settingsState(false) : days($0), value: $0) }
+    }
+
+    /// "7 days", in the app's language: a row's value has half the row on a small iPhone, where
+    /// "Every week" did not fit in half of the languages.
+    private static func days(_ count: Int) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+        let formatter = DateComponentsFormatter()
+        formatter.calendar = calendar
+        formatter.allowedUnits = [.day]
+        formatter.unitsStyle = .full
+        return formatter.string(from: DateComponents(day: count)) ?? "\(count)"
     }
 }
 

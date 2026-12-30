@@ -83,15 +83,16 @@ struct SettingsAssistantView: View {
                 UniversalRow(
                     String(localized: "settings.voiceLanguage"),
                     icon: "waveform",
+                    hint: voiceLanguage.isEmpty ? String(localized: "settings.voiceLanguage.app") : nil,
                     accessory: .picker($voiceLanguage, options: Self.voiceLanguageOptions)
                 )
-                UniversalRow(
-                    String(localized: "settings.resetLearning"),
+                SettingsDestructiveRow(
+                    title: String(localized: "settings.resetLearning"),
                     icon: "trash",
-                    hint: String(localized: "settings.resetLearning.hint"),
-                    role: .destructive,
-                    accessory: .action { showingResetConfirmation = true }
-                )
+                    hint: String(localized: "settings.resetLearning.hint")
+                ) {
+                    showingResetConfirmation = true
+                }
             }
         }
         .assistantConsent(isPresented: $showingConsent, onAllow: {}, onDecline: {})
@@ -109,7 +110,7 @@ struct SettingsAssistantView: View {
     }
 
     private static var voiceLanguageOptions: [(label: String, value: String)] {
-        [(String(localized: "settings.voiceLanguage.app"), "")]
+        [(String(localized: "settings.voiceLanguage.auto"), "")]
             + VoiceRecognitionLanguage.choices().map { (VoiceRecognitionLanguage.displayName($0), $0) }
     }
 }

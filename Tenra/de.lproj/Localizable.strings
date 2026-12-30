@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "Darstellung und Formate";
 "settings.notifications.title" = "Mitteilungen";
-"settings.notifications.offInIOS" = "In iOS aus";
+"settings.notifications.off" = "Aus";
 "settings.autocapture.title" = "Automatische Erfassung";
 "settings.autocapture.working" = "Aktiv";
 "settings.assistant.title" = "Assistent Ten";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "Nur an Tagen ohne Einträge";
 "settings.notifications.statement" = "Neuer Kontoauszug";
 "settings.notifications.statement.hint" = "Beginnt nach Ihrem ersten Import";
+"settings.notifications.statement.counted" = "Ab Ihrem letzten Import gezählt";
 "settings.notifications.signals.hint" = "Budgetüberschreitungen, teurere Abos, niedrige Saldoprognose und Wochenrückblick";
 "settings.notifications.footer" = "Die Erinnerung an eine Abbuchung stellen Sie im jeweiligen Abo ein.";
 "settings.autocapture.review" = "Zahlungen prüfen";
@@ -99,7 +100,7 @@
 "settings.autocapture.memory" = "Was Tenra sich gemerkt hat";
 "settings.assistant.chatter.hint" = "Begrüßungen und Scherze im Chat";
 "settings.assistant.character" = "Charakter";
-"settings.assistant.voice" = "Sprache";
+"settings.assistant.voice" = "Spracheingabe";
 "settings.resetLearning.hint" = "Tenra vergisst, mit welchem Konto Sie jede Kategorie meist bezahlen";
 "settings.privacy.cloud" = "Ten und die Cloud";
 "settings.data.backups.iCloud" = "In iCloud, %@";
@@ -108,7 +109,7 @@
 "settings.importData.hint" = "PDF oder CSV von Ihrer Bank";
 "settings.resetData.hint" = "Backups bleiben erhalten";
 "settings.help.support" = "Support kontaktieren";
-"settings.help.purchase" = "Tenra Pro-Kauf";
+"settings.help.purchase" = "Kauf von Tenra Pro";
 "settings.help.forSupport" = "Wenn der Support danach fragt";
 
 "currency.title" = "Währung";
@@ -120,6 +121,8 @@
 "currency.customize" = "Währungen anpassen";
 "currency.customizeAction" = "Anpassen...";
 "settings.background" = "Hintergrund der Übersicht";
+"settings.background.value.colors" = "Farben";
+"settings.background.value.none" = "Keiner";
 "settings.merchantLogos" = "Händlerlogos";
 "home.hint.categories" = "Tippen Sie auf eine Kategorie, um eine Ausgabe hinzuzufügen";
 "home.firstEntry.title" = "Erfassen wir Ihre erste Ausgabe?";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "Der doppelte Betrag: Die Ausgabe wird zurückgenommen und die Einnahme hinzugefügt.";
 "incomeRepair.failed" = "Die Einträge konnten nicht korrigiert werden. Versuche es noch einmal.";
 "settings.voiceLanguage" = "Diktiersprache";
+"settings.voiceLanguage.auto" = "Auto";
 "settings.voiceLanguage.app" = "Wie in der App";
 "settings.background.none" = "Kein Hintergrund";
 "settings.background.gradient" = "Ausgabenfarben";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "Ausgabenfarbe";
 "settings.subcategories" = "Unterkategorien";
 "settings.accounts" = "Konten";
-"settings.importReminder.off" = "Aus";
-"settings.importReminder.week" = "Jede Woche";
-"settings.importReminder.twoWeeks" = "Alle 2 Wochen";
-"settings.importReminder.month" = "Jeden Monat";
 "importReminder.notification.title" = "Zeit für einen Kontoauszug";
 "importReminder.notification.body" = "Öffnen Sie den PDF-Kontoauszug Ihrer Bank in Tenra, um Überweisungen und Zahlungen hinzuzufügen, die Apple Pay nicht erfasst hat.";
 "settings.exportData" = "Als CSV exportieren";
 "settings.importData" = "Kontoauszug importieren";
 "settings.resetData" = "Alle Daten löschen";
-"settings.resetLearning" = "Konten je Kategorie zurücksetzen";
+"settings.resetLearning" = "Übliche Konten vergessen";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Alle Daten löschen?";
 "alert.deleteAllData.message" = "Gelöscht werden Konten, Transaktionen, Kategorien, Budgets, Abos, Ziele, Schulden, Vermögenswerte, Chats mit Ten und alles, was Tenra sich über Händler und Karten gemerkt hat. Backups, App-Einstellungen, Tens Garderobe und Tenra Pro bleiben erhalten.";
 "alert.deleteAllData.confirm" = "Löschen";
-"alert.resetLearning.title" = "Konten je Kategorie zurücksetzen?";
+"alert.resetLearning.title" = "Übliche Konten vergessen?";
 "alert.resetLearning.message" = "Spracheingabe, Siri und Ten vergessen, mit welchem Konto Sie jede Kategorie meist bezahlen. Ihre Transaktionen bleiben erhalten.";
-"alert.resetLearning.confirm" = "Zurücksetzen";
+"alert.resetLearning.confirm" = "Vergessen";
 "alert.importError.title" = "Importfehler";
 
 // MARK: - Progress
@@ -1695,7 +1695,7 @@
 "settings.appLock.passcode" = "Mit Code sperren";
 "settings.appLock.footer" = "Tenra fragt nach Face ID, Touch ID oder Ihrem Code, wenn Sie länger als eine Minute weg waren, und verbirgt den Bildschirm im App-Umschalter.";
 "settings.usageStats" = "Anonyme Nutzungsstatistik";
-"settings.usageStats.footer" = "Zählt, welche Schritte und Bildschirme erreicht werden, nie Beträge, Namen oder etwas, das auf dich hinweist. Hilft, Tenra besser zu machen.";
+"settings.usageStats.footer" = "Zählt, welche Schritte und Bildschirme erreicht werden, nie Beträge, Namen oder etwas, das auf Sie hinweist. Hilft, Tenra besser zu machen.";
 "settings.appLock.unavailable" = "Richten Sie in den iOS-Einstellungen einen Code ein, um Tenra zu sperren.";
 "appLock.title" = "Tenra ist gesperrt";
 "appLock.unlock" = "Entsperren";
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "Ten vergisst das";
 "assistant.fact.was" = "Vorher: %@";
 "settings.assistant.cloud" = "Antworten aus der Cloud";
-"settings.assistant.footer" = "Ten antwortet mit Claude, einem Modell von Anthropic. Ausgeschaltet fragt Ten erneut, bevor Ihre nächste Frage das iPhone verlässt.";
+"settings.assistant.footer" = "Ten antwortet mit Claude, einem Modell von Anthropic. Solange dies aus ist, fragt Ten, bevor eine Frage das iPhone verlässt.";
 "assistant.memory.title" = "Was Ten über mich weiß";
 "assistant.memory.emptyTitle" = "Ten weiß noch nichts über Sie";
 "assistant.memory.emptyMessage" = "Erzählen Sie Ten im Chat von Ihrem Geld, zum Beispiel wann Ihr Gehalt kommt oder worauf Sie sparen. Ten bietet an, es sich zu merken, und Sie entscheiden.";
@@ -2552,7 +2552,7 @@
 "settings.spendingReminder.time" = "Uhrzeit";
 "settings.spendingReminder.footer" = "Ten erinnert Sie nur an Tagen, an denen in Tenra nichts eingetragen ist, und meldet sich seltener, wenn Sie nicht vorbeischauen.";
 "insights.topCategory.share" = "%1$@, %2$@ der Ausgaben";
-"settings.formats" = "Daten und Beträge";
+"settings.formats" = "Datum und Beträge";
 "formats.preview" = "So sieht es aus";
 "formats.preview.week" = "Woche";
 "formats.section.dates" = "Datumsangaben";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "Anprobieren";
 "moment.dismiss" = "Super";
 "settings.assistant.moments" = "Tens Momente";
-"settings.assistant.moments.hint" = "Ten freut sich mit Ihnen: ein erreichtes Ziel, eine beglichene Schuld, ein Monat im Budget.";
+"settings.assistant.moments.hint" = "Ten freut sich mit Ihnen: ein erreichtes Ziel, eine beglichene Schuld, ein Monat im Budget";
 "yearReview.share.amounts" = "Beträge im Bild";
 "yearReview.share.amountsFooter" = "Aus: nur Anteile und Zahlen. An: was Sie ausgegeben und behalten haben und die Beträge der Kategorien.";
 "yearReview.share.message" = "Mein %@ in Tenra";

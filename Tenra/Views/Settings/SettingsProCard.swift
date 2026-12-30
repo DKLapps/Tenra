@@ -144,7 +144,11 @@ struct SettingsProCard: View {
         if status.plan == .lifetime {
             return String(localized: "settings.pro.plan.lifetime")
         }
-        let date = status.expirationDate.map { DateFormatters.day($0, includeYear: true, abbreviated: true) }
+        // Kept in one piece: the line wraps on a small iPhone, a date in two halves reads badly.
+        let date = status.expirationDate.map {
+            DateFormatters.day($0, includeYear: true, abbreviated: true)
+                .replacingOccurrences(of: " ", with: "\u{00A0}")
+        }
         if status.billingIssue {
             guard let date else { return String(localized: "settings.pro.status.billingIssue") }
             return String(format: String(localized: "settings.pro.card.billing"), date)

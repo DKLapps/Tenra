@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "Көрініс және пішімдер";
 "settings.notifications.title" = "Хабарландырулар";
-"settings.notifications.offInIOS" = "iOS-та өшірулі";
+"settings.notifications.off" = "Өшірулі";
 "settings.autocapture.title" = "Төлемдерді автожазу";
 "settings.autocapture.working" = "Істеп тұр";
 "settings.assistant.title" = "Ассистент Тэн";
@@ -86,8 +86,9 @@
 "settings.notifications.reminders" = "Еске салулар";
 "settings.notifications.spending" = "Кешке шығындар туралы";
 "settings.notifications.spending.hint" = "Ештеңе жазылмаған күндері ғана";
-"settings.notifications.statement" = "Жаңа үзінді көшірме туралы";
+"settings.notifications.statement" = "Үзінді көшірме туралы";
 "settings.notifications.statement.hint" = "Алғашқы импорттан кейін басталады";
+"settings.notifications.statement.counted" = "Соңғы импорттан бастап есептеледі";
 "settings.notifications.signals.hint" = "Артық шығын, жазылымдардың қымбаттауы, баланстың төмен болжамы және апта қорытындысы";
 "settings.notifications.footer" = "Есептен шығару туралы еске салу әр жазылымда бөлек қосылады.";
 "settings.autocapture.review" = "Төлемдерді тексеру";
@@ -120,6 +121,8 @@
 "currency.customize" = "Валюталарды баптау";
 "currency.customizeAction" = "Баптау...";
 "settings.background" = "Басты бет фоны";
+"settings.background.value.colors" = "Түстер";
+"settings.background.value.none" = "Жоқ";
 "settings.merchantLogos" = "Сатушы логотиптері";
 "home.hint.categories" = "Шығыс қосу үшін санатты басыңыз";
 "home.firstEntry.title" = "Алғашқы шығысты жазайық па?";
@@ -151,7 +154,8 @@
 "incomeRepair.balance" = "Баланс өзгереді";
 "incomeRepair.balance.note" = "Соманың екі еселенгені: шығыс алынып тасталады, кіріс қосылады.";
 "incomeRepair.failed" = "Жазбаларды түзету мүмкін болмады. Қайталап көріңіз.";
-"settings.voiceLanguage" = "Диктант тілі";
+"settings.voiceLanguage" = "Дауыспен енгізу тілі";
+"settings.voiceLanguage.auto" = "Авто";
 "settings.voiceLanguage.app" = "Қолданбадағыдай";
 "settings.background.none" = "Фонсыз";
 "settings.background.gradient" = "Шығыс түстері";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "Шығыс түсі";
 "settings.subcategories" = "Ішкі санаттар";
 "settings.accounts" = "Шоттар";
-"settings.importReminder.off" = "Өшірулі";
-"settings.importReminder.week" = "Апта сайын";
-"settings.importReminder.twoWeeks" = "2 апта сайын";
-"settings.importReminder.month" = "Ай сайын";
 "importReminder.notification.title" = "Үзінді көшірмені жүктейтін уақыт келді";
 "importReminder.notification.body" = "Apple Pay жазбаған аударымдар мен төлемдерді қосу үшін банктің PDF үзінді көшірмесін Tenra-да ашыңыз.";
 "settings.exportData" = "CSV-ге экспорттау";
 "settings.importData" = "Үзінді көшірмені жүктеу";
 "settings.resetData" = "Барлық деректерді жою";
-"settings.resetLearning" = "Санаттар бойынша шоттарды тазалау";
+"settings.resetLearning" = "Әдеттегі шоттарды ұмыту";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Барлық деректер жойылсын ба?";
 "alert.deleteAllData.message" = "Шоттар, операциялар, санаттар, бюджеттер, жазылымдар, мақсаттар, қарыздар, активтер, Тэнмен чаттар және Tenra дүкендер мен карталар туралы есте сақтағанның бәрі жойылады. Сақтық көшірмелер, баптаулар, Тэннің гардеробы және Tenra Pro қалады.";
 "alert.deleteAllData.confirm" = "Жою";
-"alert.resetLearning.title" = "Санаттар бойынша шоттар тазалансын ба?";
+"alert.resetLearning.title" = "Әдеттегі шоттарды ұмыту?";
 "alert.resetLearning.message" = "Дауыспен енгізу, Siri және Тэн әр санатты әдетте қай шоттан төлейтініңізді ұмытады. Операциялар қалады.";
-"alert.resetLearning.confirm" = "Тазалау";
+"alert.resetLearning.confirm" = "Ұмыту";
 "alert.importError.title" = "Импорт қатесі";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "Тэн мұны ұмытады";
 "assistant.fact.was" = "Бұрын: %@";
 "settings.assistant.cloud" = "Бұлттан жауаптар";
-"settings.assistant.footer" = "Тэн Anthropic компаниясының Claude моделі арқылы жауап береді. Өшірілсе, келесі сұрағыңыз телефоннан жіберілмес бұрын Тэн қайта рұқсат сұрайды.";
+"settings.assistant.footer" = "Тэн Anthropic компаниясының Claude моделі арқылы жауап береді. Өшірулі кезде сұрақ телефоннан жіберілмес бұрын Тэн рұқсат сұрайды.";
 "assistant.memory.title" = "Тэн мен туралы не біледі";
 "assistant.memory.emptyTitle" = "Тэн сіз туралы әзірге ештеңе білмейді";
 "assistant.memory.emptyMessage" = "Чатта Тэнге ақшаңыз туралы айтыңыз, мысалы, жалақы қашан түсетінін немесе неге ақша жинап жүргеніңізді. Тэн мұны есте сақтауды ұсынады, ал шешімді өзіңіз қабылдайсыз.";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "Киіп көру";
 "moment.dismiss" = "Тамаша";
 "settings.assistant.moments" = "Тэннің сәттері";
-"settings.assistant.moments.hint" = "Тэн сізбен бірге қуанады: мақсат, жабылған қарыз, бюджет ішіндегі ай.";
+"settings.assistant.moments.hint" = "Тэн сізбен бірге қуанады: мақсат, жабылған қарыз, бюджет ішіндегі ай";
 "yearReview.share.amounts" = "Суреттегі сомалар";
 "yearReview.share.amountsFooter" = "Өшірулі: тек үлестер мен сандар. Қосулы: қанша жұмсалғаны мен қалғаны, санаттардың сомалары.";
 "yearReview.share.message" = "Tenra-дағы менің %@ жылым";

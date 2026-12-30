@@ -466,7 +466,7 @@ Data and backups, the version on About.
 | Appearance and formats | `SettingsAppearanceView` | Dates and amounts, Home background, Merchant logos |
 | Notifications | `SettingsNotificationsView` | every notification Tenra sends by itself: the evening reminder, the statement reminder, insight alerts; first, a row to iOS Settings when notifications are off there |
 | Automatic recording | `SettingsAutoCaptureView` | Check payments, the Apple Pay and bank guides, Merchant categories, Card accounts |
-| Assistant Ten | `SettingsAssistantView` | the cloud, what Ten knows, small talk and moments, Dictation language, Reset accounts by category |
+| Assistant Ten | `SettingsAssistantView` | the cloud, what Ten knows, small talk and moments, Dictation language, Forget usual accounts |
 | Privacy | `SettingsPrivacyView` | the lock, Ten and the cloud, usage statistics, the policy |
 | Data and backups | `SettingsDataView` | Backups, Import a statement, Export to CSV, Delete all data |
 | Help | `SettingsHelpView` | Ask Ten, support, restore and redeem (or Manage subscription), Support ID, Diagnostics |
@@ -477,6 +477,8 @@ new section of one row. A row's hint says what is not clear from its title; its 
 now. What can't be undone goes last on its page, in a card of its own. Where Ten is not on the device
 (`AssistantAvailability`) his section is called Voice and holds the two voice rows.
 
+- **A row's value** has half the row when the title is long: about 104 pt on a 375 pt iPhone, so a value is one
+  short word ("Auto", "7 days", "Colors") in all 12 languages, and what it means goes into the hint.
 - **Tenra Pro** (`SettingsProCard`): one card on DesignKit's drifting `AuroraBackground`: the crown, the
   plan with its renewal date or what Pro lifts, and one small `DSButton`: "Get Pro" opens the paywall
   (RevenueCat's: what Pro includes is listed there, not here), "Manage" the subscription's page; none for a

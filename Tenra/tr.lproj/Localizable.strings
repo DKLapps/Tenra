@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "Görünüm ve biçimler";
 "settings.notifications.title" = "Bildirimler";
-"settings.notifications.offInIOS" = "iOS'ta kapalı";
+"settings.notifications.off" = "Kapalı";
 "settings.autocapture.title" = "Otomatik kayıt";
 "settings.autocapture.working" = "Çalışıyor";
 "settings.assistant.title" = "Asistan Ten";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "Yalnızca kayıt olmayan günlerde";
 "settings.notifications.statement" = "Yeni hesap özeti";
 "settings.notifications.statement.hint" = "İlk içe aktarımdan sonra başlar";
+"settings.notifications.statement.counted" = "Son içe aktarımdan itibaren sayılır";
 "settings.notifications.signals.hint" = "Bütçe aşımı, abonelik zamları, düşük bakiye tahmini ve haftalık özet";
 "settings.notifications.footer" = "Ödeme hatırlatıcısı her aboneliğin içinde ayarlanır.";
 "settings.autocapture.review" = "Ödemeleri kontrol et";
@@ -120,6 +121,8 @@
 "currency.customize" = "Para birimlerini özelleştir";
 "currency.customizeAction" = "Özelleştir...";
 "settings.background" = "Ana Sayfa arka planı";
+"settings.background.value.colors" = "Renkler";
+"settings.background.value.none" = "Yok";
 "settings.merchantLogos" = "İşyeri logoları";
 "home.hint.categories" = "Harcama eklemek için bir kategoriye dokunun";
 "home.firstEntry.title" = "İlk harcamanı kaydedelim mi?";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "Tutarın iki katı: gider geri alınır, gelir eklenir.";
 "incomeRepair.failed" = "Kayıtlar düzeltilemedi. Yeniden deneyin.";
 "settings.voiceLanguage" = "Dikte dili";
+"settings.voiceLanguage.auto" = "Otomatik";
 "settings.voiceLanguage.app" = "Uygulamadaki gibi";
 "settings.background.none" = "Arka plan yok";
 "settings.background.gradient" = "Gider renkleri";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "Gider rengi";
 "settings.subcategories" = "Alt Kategoriler";
 "settings.accounts" = "Hesaplar";
-"settings.importReminder.off" = "Kapalı";
-"settings.importReminder.week" = "Her hafta";
-"settings.importReminder.twoWeeks" = "2 haftada bir";
-"settings.importReminder.month" = "Her ay";
 "importReminder.notification.title" = "Hesap özeti zamanı";
 "importReminder.notification.body" = "Apple Pay'in kaydetmediği havale ve ödemeleri eklemek için bankanın PDF hesap özetini Tenra'da aç.";
 "settings.exportData" = "CSV'ye aktar";
 "settings.importData" = "Hesap özeti içe aktar";
 "settings.resetData" = "Tüm verileri sil";
-"settings.resetLearning" = "Kategori hesaplarını sıfırla";
+"settings.resetLearning" = "Alışılmış hesapları unut";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Tüm veriler silinsin mi?";
 "alert.deleteAllData.message" = "Hesaplar, işlemler, kategoriler, bütçeler, abonelikler, hedefler, borçlar, varlıklar, Ten ile sohbetler ve Tenra'nın işyerleri ile kartlar hakkında hatırladığı her şey silinir. Yedekler, ayarlar, Ten'in gardırobu ve Tenra Pro kalır.";
 "alert.deleteAllData.confirm" = "Sil";
-"alert.resetLearning.title" = "Kategori hesapları sıfırlansın mı?";
+"alert.resetLearning.title" = "Alışılmış hesapları unut?";
 "alert.resetLearning.message" = "Sesli giriş, Siri ve Ten her kategoriyi genellikle hangi hesaptan ödediğini unutur. İşlemlerin kalır.";
-"alert.resetLearning.confirm" = "Sıfırla";
+"alert.resetLearning.confirm" = "Unut";
 "alert.importError.title" = "İçe aktarma hatası";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "Ten bunu unutacak";
 "assistant.fact.was" = "Önceki: %@";
 "settings.assistant.cloud" = "Buluttan cevaplar";
-"settings.assistant.footer" = "Ten, Anthropic’in modeli Claude ile cevap verir. Kapatırsan Ten, sonraki sorun telefondan çıkmadan önce yeniden sorar.";
+"settings.assistant.footer" = "Ten, Anthropic’in modeli Claude ile cevap verir. Bu kapalıyken Ten, bir soru telefondan çıkmadan önce sorar.";
 "assistant.memory.title" = "Ten benim hakkımda ne biliyor";
 "assistant.memory.emptyTitle" = "Ten henüz senin hakkında bir şey bilmiyor";
 "assistant.memory.emptyMessage" = "Sohbette Ten’e paranı anlat, örneğin maaşının ne zaman geldiğini ya da ne için biriktirdiğini. Ten bunu hatırlamayı önerir, kararı sen verirsin.";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "Dene";
 "moment.dismiss" = "Harika";
 "settings.assistant.moments" = "Ten'in anları";
-"settings.assistant.moments.hint" = "Ten seninle sevinir: ulaşılan bir hedef, kapanan bir borç, bütçe içinde bir ay.";
+"settings.assistant.moments.hint" = "Ten seninle sevinir: ulaşılan bir hedef, kapanan bir borç, bütçe içinde bir ay";
 "yearReview.share.amounts" = "Görselde tutarlar";
 "yearReview.share.amountsFooter" = "Kapalı: yalnızca paylar ve sayılar. Açık: ne harcadığın, ne kaldığı ve her kategorinin tutarı.";
 "yearReview.share.message" = "Tenra'da %@ yılım";

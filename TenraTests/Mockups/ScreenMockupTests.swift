@@ -1142,6 +1142,7 @@ struct ScreenMockupTests {
                 id: "mockup", date: Date(), transactionCount: 1_240, accountCount: 3, categoryCount: 18,
                 modelVersion: "v9", fileSize: 4_300_000, appVersion: "1.13"
             )]
+            coordinator.cloudSyncViewModel.storageUsed = 4_300_000
         }
         func page<Page: View>(
             _ name: String, width: CGFloat = 402, height: CGFloat = 874,

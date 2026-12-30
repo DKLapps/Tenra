@@ -2,9 +2,9 @@
 //  SettingsRows.swift
 //  Tenra
 //
-//  Two rows of Settings that DesignKit's `UniversalRow(accessory:)` has no accessory for: one
-//  that opens a page of the site or the App Store, and one that opens a section and shows a
-//  count that needs attention. And how a settings page lays its sections out.
+//  Rows of Settings that DesignKit's `UniversalRow(accessory:)` does not draw: one that opens a
+//  page of the site or the App Store, one that opens a section and shows a count that needs
+//  attention, and a destructive one whose title takes two lines. And how a settings page lays its sections out.
 //
 
 import SwiftUI
@@ -30,6 +30,7 @@ struct SettingsLinkRow: View {
                 Icon("arrow.up.right", size: AppIconSize.sm)
                     .foregroundStyle(AppColors.Text.secondary)
             }
+            .multilineTextAlignment(.leading)
             // The whole row opens the page, not only its text.
             .contentShape(Rectangle())
         }
@@ -72,6 +73,32 @@ struct SettingsCountRow<Destination: View>: View {
                     DisclosureChevron()
                 }
             }
+            .multilineTextAlignment(.leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .rowDividerInset(AppIconSize.lg + AppSpacing.md)
+    }
+}
+
+/// A destructive row with a title too long for one line in some languages: a button centres a
+/// text that wraps, and `UniversalRow(accessory: .action)` leaves it so.
+struct SettingsDestructiveRow: View {
+    let title: String
+    let icon: String
+    var hint: String?
+    let action: () -> Void
+
+    var body: some View {
+        Button(role: .destructive, action: action) {
+            UniversalRow(
+                leadingIcon: .sfSymbol(icon, color: AppColors.Status.negative, size: AppIconSize.lg),
+                hint: hint,
+                title: title,
+                titleColor: AppColors.Status.negative
+            )
+            .multilineTextAlignment(.leading)
+            // The whole row is the button, not only its text.
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

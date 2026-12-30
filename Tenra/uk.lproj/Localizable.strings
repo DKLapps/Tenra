@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "Вигляд і формати";
 "settings.notifications.title" = "Сповіщення";
-"settings.notifications.offInIOS" = "Вимкнено в iOS";
+"settings.notifications.off" = "Вимкнені";
 "settings.autocapture.title" = "Автозапис оплат";
 "settings.autocapture.working" = "Працює";
 "settings.assistant.title" = "Асистент Тен";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "Лише в дні, коли нічого не записано";
 "settings.notifications.statement" = "Про нову виписку";
 "settings.notifications.statement.hint" = "Почне нагадувати після першого імпорту";
+"settings.notifications.statement.counted" = "Рахуємо від останнього імпорту";
 "settings.notifications.signals.hint" = "Перевитрати, подорожчання підписок, низький прогноз балансу й підсумки тижня";
 "settings.notifications.footer" = "Нагадування про списання вмикається в кожній підписці окремо.";
 "settings.autocapture.review" = "Перевірити оплати";
@@ -120,6 +121,8 @@
 "currency.customize" = "Налаштувати валюти";
 "currency.customizeAction" = "Налаштувати...";
 "settings.background" = "Тло Головної";
+"settings.background.value.colors" = "Кольори";
+"settings.background.value.none" = "Немає";
 "settings.merchantLogos" = "Логотипи магазинів";
 "home.hint.categories" = "Натисніть на категорію, щоб додати витрату";
 "home.firstEntry.title" = "Запишемо першу витрату?";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "Удвічі більше суми: витрата забирається, а дохід додається.";
 "incomeRepair.failed" = "Не вдалося виправити записи. Спробуйте ще раз.";
 "settings.voiceLanguage" = "Мова диктування";
+"settings.voiceLanguage.auto" = "Авто";
 "settings.voiceLanguage.app" = "Як у застосунку";
 "settings.background.none" = "Без тла";
 "settings.background.gradient" = "Кольори витрат";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "Колір витрат";
 "settings.subcategories" = "Підкатегорії";
 "settings.accounts" = "Рахунки";
-"settings.importReminder.off" = "Вимк.";
-"settings.importReminder.week" = "Щотижня";
-"settings.importReminder.twoWeeks" = "Раз на 2 тижні";
-"settings.importReminder.month" = "Раз на місяць";
 "importReminder.notification.title" = "Час завантажити виписку";
 "importReminder.notification.body" = "Відкрийте PDF-виписку банку в Tenra, щоб додати перекази й оплати, які не записав Apple Pay.";
 "settings.exportData" = "Експорт у CSV";
 "settings.importData" = "Завантажити виписку";
 "settings.resetData" = "Видалити всі дані";
-"settings.resetLearning" = "Скинути рахунки за категоріями";
+"settings.resetLearning" = "Забути звичні рахунки";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "Видалити всі дані?";
 "alert.deleteAllData.message" = "Буде видалено рахунки, операції, категорії, бюджети, підписки, цілі, борги, активи, чати з Теном і все, що Tenra запам’ятала про магазини й картки. Залишаться резервні копії, налаштування, гардероб Тена й Tenra Pro.";
 "alert.deleteAllData.confirm" = "Видалити";
-"alert.resetLearning.title" = "Скинути рахунки за категоріями?";
+"alert.resetLearning.title" = "Забути звичні рахунки?";
 "alert.resetLearning.message" = "Голосове введення, Siri й Тен забудуть, з якого рахунку ви зазвичай платите за кожну категорію. Операції залишаться.";
-"alert.resetLearning.confirm" = "Скинути";
+"alert.resetLearning.confirm" = "Забути";
 "alert.importError.title" = "Помилка імпорту";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "Тен забуде це";
 "assistant.fact.was" = "Було: %@";
 "settings.assistant.cloud" = "Відповіді з хмари";
-"settings.assistant.footer" = "Тен відповідає за допомогою Claude, моделі від Anthropic. Якщо вимкнути, Тен знову спитає, перш ніж наступне запитання піде з телефона.";
+"settings.assistant.footer" = "Тен відповідає за допомогою Claude, моделі від Anthropic. Поки це вимкнено, Тен спитає вас, перш ніж запитання піде з телефона.";
 "assistant.memory.title" = "Що Тен знає про мене";
 "assistant.memory.emptyTitle" = "Тен поки нічого про вас не знає";
 "assistant.memory.emptyMessage" = "Розкажіть Тену про свої гроші в чаті, наприклад коли приходить зарплата або на що ви збираєте. Тен запропонує це запам'ятати, а вирішувати вам.";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "Приміряти";
 "moment.dismiss" = "Чудово";
 "settings.assistant.moments" = "Моменти Тена";
-"settings.assistant.moments.hint" = "Тен радіє разом з вами: мета, закритий борг, місяць у межах бюджетів.";
+"settings.assistant.moments.hint" = "Тен радіє разом з вами: мета, закритий борг, місяць у межах бюджетів";
 "yearReview.share.amounts" = "Суми на картинці";
 "yearReview.share.amountsFooter" = "Вимкнено: лише частки й числа. Увімкнено: скільки витрачено й залишилося, і суми категорій.";
 "yearReview.share.message" = "Мій %@ у Tenra";

@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "表示と形式";
 "settings.notifications.title" = "通知";
-"settings.notifications.offInIOS" = "iOSでオフ";
+"settings.notifications.off" = "オフ";
 "settings.autocapture.title" = "支払いの自動記録";
 "settings.autocapture.working" = "動作中";
 "settings.assistant.title" = "アシスタント・テン";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "記録のない日だけ";
 "settings.notifications.statement" = "新しい明細書";
 "settings.notifications.statement.hint" = "最初の読み込みの後に始まります";
+"settings.notifications.statement.counted" = "最後の読み込みから数えます";
 "settings.notifications.signals.hint" = "予算オーバー、サブスクの値上げ、残高の低下予測、週間まとめ";
 "settings.notifications.footer" = "引き落としのリマインダーは各サブスクで設定します。";
 "settings.autocapture.review" = "支払いを確認";
@@ -120,6 +121,8 @@
 "currency.customize" = "通貨をカスタマイズ";
 "currency.customizeAction" = "カスタマイズ…";
 "settings.background" = "ホームの背景";
+"settings.background.value.colors" = "カラー";
+"settings.background.value.none" = "なし";
 "settings.merchantLogos" = "店舗のロゴ";
 "home.hint.categories" = "カテゴリをタップして支出を追加";
 "home.firstEntry.title" = "最初の支出を記録しましょうか？";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "金額の2倍です。支出が取り消され、収入が加わります。";
 "incomeRepair.failed" = "記録を修正できませんでした。もう一度お試しください。";
 "settings.voiceLanguage" = "音声入力の言語";
+"settings.voiceLanguage.auto" = "自動";
 "settings.voiceLanguage.app" = "アプリと同じ";
 "settings.background.none" = "背景なし";
 "settings.background.gradient" = "支出カラー";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "支出カラー";
 "settings.subcategories" = "サブカテゴリ";
 "settings.accounts" = "口座";
-"settings.importReminder.off" = "オフ";
-"settings.importReminder.week" = "毎週";
-"settings.importReminder.twoWeeks" = "2週間ごと";
-"settings.importReminder.month" = "毎月";
 "importReminder.notification.title" = "明細書を読み込みましょう";
 "importReminder.notification.body" = "銀行のPDF明細書をTenraで開いて、Apple Payで記録されなかった振込や支払いを追加しましょう。";
 "settings.exportData" = "CSVに書き出す";
 "settings.importData" = "明細書を読み込む";
 "settings.resetData" = "すべてのデータを削除";
-"settings.resetLearning" = "カテゴリ別の口座をリセット";
+"settings.resetLearning" = "いつもの口座を忘れる";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "すべてのデータを削除しますか？";
 "alert.deleteAllData.message" = "口座、取引、カテゴリ、予算、サブスク、目標、貸し借り、資産、テンとのチャット、店舗とカードについてTenraが覚えたことがすべて削除されます。バックアップ、設定、テンのワードローブ、Tenra Proは残ります。";
 "alert.deleteAllData.confirm" = "削除";
-"alert.resetLearning.title" = "カテゴリ別の口座をリセットしますか？";
+"alert.resetLearning.title" = "いつもの口座を忘れる？";
 "alert.resetLearning.message" = "音声入力、Siri、テンが、カテゴリごとにいつも使う口座を忘れます。取引は残ります。";
-"alert.resetLearning.confirm" = "リセット";
+"alert.resetLearning.confirm" = "忘れる";
 "alert.importError.title" = "インポートエラー";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "テンがこれを忘れます";
 "assistant.fact.was" = "変更前: %@";
 "settings.assistant.cloud" = "クラウドで回答";
-"settings.assistant.footer" = "テンは Anthropic のモデル Claude で回答します。オフにすると、次の質問が端末から送られる前に改めて確認します。";
+"settings.assistant.footer" = "テンは Anthropic のモデル Claude で回答します。オフの間は、質問が端末から送られる前に確認します。";
 "assistant.memory.title" = "テンが知っている私のこと";
 "assistant.memory.emptyTitle" = "テンはまだあなたのことを知りません";
 "assistant.memory.emptyMessage" = "チャットでお金のことをテンに話してください。たとえば給料日や、何のために貯金しているかなど。テンが覚えるよう提案し、決めるのはあなたです。";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "ためしてみる";
 "moment.dismiss" = "いいね";
 "settings.assistant.moments" = "テンの瞬間";
-"settings.assistant.moments.hint" = "テンが一緒に喜びます：目標達成、貸し借りの精算、予算内の1か月。";
+"settings.assistant.moments.hint" = "テンが一緒に喜びます：目標達成、貸し借りの精算、予算内の1か月";
 "yearReview.share.amounts" = "画像に金額を表示";
 "yearReview.share.amountsFooter" = "オフ：割合と数のみ。オン：使った金額と残った金額、カテゴリごとの金額。";
 "yearReview.share.message" = "Tenraでの私の%@年";

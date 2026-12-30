@@ -55,8 +55,8 @@ struct SettingsAppearanceView: View {
 
     private var backgroundName: String {
         switch settingsViewModel.settings.homeBackgroundMode {
-        case .none: String(localized: "settings.background.none")
-        case .gradient: String(localized: "settings.background.gradient")
+        case .none: String(localized: "settings.background.value.none")
+        case .gradient: String(localized: "settings.background.value.colors")
         case .wallpaper: String(localized: "settings.background.photo")
         }
     }

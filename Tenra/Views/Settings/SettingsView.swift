@@ -53,7 +53,7 @@ struct SettingsView: View {
                     String(localized: "settings.notifications.title"),
                     icon: "bell",
                     value: permission.authorizationStatus == .denied
-                        ? String(localized: "settings.notifications.offInIOS")
+                        ? String(localized: "settings.notifications.off")
                         : nil,
                     accessory: .navigation { SettingsNotificationsView() }
                 )

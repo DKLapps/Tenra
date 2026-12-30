@@ -70,7 +70,7 @@
 /* Settings: the main page and its sections */
 "settings.appearance.title" = "Aspecto y formatos";
 "settings.notifications.title" = "Notificaciones";
-"settings.notifications.offInIOS" = "Desactivadas en iOS";
+"settings.notifications.off" = "Apagadas";
 "settings.autocapture.title" = "Registro automático";
 "settings.autocapture.working" = "Activo";
 "settings.assistant.title" = "Asistente Ten";
@@ -88,6 +88,7 @@
 "settings.notifications.spending.hint" = "Solo los días sin registros";
 "settings.notifications.statement" = "Nuevo extracto bancario";
 "settings.notifications.statement.hint" = "Empieza tras tu primera importación";
+"settings.notifications.statement.counted" = "Contando desde tu última importación";
 "settings.notifications.signals.hint" = "Exceso de gasto, suscripciones más caras, previsión de saldo bajo y resumen semanal";
 "settings.notifications.footer" = "El recordatorio de un cobro se activa en cada suscripción.";
 "settings.autocapture.review" = "Revisar pagos";
@@ -120,6 +121,8 @@
 "currency.customize" = "Personalizar monedas";
 "currency.customizeAction" = "Personalizar...";
 "settings.background" = "Fondo de Inicio";
+"settings.background.value.colors" = "Colores";
+"settings.background.value.none" = "Ninguno";
 "settings.merchantLogos" = "Logotipos de comercios";
 "home.hint.categories" = "Toca una categoría para añadir un gasto";
 "home.firstEntry.title" = "¿Anotamos tu primer gasto?";
@@ -152,6 +155,7 @@
 "incomeRepair.balance.note" = "El doble del importe: se quita el gasto y se suma el ingreso.";
 "incomeRepair.failed" = "No se pudieron corregir los registros. Inténtalo de nuevo.";
 "settings.voiceLanguage" = "Idioma del dictado";
+"settings.voiceLanguage.auto" = "Auto";
 "settings.voiceLanguage.app" = "Como en la app";
 "settings.background.none" = "Sin fondo";
 "settings.background.gradient" = "Colores de gastos";
@@ -164,24 +168,20 @@
 "settings.background.opacityTitle" = "Color de gastos";
 "settings.subcategories" = "Subcategorías";
 "settings.accounts" = "Cuentas";
-"settings.importReminder.off" = "Desactivado";
-"settings.importReminder.week" = "Cada semana";
-"settings.importReminder.twoWeeks" = "Cada 2 semanas";
-"settings.importReminder.month" = "Cada mes";
 "importReminder.notification.title" = "Es hora de un extracto";
 "importReminder.notification.body" = "Abre el extracto PDF de tu banco en Tenra para añadir las transferencias y pagos que Apple Pay no registró.";
 "settings.exportData" = "Exportar a CSV";
 "settings.importData" = "Importar un extracto";
 "settings.resetData" = "Eliminar todos los datos";
-"settings.resetLearning" = "Restablecer cuentas por categoría";
+"settings.resetLearning" = "Olvidar cuentas habituales";
 
 // MARK: - Alerts
 "alert.deleteAllData.title" = "¿Eliminar todos los datos?";
 "alert.deleteAllData.message" = "Se eliminarán las cuentas, transacciones, categorías, presupuestos, suscripciones, metas, deudas, activos, chats con Ten y todo lo que Tenra recuerda de comercios y tarjetas. Se conservan las copias de seguridad, los ajustes, el armario de Ten y Tenra Pro.";
 "alert.deleteAllData.confirm" = "Eliminar";
-"alert.resetLearning.title" = "¿Restablecer las cuentas por categoría?";
+"alert.resetLearning.title" = "¿Olvidar cuentas habituales?";
 "alert.resetLearning.message" = "La entrada por voz, Siri y Ten olvidarán con qué cuenta sueles pagar cada categoría. Tus transacciones se conservan.";
-"alert.resetLearning.confirm" = "Restablecer";
+"alert.resetLearning.confirm" = "Olvidar";
 "alert.importError.title" = "Error de importación";
 
 // MARK: - Progress
@@ -1965,7 +1965,7 @@
 "assistant.fact.forget" = "Ten olvidará esto";
 "assistant.fact.was" = "Antes: %@";
 "settings.assistant.cloud" = "Respuestas desde la nube";
-"settings.assistant.footer" = "Ten responde con Claude, un modelo de Anthropic. Si lo desactivas, Ten volverá a preguntar antes de que tu próxima pregunta salga del teléfono.";
+"settings.assistant.footer" = "Ten responde con Claude, un modelo de Anthropic. Mientras está desactivado, Ten pregunta antes de que una consulta salga del teléfono.";
 "assistant.memory.title" = "Lo que Ten sabe de mí";
 "assistant.memory.emptyTitle" = "Ten aún no sabe nada de ti";
 "assistant.memory.emptyMessage" = "Cuéntale a Ten sobre tu dinero en el chat, por ejemplo cuándo llega tu sueldo o para qué ahorras. Ten te ofrecerá recordarlo y tú decides.";
@@ -2701,7 +2701,7 @@
 "moment.look.wear" = "Probar";
 "moment.dismiss" = "Genial";
 "settings.assistant.moments" = "Momentos de Ten";
-"settings.assistant.moments.hint" = "Ten lo celebra contigo: una meta alcanzada, una deuda saldada, un mes dentro del presupuesto.";
+"settings.assistant.moments.hint" = "Ten lo celebra contigo: una meta alcanzada, una deuda saldada, un mes dentro del presupuesto";
 "yearReview.share.amounts" = "Importes en la imagen";
 "yearReview.share.amountsFooter" = "Desactivado: solo porcentajes y cifras. Activado: lo que gastaste y te quedó, y el importe de cada categoría.";
 "yearReview.share.message" = "Mi %@ en Tenra";
