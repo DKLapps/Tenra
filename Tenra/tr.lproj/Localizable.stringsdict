@@ -338,5 +338,165 @@
 			<string>%lld ödeme</string>
 		</dict>
 	</dict>
+	<key>insights.categoriesOverBudget</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d kategori bütçeyi aştı</string>
+			<key>other</key>
+			<string>%d kategori bütçeyi aştı</string>
+		</dict>
+	</dict>
+	<key>insights.categoriesAtRisk</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d kategori risk altında</string>
+			<key>other</key>
+			<string>%d kategori risk altında</string>
+		</dict>
+	</dict>
+	<key>insights.categoriesUnderBudget</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d kategori yolunda</string>
+			<key>other</key>
+			<string>%d kategori yolunda</string>
+		</dict>
+	</dict>
+	<key>insights.activeRecurring</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@payments@</string>
+		<key>payments</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d tekrarlayan ödeme</string>
+			<key>other</key>
+			<string>%d tekrarlayan ödeme</string>
+		</dict>
+	</dict>
+	<key>insights.daysLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@days@</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d gün kaldı</string>
+			<key>other</key>
+			<string>%d gün kaldı</string>
+		</dict>
+	</dict>
+	<key>insights.monthsCovered</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@months@</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d ay karşılanıyor</string>
+			<key>other</key>
+			<string>%d ay karşılanıyor</string>
+		</dict>
+	</dict>
+	<key>insights.categoryTrend.risingMonths</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@months@</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d aydır yükseliyor</string>
+			<key>other</key>
+			<string>%d aydır yükseliyor</string>
+		</dict>
+	</dict>
+	<key>insights.accountDormancy.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@accounts@</string>
+		<key>accounts</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d hesap 30+ gündür hareketsiz, mevduatta gelir getirebilirdi</string>
+			<key>other</key>
+			<string>%d hesap 30+ gündür hareketsiz, mevduatta gelir getirebilirdi</string>
+		</dict>
+	</dict>
+	<key>insights.health.rec.budgetAdherence.partial</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@categories@</string>
+		<key>categories</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d kategori bütçeyi aştı. Fazla harcamanın kaynağını bulmak için aç.</string>
+			<key>other</key>
+			<string>%d kategori bütçeyi aştı. Fazla harcamanın kaynağını bulmak için aç.</string>
+		</dict>
+	</dict>
+	<key>insights.formula.categoryTrend.rec</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$@ üst üste %2$#@months@ yükseliyor. Son işlemleri önceki aylarla karşılaştır. Bu seriyi çoğu zaman tek bir tekrarlayan işlem ya da alışkanlık değişimi açıklar.</string>
+		<key>months</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d aydır</string>
+			<key>other</key>
+			<string>%d aydır</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

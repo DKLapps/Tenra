@@ -326,6 +326,12 @@ Tenra의 새로운 기능:
   edited; a new entry shows on the account's card what will be left ([domains/accounts.md](domains/accounts.md)). The
   transfer screen is the same one an account's card on Home opens; Home itself is as it was.
 
+- **Right figures in Analytics** (the owner, 2026-12-30, [domains/insights.md](domains/insights.md)):
+  a period under way is compared with the same days of the one before, an ordinary month is an
+  average of full months, the month's forecast counts each regular payment once, and an account
+  outside the total balance counts neither on Home nor in Analytics. The Worker with its new
+  counters goes out before the build ([domains/analytics.md](domains/analytics.md)).
+
 - **Four looks for Ten, each a character** (the owner, 2026-12-25,
   [decisions/2026-12-25-ten-looks-have-characters.md](decisions/2026-12-25-ten-looks-have-characters.md)): the
   Drop, the Slime, the Spark, and the Aquarium for a first goal or 7 days with records. Ten greets,

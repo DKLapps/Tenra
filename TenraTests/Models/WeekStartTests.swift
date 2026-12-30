@@ -57,4 +57,24 @@ struct WeekStartTests {
         let fire = WeeklyDigestScheduler.nextFireDate(after: after, calendar: monday)
         #expect(fire == Self.date(2026, 11, 9, 9, calendar: monday))
     }
+
+    /// Written on the week's first day, the digest compared one day with seven: "-80%".
+    @Test func digestComparesOnlyAWholeWeek() throws {
+        let week = InsightGranularity.week
+        let key = week.groupingKey(for: Date())
+        func point(_ key: String, _ expenses: Double) -> PeriodDataPoint {
+            PeriodDataPoint(
+                id: key, granularity: .week, key: key,
+                periodStart: week.periodStart(for: key), periodEnd: week.periodEnd(for: key),
+                label: key, income: 0, expenses: expenses, cumulativeBalance: nil
+            )
+        }
+        let points = [point(week.previousPeriodKey(before: key), 20_000), point(key, 4_000)]
+        let firstDay = week.periodStart(for: key)
+        let lastDay = try #require(Calendar.current.date(byAdding: .day, value: -1, to: week.periodEnd(for: key)))
+        let early = try #require(WeeklyDigestScheduler.digestBody(weekPoints: points, baseCurrency: "KZT", now: firstDay))
+        let whole = try #require(WeeklyDigestScheduler.digestBody(weekPoints: points, baseCurrency: "KZT", now: lastDay))
+        #expect(!early.contains("%"))
+        #expect(whole.contains("-80%"))
+    }
 }

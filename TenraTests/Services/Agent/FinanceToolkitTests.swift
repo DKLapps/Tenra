@@ -93,6 +93,18 @@ struct FinanceToolkitTests {
         #expect(unknown.error?.contains("Unknown category") == true)
     }
 
+    /// Like Home (CountedMoney): the hidden account is outside the totals, but answers when asked for.
+    @Test func hiddenAccountCountsOnlyWhenAskedFor() async {
+        let (toolkit, store) = Self.make()
+        store.transactions += [Self.tx("t9", "2026-10-13", 70_000, .expense, "Кафе", account: "acc_hidden")]
+        let all = await toolkit.execute(name: "get_spending_summary", input: ["from": "2026-10-01", "to": "2026-10-31", "type": "expense"])
+        #expect(all.value?["total"] == .number(12_000))
+        let hidden = await toolkit.execute(name: "get_spending_summary", input: [
+            "from": "2026-10-01", "to": "2026-10-31", "type": "expense", "account_ids": ["acc_hidden"],
+        ])
+        #expect(hidden.value?["total"] == .number(70_000))
+    }
+
     @Test func incomeIsSeparate() async {
         let (output, store) = await Self.run("get_spending_summary", ["from": "2026-10-01", "to": "2026-10-31", "type": "income"])
         _ = store

@@ -165,6 +165,13 @@ struct InsightTrend: Hashable {
     let changePercent: Double?
     let changeAbsolute: Double?
     let comparisonPeriod: String
+    /// The comparison with its amount drawn as "••••", when it carries one ("was 2 990 ₸").
+    var hiddenComparisonPeriod: String? = nil
+
+    /// The comparison to show: the hidden variant while amounts are hidden, when there is one.
+    func comparisonPeriod(amountsHidden: Bool) -> String {
+        amountsHidden ? (hiddenComparisonPeriod ?? comparisonPeriod) : comparisonPeriod
+    }
 
     var trendColor: Color {
         switch direction {
