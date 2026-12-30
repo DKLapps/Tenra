@@ -30,7 +30,8 @@ extension InsightsService {
         // insights already provided. (BalanceRunway merged into EmergencyFund —
         // audit 2026-07: both answered "how many months will the money last".)
         if !skipSharedGenerators {
-            if let forecast = generateSpendingForecast(transactions: snapshot.transactions, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories, accounts: snapshot.accounts, baseCurrency: baseCurrency, preAggregated: preAggregated) {
+            let accounts = snapshot.accounts.filter { !snapshot.loansPaidElsewhere.contains($0.id) }
+            if let forecast = generateSpendingForecast(transactions: snapshot.transactions, recurringSeries: snapshot.recurringSeries, categories: snapshot.categories, accounts: accounts, baseCurrency: baseCurrency, preAggregated: preAggregated) {
                 insights.append(forecast)
             }
             if let yoy = generateYearOverYear(transactions: snapshot.transactions, baseCurrency: baseCurrency, preAggregated: preAggregated) {

@@ -95,6 +95,8 @@ final class TransactionCategoryPickerCoordinator {
         let categoriesVersion: Int
         let ratesVersion: Int
         let baseCurrency: String
+        /// The accounts outside the total balance: what is spent from them is not on the tiles.
+        let counted: CountedMoney
         /// Future-dated expenses join the totals on their day.
         let day: Date
     }
@@ -113,6 +115,7 @@ final class TransactionCategoryPickerCoordinator {
             categoriesVersion: transactionStore.categoriesMutationVersion,
             ratesVersion: transactionStore.currencyRatesVersion,
             baseCurrency: baseCurrency,
+            counted: CountedMoney(accounts: transactionStore.accounts),
             day: Calendar.current.startOfDay(for: Date())
         )
     }
@@ -126,7 +129,8 @@ final class TransactionCategoryPickerCoordinator {
     /// runs when the key changes and starts a fresh one — no manual task tracking needed.
     func recompute() async {
         // Capture every MainActor-bound input as a Sendable snapshot.
-        let txs = transactionStore.transactions
+        let ledger = transactionStore.transactions
+        let counted = CountedMoney(accounts: transactionStore.accounts)
         let filter = timeFilterManager.currentFilter
         let range = filter.dateRange()
         let baseCurrency = transactionsViewModel.appSettings.baseCurrency
@@ -135,7 +139,7 @@ final class TransactionCategoryPickerCoordinator {
 
         let expenses = await Task.detached(priority: .userInitiated) {
             Self.computeCategoryExpenses(
-                transactions: txs,
+                transactions: counted.transactions(ledger),
                 filterStart: range.start,
                 filterEnd: range.end,
                 baseCurrency: baseCurrency,

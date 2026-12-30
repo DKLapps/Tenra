@@ -396,7 +396,8 @@ final class InsightsViewModel {
         let currency = baseCurrency
         let pointKeys = periodDataPoints.map { $0.key }
         let periodKeys = pointKeys.isEmpty ? [granularity.currentPeriodKey] : pointKeys
-        let transactions = transactionStore.transactions
+        let counted = CountedMoney(accounts: transactionStore.accounts)
+        let ledger = transactionStore.transactions
         let groupsByAccount = InsightsService.DeepDiveGrouping.forCategory(categoryName).groupsByAccount
 
         // Subcategory rows read the LINKED subcategory: the add flow leaves the legacy
@@ -413,7 +414,7 @@ final class InsightsViewModel {
             InsightsService.categoryDeepDivePeriods(
                 categoryName: categoryName,
                 bucket: isExpenseContext ? .expense : .income,
-                transactions: transactions,
+                transactions: counted.transactions(ledger),
                 granularity: granularity,
                 periodKeys: periodKeys,
                 baseCurrency: currency,
@@ -465,11 +466,13 @@ final class InsightsViewModel {
         let cacheManager = transactionsViewModel.cacheManager
         let currencyService = transactionsViewModel.currencyService
         let service = insightsService
-        let allTransactions = Array(transactionStore.transactions)
+        // Accounts outside the total balance are outside Analytics (CountedMoney).
+        let counted = CountedMoney(accounts: transactionStore.accounts)
+        let allTransactions = counted.transactions(transactionStore.transactions)
         let balanceSnapshot = makeBalanceSnapshot()
         // Pre-capture @MainActor model snapshots for off-main-thread computation.
         let categoriesSnapshot  = Array(transactionStore.categories)
-        let recurringSnapshot   = Array(transactionStore.recurringSeries)
+        let recurringSnapshot   = counted.series(transactionStore.recurringSeries)
         let accountsSnapshot    = Array(transactionStore.accounts)
         let priorityGranularity = currentGranularity  // show this one first
         // Total spendable balance (non-loan, included-in-balance accounts) — period-independent.
@@ -489,6 +492,7 @@ final class InsightsViewModel {
             recurringSeries: recurringSnapshot,
             accounts: accountsSnapshot,
             balanceFor: { [balanceSnapshot] id in balanceSnapshot[id] ?? 0 },
+            loansPaidElsewhere: counted.loansPaidElsewhere(transactionStore.transactions),
             netWorthHoldings: netWorthHoldings(),
             merchantBrands: merchantBrands()
         )

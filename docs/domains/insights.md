@@ -24,6 +24,18 @@ Next to them: `BackgroundInsightsRefresher` (§Signal notifications) and
 - Threaded through entire computation chain
 - ⚠️ **No `transactionStore` access in extension methods** — all data comes via parameters (snapshot fields). Adding new generators must follow this pattern.
 
+## Accounts outside the total balance
+
+⚠️ Money of an account with `includeInBalance == false` is in none of these figures: its income and
+expenses, its series, and the next payment of a loan last paid from it. One filter does it,
+[`CountedMoney`](../../Tenra/Services/Transactions/CountedMoney.swift), applied where the snapshot is
+built (`InsightsViewModel`, `BackgroundInsightsRefresher`), never in a generator. Transfers stay: they
+date an account's last use. The same filter is behind Home (summary card, its gradient, category
+tiles), the widget's "spent today", Siri's answer and Ten's totals (`FinanceToolkitCompute.matching`,
+unless asked for that account), so they name one number. History, an account's screen, a category's
+screen and the limits in Categories still count every row. Pinned by `CountedMoneyTests`; the owner's
+decision is [2026-12-30](../decisions/2026-12-30-uncounted-accounts-spending.md).
+
 ## Summary stat grid (2×2)
 
 Each of the four cards is its **own** `NavigationLink`, so each lands on its own screen and

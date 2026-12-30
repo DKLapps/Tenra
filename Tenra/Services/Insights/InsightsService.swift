@@ -839,6 +839,9 @@ nonisolated final class InsightsService {
         let recurringSeries: [RecurringSeries]
         let accounts: [Account]
         let balanceFor: @Sendable (String) -> Double
+        /// Loans paid from an account outside the total balance (CountedMoney): the month's forecast
+        /// does not wait for their payment. `transactions` and `recurringSeries` are already filtered.
+        var loansPaidElsewhere: Set<String> = []
         /// Net worth's parts kept outside the accounts (assets, personal debts), read on the
         /// main actor (`InsightsViewModel.netWorthHoldings`).
         var netWorthHoldings: NetWorthCalculator.Holdings = .empty
