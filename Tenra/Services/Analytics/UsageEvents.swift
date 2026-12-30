@@ -52,6 +52,7 @@ enum UsageInsightCard {
     static let summary = "summary"
     static let balance = "balance"
     static let category = "category"
+    static let subscription = "subscription"
 
     static func name(_ type: InsightType) -> String {
         switch type {
@@ -96,6 +97,7 @@ enum UsageInsightCard {
         case .balance: balance
         case .category: category
         case .merchant: name(.topMerchant)
+        case .subscription: subscription
         }
     }
 

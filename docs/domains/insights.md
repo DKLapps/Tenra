@@ -66,13 +66,21 @@ how the period goes, whether the money lasts until payday, what is worth a look.
   rose, a limit at risk, a category that keeps rising, a check that grew, in that order; each
   category, subscription or shop once. Its figures come from the insights (`Insight.subject` holds
   what an insight is about and the figure it is compared with), so a push names the same ones.
+- **The buttons** (`AttentionItem.Action`) open and change nothing by themselves: "Set a limit" the
+  category's form with a limit to start from (`suggestedLimit`: an ordinary month, rounded up),
+  "Change the limit" the same form, "Open subscription" its screen. **"It's fine"**
+  (`AttentionDismissals`, on the phone, cleared with the data) hides the card until a new reason: a
+  limit's or the month's next period, a price above the answered one, a category or a check that grew
+  by another tenth. The push about it stays quiet as well (`audible`, in both places that hand insights
+  to `InsightSignalService`).
 - **The first week** (`recordedDays` < 7): `FirstDaysSection` in place of the sections: the sums since
   the first record, the categories without comparisons (under Expenses), when the rest comes, and the question about
   payday. No period menu. The soft paywall on the tab waits for the first conclusions too (`TabViews`).
 - **Pages** open by value: an `Insight`, or an `InsightsPage` (`.summary`, `.healthScore`, `.balance`,
-  `.category(key)`), whose destinations stand outside the part a format change rebuilds.
-- **A merchant's row** opens its screen (`InsightsPage.merchant`, `MerchantDetailView`; a brand by one
-  of its points), as a category's row opens the category.
+  `.category(key)`, `.merchant(name)`, `.subscription(seriesId)`), whose destinations stand outside the
+  part a format change rebuilds.
+- **A merchant's row** opens its screen (`MerchantDetailView`; a brand by one of its points), as a
+  category's row opens the category.
 - **Ready questions** open Ten with `AssistantTopic.question(text)`, asked at once.
 - The available balance opens `total_wealth` under the row's own title (`InsightDetailView(insight:currency:title:)`):
   its total is computed from the SAME account filter as `availableBalance` (`!isLoan && includeInBalance`).
@@ -86,7 +94,7 @@ how the period goes, whether the money lasts until payday, what is worth a look.
 usual day beside it is `everydayPace`, the chart's own. Someone without a repeating income names a
 payday (`PaydaySheet`, `AppSettings.payday`, a day of the month): it moves the horizon and records nothing.
 
-Pinned by `AnalyticsScreenTests`, `DailyAllowanceTests`.
+Pinned by `AnalyticsScreenTests`, `AttentionDismissalsTests`, `DailyAllowanceTests`.
 
 ## Balances are in each account's currency
 

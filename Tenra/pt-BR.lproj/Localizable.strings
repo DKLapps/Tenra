@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Todos os números";
 "analytics.first.soFar" = "Até agora";
 "analytics.first.text" = "A previsão vem em duas semanas, as comparações após um mês completo";
+"analytics.attention.setLimit" = "Definir limite";
+"analytics.attention.changeLimit" = "Mudar limite";
+"analytics.attention.openSubscription" = "Abrir assinatura";
+"analytics.attention.fine" = "Tudo bem";
+"analytics.attention.hidden" = "Cartão oculto";

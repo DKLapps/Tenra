@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "すべての数字";
 "analytics.first.soFar" = "これまで";
 "analytics.first.text" = "予測は2週間後、比較は1か月分の記録がそろってから表示されます";
+"analytics.attention.setLimit" = "上限を設定";
+"analytics.attention.changeLimit" = "上限を変更";
+"analytics.attention.openSubscription" = "サブスクを開く";
+"analytics.attention.fine" = "問題なし";
+"analytics.attention.hidden" = "カードを非表示にしました";

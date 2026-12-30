@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "모든 수치";
 "analytics.first.soFar" = "지금까지";
 "analytics.first.text" = "예상은 2주 뒤, 비교는 한 달을 채운 뒤에 나와요";
+"analytics.attention.setLimit" = "한도 정하기";
+"analytics.attention.changeLimit" = "한도 바꾸기";
+"analytics.attention.openSubscription" = "구독 열기";
+"analytics.attention.fine" = "괜찮아요";
+"analytics.attention.hidden" = "카드를 숨겼어요";

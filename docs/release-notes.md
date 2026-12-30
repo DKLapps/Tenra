@@ -338,7 +338,8 @@ Tenra의 새로운 기능:
   the money went against the same days before, the reserve, and the rest of the figures as a list. The
   first week has a page of its own, and the soft paywall there waits for it. Check on the phone: hold a
   finger on the chart and drag; the three sides; a category row opens its page and Back returns;
-  «Указать день зарплаты» moves the date.
+  «Указать день зарплаты» moves the date. The cards have buttons: a limit opens the category's form
+  filled in, a subscription its screen, «Всё в порядке» hides the card until a new reason.
 
 - **The consent before Ten's first cloud answer** (the owner, 2026-12-30) names everything that is sent: loans, deposits,
   regular payments, assets, merchants, the app's settings and the earlier messages of the chat were missing. The longer

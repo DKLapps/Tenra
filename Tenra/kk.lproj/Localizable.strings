@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Барлық көрсеткіштер";
 "analytics.first.soFar" = "Әзірге көрінетіні";
 "analytics.first.text" = "Болжам екі аптадан кейін, салыстыру толық айдан кейін шығады";
+"analytics.attention.setLimit" = "Лимит қою";
+"analytics.attention.changeLimit" = "Лимитті өзгерту";
+"analytics.attention.openSubscription" = "Жазылымды ашу";
+"analytics.attention.fine" = "Бәрі дұрыс";
+"analytics.attention.hidden" = "Карточка жасырылды";

@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Усі показники";
 "analytics.first.soFar" = "Поки видно";
 "analytics.first.text" = "Прогноз з’явиться за два тижні, порівняння після повного місяця";
+"analytics.attention.setLimit" = "Задати ліміт";
+"analytics.attention.changeLimit" = "Змінити ліміт";
+"analytics.attention.openSubscription" = "Відкрити підписку";
+"analytics.attention.fine" = "Усе гаразд";
+"analytics.attention.hidden" = "Картку приховано";

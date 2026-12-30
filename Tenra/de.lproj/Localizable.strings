@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Alle Kennzahlen";
 "analytics.first.soFar" = "Bisher";
 "analytics.first.text" = "Die Prognose kommt nach zwei Wochen, Vergleiche nach einem vollen Monat";
+"analytics.attention.setLimit" = "Limit festlegen";
+"analytics.attention.changeLimit" = "Limit ändern";
+"analytics.attention.openSubscription" = "Abo öffnen";
+"analytics.attention.fine" = "Alles in Ordnung";
+"analytics.attention.hidden" = "Karte ausgeblendet";

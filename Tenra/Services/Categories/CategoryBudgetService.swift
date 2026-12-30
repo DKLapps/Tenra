@@ -88,10 +88,13 @@ struct CategoryBudgetService {
     /// Budget period start date. Kept for back-compat with callers that need
     /// to display the period boundaries (e.g. BudgetSettingsSection preview).
     func budgetPeriodStart(for category: CustomCategory) -> Date {
-        let now = Date()
+        Self.periodStart(of: category, now: Date())
+    }
+
+    nonisolated static func periodStart(of category: CustomCategory, now: Date) -> Date {
         switch category.budgetPeriod {
-        case .weekly:  return Self.weeklyPeriod(now: now).start
-        case .monthly: return monthlyPeriod(resetDay: category.budgetResetDay, now: now).start
+        case .weekly:  return weeklyPeriod(now: now).start
+        case .monthly: return monthlyBounds(resetDay: category.budgetResetDay, now: now).start
         case .yearly:  return Calendar.current.dateInterval(of: .year, for: now)?.start ?? now
         }
     }

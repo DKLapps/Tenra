@@ -687,8 +687,11 @@ final class InsightsViewModel {
                     // Decided here, on the main actor at the pass's final write: a format change
                     // after it hands the rewrite to the next pass instead.
                     let rewritesPending = self.takesPendingSignalRewrite(generation: myGen)
+                    let audible = AttentionDismissals.shared.audible(
+                        monthInsights, categories: categoriesSnapshot, series: recurringSnapshot, baseCurrency: currency
+                    )
                     Task {
-                        await InsightSignalService.shared.processInsights(monthInsights, rewritingPending: rewritesPending)
+                        await InsightSignalService.shared.processInsights(audible, rewritingPending: rewritesPending)
                     }
                 }
                 // Weekly digest (Phase D): refresh the push on the first day of the week, 09:00,

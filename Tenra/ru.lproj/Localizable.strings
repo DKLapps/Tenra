@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Все показатели";
 "analytics.first.soFar" = "Пока видно";
 "analytics.first.text" = "Прогноз появится через две недели, сравнения после полного месяца";
+"analytics.attention.setLimit" = "Задать лимит";
+"analytics.attention.changeLimit" = "Изменить лимит";
+"analytics.attention.openSubscription" = "Открыть подписку";
+"analytics.attention.fine" = "Всё в порядке";
+"analytics.attention.hidden" = "Карточка скрыта";

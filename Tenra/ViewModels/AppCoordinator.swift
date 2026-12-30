@@ -158,6 +158,7 @@ class AppCoordinator {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 AssistantInbox.shared.clear()
+                AttentionDismissals.shared.clear()
                 self?.assistantModel?.storeDidReset()
             }
         }

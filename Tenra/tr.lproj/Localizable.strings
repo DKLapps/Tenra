@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Tüm göstergeler";
 "analytics.first.soFar" = "Şimdilik";
 "analytics.first.text" = "Tahmin iki hafta sonra, karşılaştırmalar tam bir ay sonra gelir";
+"analytics.attention.setLimit" = "Limit koy";
+"analytics.attention.changeLimit" = "Limiti değiştir";
+"analytics.attention.openSubscription" = "Aboneliği aç";
+"analytics.attention.fine" = "Sorun yok";
+"analytics.attention.hidden" = "Kart gizlendi";

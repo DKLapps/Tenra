@@ -2820,3 +2820,8 @@
 "analytics.figures.title" = "Tutte le cifre";
 "analytics.first.soFar" = "Finora";
 "analytics.first.text" = "La previsione arriva tra due settimane, i confronti dopo un mese intero";
+"analytics.attention.setLimit" = "Imposta limite";
+"analytics.attention.changeLimit" = "Modifica limite";
+"analytics.attention.openSubscription" = "Apri abbonamento";
+"analytics.attention.fine" = "Va bene";
+"analytics.attention.hidden" = "Scheda nascosta";

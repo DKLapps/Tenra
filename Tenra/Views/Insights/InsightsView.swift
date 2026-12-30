@@ -121,7 +121,8 @@ struct InsightsView: View {
         let store = coordinator.transactionStore
         let steady = insightsViewModel.steadyInsights
         let attention = AttentionItem.items(
-            from: steady, categories: store.categories, series: store.recurringSeries, baseCurrency: insightsViewModel.baseCurrency
+            from: steady, categories: store.categories, series: store.recurringSeries,
+            baseCurrency: insightsViewModel.baseCurrency, isHidden: AttentionDismissals.shared.hides
         )
         VStack(spacing: AppSpacing.lg) {
             PeriodOverviewSection(
@@ -243,6 +244,21 @@ struct InsightsView: View {
                 categoriesViewModel: coordinator.categoriesViewModel,
                 accountsViewModel: coordinator.accountsViewModel
             )
+        case .subscription(let seriesId):
+            subscriptionPage(seriesId)
+        }
+    }
+
+    @ViewBuilder
+    private func subscriptionPage(_ seriesId: String) -> some View {
+        if let subscription = coordinator.transactionStore.seriesById[seriesId] {
+            SubscriptionDetailView(
+                transactionStore: coordinator.transactionStore,
+                transactionsViewModel: coordinator.transactionsViewModel,
+                categoriesViewModel: coordinator.categoriesViewModel,
+                accountsViewModel: coordinator.accountsViewModel,
+                subscription: subscription
+            )
         }
     }
 
@@ -326,6 +342,8 @@ enum InsightsPage: Hashable {
     case category(String)
     /// A merchant, as an operation names it (a brand by one of its points).
     case merchant(String)
+    /// A subscription, by its series' id.
+    case subscription(String)
 }
 
 // MARK: - Previews
