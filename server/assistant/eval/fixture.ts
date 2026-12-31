@@ -318,7 +318,7 @@ export function appContext(locale: "ru" | "en"): string {
     "changes: transactions (edit, delete, recategorize), goals, debts, subscriptions (pause, resume), review (confirm), categories (rename, merge, delete, subcategory, plan, expand), accounts (balance), merchants (rule, brand), feedback (send), reminders (once, spending), accounts (rename, in_total), records (subcategory, deposit transfers)",
     "reads: loans, deposits, recurring_candidates, review_queue, category_audit, duplicates, budget_suggestions, subscription_audit, merchants, cleanup_overview",
     // AgentContextBuilder's state line: a free user, backups on this phone only, nothing captured.
-    `state: plan free; regular accounts ${ACCOUNTS.filter((a) => a.kind === "regular").length} of 3 free; auto_capture off; backups automatic on, icloud off, last 2026-10-25; spending_reminder off; budgets ${BUDGETS.length}; on_review 3`,
+    `state: plan free; regular accounts ${ACCOUNTS.filter((a) => a.kind === "regular").length} of 3 free; deposits 1 of 1 free, loans 1 of 1 free, debts ${DEBTS.length} of 3 free, assets ${ASSETS.length} of 1 free; auto_capture off; backups automatic on, icloud off, last 2026-10-25; spending_reminder off; budgets ${BUDGETS.length}; on_review 3`,
     `facts you remember about the user: ${facts}`,
     `savings goals: ${goals}`,
     `open debts: ${debts}`,

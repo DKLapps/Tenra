@@ -61,9 +61,15 @@ async function runCase(client: Anthropic, model: string, effort: Effort, testCas
           type: "text",
           // An older build (1.8.3, the oldest that still talks to Ten): its own changes line, and no
           // inline or blocks line, so no ten: links in text.
-          text: testCase.context === "older"
+          // 1.12 names neither the sections of Settings nor the free places past the accounts.
+          text: testCase.context === "1.12"
             ? appContext(testCase.locale).split("\n")
-                .filter((line) => !line.startsWith("inline:") && !line.startsWith("blocks:") && !line.startsWith("subcategories:"))
+                .filter((line) => !line.startsWith("settings:"))
+                .map((line) => (line.startsWith("state:") ? line.replace(/deposits \d.*?; /, "") : line))
+                .join("\n")
+            : testCase.context === "older"
+            ? appContext(testCase.locale).split("\n")
+                .filter((line) => !line.startsWith("inline:") && !line.startsWith("blocks:") && !line.startsWith("subcategories:") && !line.startsWith("settings:"))
                 .map((line) => (line.startsWith("changes:") ? OLDER_CHANGES : line))
                 .join("\n")
             : appContext(testCase.locale),
@@ -216,16 +222,16 @@ async function main() {
   const summary = summarize(results.map((r) => r.outcome));
   writeFileSync(`${outDir}/summary.md`, summary);
   console.log(`\n${summary}\n\nTranscripts: ${outDir}`);
-  // What a failed case did, in the log too: the artifact's host is not always reachable, and the
+  // What a failed case did (and any case of a short run, to read its answer), in the log too: the artifact's host is not always reachable, and the
   // fixture's data is invented, so the public log may show it.
-  for (const { outcome } of results.filter((r) => !r.outcome.pass)) {
+  for (const { outcome } of results.filter((r) => !r.outcome.pass || results.length <= 20)) {
     const record = outcome.record;
     console.log(`\n### ${outcome.model} / ${outcome.effort} / ${outcome.case.id}`);
     for (const call of record.calls) {
       console.log(`call ${call.name} ${JSON.stringify(call.input).slice(0, 300)}${call.error ? ` -> error ${call.error.slice(0, 200)}` : ""}`);
     }
     for (const block of record.reply?.blocks ?? []) {
-      console.log(`block ${JSON.stringify(block).slice(0, 400)}`);
+      console.log(`block ${JSON.stringify(block).slice(0, 900)}`);
     }
     if (record.error) console.log(`error ${record.error.slice(0, 300)}`);
   }

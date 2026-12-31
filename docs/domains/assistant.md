@@ -64,7 +64,9 @@ instead.
 - ⚠️ **A change to a screen, a button's name, a path, a setting or a Pro gate changes the guide
   in the same commit**, with a new `PROMPT_VERSION` and the eval's `howto` cases; a new feature
   adds its paragraph. The guide reaches every shipped version at once, so it describes the
-  version in the store, and a feature not yet released waits for its release. Next steps (new
+  version in the store, and a feature not yet released waits for its release,
+  or says by which line of `<app_context>` Ten tells the versions apart: `settings: sections` is 1.13 and newer (the
+  free limits, Settings, Analytics), the eval's `context: "1.12"` leaves it out. Next steps (new
   `open` destinations, prefilled forms): [2026-12-10-ten-full-agent.md](../plans/2026-12-10-ten-full-agent.md).
 
 ## 2. Architecture

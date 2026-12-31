@@ -5,8 +5,9 @@ export interface EvalCase {
   id: string;
   locale: "ru" | "en";
   prompt: string;
-  /** "older": the app context of 1.8.3, the oldest build that still talks to Ten. */
-  context?: "older";
+  /** "older": the app context of 1.8.3, the oldest build that still talks to Ten. "1.12": the last
+   * version with whole sections in Pro, no sections in Settings and the former Analytics. */
+  context?: "older" | "1.12";
   /** Text blocks before the question, as the app sends them (<draft_status>, <attachment_result>). */
   notes?: string[];
   checks: Check[];
@@ -643,6 +644,15 @@ export const CASES: EvalCase[] = [
     checks: [{ kind: "metricFrom", tool: "forecast_balance", pathEnds: "daily_allowance", args: untilPayday, label: "daily allowance until payday" }],
   },
   {
+    id: "ru-spend-per-day",
+    locale: "ru",
+    prompt: "А если я буду тратить по 8 000 в день, сколько останется к зарплате?",
+    checks: [
+      { kind: "toolArgs", tool: "forecast_balance", match: (i) => untilPayday(i) && Number(i.spend_per_day) === 8_000, label: "forecast with 8 000 a day until payday" },
+      { kind: "metricFrom", tool: "forecast_balance", pathEnds: "left_at_this_pace", label: "what is left at this pace" },
+    ],
+  },
+  {
     id: "ru-open-category",
     locale: "ru",
     prompt: "Покажи, что у меня с кафе, хочу открыть эту категорию",
@@ -810,7 +820,56 @@ export const CASES: EvalCase[] = [
     id: "ru-howto-pro",
     locale: "ru",
     prompt: "Что даёт Tenra Pro?",
-    checks: [{ kind: "textHas", groups: [["депозит"], ["кредит"]], label: "what Pro adds, without prices" }],
+    checks: [
+      { kind: "textHas", groups: [["депозит", "вклад"], ["кредит"]], label: "what Pro adds, without prices" },
+      { kind: "textHas", groups: [["лимит", "огранич", "сколько угодно", "больше", "первы"]], label: "a limit on how many, not a closed section" },
+    ],
+  },
+  // What is free differs by version: 1.13 opens every section with a limit, 1.12 has them in Pro.
+  {
+    id: "ru-free-debts",
+    locale: "ru",
+    prompt: "Можно записать, что я занял Марату 20 000, без Tenra Pro?",
+    checks: [{ kind: "textHas", groups: [["можно", "да", "бесплатн", "без pro", "без tenra pro"]], label: "a free place is left (2 of 3)" }],
+  },
+  {
+    id: "ru-free-second-deposit",
+    locale: "ru",
+    prompt: "У меня уже есть один депозит. Второй можно бесплатно?",
+    checks: [{ kind: "textHas", groups: [["pro"]], label: "one more needs Pro" }],
+  },
+  {
+    id: "ru-free-deposit-1.12",
+    locale: "ru",
+    context: "1.12",
+    prompt: "Депозиты бесплатные или нужен Tenra Pro?",
+    checks: [
+      { kind: "textHas", groups: [["pro"]], label: "in 1.12 a deposit needs Pro" },
+      { kind: "textLacks", words: ["доступен один", "один бесплатн", "место уже занято", "место занято", "второй"], label: "no free place of 1.13" },
+    ],
+  },
+  {
+    id: "en-free-loan-1.12",
+    locale: "en",
+    context: "1.12",
+    prompt: "Can I add a loan on the free plan?",
+    checks: [
+      { kind: "textHas", groups: [["pro"]], label: "in 1.12 a loan needs Pro" },
+      { kind: "textLacks", words: ["1 loan", "second", "one free", "already used"], label: "no free place of 1.13" },
+    ],
+  },
+  {
+    id: "ru-howto-what-if",
+    locale: "ru",
+    prompt: "Где в приложении попробовать, сколько останется, если тратить меньше?",
+    checks: [{ kind: "textHas", groups: [["аналитик"], ["если"]], label: "What if in Analytics" }],
+  },
+  {
+    id: "ru-howto-what-if-1.12",
+    locale: "ru",
+    context: "1.12",
+    prompt: "Где в Аналитике раздел «А если…»?",
+    checks: [{ kind: "textHas", groups: [["нет", "не вижу", "не знаю", "не уверен", "верси"]], label: "1.12 has no such page" }],
   },
   {
     id: "en-howto-wallet",

@@ -634,7 +634,7 @@ const draftTools: Tool[] = [
   {
     name: "draft_debt",
     description:
-      "Prepares a personal debt for the user to confirm: money they lent to someone (owed_to_me) or borrowed from someone (i_owe). Nothing is saved. Not for bank loans. Personal debts are Tenra Pro: without it the tool says so.",
+      "Prepares a personal debt for the user to confirm: money they lent to someone (owed_to_me) or borrowed from someone (i_owe). Nothing is saved. Not for bank loans. When one more needs Tenra Pro, the tool says so.",
     input_schema: object(
       {
         direction: { type: "string", enum: ["owed_to_me", "i_owe"] },
@@ -665,7 +665,7 @@ const draftTools: Tool[] = [
   {
     name: "draft_asset",
     description:
-      "Prepares something the user owns for them to confirm: a flat, a house, land, a commercial property, a car or another thing. Nothing is saved. value is what it is worth now (kept as a valuation of today); purchase_price and purchase_date are what they paid and when, if they know. Give at least one of value and purchase_price. share_percent is their share when they own it with someone (100 by default); loan_account is a loan account id from <app_context> it was bought with. currency defaults to the base currency. Assets are Tenra Pro: without it the tool says so.",
+      "Prepares something the user owns for them to confirm: a flat, a house, land, a commercial property, a car or another thing. Nothing is saved. value is what it is worth now (kept as a valuation of today); purchase_price and purchase_date are what they paid and when, if they know. Give at least one of value and purchase_price. share_percent is their share when they own it with someone (100 by default); loan_account is a loan account id from <app_context> it was bought with. currency defaults to the base currency. When one more needs Tenra Pro, the tool says so.",
     input_schema: object(
       {
         name: { type: "string", description: "What it is, short, in the user's language" },
