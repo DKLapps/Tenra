@@ -534,7 +534,9 @@ The rest:
 The steps are in [release.md](release.md); for this version:
 
 - **Order** (the owner, 2026-12-29): every task meant for 1.13 is finished first, then the owner checks the final
-  build, then says yes to sending it. Nothing is submitted.
+  build, then says yes to sending it. **Submitted on 2026-12-31** at 06:21 UTC on the owner's word: 1.13 (124) is
+  Waiting for Review and goes out by itself once approved (`release-date --at-once`). The five custom pages are in the
+  same submission, and the header and search art of 14 locales went with the version.
 - **Server** (step 2): deployed on 2026-12-30 after every stage of Analytics that adds a count (PR 308, 318 and
   319), from `main` right after its merge: the Worker refuses a whole batch with one value it does
   not know. With it Ten's guide names the settings by section to a version that says `settings: sections`
@@ -546,7 +548,7 @@ The steps are in [release.md](release.md); for this version:
   words of Ten's consent (PR 316). 1.13 has to be out before the end of January: 1.12 crashes on 1 and 2 February
   with a budget that resets on the 30th or 31st (fixed by PR 282).
 - **App Store Connect** (steps 5 to 7): build 124 is selected, What's New and the App Review notes above are on the
-  version, the release is manual. Another build takes the same steps: `prepare-version` with its number, then
+  version. Another build takes the same steps: `prepare-version` with its number, then
   `review-notes --apply`.
 - **Phone checks** (step 4): done by the owner on 123 (2026-12-30). On the final build: Analytics from top to
   bottom by its entry above, the first-entry card and "Save" on a fresh install, and an update over 1.12.
@@ -559,12 +561,11 @@ The steps are in [release.md](release.md); for this version:
   again on 2026-12-30 in all 14 sets, with the new Analytics and a new line under 03; the rest are of 2026-12-25.
   They are on the version (10 of 10) and on the custom pages in preparation, and so are the header and the search
   art (`push-creatives --version 1.13 --pages`).
-- **The owner's yes** (step 8) for the version and the build that carries all of it.
-- **Timing**: the featuring nomination names 1.13 and the window 05.01-26.01.2027
-  ([plan-growth.md](plan-growth.md) §3). If the version comes out before 5 January, the nomination's start
-  and its words "planned for January 2027" have to change; a new sending to Apple waits for the
-  owner's own yes. The nomination Apple has still says that deposits, loans, debts and assets are Pro; the
-  words with the free limits are in `appstore/nomination.json` and go with the same yes.
+- **The owner's yes** (step 8): given on 2026-12-31 for 1.13 (124), with the release right after approval.
+- **Timing**: Apple has the featuring nomination of 25 December, for 05.01-26.01.2027 ([plan-growth.md](plan-growth.md)
+  §3). It says that deposits, loans, debts and assets are Pro and that 1.13 is planned for January. The new words, with
+  the free limits, Analytics and "goes out once App Review approves it", are in `appstore/nomination.json`, the dates
+  are the same; `push-nomination --submit` waits for the owner's own yes.
 - **On the release day**, besides step 10 (until then 1.12 is in the store, and these words are wrong for it):
   - Ten's guide on what is free ([backlog](backlog/2026-12-29-ten-guide-free-limits.md));
   - `docs/public/support.html`, a question after "How do I cancel Tenra Pro?":
