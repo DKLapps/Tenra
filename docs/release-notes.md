@@ -562,50 +562,20 @@ The steps are in [release.md](release.md); for this version:
   They are on the version (10 of 10) and on the custom pages in preparation, and so are the header and the search
   art (`push-creatives --version 1.13 --pages`).
 - **The owner's yes** (step 8): given on 2026-12-31 for 1.13 (124), with the release right after approval.
-- **Timing**: Apple has the featuring nomination of 25 December, for 05.01-26.01.2027 ([plan-growth.md](plan-growth.md)
-  §3). It says that deposits, loans, debts and assets are Pro and that 1.13 is planned for January. The new words, with
-  the free limits, Analytics and "goes out once App Review approves it", are in `appstore/nomination.json`, the dates
-  are the same; `push-nomination --submit` waits for the owner's own yes.
+- **Timing**: Apple has the new words of the featuring nomination since 2026-12-31 (the owner's yes): the free limits,
+  Analytics and "goes out once App Review approves it", for 05.01-26.01.2027 as before ([plan-growth.md](plan-growth.md) §3).
+- **Texts that hold for 1.12 and 1.13 at once** are out since 2026-12-31 (the owner's yes), each naming the version: Ten's
+  guide on the free limits and Analytics, the support page (limits, the ways through Settings, what stays after deleting)
+  and the privacy policy (what is counted from 1.13 on, Delete all data, the ways through Settings). A few months after
+  1.13, when almost no one is on 1.12, the words "before version 1.13" can go.
 - **On the release day**, besides step 10 (until then 1.12 is in the store, and these words are wrong for it):
-  - Ten's guide on what is free ([backlog](backlog/2026-12-29-ten-guide-free-limits.md));
-  - `docs/public/support.html`, a question after "How do I cancel Tenra Pro?":
-    - EN **What is free and what does Tenra Pro add?** Every section is open. For free you can keep 3 accounts,
-      1 deposit, 1 loan, 1 asset and 3 open personal debts, record 10 entries a month by voice, import 1 file and
-      ask Ten 10 questions a month (30 in the first week). Tenra Pro lifts these limits and adds price estimates of
-      a home or a car from listings.
-    - RU **Что бесплатно и что даёт Tenra Pro?** Открыты все разделы. Бесплатно: 3 счёта, 1 депозит, 1 кредит,
-      1 актив, 3 открытых личных долга, 10 записей голосом в месяц, 1 файл выписки и 10 вопросов Тэну в месяц
-      (30 в первую неделю). Tenra Pro снимает лимиты и добавляет оценку квартиры или машины по объявлениям.
-  - the same page, the answer on deleting the app: EN "only the counts of what you used for free stay (Ten's
-    answers, voice records, imported files)", RU «остаются только счётчики бесплатного: ответы Тэна, записи голосом,
-    импортированные файлы»;
-  - `docs/public/privacy-policy.html` (the owner's yes, 2026-12-30), with the day in "Last updated": in §2, "How far people
-    get", after "(that it was made, never what is in it)": "the form for a new record opened, filled in, saved or closed,
-    what opened the app when it was not its icon (a reminder, a widget, a link or a file), the app's hints shown"; in the PostHog item, after
-    "whether it was an expense or income": "and how it was made (in the form, by voice, through Ten, a shortcut or Apple
-    Pay)"; in §7
-    "except a count of Ten's free answers" becomes "except the counts of what you used for free (Ten's answers, voice
-    records and imported files)";
-  - `docs/public/terms-of-use.html` (the same yes), a new section after §4, the later ones move by one, with the day in
+  - `docs/public/terms-of-use.html` (the owner's yes, 2026-12-30), a new section after §4, the later ones move by one, with the day in
     "Last updated": **5. Tenra Pro.** Tenra is free to use within limits on how many accounts, deposits, loans, personal
     debts, assets, voice records, imported files and answers from Ten you can have. Tenra Pro lifts these limits. It is an
     auto-renewable subscription, monthly or annual, sold through the App Store at the price shown before you buy. If a free
     trial is offered, it turns into a paid subscription unless you cancel at least 24 hours before it ends. The
     subscription renews until you cancel it in the subscriptions of your Apple Account; deleting the app does not cancel
     it. Apple handles payments and refunds. We may change the free limits; what you already keep stays available.
-  - the ways through Settings on the site, which name 1.12's until then. `docs/public/support.html`:
-    - "Settings, About" (the Support ID) becomes "Settings, Help";
-    - "in Settings, Backups" and "Open Settings, Backups" become "in Settings, Data and backups" and "Open Settings,
-      Data and backups, Backups";
-    - "in Settings, Assistant" becomes "in Settings, Assistant Ten";
-    - "Export data in Settings also gives" becomes "Export to CSV in Settings, Data and backups also gives";
-    - "Open Settings in Tenra and tap Restore purchases" becomes "Open Settings, Help in Tenra and tap Restore purchases";
-    - "Settings, Danger zone, Full data reset deletes your accounts, transactions, categories and chats from the app."
-      becomes "Settings, Data and backups, Delete all data deletes your accounts, transactions, categories and chats
-      from the app, and what Tenra remembered about merchants and cards."; "delete them in Settings, Backups" becomes
-      "delete them in Settings, Data and backups, Backups".
-  - `docs/public/privacy-policy.html`: "Settings › Backups" becomes "Settings › Data and backups › Backups" and
-    "Settings › Assistant" (twice) "Settings › Assistant Ten"; "Settings › Privacy" stays right;
   - [threads.md](threads.md) «Правда о приложении»: «с 1.13 открыты все разделы: бесплатно 3 счёта, по одному
     депозиту, кредиту и активу, 3 долга, 10 записей голосом в месяц, 1 файл; Tenra Pro снимает лимиты
     ([domains/premium.md](domains/premium.md), Free limits)», and the queued posts and replies of

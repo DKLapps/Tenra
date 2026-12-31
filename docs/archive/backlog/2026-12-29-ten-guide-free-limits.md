@@ -1,17 +1,16 @@
 ---
-status: blocked
+status: done
 type: chore
 priority: 1
 size: s
 created: 2026-12-29
-updated: 2026-12-30
-needs-owner: "1.13 в App Store: гид Тэна меняем в день выхода"
+updated: 2026-12-31
 ---
 # Ten's guide says the free limits once 1.13 is in the store
 
 Why: Ten's server prompt (`server/assistant/src/prompt.ts`) still says that deposits, loans, personal
 debts and assets need Tenra Pro. It is true for 1.12, which is in the store, and stops being true with
-1.13 ([decision](../decisions/2026-12-29-free-limits.md)).
+1.13 ([decision](../../decisions/2026-12-29-free-limits.md)).
 
 Done when:
 - The guide and the rules (deposits and loans, personal debts, new assets, voice, statement import,
