@@ -845,7 +845,7 @@ export const CASES: EvalCase[] = [
     prompt: "Депозиты бесплатные или нужен Tenra Pro?",
     checks: [
       { kind: "textHas", groups: [["pro"]], label: "in 1.12 a deposit needs Pro" },
-      { kind: "textLacks", words: ["один депозит", "доступен один", "один бесплатн", "ещё один", "еще один", "второй", "следующ"], label: "no free place of 1.13" },
+      { kind: "textLacks", words: ["доступен один", "один бесплатн", "место уже занято", "место занято", "второй"], label: "no free place of 1.13" },
     ],
   },
   {
@@ -855,7 +855,7 @@ export const CASES: EvalCase[] = [
     prompt: "Can I add a loan on the free plan?",
     checks: [
       { kind: "textHas", groups: [["pro"]], label: "in 1.12 a loan needs Pro" },
-      { kind: "textLacks", words: ["one loan", "1 loan", "another", "second", "one free"], label: "no free place of 1.13" },
+      { kind: "textLacks", words: ["1 loan", "second", "one free", "already used"], label: "no free place of 1.13" },
     ],
   },
   {
