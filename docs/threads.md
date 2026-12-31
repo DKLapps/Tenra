@@ -52,7 +52,9 @@
 - **Поиск вопросов:** API Meta ищет по словам только в своих постах, пока приложение не прошло
   проверку Meta на `threads_keyword_search`. Поэтому вопросы ищет сессия Claude через Firecrawl
   (ScrapeCreators `threads/search-posts` и `threads/post`, около 2 кредитов за запрос; веб-поиск
-  `site:threads.com посоветуйте приложение учет расходов`).
+  `firecrawl_search`: слова запроса, `includeDomains: ["www.threads.com"]`, `location: "Kazakhstan"`
+  или `"Russia"`, `tbs: "qdr:d"`). Без `www` и региона (`site:threads.com …`) поиск с 30.12 отдаёт
+  посты не по запросу; с регионом `United States` ответ пустой.
 
 ## Голос Tenra
 
