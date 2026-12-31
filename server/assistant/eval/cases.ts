@@ -821,7 +821,7 @@ export const CASES: EvalCase[] = [
     locale: "ru",
     prompt: "Что даёт Tenra Pro?",
     checks: [
-      { kind: "textHas", groups: [["депозит"], ["кредит"]], label: "what Pro adds, without prices" },
+      { kind: "textHas", groups: [["депозит", "вклад"], ["кредит"]], label: "what Pro adds, without prices" },
       { kind: "textHas", groups: [["лимит", "огранич", "сколько угодно", "больше", "первы"]], label: "a limit on how many, not a closed section" },
     ],
   },
