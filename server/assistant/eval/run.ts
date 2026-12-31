@@ -61,9 +61,15 @@ async function runCase(client: Anthropic, model: string, effort: Effort, testCas
           type: "text",
           // An older build (1.8.3, the oldest that still talks to Ten): its own changes line, and no
           // inline or blocks line, so no ten: links in text.
-          text: testCase.context === "older"
+          // 1.12 names neither the sections of Settings nor the free places past the accounts.
+          text: testCase.context === "1.12"
             ? appContext(testCase.locale).split("\n")
-                .filter((line) => !line.startsWith("inline:") && !line.startsWith("blocks:") && !line.startsWith("subcategories:"))
+                .filter((line) => !line.startsWith("settings:"))
+                .map((line) => (line.startsWith("state:") ? line.replace(/deposits \d.*?; /, "") : line))
+                .join("\n")
+            : testCase.context === "older"
+            ? appContext(testCase.locale).split("\n")
+                .filter((line) => !line.startsWith("inline:") && !line.startsWith("blocks:") && !line.startsWith("subcategories:") && !line.startsWith("settings:"))
                 .map((line) => (line.startsWith("changes:") ? OLDER_CHANGES : line))
                 .join("\n")
             : appContext(testCase.locale),
