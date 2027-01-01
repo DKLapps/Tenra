@@ -615,7 +615,8 @@ The app runs the agent loop, because the tools run on the phone: one server call
   arrive in another order than they were signed pass within the last 32). Tests
   use a synthetic chain (`test/fixtures/make-appattest.mjs`). In the app `AgentAttestation`
   registers the key on the first turn (key id in UserDefaults: an App Attest key does not survive a
-  reinstall), `AgentServerClient` signs every body, and `unknown_key` gets a new key and one retry.
+  reinstall), waits 20 seconds at most for Apple's attestation and tries once more by itself
+  (`serverUnavailable` with the same key, as Apple asks; `unknownSystemFailure` or silence with a new one), `AgentServerClient` signs every body, and `unknown_key` gets a new key and one retry.
 
 ### Feedback (`POST /v1/feedback`)
 
