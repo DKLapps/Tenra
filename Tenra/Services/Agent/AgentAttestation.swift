@@ -11,10 +11,36 @@
 //  is signed (an assertion) and sent in x-tenra-key / x-tenra-assertion. The key id lives in
 //  UserDefaults: App Attest keys do not survive a reinstall, and neither do defaults.
 //
+//  Apple's service can fail in passing or keep silent for a minute (on 2026-12-31 the first question
+//  on a fresh install waited 62 seconds for `unknownSystemFailure`), so a registration waits for it
+//  `patience` at most and tries once more by itself before the person sees an error.
+//
 
 import CryptoKit
 import DeviceCheck
 import Foundation
+
+/// What `AgentAttestation` asks of App Attest; the tests pass their own.
+nonisolated protocol AppAttestKeys: Sendable {
+    func generateKey() async throws -> String
+    func attestKey(_ keyId: String, clientDataHash: Data) async throws -> Data
+    func generateAssertion(_ keyId: String, clientDataHash: Data) async throws -> Data
+}
+
+nonisolated struct DeviceAppAttestKeys: AppAttestKeys {
+    func generateKey() async throws -> String {
+        guard AgentAttestation.isSupported else { throw AgentServerError.attestation(reason: "unsupported") }
+        return try await DCAppAttestService.shared.generateKey()
+    }
+
+    func attestKey(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        try await DCAppAttestService.shared.attestKey(keyId, clientDataHash: clientDataHash)
+    }
+
+    func generateAssertion(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        try await DCAppAttestService.shared.generateAssertion(keyId, clientDataHash: clientDataHash)
+    }
+}
 
 actor AgentAttestation {
     nonisolated static let keyIdDefaultsKey = "assistant.appAttestKeyId"
@@ -22,12 +48,23 @@ actor AgentAttestation {
     private let baseURL: URL
     private let session: URLSession
     private let defaults: UserDefaults
+    private let keys: any AppAttestKeys
+    /// How long one attestation waits for Apple's service.
+    private let patience: Duration
     private var registering: Task<String, Error>?
 
-    init(baseURL: URL, session: URLSession = .shared, defaults: UserDefaults = .standard) {
+    init(
+        baseURL: URL,
+        session: URLSession = .shared,
+        defaults: UserDefaults = .standard,
+        keys: any AppAttestKeys = DeviceAppAttestKeys(),
+        patience: Duration = .seconds(20)
+    ) {
         self.baseURL = baseURL
         self.session = session
         self.defaults = defaults
+        self.keys = keys
+        self.patience = patience
     }
 
     /// False in the Simulator and on devices without the Secure Enclave support App Attest needs.
@@ -37,13 +74,13 @@ actor AgentAttestation {
     func headers(for body: Data) async throws -> [String: String] {
         let keyId = try await registeredKey()
         do {
-            let assertion = try await DCAppAttestService.shared.generateAssertion(keyId, clientDataHash: Data(SHA256.hash(data: body)))
+            let assertion = try await keys.generateAssertion(keyId, clientDataHash: Data(SHA256.hash(data: body)))
             return ["x-tenra-key": keyId, "x-tenra-assertion": assertion.base64EncodedString()]
         } catch let error as DCError where error.code == .invalidKey {
             // The key is gone (a restored backup, a reset Secure Enclave): make a new one.
             reset()
             let fresh = try await registeredKey()
-            let assertion = try await DCAppAttestService.shared.generateAssertion(fresh, clientDataHash: Data(SHA256.hash(data: body)))
+            let assertion = try await keys.generateAssertion(fresh, clientDataHash: Data(SHA256.hash(data: body)))
             return ["x-tenra-key": fresh, "x-tenra-assertion": assertion.base64EncodedString()]
         }
     }
@@ -64,11 +101,20 @@ actor AgentAttestation {
         return keyId
     }
 
+    /// A new key, known to the server. Apple's service failing in passing gets one more try with a
+    /// new key and a new challenge; the second failure is the person's to retry.
     private func register() async throws -> String {
-        guard Self.isSupported else { throw AgentServerError.attestation(reason: "unsupported") }
-        let keyId = try await DCAppAttestService.shared.generateKey()
+        do {
+            return try await registerNewKey()
+        } catch let error as DCError where error.code == .unknownSystemFailure {
+            return try await registerNewKey()
+        }
+    }
+
+    private func registerNewKey() async throws -> String {
+        let keyId = try await keys.generateKey()
         let challenge = try await fetchChallenge()
-        let attestation = try await DCAppAttestService.shared.attestKey(keyId, clientDataHash: Data(SHA256.hash(data: Data(challenge.utf8))))
+        let attestation = try await attest(keyId, clientDataHash: Data(SHA256.hash(data: Data(challenge.utf8))))
 
         var request = URLRequest(url: baseURL.appending(path: "v1/attest"))
         request.httpMethod = "POST"
@@ -78,6 +124,41 @@ actor AgentAttestation {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard status == 200 else { throw AgentServerError.from(status: status, body: data) }
         return keyId
+    }
+
+    /// Apple asks to try `serverUnavailable` again with the same key and hash: new keys spoil the
+    /// device's risk metric.
+    private func attest(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        let keys = self.keys
+        do {
+            return try await Self.within(patience) { try await keys.attestKey(keyId, clientDataHash: clientDataHash) }
+        } catch let error as DCError where error.code == .serverUnavailable {
+            return try await Self.within(patience) { try await keys.attestKey(keyId, clientDataHash: clientDataHash) }
+        }
+    }
+
+    /// The result of `work`, or `unknownSystemFailure` once `limit` is over: the framework's call
+    /// does not stop when its task is cancelled, so it is left behind, not waited for.
+    private nonisolated static func within(_ limit: Duration, _ work: @escaping @Sendable () async throws -> Data) async throws -> Data {
+        let (results, continuation) = AsyncThrowingStream<Data, any Error>.makeStream()
+        let call = Task {
+            do {
+                continuation.yield(try await work())
+                continuation.finish()
+            } catch {
+                continuation.finish(throwing: error)
+            }
+        }
+        let timer = Task {
+            try? await Task.sleep(for: limit)
+            continuation.finish(throwing: DCError(.unknownSystemFailure))
+        }
+        defer {
+            call.cancel()
+            timer.cancel()
+        }
+        for try await result in results { return result }
+        throw CancellationError()
     }
 
     private func fetchChallenge() async throws -> String {
